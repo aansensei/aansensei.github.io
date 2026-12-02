@@ -31,7 +31,7 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
 .btn-spotify{display:inline-flex;align-items:center;justify-content:center;gap:7px;background-color:#1DB954;color:#fff!important;text-decoration:none!important;padding:7px 18px;border-radius:28px;font-size:.82rem;font-weight:bold;transition:background-color .3s,transform .2s;}
 .btn-spotify:hover{background-color:#1ed760;transform:scale(1.05);}
 :root{--song-glow:rgba(138,43,226,.5);--song-glow2:rgba(0,212,255,.5);}
-.fav-song-wrapper{position:relative;margin:28px 0;}
+.fav-song-wrapper{position:relative;margin:28px 0;container-type:inline-size;}
 .pixel-tag{font-family:'Press Start 2P',monospace;font-size:.45rem;background:#06041a;color:#00d4ff;padding:7px 11px;position:absolute;top:-18px;left:18px;z-index:20;display:inline-flex;align-items:center;gap:7px;box-shadow:0 -2px 0 #00d4ff,0 2px 0 #00d4ff,-2px 0 0 #00d4ff,2px 0 0 #00d4ff;text-transform:uppercase;text-shadow:0 0 5px rgba(0,212,255,.5);white-space:nowrap;}
 .pixel-tag::after{content:'';position:absolute;bottom:-4px;left:14px;width:4px;height:4px;background:#06041a;box-shadow:-2px 0 0 #00d4ff,2px 0 0 #00d4ff,0 2px 0 #00d4ff;}
 .song-card{background:rgba(15,23,42,.75);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:20px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6),0 0 20px var(--song-glow),inset 0 0 10px rgba(255,255,255,.04);transition:box-shadow .4s,transform .4s;cursor:pointer;position:relative;overflow:visible;}
@@ -74,6 +74,36 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
   .vinyl-wrap svg{display:none;}
   .vinyl-wrap img{width:28px!important;height:28px!important;border-radius:4px;border:1.5px solid rgba(255,255,255,0.15);}
 }
+/* The card follows its own width: under 340px the controls take a full row, under 210px the vinyl and title shrink, under 175px the chevron and play button shrink. */
+@container (max-width:340px){
+  .song-card{padding:16px 14px;}
+  .song-head{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px!important;row-gap:0!important;align-items:center;}
+  .song-info{display:contents!important;}
+  .song-head .vinyl-wrap{grid-column:1;grid-row:1/3;}
+  .song-title-row,.song-title-row span,.song-artist{line-height:1.25!important;}
+  .song-title-row{grid-column:2;grid-row:1;align-self:end;margin-bottom:0!important;min-width:0;}
+  .song-artist{grid-column:2;grid-row:2;align-self:start;margin:0!important;}
+  .song-head .song-expand-icon{grid-column:3;grid-row:1/3;}
+  .song-controls{grid-column:1/-1;grid-row:3;gap:8px!important;margin-top:14px;}
+  .song-time{font-size:.68rem!important;}
+}
+@container (max-width:210px){
+  .vinyl-container,.vinyl-wrap{width:46px!important;height:46px!important;}
+  .vinyl-wrap img{width:22px!important;height:22px!important;}
+  .song-head{column-gap:9px!important;}
+  .song-head .song-expand-icon{grid-row:1;}
+  .song-title-row .fa-star{display:none;}
+  .song-title-row span{font-size:.92rem!important;}
+  .song-time{font-size:.62rem!important;}
+  #song-play-btn{width:26px!important;height:26px!important;}
+}
+@container (max-width:175px){
+  .song-head{column-gap:8px!important;}
+  .song-head .song-expand-icon{font-size:.8rem!important;}
+  .song-title-row span{font-size:.85rem!important;}
+  #song-play-btn{width:24px!important;height:24px!important;}
+  .song-controls{gap:6px!important;}
+}
 </style>
 
 <div class="about-content">
@@ -99,7 +129,7 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
     <div class="pixel-tag">My Favorite Song <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" fill="#ff77ff" style="shape-rendering:crispEdges;flex-shrink:0;"><rect x="2" y="2" width="2" height="1"/><rect x="7" y="2" width="2" height="1"/><rect x="1" y="3" width="4" height="1"/><rect x="6" y="3" width="4" height="1"/><rect x="1" y="4" width="9" height="1"/><rect x="1" y="5" width="9" height="1"/><rect x="2" y="6" width="7" height="1"/><rect x="3" y="7" width="5" height="1"/><rect x="4" y="8" width="3" height="1"/><rect x="5" y="9" width="1" height="1"/></svg></div>
     <div id="song-card" class="song-card playing">
       <!-- Header row -->
-      <div style="display:flex;align-items:center;gap:16px;position:relative;z-index:1;">
+      <div class="song-head" style="display:flex;align-items:center;gap:16px;position:relative;z-index:1;">
         <!-- Vinyl -->
         <div class="vinyl-wrap" style="position:relative;flex-shrink:0;width:76px;height:76px;">
           <div class="vinyl-container"><div style="width:10px;height:10px;border-radius:50%;background:#111;border:1px solid #333;position:relative;z-index:1;"></div></div>
@@ -108,18 +138,18 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
           <div class="vinyl-glow"></div>
         </div>
         <!-- Info + progress -->
-        <div style="flex:1;min-width:0;">
-          <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+        <div class="song-info" style="flex:1;min-width:0;">
+          <div class="song-title-row" style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
             <span style="color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:.02em;">SToRY</span>
             <i class="fa-solid fa-star" style="color:#fde047;font-size:.7rem;animation:bounce 2s infinite;"></i>
           </div>
-          <p style="color:#67e8f9;font-size:.8rem;font-weight:700;opacity:.85;margin:0 0 10px;">Leo/need</p>
-          <div style="display:flex;align-items:center;gap:10px;">
+          <p class="song-artist" style="color:#67e8f9;font-size:.8rem;font-weight:700;opacity:.85;margin:0 0 10px;">Leo/need</p>
+          <div class="song-controls" style="display:flex;align-items:center;gap:10px;">
             <button id="song-play-btn" type="button" aria-label="Play favorite song" style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;transition:background .2s;flex-shrink:0;" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background='rgba(255,255,255,.1)'">
               <i id="song-play-icon" class="fa-solid fa-pause" style="font-size:.75rem;"></i>
             </button>
             <div class="song-progress-bar" style="flex:1;"><div class="song-progress-fill"></div></div>
-            <span style="color:#9ca3af;font-size:.72rem;font-family:monospace;white-space:nowrap;">1:18 / 3:36</span>
+            <span class="song-time" style="color:#9ca3af;font-size:.72rem;font-family:monospace;white-space:nowrap;">1:18 / 3:36</span>
           </div>
         </div>
         <!-- Expand arrow -->
