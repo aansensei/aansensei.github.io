@@ -851,7 +851,7 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
     </div>
   </div>
 
-  <div class="book-container book-4 reveal-item" data-category="academic">
+  <div class="book-container book-4 reveal-item" data-category="academic" data-url="/shrinkflation-detective/" data-bg="linear-gradient(160deg,#0d0b07,#19150a,#3a2f10)" data-title="Shrinkflation Detective">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
@@ -874,29 +874,28 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
           <p class="cv-sub">The Hidden Ledger of Prices</p>
         </div>
         <div class="cover-back">
-          <div class="cover-back-graph" style="background:#111111;">
-            <img src="/assets/images/icon-missing-image.png" alt="Preview not available yet: Shrinkflation Detective is in development" width="512" height="431" style="object-fit:contain;opacity:.6;padding:8%;box-sizing:border-box;">
+          <div class="cover-back-graph" style="background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(84,228,187,.16) 0%,transparent 72%),#0e1311;">
+            <img src="/assets/images/shrinkflation-detective-logo.svg" alt="Shrinkflation Detective logo" title="Copyright (c) 2026 Cao Thien An Nguyen · github.com/aansensei" style="width:100%;height:100%;object-fit:contain;padding:12px 10px;box-sizing:border-box;">
           </div>
           <div class="cover-back-tags">
             <span class="cover-back-tag">Python</span>
-            <span class="cover-back-tag">SQL</span>
-            <span class="cover-back-tag">Kroger API</span>
-            <span class="cover-back-tag">FRED API</span>
-            <span class="cover-back-tag">Pandas</span>
-            <span class="cover-back-tag">PostgreSQL</span>
-            <span class="cover-back-tag">SQLAlchemy</span>
-            <span class="cover-back-tag">Statsmodels</span>
-            <span class="cover-back-tag">Streamlit</span>
-            <span class="cover-back-tag">Plotly</span>
-            <span class="cover-back-tag">GitHub Actions</span>
+            <span class="cover-back-tag">Neon PostgreSQL</span>
+            <span class="cover-back-tag">DuckDB</span>
+            <span class="cover-back-tag">FastAPI</span>
+            <span class="cover-back-tag">Apache Kafka</span>
+            <span class="cover-back-tag">Apache Spark</span>
+            <span class="cover-back-tag">Cassandra</span>
+            <span class="cover-back-tag">Redis</span>
+            <span class="cover-back-tag">LightGBM</span>
+            <span class="cover-back-tag">Next.js</span>
           </div>
         </div>
       </div>
       <div class="inside-pages">
         <i class="fas fa-search" style="color:#888;"></i>
         <h4>Shrinkflation Detective</h4>
-        <p>Tracking per unit price shifts across 500 grocery SKUs to expose the inflation channel CPI misses</p>
-        <button class="btn-view-story btn-story-dark" onclick="window.location.href='/under-construction.html'">✦ Read the Tale</button>
+        <p>A retail price integrity engine that compares package sizes and price per unit over time</p>
+        <button class="btn-view-story btn-story-dark" onclick="openBookCard(this)">✦ Read the Tale</button>
       </div>
     </div>
     <div class="shelf-ornament">
