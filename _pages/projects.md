@@ -368,6 +368,11 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
   .cv-med{width:46px;height:46px;}
   .cv-vol{font-size:.34rem;}
 }
+/* above phone widths, an opened book slides right by --open-shift so its back cover stays on screen */
+@media(min-width:641px){
+  .book,.book-container::after{transition:translate .6s cubic-bezier(.25,1,.5,1);}
+  .book-container:is(:hover,:has(:focus-visible)) .book,.book-container:is(:hover,:has(:focus-visible))::after{translate:var(--open-shift,0px) 0;}
+}
 
 /* ── BOOK-1: back of front cover shows graph + skills on hover ── */
 .book-1 .front-cover { position: relative; }
@@ -1195,6 +1200,19 @@ function openBookCard(btn) {
   var fakeEvent = {clientX: r.left+r.width/2, clientY: r.top+r.height/2, preventDefault:function(){}};
   anBookOpen(c.dataset.url, c.dataset.bg, c.dataset.title, fakeEvent);
 }
+// measures how far the opened back cover would pass the left screen edge, using layout offsets that ignore the hover transform
+document.querySelectorAll('.book-container').forEach(function (book) {
+  function fit() {
+    var shelf = book.offsetParent;
+    if (!shelf) return;
+    var half = book.offsetWidth / 2;
+    var center = shelf.getBoundingClientRect().left + shelf.clientLeft + book.offsetLeft + half;
+    var openLeft = center - 1.03 * (half + book.querySelector('.front-cover').offsetWidth);
+    book.style.setProperty('--open-shift', Math.max(0, Math.ceil(8 - openLeft)) + 'px');
+  }
+  book.addEventListener('pointerenter', fit);
+  book.addEventListener('focusin', fit);
+});
 window.addEventListener('pageshow',function(){
   document.body.style.overflow='';
   var ov=document.getElementById('an-overlay');
