@@ -288,7 +288,7 @@ var EXP_DATA = {
       }},
       {x:68,y:62,logo:"/assets/images/ais-logo.jpg",role:"High School Diploma",org:"The Asian International School · Ho Chi Minh City, Vietnam",date:"August 2013 – June 2025",highlights:[
         "<strong>Track:</strong> Block A01, covering Mathematics, Physics, and English."
-      ],tags:["Entrepreneurship","Leadership","Teamwork","Communication","Community Service","Event Organization"]}
+      ],tags:["Entrepreneurship","Leadership","Teamwork","Collaboration","Communication","Community Service","Event Organization","Critical Thinking","Logical Thinking","Problem Solving","HTML","Piano","Violin","Music Theory","Sight Singing","Music Dictation"]}
     ],
     links: [[0,1]]
   },
