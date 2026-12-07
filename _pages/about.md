@@ -9,7 +9,7 @@ description: "About Cao Thien An Nguyen, a Data Science & Economics student at U
 <style>
 .about-content{background:rgba(6,4,22,.6);backdrop-filter:blur(20px);border:1px solid rgba(201,162,39,.2);border-radius:16px;padding:35px;box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(201,162,39,.08);color:#f8f4ec;line-height:1.8;font-size:1.05rem;position:relative;}
 .about-content::before{content:'';position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(to right,transparent,#c9a227,transparent);}
-.about-cover-img{width:100%;max-height:500px;object-fit:contain;background:rgba(0,0,0,.25);border-radius:12px;margin-bottom:28px;box-shadow:0 10px 25px rgba(0,0,0,.5);border:1px solid rgba(201,162,39,.15);}
+.about-cover-img{display:block;width:100%;height:auto;max-height:500px;object-fit:cover;object-position:center 22%;background:rgba(0,0,0,.25);border-radius:12px;margin-bottom:28px;box-shadow:0 10px 25px rgba(0,0,0,.5);border:1px solid rgba(201,162,39,.15);}
 body.an-day-mode .about-content{background:rgba(255,255,255,.72);border-color:rgba(0,102,102,.26);box-shadow:0 10px 30px rgba(19,60,90,.18),inset 0 1px 0 rgba(255,255,255,.7);color:#1f2a33;}
 body.an-day-mode .about-content::before{background:linear-gradient(to right,transparent,#0f8a8a,transparent);}
 body.an-day-mode .about-cover-img{background:rgba(0,102,102,.08);box-shadow:0 10px 25px rgba(19,60,90,.25);border-color:rgba(0,102,102,.2);}
@@ -104,13 +104,92 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
   #song-play-btn{width:24px!important;height:24px!important;}
   .song-controls{gap:6px!important;}
 }
+/* story photos sit beside the text on wide columns and stack on phones */
+.about-content h2{clear:both;}
+.about-content figure.about-photo{display:block;float:right;width:min(300px,44%);margin:8px 0 16px 24px;}
+.about-content figure.about-photo img{display:block;width:100%;height:auto;margin:0;border-radius:12px;border:1px solid rgba(201,162,39,.25);box-shadow:0 10px 25px rgba(0,0,0,.4);}
+.about-content figure.about-photo figcaption{width:100%;margin-top:8px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;line-height:1.4;opacity:.8;}
+body.an-day-mode .about-content figure.about-photo img{border-color:rgba(0,102,102,.22);box-shadow:0 10px 25px rgba(19,60,90,.22);}
+.catchphrases{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0 8px;}
+.catchphrases span{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;font-size:1.15rem;line-height:1.35;padding:10px 18px;border-radius:18px 18px 18px 4px;border:1px solid rgba(201,162,39,.35);background:rgba(201,162,39,.1);}
+.catchphrases span:nth-child(2){border-radius:18px 18px 4px 18px;}
+body.an-day-mode .catchphrases span{border-color:rgba(0,102,102,.3);background:rgba(0,128,128,.08);}
+/* on phones the cards run the full column width, like the project pages */
+@media(max-width:640px){
+  #main .sidebar,#main .page__inner-wrap{width:100%!important;box-sizing:border-box;margin-left:0!important;margin-right:0!important;}
+  #main .page__inner-wrap{padding-left:10px!important;padding-right:10px!important;}
+  .about-content{padding:20px 12px;}
+  .about-content ul{padding-left:20px;}
+  .about-content figure.about-photo{float:none;width:100%;margin:18px 0;}
+  .spotify-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .artist-card{padding:14px 8px;}
+  .artist-img{width:76px;height:76px;}
+  .artist-name{font-size:.95rem;line-height:1.3;}
+  .song-why-box h4{padding-right:36px;}
+}
+@media(prefers-reduced-motion:reduce){.song-card.playing .vinyl-container,.vinyl-glow,.song-title-row .fa-star{animation:none!important;}}
+/* contents: a sticky card under the author card on wide screens, below 1025px a collapsible row at the top of the page */
+#main{position:relative;}
+.about-toc-top{clear:both;padding-top:12px;}
+.about-toc-rail{position:absolute;bottom:20px;}
+.about-toc-rail .about-toc{position:sticky;top:104px;margin:0;padding:20px 18px;max-height:calc(100vh - 124px);overflow-y:auto;border-radius:14px;background:rgba(6,4,22,.6);border:1px solid rgba(201,162,39,.2);backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(0,0,0,.35);}
+body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);border-color:rgba(0,102,102,.26);box-shadow:0 10px 30px rgba(19,60,90,.18);}
 </style>
 
 <div class="about-content">
 
-  <img src="/assets/images/about-cover.jpg" alt="An Nguyen" class="about-cover-img reveal-item">
+  <div class="about-toc" id="aboutToc">
+    <ul class="toc-list">
+      <li><a href="#about-hello">Xin chào</a></li>
+      <li><a href="#saigon">Growing Up in Saigon</a></li>
+      <li><a href="#madison">Landing in Madison</a></li>
+      <li><a href="#lessons">Lessons Along the Way</a></li>
+      <li><a href="#music">In D Minor, 3/4</a></li>
+      <li><a href="#beyond">Life Beyond the Screen</a></li>
+      <li><a href="#vibes">Vibes &amp; Playlists</a></li>
+    </ul>
+  </div>
 
-  <p>Xin chào mọi người! I am Ân (uh-n). My journey started in the vibrant streets of Ho Chi Minh City, Vietnam, and has led me all the way to Madison.</p>
+  <img src="/assets/images/about-cover.jpg" alt="An Nguyen" class="about-cover-img reveal-item" width="2560" height="1984">
+
+  <p id="about-hello">Xin chào mọi người! I am Ân (uh-n). My journey started in the vibrant streets of Ho Chi Minh City, Vietnam, and has led me all the way to Madison.</p>
+
+  <p>If I had to describe myself in three words, they would be: <strong>Curious, Analytical, and Driven</strong>. I am endlessly curious about how the world works, I love breaking down complex problems into solvable pieces, and I am driven to keep pushing forward even when my code throws a dozen errors.</p>
+
+  <p>I also come with two catchphrases. You will hear both, often within the same hour:</p>
+
+  <div class="catchphrases">
+    <span>"Imma lock in rn."</span>
+    <span>"Where should we go eating?"</span>
+  </div>
+
+  <h2 id="saigon">Growing Up in Saigon</h2>
+
+  <p>I spent twelve school years at The Asian International School in Saigon, where I also picked up an essential life skill: crossing the street. Motorbikes roar in from every direction, nobody really stops, and you walk through them anyway. It is a live action Crossy Road, except you only get one life. The trick is to keep a steady pace, not panic, and let the river of bikes flow around you.</p>
+
+  <p>And if you ask what I miss the most, the answer is definitely <strong>mì xào giòn</strong>: a nest of crispy fried noodles under a saucy stir fry, crunchy on the first bite and perfectly soft by the last.</p>
+
+  <h2 id="madison">Landing in Madison</h2>
+
+  <figure class="about-photo">
+    <img src="/assets/images/about-snow.jpg" alt="An taking a selfie in the snow in front of Science Hall" width="960" height="1280" loading="lazy" decoding="async">
+    <figcaption>Science Hall, on a perfectly normal Madison day.</figcaption>
+  </figure>
+
+  <p>Then I moved to Madison, and the city introduced itself very directly. A short list of my culture shocks:</p>
+
+  <ul>
+    <li>It is cold. Not "grab a hoodie" cold. Cold cold.</li>
+    <li>The wind does not just blow. It can knock you right down onto the street.</li>
+    <li>My laptop's <strong>Network Interface Card</strong> gave up and took the Wi-Fi with it. Yes, the very NIC from CS 544. Extremely hands-on lab.</li>
+    <li>A 20 minute walk is just a normal walk.</li>
+  </ul>
+
+  <p>These days I can walk past Science Hall in a snowstorm with my headphones on and call it a regular day.</p>
+
+  <h2 id="lessons">Lessons Along the Way</h2>
+
+  <p>Living an ocean away from home turns every small problem into <em>my</em> problem. Case study: my glasses broke right before a final. Absolute, full scale panic. When the glasses snap, the Wi-Fi dies, or the weather turns, there is nobody to quietly hand it to, so I troubleshoot, ask for help when I need it, and keep going. Somewhere in there I grew up a little: more patient when things break, more honest about what I do not know yet, and much quicker to celebrate small wins.</p>
 
   <div class="highlight-quote">"Where data whispers untold stories"</div>
 
@@ -118,11 +197,31 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
 
   <p>The moment I realized my true passion was when I started blending my Economics coursework with Data Science. Watching theoretical concepts like market structures or supply and demand come to life through Python visualizations was a game changer for me. I saw firsthand that numbers are not just cold statistics. They are powerful tools for telling compelling stories about human behavior and the economy.</p>
 
-  <p>If I had to describe myself in three words, they would be: <strong>Curious, Analytical, and Driven</strong>. I am endlessly curious about how the world works, I love breaking down complex problems into solvable pieces, and I am driven to keep pushing forward even when my code throws a dozen errors.</p>
-
   <p>My biggest dream is to master the intersection of Data and Economics to solve real-world problems. I want to build models and dashboards that make complex economic shifts easy to understand for everyone, creating insights that can drive positive, impactful changes globally and back home in Vietnam.</p>
 
-  <h2>Life Beyond the Screen</h2>
+  <h2 id="music">In D Minor, 3/4</h2>
+
+  <figure class="about-photo">
+    <img src="/assets/images/about-violin.jpg" alt="An playing the violin on stage" width="960" height="1076" loading="lazy" decoding="async">
+    <figcaption>On stage at I "See" Your Voice.</figcaption>
+  </figure>
+
+  <p>The violin and I have a complicated history. I learned it, got discouraged, and took what I generously call "a break". Then I watched Ray Chen and TwoSet Violin make it look ridiculously fun, and the regret crept in, <em>pianissimo</em> at first and then very much <em>fortissimo</em>. I can still hear "go practice" in my head.</p>
+
+  <p>The piano came with less drama. One day I simply wanted to brush up on music theory and try composing, and the piano is a friendly place to do both.</p>
+
+  <p>Fun fact: my favorite key is <strong>D minor</strong> because it sounds so tender to me, and my favorite time signature is <strong>3/4</strong>. Put them together and you get a slightly wistful waltz. So does that make me waltz savvy? Probably.</p>
+
+  <p>By my own review, my taste in music is very strange. What reliably wins me over is a good <strong>bass line</strong> and a melody worth keeping. On the classical side, my picks are:</p>
+
+  <ul>
+    <li><strong>Sibelius</strong>, Violin Concerto in D minor, Op. 47. The one I heard Ray Chen play.</li>
+    <li><strong>Bach</strong>, Double Violin Concerto in D minor, BWV 1043, first movement. Yes, the one from the Suzuki violin books. Aaaaaaa.</li>
+  </ul>
+
+  <p>Both in D minor. I swear I did not plan that.</p>
+
+  <h2 id="beyond">Life Beyond the Screen</h2>
 
   <!-- Favorite Song Card -->
   <div class="fav-song-wrapper">
@@ -182,7 +281,7 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
   <p>When I need to step away from my laptop and find some balance in Madison, I have a few favorite ways to recharge. I absolutely love playing rhythm games like <strong>Project SEKAI</strong>, which never fails to give me a burst of energy and keep my reflexes sharp. I also spend time learning Japanese by breaking down the lyrics of my favorite songs.</p>
   <p>Sometimes, the smallest things make me smile the most. It could be catching a fresh aquatic fragrance that reminds me of a gentle sea breeze, the peaceful feeling of walking around campus, or simply the immense satisfaction of finally getting my code to run flawlessly.</p>
 
-  <h2>Vibes &amp; Playlists</h2>
+  <h2 id="vibes">Vibes &amp; Playlists</h2>
   <p>Some of my absolute favorite artists that I think everyone should listen to:</p>
 
   <div class="spotify-grid">
@@ -235,6 +334,32 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
 </div>
 
 <script>
+// from 1025px up the contents card moves under the author card and sticks while reading, below that it leads the page like on the project pages
+(function(){
+  var toc=document.getElementById('aboutToc'),main=document.getElementById('main');
+  var side=main&&main.querySelector('.sidebar');
+  if(!toc||!side)return;
+  var rail=document.createElement('div'),top=document.createElement('div');
+  rail.className='about-toc-rail';
+  top.className='about-toc-top';
+  var wide=window.matchMedia('(min-width: 1025px)');
+  function place(){
+    if(wide.matches){
+      if(toc.parentNode!==rail){rail.appendChild(toc);main.appendChild(rail);top.remove();}
+      rail.style.top=(side.offsetTop+side.offsetHeight+20)+'px';
+      rail.style.left=side.offsetLeft+'px';
+      rail.style.width=side.offsetWidth+'px';
+    }else if(toc.parentNode!==top){
+      top.appendChild(toc);
+      main.insertBefore(top,main.firstChild);
+      rail.remove();
+    }
+  }
+  place();
+  window.addEventListener('resize',place);
+  window.addEventListener('load',place);
+  if('ResizeObserver' in window)new ResizeObserver(place).observe(side);
+})();
 (function(){
   var card=document.getElementById('song-card');
   var playBtn=document.getElementById('song-play-btn');
