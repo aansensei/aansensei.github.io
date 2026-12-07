@@ -754,175 +754,72 @@ title: "Xin chào! I'm An"
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
-  /* sân khấu cố định chiều cao nên không đè lên khối trên và dưới */
+  /* sân khấu có chiều cao cố định nên vòng phép và đám mây không đè lên khối trên và dưới */
   .mb-scene {
-    --mb-gold: #ffd24a;
     display: flex;
     justify-content: center;
-    margin: 1.75rem 0 0;
+    margin: 1rem 0 0;
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
     -webkit-tap-highlight-color: transparent;
   }
-  body.an-day-mode .mb-scene { --mb-gold: #c18a12; }
   .mb-stage {
     position: relative;
-    width: min(360px, 100%);
+    width: min(440px, 100%);
     height: 410px;
   }
+  @media (max-width: 640px) { .mb-stage { height: 385px; } }
   .mb-scene .mb-stage * { box-sizing: border-box; }
 
-  /* quầng sáng đứng yên thay cho filter trên vòng đang xoay */
-  .mb-glow {
-    position: absolute;
-    left: 50%;
-    top: 156px;
-    width: min(340px, 100%);
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 204, 70, .2) 0%, rgba(255, 190, 40, .12) 45%, transparent 70%);
-    opacity: 0;
-    transition: opacity 1.2s ease;
-    pointer-events: none;
-  }
+  /* vòng tròn ma thuật: hai lớp quay ngược chiều, quầng sáng đứng yên nằm riêng */
   .mb-circle {
     position: absolute;
     left: 50%;
-    top: 156px;
-    width: min(312px, 100%);
+    top: 50%;
+    width: min(400px, calc(100% + 40px));
     aspect-ratio: 1;
-    color: var(--mb-gold);
-    transform: translate(-50%, -50%) scale(.55) rotate(-40deg);
+    transform: translate(-50%, -50%) scale(.45) rotate(-70deg);
     opacity: 0;
-    transition: transform 1.4s cubic-bezier(.22, 1, .36, 1), opacity .9s ease;
+    transition: transform 1.9s cubic-bezier(.2, .9, .25, 1.12), opacity 1.2s ease;
     pointer-events: none;
   }
-  .mb-circle svg {
+  .mb-circle::before {
+    content: '';
+    position: absolute;
+    inset: -2%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 196, 40, .26) 0%, rgba(255, 176, 20, .1) 40%, transparent 58%, rgba(255, 200, 40, .2) 68%, transparent 73%);
+  }
+  /* quay khối bọc ngoài để GPU xoay ảnh có sẵn thay vì vẽ lại SVG mỗi khung hình */
+  .mb-spin {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    animation: mbSpin 70s linear infinite paused;
+    will-change: transform;
+    animation: mbSpin 46s linear infinite paused;
   }
-  .mb-circle svg.mb-ring-inner { animation-duration: 48s; animation-direction: reverse; }
+  .mb-spin.mb-ring-inner { animation-duration: 30s; animation-direction: reverse; }
+  .mb-circle svg { width: 100%; height: 100%; overflow: visible; }
   @keyframes mbSpin { to { transform: rotate(360deg); } }
 
-  /* luồng sáng nối gáy sách với cổng không gian */
-  .mb-beam {
+  /* sách 3D, hai nửa mở ra từ gáy */
+  .mb-anchor {
     position: absolute;
     left: 50%;
-    top: 236px;
-    width: min(290px, 90%);
-    height: 112px;
-    transform: translateX(-50%) scaleY(0);
-    transform-origin: bottom center;
-    background: linear-gradient(to top, rgba(0, 229, 255, .55), rgba(0, 229, 255, .06));
-    clip-path: polygon(0 0, 100% 0, 56% 100%, 44% 100%);
-    opacity: 0;
-    transition: transform .7s cubic-bezier(.22, 1, .36, 1) .35s, opacity .5s ease .35s;
-    pointer-events: none;
-  }
-
-  /* cổng không gian chứa tên game và nút, chữ luôn nằm trên nền tối */
-  .mb-portal {
-    position: absolute;
-    left: 50%;
-    top: 62px;
-    width: min(300px, 92%);
-    height: 188px;
-    overflow: hidden;
-    border-radius: 20px;
-    border: 1px solid rgba(0, 229, 255, .6);
-    background: radial-gradient(ellipse at 50% 60%, #14213d 0%, #060b1c 75%);
-    box-shadow: 0 0 0 4px rgba(0, 229, 255, .1), 0 14px 34px rgba(2, 12, 34, .38), 0 0 26px rgba(0, 229, 255, .32);
-    transform: translate(-50%, 90px) scale(.35);
-    opacity: 0;
-    visibility: hidden;
-    transition: transform .8s cubic-bezier(.22, 1, .36, 1) .3s, opacity .45s ease .3s, visibility 0s linear 1.1s, box-shadow .3s ease;
-    z-index: 3;
-  }
-  .mb-portal canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0 !important;
-    border: 0 !important;
-    pointer-events: none;
-  }
-  .mb-portal-ui {
-    position: relative;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 10px 14px;
-    text-align: center;
-  }
-  .mb-scene h2#mb-title-force {
-    margin: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    font-family: 'Press Start 2P', monospace !important;
-    font-size: 13px !important;
-    line-height: 1.65 !important;
-    letter-spacing: 0 !important;
-    color: #7ff3ff !important;
-    -webkit-text-fill-color: #7ff3ff !important;
-    text-shadow: 0 2px 0 #04203a, 0 0 12px rgba(0, 229, 255, .65) !important;
-  }
-  .mb-scene a#mb-btn-force {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    min-width: 156px;
-    min-height: 44px;
-    margin: 0 !important;
-    padding: 2px 18px 0 !important;
-    border-radius: 10px !important;
-    border: 2px solid #00e5ff !important;
-    background: rgba(3, 14, 32, .85) !important;
-    box-shadow: inset 0 0 12px rgba(0, 229, 255, .35), 0 0 14px rgba(0, 229, 255, .35) !important;
-    font-family: 'Press Start 2P', monospace !important;
-    font-size: 10px !important;
-    text-transform: uppercase;
-    text-decoration: none !important;
-    color: #7ff3ff !important;
-    -webkit-text-fill-color: #7ff3ff !important;
-    transition: transform .2s ease, background .2s ease, color .2s ease;
-  }
-  .mb-scene a#mb-btn-force:hover,
-  .mb-scene a#mb-btn-force:focus-visible {
-    background: #00e5ff !important;
-    color: #04121f !important;
-    -webkit-text-fill-color: #04121f !important;
-    transform: translateY(-2px);
-  }
-  .mb-scene a#mb-btn-force:active { transform: scale(.96); }
-
-  /* sách nằm nghiêng như đặt trên bàn, nửa trái lật mở ra từ bìa */
-  .mb-table {
-    position: absolute;
-    left: 50%;
-    bottom: 6px;
-    width: min(300px, 92%);
-    height: 130px;
+    bottom: 16px;
+    width: min(360px, 100%);
+    aspect-ratio: 360 / 216;
     transform: translateX(-50%);
-    perspective: 900px;
+    perspective: 1100px;
     pointer-events: none;
     z-index: 2;
   }
-  .mb-book {
+  .mb-wrapper {
     position: absolute;
     inset: 0;
     transform-style: preserve-3d;
-    transform: translateY(18px) rotateX(58deg) scale(.86);
-    opacity: 0;
-    transition: transform 1s cubic-bezier(.22, 1, .36, 1), opacity .5s ease;
+    transform: translateZ(-220px) rotateX(46deg) scale(.7);
+    transition: transform 1.9s cubic-bezier(.2, .9, .25, 1.12);
   }
   .mb-half {
     position: absolute;
@@ -930,336 +827,719 @@ title: "Xin chào! I'm An"
     width: 50%;
     height: 100%;
     transform-style: preserve-3d;
+    transition: transform 1.6s cubic-bezier(.6, 0, .2, 1.08) .15s;
   }
-  .mb-half-l {
-    left: 0;
-    transform-origin: right center;
-    transform: rotateY(179deg);
-    transition: transform 1.1s cubic-bezier(.65, 0, .25, 1) .1s;
-  }
-  .mb-half-r { right: 0; }
-  .mb-face {
+  .mb-left-half { left: 0; transform-origin: right center; transform: rotateY(89deg); }
+  .mb-right-half { right: 0; transform-origin: left center; transform: rotateY(-89deg); }
+
+  .mb-cover,
+  .mb-board {
     position: absolute;
     inset: 0;
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
+    border: 2px solid #d4af37;
   }
-  .mb-paper {
-    background-color: #fbf4e1;
-    border: 7px solid #24304e;
-    box-shadow: inset 0 0 0 1px rgba(150, 118, 52, .55);
+  /* bìa ngoài có khung vàng kép và huy hiệu hình sao */
+  .mb-cover {
+    transform: rotateY(180deg) translateZ(1px);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='2' opacity='.85'%3E%3Ccircle cx='50' cy='50' r='44'/%3E%3Ccircle cx='50' cy='50' r='34' stroke-dasharray='3 5'/%3E%3Cpath d='M50 8 L59 41 L92 50 L59 59 L50 92 L41 59 L8 50 L41 41 Z'/%3E%3Ccircle cx='50' cy='50' r='7'/%3E%3C/g%3E%3C/svg%3E") center / 46% no-repeat, radial-gradient(circle at center, #263556 0%, #0a1122 100%);
+    box-shadow: inset 0 0 22px rgba(0, 0, 0, .9), inset 0 0 0 6px #060b14, inset 0 0 0 7px rgba(212, 175, 55, .65);
   }
-  .mb-paper::after {
+  /* mép bìa da bọc quanh trang giấy, bốn góc bịt đồng */
+  .mb-left-half .mb-board {
+    border-radius: 9px 3px 3px 9px;
+    background:
+      linear-gradient(135deg, #f6df8c 0 11px, #8a6a1c 11px 13px, transparent 13px),
+      linear-gradient(45deg, #f6df8c 0 11px, #8a6a1c 11px 13px, transparent 13px),
+      linear-gradient(160deg, #3a487a, #141c36 55%, #202a4a);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, .7), 0 12px 22px rgba(10, 12, 28, .35);
+  }
+  .mb-right-half .mb-board {
+    border-radius: 3px 9px 9px 3px;
+    background:
+      linear-gradient(225deg, #f6df8c 0 11px, #8a6a1c 11px 13px, transparent 13px),
+      linear-gradient(315deg, #f6df8c 0 11px, #8a6a1c 11px 13px, transparent 13px),
+      linear-gradient(200deg, #3a487a, #141c36 55%, #202a4a);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, .7), 0 12px 22px rgba(10, 12, 28, .35);
+  }
+  .mb-right-half .mb-cover { border-radius: 9px 3px 3px 9px; }
+  .mb-left-half .mb-cover { border-radius: 3px 9px 9px 3px; }
+
+  /* trang giấy có chữ viết, bản đồ sao, và xấp giấy dày bên dưới */
+  .mb-page-bg {
+    position: absolute;
+    top: 8px;
+    bottom: 13px;
+    transform: translateZ(2px);
+    border: 1px solid rgba(160, 135, 75, .55);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  .mb-left-half .mb-page-bg {
+    left: 10px;
+    right: 0;
+    border-radius: 5px 0 0 5px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 190' preserveAspectRatio='none'%3E%3Cg fill='%238a6a30' opacity='.42'%3E%3Crect x='34' y='14' width='96' height='4' rx='2'/%3E%3Crect x='18' y='30' width='130' height='2' rx='1'/%3E%3Crect x='18' y='39' width='118' height='2' rx='1'/%3E%3Crect x='18' y='48' width='136' height='2' rx='1'/%3E%3Crect x='18' y='57' width='96' height='2' rx='1'/%3E%3Crect x='18' y='66' width='126' height='2' rx='1'/%3E%3Crect x='18' y='75' width='134' height='2' rx='1'/%3E%3Crect x='18' y='84' width='70' height='2' rx='1'/%3E%3Crect x='18' y='166' width='128' height='2' rx='1'/%3E%3Crect x='18' y='175' width='90' height='2' rx='1'/%3E%3C/g%3E%3Cg fill='none' stroke='%238a6a30' stroke-width='1' opacity='.6'%3E%3Cpath d='M30 130 L54 108 L80 124 L102 100 L134 114 L146 146 L110 152 L80 124'/%3E%3Ccircle cx='88' cy='127' r='33' stroke-dasharray='2 4'/%3E%3C/g%3E%3Cg fill='%238a6a30' opacity='.8'%3E%3Ccircle cx='30' cy='130' r='3'/%3E%3Ccircle cx='54' cy='108' r='2.4'/%3E%3Ccircle cx='80' cy='124' r='3.4'/%3E%3Ccircle cx='102' cy='100' r='2.4'/%3E%3Ccircle cx='134' cy='114' r='3'/%3E%3Ccircle cx='146' cy='146' r='2.4'/%3E%3Ccircle cx='110' cy='152' r='2.4'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat, linear-gradient(to left, #d9cca6, #fbf6e6 30%, #fdf9ec);
+    box-shadow: -1px 2px 0 #efe6c9, -2px 4px 0 #ddd0a8, -3px 6px 0 #c9ba8e, inset 0 0 18px rgba(130, 100, 40, .2);
+  }
+  .mb-right-half .mb-page-bg {
+    left: 0;
+    right: 10px;
+    border-radius: 0 5px 5px 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 190' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%238a6a30' stroke-width='1.2' opacity='.6'%3E%3Ccircle cx='85' cy='58' r='38'/%3E%3Ccircle cx='85' cy='58' r='30' stroke-dasharray='3 4'/%3E%3Cpath d='M85 22 L116 76 L54 76 Z'/%3E%3Cpath d='M85 94 L54 40 L116 40 Z'/%3E%3Ccircle cx='85' cy='58' r='10'/%3E%3C/g%3E%3Cg fill='%238a6a30' opacity='.42'%3E%3Crect x='22' y='108' width='128' height='2' rx='1'/%3E%3Crect x='22' y='117' width='136' height='2' rx='1'/%3E%3Crect x='22' y='126' width='112' height='2' rx='1'/%3E%3Crect x='22' y='135' width='130' height='2' rx='1'/%3E%3Crect x='22' y='144' width='82' height='2' rx='1'/%3E%3Crect x='22' y='162' width='120' height='2' rx='1'/%3E%3Crect x='22' y='171' width='104' height='2' rx='1'/%3E%3Crect x='22' y='14' width='20' height='3'/%3E%3Crect x='128' y='14' width='20' height='3'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat, linear-gradient(to right, #d9cca6, #fbf6e6 30%, #fdf9ec);
+    box-shadow: 1px 2px 0 #efe6c9, 2px 4px 0 #ddd0a8, 3px 6px 0 #c9ba8e, inset 0 0 18px rgba(130, 100, 40, .2);
+  }
+
+  /* các trang đang lật, góc và độ cong do script điều khiển */
+  .mb-flip-page {
+    position: absolute;
+    top: 8px;
+    bottom: 13px;
+    left: 0;
+    width: calc(100% - 11px);
+    transform-origin: left center;
+    transform: translateZ(3px);
+    border: 1px solid rgba(150, 125, 65, .45);
+    border-radius: 0 6px 6px 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 190' preserveAspectRatio='none'%3E%3Cg fill='%238a6a30' opacity='.26'%3E%3Crect x='20' y='20' width='126' height='2' rx='1'/%3E%3Crect x='20' y='33' width='134' height='2' rx='1'/%3E%3Crect x='20' y='46' width='108' height='2' rx='1'/%3E%3Crect x='20' y='59' width='130' height='2' rx='1'/%3E%3Crect x='20' y='72' width='120' height='2' rx='1'/%3E%3Crect x='20' y='85' width='136' height='2' rx='1'/%3E%3Crect x='20' y='98' width='92' height='2' rx='1'/%3E%3Crect x='20' y='111' width='128' height='2' rx='1'/%3E%3Crect x='20' y='124' width='116' height='2' rx='1'/%3E%3Crect x='20' y='137' width='134' height='2' rx='1'/%3E%3Crect x='20' y='150' width='124' height='2' rx='1'/%3E%3Crect x='20' y='163' width='76' height='2' rx='1'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat, linear-gradient(to right, #d8cca8, #fbf5e2 45%, #efe6c8);
+    box-shadow: -2px 0 7px rgba(0, 0, 0, .22);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .mb-flip-page:nth-child(3n+1) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 190' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%238a6a30' stroke-width='1.2' opacity='.6'%3E%3Ccircle cx='85' cy='58' r='38'/%3E%3Ccircle cx='85' cy='58' r='30' stroke-dasharray='3 4'/%3E%3Cpath d='M85 22 L116 76 L54 76 Z'/%3E%3Cpath d='M85 94 L54 40 L116 40 Z'/%3E%3Ccircle cx='85' cy='58' r='10'/%3E%3C/g%3E%3Cg fill='%238a6a30' opacity='.42'%3E%3Crect x='22' y='108' width='128' height='2' rx='1'/%3E%3Crect x='22' y='117' width='136' height='2' rx='1'/%3E%3Crect x='22' y='126' width='112' height='2' rx='1'/%3E%3Crect x='22' y='135' width='130' height='2' rx='1'/%3E%3Crect x='22' y='144' width='82' height='2' rx='1'/%3E%3Crect x='22' y='162' width='120' height='2' rx='1'/%3E%3Crect x='22' y='171' width='104' height='2' rx='1'/%3E%3Crect x='22' y='14' width='20' height='3'/%3E%3Crect x='128' y='14' width='20' height='3'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(to right, #d8cca8, #fbf5e2 45%, #efe6c8); }
+  .mb-flip-page:nth-child(3n+2) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 190' preserveAspectRatio='none'%3E%3Cg fill='%238a6a30' opacity='.42'%3E%3Crect x='34' y='14' width='96' height='4' rx='2'/%3E%3Crect x='18' y='30' width='130' height='2' rx='1'/%3E%3Crect x='18' y='39' width='118' height='2' rx='1'/%3E%3Crect x='18' y='48' width='136' height='2' rx='1'/%3E%3Crect x='18' y='57' width='96' height='2' rx='1'/%3E%3Crect x='18' y='66' width='126' height='2' rx='1'/%3E%3Crect x='18' y='75' width='134' height='2' rx='1'/%3E%3Crect x='18' y='84' width='70' height='2' rx='1'/%3E%3Crect x='18' y='166' width='128' height='2' rx='1'/%3E%3Crect x='18' y='175' width='90' height='2' rx='1'/%3E%3C/g%3E%3Cg fill='none' stroke='%238a6a30' stroke-width='1' opacity='.6'%3E%3Cpath d='M30 130 L54 108 L80 124 L102 100 L134 114 L146 146 L110 152 L80 124'/%3E%3Ccircle cx='88' cy='127' r='33' stroke-dasharray='2 4'/%3E%3C/g%3E%3Cg fill='%238a6a30' opacity='.8'%3E%3Ccircle cx='30' cy='130' r='3'/%3E%3Ccircle cx='54' cy='108' r='2.4'/%3E%3Ccircle cx='80' cy='124' r='3.4'/%3E%3Ccircle cx='102' cy='100' r='2.4'/%3E%3Ccircle cx='134' cy='114' r='3'/%3E%3Ccircle cx='146' cy='146' r='2.4'/%3E%3Ccircle cx='110' cy='152' r='2.4'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(to right, #d8cca8, #fbf5e2 45%, #efe6c8); }
+  .mb-flip-page::before {
     content: '';
     position: absolute;
-    inset: 14px 16px;
-    background: repeating-linear-gradient(180deg, rgba(120, 92, 40, .26) 0 2px, transparent 2px 13px);
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(to right, rgba(90, 66, 24, .5), rgba(90, 66, 24, .05) 55%, rgba(255, 250, 230, .35));
+    opacity: var(--shade, 0);
   }
-  .mb-half-l .mb-paper {
-    border-right: 0;
-    border-radius: 12px 0 0 12px;
-    background-image: linear-gradient(to left, rgba(90, 66, 24, .34), rgba(90, 66, 24, 0) 28%);
-  }
-  .mb-half-r .mb-paper {
-    border-left: 0;
-    border-radius: 0 12px 12px 0;
-    background-image: linear-gradient(to right, rgba(90, 66, 24, .34), rgba(90, 66, 24, 0) 28%);
-  }
-  .mb-cover-face {
-    transform: rotateY(180deg);
-    border-radius: 0 12px 12px 0;
-    border: 2px solid #d4af37;
-    background: radial-gradient(circle at 50% 50%, #2b3a5e 0%, #121a31 80%);
-  }
-  .mb-leaf {
+
+  .mb-gutter {
     position: absolute;
     left: 50%;
-    top: 9px;
-    width: calc(50% - 10px);
-    height: calc(100% - 18px);
-    transform-origin: left center;
-    transform-style: preserve-3d;
-    border-radius: 0 8px 8px 0;
-    background: linear-gradient(to right, #d9cda9, #fbf5e4 40%, #f1e8cd);
-    box-shadow: 2px 0 8px rgba(40, 28, 6, .22);
-    opacity: 0;
-    animation: mbLeaf 4.8s cubic-bezier(.55, .05, .35, 1) infinite paused;
+    top: 6px;
+    bottom: 9px;
+    width: 8px;
+    transform: translateX(-50%) translateZ(2.5px);
+    background: linear-gradient(to right, rgba(80, 56, 16, 0), rgba(80, 56, 16, .45), rgba(80, 56, 16, 0));
   }
-  .mb-leaf:nth-of-type(2) { animation-delay: 1.6s; }
-  .mb-leaf:nth-of-type(3) { animation-delay: 3.2s; }
-  @keyframes mbLeaf {
-    0% { opacity: 0; transform: translateZ(3px) rotateY(0deg); }
-    8% { opacity: 1; }
-    52% { opacity: 1; }
-    62%, 100% { opacity: 0; transform: translateZ(3px) rotateY(-179deg); }
-  }
-
-  /* chữ rune bay lên từ trang sách */
-  .mb-rune {
+  .mb-ribbon {
     position: absolute;
-    bottom: 62px;
-    left: var(--x);
-    font: 15px/1 serif;
-    color: var(--mb-gold);
-    opacity: 0;
-    animation: mbRune var(--t) ease-out var(--d) infinite paused;
-    pointer-events: none;
-    z-index: 2;
+    left: calc(50% + 7px);
+    top: calc(100% - 17px);
+    width: 11px;
+    height: 42px;
+    transform: translateZ(4px);
+    transform-origin: top center;
+    background: linear-gradient(90deg, #7c1440, #c3336d 50%, #7c1440);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+    animation: mbRibbon 3.8s ease-in-out infinite alternate paused;
   }
-  @keyframes mbRune {
-    0% { opacity: 0; transform: translateY(0) rotate(0deg); }
-    20% { opacity: .9; }
-    100% { opacity: 0; transform: translateY(-190px) rotate(var(--r)); }
+  @keyframes mbRibbon { from { rotate: -5deg; } to { rotate: 6deg; } }
+
+  /* ánh sáng phép hắt ra từ giữa hai trang */
+  .mb-spill {
+    position: absolute;
+    left: 15%;
+    top: 4%;
+    width: 70%;
+    height: 56%;
+    background: radial-gradient(ellipse at center, rgba(90, 235, 255, .55), rgba(150, 90, 247, .18) 45%, transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+    animation: mbSpill 2.6s ease-in-out infinite alternate paused;
+  }
+  @keyframes mbSpill { from { scale: .92; } to { scale: 1.08; } }
+
+  #mb-dream-canvas {
+    position: absolute;
+    top: 0;
+    left: -12px;
+    width: calc(100% + 24px) !important;
+    max-width: none !important;
+    height: 100% !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    pointer-events: none;
+    z-index: 4;
   }
 
-  .mb-scene.is-open .mb-glow { opacity: 1; }
-  .mb-scene.is-open .mb-circle { opacity: .88; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-  .mb-scene.is-open .mb-beam { opacity: .75; transform: translateX(-50%) scaleY(1); }
-  .mb-scene.is-open .mb-portal { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); transition-delay: .3s, .3s, 0s, 0s; }
-  .mb-scene.is-open .mb-book { opacity: 1; transform: translateY(0) rotateX(54deg) scale(1); }
-  .mb-scene.is-open .mb-half-l { transform: rotateY(0deg); }
-  .mb-scene.is-open .mb-circle svg,
-  .mb-scene.is-open .mb-leaf,
-  .mb-scene.is-open .mb-rune { animation-play-state: running; }
-  .mb-scene.is-hovered .mb-portal { box-shadow: 0 0 0 5px rgba(0, 229, 255, .18), 0 16px 38px rgba(2, 12, 34, .42), 0 0 40px rgba(0, 229, 255, .55); }
+  /* tên game và nút nằm giữa đám mây, trôi theo đám mây */
+  #mb-ui-force-layer {
+    position: absolute;
+    left: 50%;
+    top: 30%;
+    width: 220px;
+    height: 128px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    translate: -50% -50%;
+    scale: .86;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .35s ease, scale .45s cubic-bezier(.2, .9, .25, 1.3), visibility 0s linear .35s;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .mb-scene.is-ready.is-hovered #mb-ui-force-layer {
+    opacity: 1;
+    visibility: visible;
+    scale: 1;
+    transition-delay: 0s;
+  }
+  .mb-scene h2#mb-title-force {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    font-family: 'Press Start 2P', system-ui, sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+    letter-spacing: 0 !important;
+    color: #7ff3ff !important;
+    -webkit-text-fill-color: #7ff3ff !important;
+    text-shadow: 0 2px 0 #03182e, 0 0 8px rgba(0, 229, 255, .85), 0 0 16px rgba(0, 229, 255, .45) !important;
+    animation: mbTitleGlitch 5s ease-in-out infinite paused;
+  }
+  @keyframes mbTitleGlitch {
+    0%, 87%, 100% { transform: none; filter: none; }
+    88% { transform: translateX(-3px); filter: hue-rotate(110deg); }
+    89% { transform: translateX(3px); filter: hue-rotate(-40deg); }
+    90% { transform: translateX(-1px) skewX(-4deg); }
+    91% { transform: none; filter: none; }
+  }
+  .mb-scene a#mb-btn-force {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 140px;
+    min-height: 40px;
+    margin: 0 !important;
+    padding: 2px 16px 0 !important;
+    border: 2px solid #00e5ff !important;
+    border-radius: 6px !important;
+    background: rgba(0, 6, 18, .85) !important;
+    box-shadow: inset 0 0 8px rgba(0, 229, 255, .4), 0 0 12px rgba(0, 229, 255, .55) !important;
+    font-family: 'Press Start 2P', system-ui, sans-serif !important;
+    font-size: 9px !important;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    color: #00e5ff !important;
+    -webkit-text-fill-color: #00e5ff !important;
+    transition: background .25s, color .25s, scale .25s;
+    pointer-events: auto;
+  }
+  .mb-scene a#mb-btn-force::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 55%;
+    height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent);
+    transform: skewX(-20deg);
+    animation: mbBtnShine 2.2s ease-in-out infinite;
+  }
+  @keyframes mbBtnShine { 0% { left: -100%; } 35%, 100% { left: 160%; } }
+  .mb-scene a#mb-btn-force:hover,
+  .mb-scene a#mb-btn-force:focus-visible {
+    background: #00e5ff !important;
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+    scale: 1.07;
+  }
+  .mb-scene a#mb-btn-force:active { scale: .95; }
+
+  .mb-scene.is-open .mb-circle { opacity: .92; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  .mb-scene.is-open .mb-wrapper { transform: translateZ(0) rotateX(24deg) scale(.96); }
+  .mb-scene.is-open .mb-left-half,
+  .mb-scene.is-open .mb-right-half { transform: rotateY(0deg); }
+  .mb-scene.is-open .mb-spill { opacity: .9; transition: opacity 1.4s ease .5s; }
+  .mb-scene.is-open .mb-spin,
+  .mb-scene.is-open .mb-ribbon,
+  .mb-scene.is-open .mb-spill,
+  .mb-scene.is-open h2#mb-title-force { animation-play-state: running; }
 
   @media (prefers-reduced-motion: reduce) {
-    .mb-scene * { transition: none !important; animation: none !important; }
+    .mb-scene *, .mb-scene *::before { transition: none !important; animation: none !important; }
   }
 </style>
 
-<!-- sách mở ra cổng không gian dẫn tới game Pisces -->
+<!-- wrapper chính chứa vòng phép, sách, đám mây và nút chơi -->
 <div class="mb-scene" id="mb-intro-section">
   <div class="mb-stage">
-    <div class="mb-glow" aria-hidden="true"></div>
 
+    <!-- vòng tròn ma thuật -->
     <div class="mb-circle" aria-hidden="true">
-      <svg class="mb-ring-outer" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <div class="mb-spin mb-ring-outer"><svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <path id="mb-rune-ring" d="M 250 35 A 215 215 0 0 1 465 250 A 215 215 0 0 1 250 465 A 215 215 0 0 1 35 250 A 215 215 0 0 1 250 35" />
         </defs>
         <g stroke-linecap="round" stroke-linejoin="round">
-          <!-- vòng ngoài + rune chạy vòng -->
-          <circle cx="250" cy="250" r="240" stroke="currentColor" stroke-width="3" fill="none" />
-          <circle cx="250" cy="250" r="232" stroke="currentColor" stroke-width="1" fill="none" />
-          <text font-size="11" fill="currentColor" opacity="0.82" font-family="serif">
-            <textPath href="#mb-rune-ring" textLength="1351" lengthAdjust="spacingAndGlyphs">ᛞᚨᛏᚨ ᚱᛖᚢᛖᚨᛚᛊ ᚺᛁᛞᛞᛖᚾ ᛏᚱᚢᛏᚺ
-              ✦ ᛞᚨᛏᚨ ᚱᛖᚢᛖᚨᛚᛊ ᚺᛁᛞᛞᛖᚾ ᛏᚱᚢᛏᚺ ✦ ᛞᚨᛏᚨ ᚱᛖᚢᛖᚨᛚᛊ ᚺᛁᛞᛞᛖᚾ ᛏᚱᚢᛏᚺ ✦ ᛞᚨᛏᚨ ᚱᛖᚢᛖᚨᛚᛊ ᚺᛁᛞᛞᛖᚾ ᛏᚱᚢᛏᚺ ✦ ᛞᚨᛏᚨ ᚱᛖᚢᛖᚨᛚᛊ
-              ᚺᛁᛞᛞᛖᚾ ᛏᚱᚢᛏᚺ ✦ ᛞᚨᛏᚨ ᚱᛖᚢᛖᚨᛚᛊ ᚺᛁᛞᛞᛖᚾ ᛏᚱᚢᛏᚺ ✦</textPath>
-          </text>
-          <circle cx="250" cy="250" r="198" stroke="currentColor" stroke-width="2" fill="none" />
-          <!-- hình thoi + vuông + bát giác -->
-          <polygon points="250,52 448,250 250,448 52,250" stroke="currentColor" stroke-width="2" fill="none" />
-          <polygon points="110,110 390,110 390,390 110,390" stroke="currentColor" stroke-width="2" fill="none" />
-          <polygon points="250,52 390,110 448,250 390,390 250,448 110,390 52,250 110,110" stroke="currentColor"
-            stroke-width="1" fill="none" opacity="0.4" />
-          <!-- 8 chấm trắng góc ngoài -->
-          <circle cx="250" cy="52" r="5" fill="#fff" />
-          <circle cx="448" cy="250" r="5" fill="#fff" />
-          <circle cx="250" cy="448" r="5" fill="#fff" />
-          <circle cx="52" cy="250" r="5" fill="#fff" />
-          <circle cx="110" cy="110" r="5" fill="#fff" />
-          <circle cx="390" cy="110" r="5" fill="#fff" />
-          <circle cx="390" cy="390" r="5" fill="#fff" />
-          <circle cx="110" cy="390" r="5" fill="#fff" />
+            <!-- vòng ngoài + rune chạy vòng -->
+            <circle cx="250" cy="250" r="240" stroke="#ffcc00" stroke-width="3" fill="none" />
+            <circle cx="250" cy="250" r="232" stroke="#ffaa00" stroke-width="1" fill="none" />
+            <text font-size="11" fill="#ffcc00" opacity="0.82" font-family="serif">
+              <textPath href="#mb-rune-ring" textLength="1351" lengthAdjust="spacingAndGlyphs">ᛞᚨᛏᚨ ᚱᛖᚢᛖᚨᛚᛊ ᚺᛁᛞᛞᛖᚾ ᛏᚱᚢᛏᚺ
+                ✦ ᛞᚨᛏᚨ ᚱᛖᚢᛖᚨᛚᛊ ᚺᛁᛞᛞᛖᚾ ᛏᚱᚢᛏᚺ ✦ ᛞᚨᛏᚨ ᚱᛖᚢᛖᚨᛚᛊ ᚺᛁᛞᛞᛖᚾ ᛏᚱᚢᛏᚺ ✦ ᛞᚨᛏᚨ ᚱᛖᚢᛖᚨᛚᛊ ᚺᛁᛞᛞᛖᚾ ᛏᚱᚢᛏᚺ ✦ ᛞᚨᛏᚨ ᚱᛖᚢᛖᚨᛚᛊ
+                ᚺᛁᛞᛞᛖᚾ ᛏᚱᚢᛏᚺ ✦ ᛞᚨᛏᚨ ᚱᛖᚢᛖᚨᛚᛊ ᚺᛁᛞᛞᛖᚾ ᛏᚱᚢᛏᚺ ✦</textPath>
+            </text>
+            <circle cx="250" cy="250" r="198" stroke="#ffaa00" stroke-width="2" fill="none" />
+            <!-- hình thoi + vuông + bát giác -->
+            <polygon points="250,52 448,250 250,448 52,250" stroke="#ffcc00" stroke-width="2" fill="none" />
+            <polygon points="110,110 390,110 390,390 110,390" stroke="#ffcc00" stroke-width="2" fill="none" />
+            <polygon points="250,52 390,110 448,250 390,390 250,448 110,390 52,250 110,110" stroke="#ffaa00"
+              stroke-width="1" fill="none" opacity="0.4" />
+            <!-- 8 chấm trắng góc ngoài -->
+            <circle cx="250" cy="52" r="5" fill="#fff" />
+            <circle cx="448" cy="250" r="5" fill="#fff" />
+            <circle cx="250" cy="448" r="5" fill="#fff" />
+            <circle cx="52" cy="250" r="5" fill="#fff" />
+            <circle cx="110" cy="110" r="5" fill="#fff" />
+            <circle cx="390" cy="110" r="5" fill="#fff" />
+            <circle cx="390" cy="390" r="5" fill="#fff" />
+            <circle cx="110" cy="390" r="5" fill="#fff" />
         </g>
-      </svg>
-      <svg class="mb-ring-inner" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      </svg></div>
+      <div class="mb-spin mb-ring-inner"><svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
         <g stroke-linecap="round" stroke-linejoin="round">
-          <!-- 6 chấm rỗng trang trí -->
-          <circle cx="332" cy="109" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.75" />
-          <circle cx="413" cy="250" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.75" />
-          <circle cx="332" cy="391" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.75" />
-          <circle cx="169" cy="391" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.75" />
-          <circle cx="87" cy="250" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.75" />
-          <circle cx="169" cy="109" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.75" />
-          <!-- lục giác nối 6 chấm -->
-          <polygon points="332,109 413,250 332,391 169,391 87,250 169,109" stroke="currentColor" stroke-width="0.8"
-            fill="none" opacity="0.38" />
-          <!-- vòng trong -->
-          <circle cx="250" cy="250" r="130" stroke="currentColor" stroke-width="3" fill="none" />
-          <circle cx="250" cy="250" r="120" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="5 5" />
-          <!-- ngôi sao 6 cánh, 2 tam giác đan nhau -->
-          <polygon points="250,130 146,310 354,310" stroke="currentColor" stroke-width="2" fill="none" />
-          <polygon points="250,370 146,190 354,190" stroke="currentColor" stroke-width="2" fill="none" />
-          <!-- rune tại 6 đỉnh -->
-          <text x="250" y="119" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="currentColor"
-            opacity="0.85" font-family="serif">ᚠ</text>
-          <text x="358" y="316" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="currentColor"
-            opacity="0.85" font-family="serif">ᚢ</text>
-          <text x="142" y="316" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="currentColor"
-            opacity="0.85" font-family="serif">ᚦ</text>
-          <text x="250" y="381" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="currentColor"
-            opacity="0.85" font-family="serif">ᚨ</text>
-          <text x="142" y="184" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="currentColor"
-            opacity="0.85" font-family="serif">ᚱ</text>
-          <text x="358" y="184" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="currentColor"
-            opacity="0.85" font-family="serif">ᚲ</text>
-          <!-- 2 vòng phụ -->
-          <circle cx="250" cy="250" r="95" stroke="currentColor" stroke-width="1" fill="none" opacity="0.65" />
-          <circle cx="250" cy="250" r="78" stroke="currentColor" stroke-width="0.8" fill="none" stroke-dasharray="3 6"
-            opacity="0.55" />
-          <!-- lục giác nội tiếp ngôi sao -->
-          <polygon points="285,190 319,250 285,310 215,310 181,250 215,190" stroke="currentColor" stroke-width="1.5"
-            fill="none" opacity="0.9" />
-          <!-- 12 vạch tick xung quanh -->
-          <line x1="250" y1="200" x2="250" y2="182" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
-          <line x1="275" y1="207" x2="284" y2="191" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
-          <line x1="293" y1="225" x2="309" y2="216" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
-          <line x1="300" y1="250" x2="318" y2="250" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
-          <line x1="293" y1="275" x2="309" y2="284" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
-          <line x1="275" y1="293" x2="284" y2="309" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
-          <line x1="250" y1="300" x2="250" y2="318" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
-          <line x1="225" y1="293" x2="216" y2="309" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
-          <line x1="207" y1="275" x2="191" y2="284" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
-          <line x1="200" y1="250" x2="182" y2="250" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
-          <line x1="207" y1="225" x2="191" y2="216" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
-          <line x1="225" y1="207" x2="216" y2="191" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
-          <!-- pentagram ở giữa -->
-          <polygon points="250,208 275,284 210,237 290,237 225,284" stroke="currentColor" stroke-width="1.2" fill="none"
-            opacity="0.85" />
-          <!-- vòng trong cùng -->
-          <circle cx="250" cy="250" r="50" stroke="currentColor" stroke-width="2" fill="none" />
-          <circle cx="250" cy="250" r="30" stroke="currentColor" stroke-width="4" fill="none" stroke-dasharray="10 15" />
-          <!-- tâm: vòng + dấu + -->
-          <circle cx="250" cy="250" r="12" stroke="currentColor" stroke-width="1" fill="none" opacity="0.8" />
-          <line x1="238" y1="250" x2="262" y2="250" stroke="currentColor" stroke-width="0.8" opacity="0.65" />
-          <line x1="250" y1="238" x2="250" y2="262" stroke="currentColor" stroke-width="0.8" opacity="0.65" />
-          <circle cx="250" cy="250" r="3" fill="currentColor" opacity="0.9" />
-          <!-- 6 chấm đỉnh lục giác -->
-          <circle cx="285" cy="190" r="3" fill="currentColor" />
-          <circle cx="319" cy="250" r="3" fill="currentColor" />
-          <circle cx="285" cy="310" r="3" fill="currentColor" />
-          <circle cx="215" cy="310" r="3" fill="currentColor" />
-          <circle cx="181" cy="250" r="3" fill="currentColor" />
-          <circle cx="215" cy="190" r="3" fill="currentColor" />
+            <!-- 6 chấm rỗng trang trí -->
+            <circle cx="332" cy="109" r="3.5" fill="none" stroke="#ffcc00" stroke-width="1.5" opacity="0.75" />
+            <circle cx="413" cy="250" r="3.5" fill="none" stroke="#ffcc00" stroke-width="1.5" opacity="0.75" />
+            <circle cx="332" cy="391" r="3.5" fill="none" stroke="#ffcc00" stroke-width="1.5" opacity="0.75" />
+            <circle cx="169" cy="391" r="3.5" fill="none" stroke="#ffcc00" stroke-width="1.5" opacity="0.75" />
+            <circle cx="87" cy="250" r="3.5" fill="none" stroke="#ffcc00" stroke-width="1.5" opacity="0.75" />
+            <circle cx="169" cy="109" r="3.5" fill="none" stroke="#ffcc00" stroke-width="1.5" opacity="0.75" />
+            <!-- lục giác nối 6 chấm -->
+            <polygon points="332,109 413,250 332,391 169,391 87,250 169,109" stroke="#ffaa00" stroke-width="0.8"
+              fill="none" opacity="0.38" />
+            <!-- vòng trong -->
+            <circle cx="250" cy="250" r="130" stroke="#ffaa00" stroke-width="3" fill="none" />
+            <circle cx="250" cy="250" r="120" stroke="#ffcc00" stroke-width="1" fill="none" stroke-dasharray="5 5" />
+            <!-- ngôi sao 6 cánh, 2 tam giác đan nhau -->
+            <polygon points="250,130 146,310 354,310" stroke="#ffaa00" stroke-width="2" fill="none" />
+            <polygon points="250,370 146,190 354,190" stroke="#ffaa00" stroke-width="2" fill="none" />
+            <!-- rune tại 6 đỉnh -->
+            <text x="250" y="119" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#ffcc00"
+              opacity="0.85" font-family="serif">ᚠ</text>
+            <text x="358" y="316" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#ffcc00"
+              opacity="0.85" font-family="serif">ᚢ</text>
+            <text x="142" y="316" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#ffcc00"
+              opacity="0.85" font-family="serif">ᚦ</text>
+            <text x="250" y="381" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#ffaa00"
+              opacity="0.85" font-family="serif">ᚨ</text>
+            <text x="142" y="184" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#ffaa00"
+              opacity="0.85" font-family="serif">ᚱ</text>
+            <text x="358" y="184" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#ffaa00"
+              opacity="0.85" font-family="serif">ᚲ</text>
+            <!-- 2 vòng phụ -->
+            <circle cx="250" cy="250" r="95" stroke="#ffaa00" stroke-width="1" fill="none" opacity="0.65" />
+            <circle cx="250" cy="250" r="78" stroke="#ffcc00" stroke-width="0.8" fill="none" stroke-dasharray="3 6"
+              opacity="0.55" />
+            <!-- lục giác nội tiếp ngôi sao -->
+            <polygon points="285,190 319,250 285,310 215,310 181,250 215,190" stroke="#ffcc00" stroke-width="1.5"
+              fill="none" opacity="0.9" />
+            <!-- 12 vạch tick xung quanh -->
+            <line x1="250" y1="200" x2="250" y2="182" stroke="#ffcc00" stroke-width="0.8" opacity="0.6" />
+            <line x1="275" y1="207" x2="284" y2="191" stroke="#ffcc00" stroke-width="0.8" opacity="0.6" />
+            <line x1="293" y1="225" x2="309" y2="216" stroke="#ffcc00" stroke-width="0.8" opacity="0.6" />
+            <line x1="300" y1="250" x2="318" y2="250" stroke="#ffcc00" stroke-width="0.8" opacity="0.6" />
+            <line x1="293" y1="275" x2="309" y2="284" stroke="#ffcc00" stroke-width="0.8" opacity="0.6" />
+            <line x1="275" y1="293" x2="284" y2="309" stroke="#ffcc00" stroke-width="0.8" opacity="0.6" />
+            <line x1="250" y1="300" x2="250" y2="318" stroke="#ffcc00" stroke-width="0.8" opacity="0.6" />
+            <line x1="225" y1="293" x2="216" y2="309" stroke="#ffcc00" stroke-width="0.8" opacity="0.6" />
+            <line x1="207" y1="275" x2="191" y2="284" stroke="#ffcc00" stroke-width="0.8" opacity="0.6" />
+            <line x1="200" y1="250" x2="182" y2="250" stroke="#ffcc00" stroke-width="0.8" opacity="0.6" />
+            <line x1="207" y1="225" x2="191" y2="216" stroke="#ffcc00" stroke-width="0.8" opacity="0.6" />
+            <line x1="225" y1="207" x2="216" y2="191" stroke="#ffcc00" stroke-width="0.8" opacity="0.6" />
+            <!-- pentagram ở giữa -->
+            <polygon points="250,208 275,284 210,237 290,237 225,284" stroke="#ffaa00" stroke-width="1.2" fill="none"
+              opacity="0.85" />
+            <!-- vòng trong cùng -->
+            <circle cx="250" cy="250" r="50" stroke="#ffcc00" stroke-width="2" fill="none" />
+            <circle cx="250" cy="250" r="30" stroke="#ffaa00" stroke-width="4" fill="none" stroke-dasharray="10 15" />
+            <!-- tâm: vòng + dấu + -->
+            <circle cx="250" cy="250" r="12" stroke="#ffcc00" stroke-width="1" fill="none" opacity="0.8" />
+            <line x1="238" y1="250" x2="262" y2="250" stroke="#ffcc00" stroke-width="0.8" opacity="0.65" />
+            <line x1="250" y1="238" x2="250" y2="262" stroke="#ffcc00" stroke-width="0.8" opacity="0.65" />
+            <circle cx="250" cy="250" r="3" fill="#ffcc00" opacity="0.9" />
+            <!-- 6 chấm đỉnh lục giác -->
+            <circle cx="285" cy="190" r="3" fill="#ffcc00" />
+            <circle cx="319" cy="250" r="3" fill="#ffcc00" />
+            <circle cx="285" cy="310" r="3" fill="#ffcc00" />
+            <circle cx="215" cy="310" r="3" fill="#ffcc00" />
+            <circle cx="181" cy="250" r="3" fill="#ffcc00" />
+            <circle cx="215" cy="190" r="3" fill="#ffcc00" />
         </g>
-      </svg>
+      </svg></div>
     </div>
 
-    <div class="mb-beam" aria-hidden="true"></div>
-
-    <div class="mb-portal">
-      <canvas id="mb-dream-canvas" aria-hidden="true"></canvas>
-      <div class="mb-portal-ui">
-        <h2 id="mb-title-force" class="no_toc">Pisces:<br>Space Journey</h2>
-        <a href="https://aansensei.github.io/space-shooter/" target="_blank" rel="noopener" id="mb-btn-force" draggable="false">Play Now</a>
-      </div>
-    </div>
-
-    <div class="mb-table" aria-hidden="true">
-      <div class="mb-book">
-        <div class="mb-half mb-half-l">
-          <div class="mb-face mb-paper"></div>
-          <div class="mb-face mb-cover-face"></div>
+    <!-- sách 3D -->
+    <div class="mb-anchor" aria-hidden="true">
+      <div class="mb-wrapper" id="mb-magic-book">
+        <div class="mb-half mb-left-half">
+          <div class="mb-cover"></div>
+          <div class="mb-board"></div>
+          <div class="mb-page-bg"></div>
         </div>
-        <div class="mb-half mb-half-r">
-          <div class="mb-face mb-paper"></div>
+        <div class="mb-half mb-right-half">
+          <div class="mb-cover"></div>
+          <div class="mb-board"></div>
+          <div class="mb-page-bg"></div>
+          <div class="mb-flip-page"></div>
+          <div class="mb-flip-page"></div>
+          <div class="mb-flip-page"></div>
+          <div class="mb-flip-page"></div>
+          <div class="mb-flip-page"></div>
         </div>
-        <div class="mb-leaf"></div>
-        <div class="mb-leaf"></div>
-        <div class="mb-leaf"></div>
+        <div class="mb-gutter"></div>
+        <div class="mb-ribbon"></div>
       </div>
+      <div class="mb-spill"></div>
     </div>
 
-    <span class="mb-rune" aria-hidden="true" style="--x:16%;--t:5.2s;--d:.2s;--r:60deg">ᚠ</span>
-    <span class="mb-rune" aria-hidden="true" style="--x:30%;--t:6.4s;--d:2.1s;--r:-45deg">ᚱ</span>
-    <span class="mb-rune" aria-hidden="true" style="--x:68%;--t:5.8s;--d:1.1s;--r:50deg">ᛞ</span>
-    <span class="mb-rune" aria-hidden="true" style="--x:82%;--t:6.9s;--d:3s;--r:-70deg">ᚨ</span>
-    <span class="mb-rune" aria-hidden="true" style="--x:9%;--t:7.3s;--d:3.8s;--r:35deg">ᛟ</span>
-    <span class="mb-rune" aria-hidden="true" style="--x:89%;--t:5.5s;--d:4.4s;--r:-30deg">ᚲ</span>
+    <!-- canvas vẽ đám mây không gian, ko chặn click -->
+    <canvas id="mb-dream-canvas" aria-hidden="true"></canvas>
+
+    <!-- nút + tên game, dùng ID để ép font qua theme -->
+    <div id="mb-ui-force-layer">
+      <h2 id="mb-title-force" class="no_toc">Pisces:<br>Space Journey</h2>
+      <a href="https://aansensei.github.io/space-shooter/" target="_blank" rel="noopener" id="mb-btn-force" draggable="false">Play Now</a>
+    </div>
+
   </div>
 </div>
 
 <script>
   (function () {
     const scene = document.getElementById('mb-intro-section');
-    const portal = scene.querySelector('.mb-portal');
+    const stage = scene.querySelector('.mb-stage');
+    const anchor = scene.querySelector('.mb-anchor');
     const canvas = document.getElementById('mb-dream-canvas');
+    const ui = document.getElementById('mb-ui-force-layer');
+    const pages = Array.from(scene.querySelectorAll('.mb-flip-page'));
     const ctx = canvas.getContext('2d');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let width = 0, height = 0, isOpen = false, isHovered = false, frame = 0, last = 0, clock = 0, speed = 1;
+    // máy cảm ứng không có hover nên sách mở ra là hiện tên game và lật nhanh luôn
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    const stars = Array.from({ length: 70 }, () => ({
-      x: Math.random(), y: Math.random(), size: Math.random() * 1.3 + .4, depth: Math.random() * .8 + .2, phase: Math.random() * 6.28
-    }));
+    let isOpen = false, isHovered = false, frame = 0, last = 0, clock = 0;
+    let width = 0, height = 0, apexY = 0, sx = 1, sy = 1;
+    let growth = 0, phase = 0, flipSpeed = 0, burst = 0, starSpeed = 1, shoot = 2;
 
-    const ship = ['00033300000', '00331110000', '03311111000', '11114111100', '14422221110', '14422222211', '14422221110', '11114111100', '03311111000', '00331110000', '00033300000'];
-    const shipColors = { 1: '#e2e8f0', 2: '#00e5ff', 3: '#8b5cf6', 4: '#94a3b8' };
-
-    // canvas theo mật độ điểm ảnh của màn hình để phi thuyền không bị nhòe
     function resize() {
+      if (!canvas.clientWidth) return;
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      width = portal.clientWidth;
-      height = portal.clientHeight;
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      draw(0);
+      apexY = anchor.offsetTop + anchor.offsetHeight * .34;
+      sx = Math.min(390, width - 14) / 372;
+      sy = Math.min(1.22, Math.max(1, (apexY - 16) / 196));
+      ui.style.top = (apexY - 108 * sy) + 'px';
+      render(0);
     }
 
-    // chuyển động tính theo giây nên màn 60Hz và 120Hz chạy cùng một tốc độ
-    function draw(dt) {
-      clock += dt;
-      speed += ((isHovered ? 4 : 1) - speed) * Math.min(1, dt * 3);
-      ctx.clearRect(0, 0, width, height);
+    // đốm sáng vẽ sẵn một lần rồi dán lại cho từng hạt
+    function glowSprite(color) {
+      const c = document.createElement('canvas');
+      c.width = c.height = 32;
+      const g = c.getContext('2d');
+      const grad = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      grad.addColorStop(0, 'rgba(255,255,255,1)');
+      grad.addColorStop(.18, 'rgba(' + color + ',1)');
+      grad.addColorStop(.45, 'rgba(' + color + ',.35)');
+      grad.addColorStop(1, 'rgba(' + color + ',0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 32, 32);
+      return c;
+    }
+    const sprites = [glowSprite('0, 229, 255'), glowSprite('168, 85, 247'), glowSprite('255, 190, 40')];
 
-      for (const s of stars) {
-        s.x -= dt * .05 * s.depth * speed;
-        if (s.x < 0) { s.x += 1; s.y = Math.random(); }
-        ctx.globalAlpha = .45 + .45 * Math.sin(clock * 2 + s.phase) * s.depth + .1;
-        ctx.fillStyle = '#fff';
-        ctx.fillRect(s.x * width, s.y * height, s.size * (speed > 1.5 ? speed * s.depth + 1 : 1), s.size);
+    function spawn(p, fresh) {
+      p.x = (Math.random() - .5) * 40;
+      p.y = 0;
+      p.vx = (Math.random() - .5) * 170;
+      p.vy = -(Math.random() * 140 + 40);
+      p.size = Math.random() * 9 + 6;
+      p.life = fresh ? Math.random() : 1;
+      p.decay = Math.random() * .35 + .25;
+      p.sprite = sprites[Math.floor(Math.random() * 3)];
+      p.seed = Math.random() * 6.28;
+      return p;
+    }
+    const particles = Array.from({ length: 70 }, () => spawn({}, true));
+
+    const RUNES = ['ᚠ', 'ᚢ', 'ᚦ', 'ᚨ', 'ᚱ', 'ᚲ', 'ᚷ', 'ᚹ', 'ᚺ', 'ᚾ', 'ᛁ', 'ᛃ', 'ᛇ', 'ᛈ', 'ᛉ', 'ᛊ', 'ᛏ', 'ᛒ', 'ᛖ', 'ᛗ', 'ᛚ', 'ᛜ', 'ᛞ', 'ᛟ'];
+    function spawnRune(r, fresh) {
+      r.x = (Math.random() - .5) * 90;
+      r.y = (Math.random() - .5) * 30;
+      r.vx = (Math.random() - .5) * 190;
+      r.vy = -(Math.random() * 110 + 35);
+      r.char = RUNES[Math.floor(Math.random() * RUNES.length)];
+      r.size = Math.random() * 9 + 11;
+      r.turn = Math.random() * 6.28;
+      r.spin = (Math.random() - .5) * 2.4;
+      r.life = fresh ? Math.random() : 1;
+      r.decay = Math.random() * .25 + .22;
+      r.color = Math.random() > .5 ? '#f0a811' : '#a855f7';
+      return r;
+    }
+    const runes = Array.from({ length: 16 }, () => spawnRune({}, true));
+
+    const stars = Array.from({ length: 100 }, () => ({
+      x: Math.random() * 2 - 1, y: Math.random(), size: Math.random() * 1.4 + .5, depth: Math.random() * .8 + .2, seed: Math.random() * 6.28
+    }));
+
+    const shipRows = ['00033300000', '00331110000', '03311111000', '11114111100', '14422221110', '14422222211', '14422221110', '11114111100', '03311111000', '00331110000', '00033300000'];
+    const shipColors = { 1: '#e2e8f0', 2: '#00e5ff', 3: '#8b5cf6', 4: '#94a3b8' };
+    const ship = document.createElement('canvas');
+    ship.width = ship.height = 66;
+    const shipCtx = ship.getContext('2d');
+    shipRows.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        if (row[x] === '0') continue;
+        shipCtx.fillStyle = shipColors[row[x]];
+        shipCtx.fillRect(x * 6, y * 6, 6, 6);
+      }
+    });
+
+    // đường viền đám mây phồng xẹp liên tục, đỉnh nhọn nằm ở giữa sách
+    function cloudPath() {
+      const t = clock;
+      const a = Math.sin(t * 1.8) * 8, b = Math.cos(t * 2.4) * 11, c = Math.sin(t * 1.25) * 13, d = Math.cos(t * 3) * 7;
+      ctx.save();
+      ctx.scale(sx, sy);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(-12, -12 - d, -28 + a, -34, -68 + d, -40 + a);
+      ctx.bezierCurveTo(-138 - b, -26 + d, -196 + a, -78 - c, -163 + d, -116 + a);
+      ctx.bezierCurveTo(-188 - c, -168 + b, -102 + d, -190 - a, -58 + b, -168 - d);
+      ctx.bezierCurveTo(-34 + a, -196 - b, 36 - d, -196 + c, 66 + c, -170 + a);
+      ctx.bezierCurveTo(110 - b, -191 + d, 188 + a, -162 - c, 163 + b, -114 + d);
+      ctx.bezierCurveTo(196 - d, -78 + a, 142 + c, -26 - b, 68 - a, -40 + d);
+      ctx.bezierCurveTo(28 - a, -34, 12, -12 - d, 0, 0);
+      ctx.closePath();
+      ctx.restore();
+    }
+
+    function drawSparks(dt) {
+      for (const p of particles) {
+        p.life -= p.decay * dt;
+        if (p.life <= 0) spawn(p);
+        p.x += (p.vx + Math.sin(clock * 3 + p.seed) * 40) * dt;
+        p.y += p.vy * dt;
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.2));
+        ctx.drawImage(p.sprite, p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+      }
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (const r of runes) {
+        r.life -= r.decay * dt;
+        if (r.life <= 0) spawnRune(r);
+        r.x += r.vx * dt;
+        r.y += r.vy * dt;
+        r.turn += r.spin * dt;
+        ctx.save();
+        ctx.translate(r.x, r.y);
+        ctx.rotate(r.turn);
+        ctx.globalAlpha = Math.max(0, Math.sin(r.life * Math.PI)) * .95;
+        ctx.fillStyle = r.color;
+        ctx.font = r.size + 'px serif';
+        ctx.fillText(r.char, 0, 0);
+        ctx.restore();
       }
       ctx.globalAlpha = 1;
+    }
 
-      const px = 3;
-      const x = width / 2 - 16 + Math.sin(clock * .9) * 10;
-      const y = height / 2 - 12 + Math.sin(clock * 1.7) * 4;
-      const flame = (isHovered ? 18 : 9) + Math.sin(clock * 31) * 3;
-      const trail = ctx.createLinearGradient(x - flame, 0, x, 0);
-      trail.addColorStop(0, 'rgba(0, 229, 255, 0)');
-      trail.addColorStop(1, isHovered ? '#c084fc' : '#00e5ff');
-      ctx.fillStyle = trail;
-      ctx.fillRect(x - flame, y + 4.5 * px, flame, 2 * px);
-      ship.forEach((row, r) => {
-        for (let c = 0; c < row.length; c++) {
-          if (row[c] === '0') continue;
-          ctx.fillStyle = shipColors[row[c]];
-          ctx.fillRect(x + c * px, y + r * px, px, px);
-        }
+    // phần bên trong đám mây: trời đêm, tinh vân, sao trôi, sao băng, hành tinh và phi thuyền
+    function drawSpace(dt) {
+      ctx.save();
+      cloudPath();
+      const sky = ctx.createRadialGradient(0, -108 * sy, 10, 0, -108 * sy, 200 * sx);
+      sky.addColorStop(0, '#17284d');
+      sky.addColorStop(.6, '#0a1230');
+      sky.addColorStop(1, '#030617');
+      ctx.fillStyle = sky;
+      ctx.fill();
+      ctx.clip();
+
+      const mistX = Math.sin(clock * .5) * 90;
+      const mist = ctx.createRadialGradient(mistX, -90 * sy, 0, mistX, -90 * sy, 120);
+      mist.addColorStop(0, 'rgba(139, 92, 246, .34)');
+      mist.addColorStop(1, 'rgba(139, 92, 246, 0)');
+      ctx.fillStyle = mist;
+      ctx.fillRect(-200 * sx, -200 * sy, 400 * sx, 200 * sy);
+
+      ctx.fillStyle = '#fff';
+      for (const s of stars) {
+        s.x -= dt * .16 * s.depth * starSpeed;
+        if (s.x < -1) { s.x += 2; s.y = Math.random(); }
+        ctx.globalAlpha = .55 + .45 * Math.sin(clock * 3 + s.seed);
+        ctx.fillRect(s.x * 190 * sx, (-192 + s.y * 180) * sy, s.size * (1 + (starSpeed - 1) * s.depth * 2), s.size);
+      }
+
+      shoot -= dt;
+      if (shoot < -.7) shoot = Math.random() * 3 + 2;
+      if (shoot < 0) {
+        const k = -shoot / .7, x = 150 - k * 320, y = -190 * sy + k * 140;
+        const tail = ctx.createLinearGradient(x, y, x + 44, y - 18);
+        tail.addColorStop(0, 'rgba(255,255,255,.95)');
+        tail.addColorStop(1, 'rgba(0,229,255,0)');
+        ctx.globalAlpha = 1 - k;
+        ctx.strokeStyle = tail;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + 44, y - 18);
+        ctx.stroke();
+      }
+
+      ctx.globalAlpha = .9;
+      const px = 112 * sx, py = -146 * sy + Math.sin(clock * .7) * 4;
+      const body = ctx.createRadialGradient(px - 4, py - 4, 1, px, py, 13);
+      body.addColorStop(0, '#f6b26b');
+      body.addColorStop(1, '#7c3a86');
+      ctx.fillStyle = body;
+      ctx.beginPath();
+      ctx.arc(px, py, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 220, 170, .8)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.ellipse(px, py, 18, 5, -.4, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      const boost = isHovered && canHover;
+      const tilt = Math.sin(clock * (boost ? 3.2 : 1.7));
+      ctx.translate(Math.sin(clock * .9) * 16, -108 * sy + tilt * 6);
+      ctx.rotate(tilt * .09);
+      const flame = (boost ? 26 : 14) + Math.sin(clock * 37) * 4;
+      const jet = ctx.createLinearGradient(-15 - flame, 0, -13, 0);
+      jet.addColorStop(0, 'rgba(0, 229, 255, 0)');
+      jet.addColorStop(1, boost ? '#c084fc' : '#00e5ff');
+      ctx.fillStyle = jet;
+      ctx.fillRect(-15 - flame, -3.5, flame, 7);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(ship, -17, -17, 34, 34);
+      ctx.restore();
+    }
+
+    function drawRim() {
+      cloudPath();
+      if (ctx.createConicGradient) {
+        const rim = ctx.createConicGradient(clock * .9, 0, -108 * sy);
+        ['#00e5ff', '#8b5cf6', '#00e5ff', '#8b5cf6', '#00e5ff'].forEach((color, i) => rim.addColorStop(i / 4, color));
+        ctx.strokeStyle = rim;
+      } else {
+        ctx.strokeStyle = '#00e5ff';
+      }
+      ctx.lineWidth = 11;
+      ctx.globalAlpha = .24;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // trang giấy lật theo pha chung, tăng tốc khi rê chuột và bung nhanh lúc vừa mở
+    function flip(dt) {
+      const target = isHovered ? 1.4 : .18;
+      flipSpeed += (target - flipSpeed) * Math.min(1, dt * 6);
+      burst *= Math.exp(-dt * 1.7);
+      phase = (phase + (flipSpeed + burst) * dt) % 1;
+      pages.forEach((page, i) => {
+        const p = (phase + i / pages.length) % 1;
+        const eased = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        const lift = Math.sin(eased * Math.PI);
+        page.style.transform = 'translateZ(' + (3 + lift * 2).toFixed(1) + 'px) rotateY(' + (-180 * eased).toFixed(1) + 'deg) skewY(' + (-6 * lift).toFixed(1) + 'deg)';
+        page.style.opacity = p < .07 ? p / .07 : p > .9 ? (1 - p) / .1 : 1;
+        page.style.setProperty('--shade', lift.toFixed(2));
       });
     }
 
+    // mọi chuyển động tính theo giây nên màn 60Hz và 120Hz chạy cùng một tốc độ
+    function render(dt) {
+      clock += dt;
+      growth += ((isOpen ? 1 : 0) - growth) * Math.min(1, dt * 4);
+      starSpeed += ((isHovered && canHover ? 3.4 : 1) - starSpeed) * Math.min(1, dt * 3);
+      const bob = Math.sin(clock * 1.15) * 7;
+      ctx.clearRect(0, 0, width, height);
+      if (growth > .03) {
+        ctx.save();
+        ctx.translate(width / 2, apexY + bob);
+        ctx.scale(growth, growth);
+        drawSparks(dt);
+        drawSpace(dt);
+        drawRim();
+        ctx.restore();
+      }
+      // tên game chỉ hiện khi đám mây đã đủ lớn để làm nền tối cho chữ
+      scene.classList.toggle('is-ready', isOpen && growth > .85);
+      ui.style.transform = 'translateY(' + bob.toFixed(2) + 'px)';
+      flip(dt);
+    }
+
     function loop(now) {
-      const dt = Math.min(.05, (now - last) / 1000);
+      const dt = Math.min(.05, Math.max(0, (now - last) / 1000));
       last = now;
-      draw(dt);
+      render(dt);
       frame = requestAnimationFrame(loop);
     }
 
-    // vòng vẽ chỉ chạy khi sách đang mở trong khung nhìn
+    function setHovered(on) {
+      isHovered = on;
+      scene.classList.toggle('is-hovered', on);
+    }
+
+    // vòng vẽ chỉ chạy khi sách đang nằm trong khung nhìn
     function setOpen(open) {
       if (open === isOpen) return;
       isOpen = open;
       scene.classList.toggle('is-open', open);
+      if (!canHover) setHovered(open);
       cancelAnimationFrame(frame);
-      if (open && !reduced) {
-        last = performance.now();
-        frame = requestAnimationFrame(loop);
+      if (!open) {
+        growth = 0;
+        scene.classList.remove('is-ready');
+        return;
       }
+      burst = 2.2;
+      if (reduced) {
+        growth = 1;
+        render(0);
+        return;
+      }
+      last = performance.now();
+      frame = requestAnimationFrame(loop);
     }
 
+    new ResizeObserver(resize).observe(stage);
     new IntersectionObserver((entries) => {
       const e = entries[entries.length - 1];
       if (e.intersectionRatio >= .35) setOpen(true);
       else if (!e.isIntersecting) setOpen(false);
     }, { threshold: [0, .35] }).observe(scene);
 
-    new ResizeObserver(resize).observe(portal);
-
-    portal.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { isHovered = true; scene.classList.add('is-hovered'); } });
-    portal.addEventListener('pointerleave', () => { isHovered = false; scene.classList.remove('is-hovered'); });
+    if (canHover) {
+      stage.addEventListener('pointerenter', () => setHovered(true));
+      stage.addEventListener('pointerleave', () => setHovered(false));
+      ui.addEventListener('focusin', () => setHovered(true));
+    }
   })();
 </script>
 <!-- hết phần sách -->
