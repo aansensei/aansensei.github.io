@@ -360,17 +360,14 @@
     color: #0a7490;
   }
 
-  /* dims the page behind the open menu and takes the tap that closes it */
+  /* dims the page behind the open menu and takes the tap that closes it. It is fixed and sits outside
+     the sticky masthead: a tall box inside a sticky bar lengthens the page as it scrolls in Safari */
   #an-ham-scrim {
-    position: absolute;
-    top: calc(100% + 9px);
-    left: -16px;
-    right: -16px;
-    height: 100vh;
-    height: 100dvh;
+    position: fixed;
+    inset: 0;
     background: rgba(3, 2, 14, .5);
     cursor: pointer;
-    z-index: 9998;
+    z-index: 999;
     visibility: hidden;
     opacity: 0;
     transition: opacity .25s ease, visibility 0s linear .25s;
@@ -380,7 +377,7 @@
     background: rgba(8, 52, 76, .26);
   }
 
-  #an-ham-btn.open ~ #an-ham-scrim {
+  #an-ham-scrim.show {
     visibility: visible;
     opacity: 1;
     transition: opacity .25s ease, visibility 0s;
@@ -701,12 +698,12 @@
           <!-- đổi theme mobile -->
           <li class="an-wide"><a href="#" id="an-theme-toggle-mobile"><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="tone" d="M7 3v3.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V3z"/><path d="M5 3h14M5 21h14M17 21v-3.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V21M7 3v3.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V3"/></svg><span>Change Time</span><span class="an-switch" aria-hidden="true"><span class="an-knob"></span><svg class="an-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg><svg class="an-moon" viewBox="0 0 24 24"><path d="M20.500 14.500A8.500 8.500 0 0 1 9.500 3.500a8.500 8.500 0 1 0 11 11z"/></svg></span></a></li>
         </ul>
-        <div id="an-ham-scrim" aria-hidden="true"></div>
 
       </nav>
     </div>
   </div>
 </div>
+<div id="an-ham-scrim" aria-hidden="true"></div>
 
 <script>
   (function () {
@@ -718,6 +715,7 @@
         menu.classList.toggle('show', open);
         btn.classList.toggle('open', open);
         btn.setAttribute('aria-expanded', String(open));
+        document.getElementById('an-ham-scrim').classList.toggle('show', open);
       }
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
