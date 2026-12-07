@@ -280,6 +280,7 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
 
 .btn-view-story{display:inline-flex;align-items:center;gap:7px;padding:8px 20px;margin-top:12px;color:#fff!important;text-decoration:none!important;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:.9rem;letter-spacing:.05em;border-radius:22px;cursor:pointer!important;position:relative;z-index:9999!important;pointer-events:auto!important;border:none;outline:none;transition:filter .3s,transform .3s;}
 .btn-view-story:hover{filter:brightness(1.2);transform:scale(1.05);}
+.btn-view-story::after{content:'';position:absolute;inset:-9px -6px;}
 .btn-story-blue{background:linear-gradient(135deg,#2a9d8f,#0e4f8f);box-shadow:0 0 12px rgba(42,157,143,.55);}
 .btn-story-neon{background:linear-gradient(135deg,#c94f7c,#6a00c0);box-shadow:0 0 12px rgba(201,79,124,.55);}
 .btn-story-dark{background:linear-gradient(135deg,#2a2a2a,#111);box-shadow:0 0 10px rgba(201,162,39,.3);border:1px solid rgba(201,162,39,.25);}
@@ -335,7 +336,7 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
 @media(max-width:640px){
   .bookshelf{gap:20px;padding:28px 8px 36px;border-width:6px!important;}
   .book-container{width:155px;height:260px;}
-  .book-container:hover{transform:translateX(72px) translateY(-12px) scale(1.03)!important;}
+  .book-container:is(:hover,:has(:focus-visible)){transform:translateY(-12px) scale(1.03);}
   .inside-pages{padding:10px 8px;overflow:hidden;}
   .inside-pages i{font-size:1.3rem!important;margin-bottom:4px;}
   .inside-pages h4{font-size:.82rem!important;margin:3px 0!important;}
@@ -368,11 +369,11 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
   .cv-med{width:46px;height:46px;}
   .cv-vol{font-size:.34rem;}
 }
-/* above phone widths, an opened book slides right by --open-shift so its back cover stays on screen */
-@media(min-width:641px){
-  .book,.book-container::after{transition:translate .6s cubic-bezier(.25,1,.5,1);}
-  .book-container:is(:hover,:has(:focus-visible)) .book,.book-container:is(:hover,:has(:focus-visible))::after{translate:var(--open-shift,0px) 0;}
-}
+/* an opened book slides right by --open-shift so its back cover stays on screen, while its hit area stays put */
+.book,.book-container::after,.book-container .shelf-ornament{transition:translate .6s cubic-bezier(.25,1,.5,1);}
+.book-container:is(:hover,:has(:focus-visible)) .book,.book-container:is(:hover,:has(:focus-visible))::after,.book-container:is(:hover,:has(:focus-visible)) .shelf-ornament{translate:var(--open-shift,0px) 0;}
+/* the two faces of a cover swap at the moment it stands edge on, so neither shows mirrored or blank */
+.book-container .cover-back,.book-container .cover-content{transition:opacity 0s linear .13s!important;}
 
 /* ── BOOK-1: back of front cover shows graph + skills on hover ── */
 .book-1 .front-cover { position: relative; }
@@ -1200,7 +1201,7 @@ function openBookCard(btn) {
   var fakeEvent = {clientX: r.left+r.width/2, clientY: r.top+r.height/2, preventDefault:function(){}};
   anBookOpen(c.dataset.url, c.dataset.bg, c.dataset.title, fakeEvent);
 }
-// measures how far the opened back cover would pass the left screen edge, using layout offsets that ignore the hover transform
+// phones centre the open spread; wider screens shift only as far as the back cover passes the left edge, using layout offsets that ignore the hover transform
 document.querySelectorAll('.book-container').forEach(function (book) {
   function fit() {
     var shelf = book.offsetParent;
@@ -1208,7 +1209,8 @@ document.querySelectorAll('.book-container').forEach(function (book) {
     var half = book.offsetWidth / 2;
     var center = shelf.getBoundingClientRect().left + shelf.clientLeft + book.offsetLeft + half;
     var openLeft = center - 1.03 * (half + book.querySelector('.front-cover').offsetWidth);
-    book.style.setProperty('--open-shift', Math.max(0, Math.ceil(8 - openLeft)) + 'px');
+    var shift = window.matchMedia('(max-width: 640px)').matches ? Math.round(half) : Math.max(0, Math.ceil(8 - openLeft));
+    book.style.setProperty('--open-shift', shift + 'px');
   }
   book.addEventListener('pointerenter', fit);
   book.addEventListener('focusin', fit);

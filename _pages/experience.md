@@ -279,7 +279,7 @@ body.an-day-mode .exp-net-beam{stroke:#ffffff;}
 var EXP_DATA = {
   education: {
     nodes: [
-      {x:28,y:30,logo:"/assets/images/uwmadison-logo.jpg",role:"B.S. in Economics & Data Science",org:"University of Wisconsin–Madison · Madison, WI",date:"2025 – 2029",highlights:[],hint:"click to see related coursework",courses:{
+      {x:28,y:30,logo:"/assets/images/uwmadison-logo.jpg",role:"B.S. in Economics & Data Science",org:"University of Wisconsin–Madison · Madison, WI",date:"2025 – 2029",highlights:[],hint:"see related coursework",courses:{
         groups:[
           {name:"Economics",items:[["ECON 101"],["ECON 102"],["ECON 302",true]]},
           {name:"Mathematics",items:[["MATH 221 / 222"],["MATH 340"],["E C E 532",true]]},
@@ -364,7 +364,8 @@ var COURSE_KEYS = {
   var lastFocused = null;
   var activeIndex = null;
   var hintEl = document.querySelector(".exp-hint");
-  if(hintEl && window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if(hintEl && finePointer){
     hintEl.textContent = "click a star to open its memory";
   }
   var lastDayMode = document.body.classList.contains("an-day-mode");
@@ -421,7 +422,7 @@ var COURSE_KEYS = {
       var starInner = logoSrc
         ? '<img src="' + logoSrc + '" alt="">'
         : '<i class="fas ' + item.icon + '"></i>';
-      var hintHtml = item.hint ? '<span class="exp-node-hint">' + item.hint + '</span>' : '';
+      var hintHtml = item.hint ? '<span class="exp-node-hint">' + (finePointer ? 'click to ' : 'tap to ') + item.hint + '</span>' : '';
       div.innerHTML =
         '<button type="button" class="exp-node-btn" data-index="' + i + '" aria-haspopup="dialog">' +
           '<span class="exp-star" aria-hidden="true"><span class="exp-star-frame">' + starInner + '</span></span>' +

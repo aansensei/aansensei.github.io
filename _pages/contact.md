@@ -32,7 +32,7 @@ description: "Get in touch with Cao Thien An Nguyen via email, LinkedIn, or GitH
 .contact-poem{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.9rem;color:rgba(240,230,208,.75);letter-spacing:.05em;margin-top:26px;overflow-wrap:anywhere;text-wrap:balance;}
 .contact-poem span{color:rgba(201,162,39,.85);}
 .contact-status{max-width:380px;margin:18px auto 20px;padding:14px 16px 12px;border-radius:16px;border:1px solid rgba(201,162,39,.2);background:rgba(201,162,39,.05);}
-.contact-open{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;padding:4px 14px;border-radius:999px;border:1px solid rgba(201,162,39,.4);background:rgba(201,162,39,.1);font-family:'Cormorant Garamond',serif;font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;line-height:1.3;white-space:nowrap;color:#f0c84a;}
+.contact-open{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;padding:4px 14px;border-radius:999px;border:1px solid rgba(201,162,39,.4);background:rgba(201,162,39,.1);font-family:'Cormorant Garamond',serif;font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;line-height:1.3;white-space:normal;max-width:100%;box-sizing:border-box;justify-content:center;text-align:center;color:#f0c84a;}
 .contact-open-dot{width:8px;height:8px;border-radius:50%;background:#52c9b9;box-shadow:0 0 0 0 rgba(82,201,185,.6);animation:contactPulse 2.4s ease-out infinite;}
 @keyframes contactPulse{0%{box-shadow:0 0 0 0 rgba(82,201,185,.55);}70%,100%{box-shadow:0 0 0 8px rgba(82,201,185,0);}}
 @media(prefers-reduced-motion:reduce){.contact-open-dot{animation:none;}}
@@ -83,9 +83,11 @@ description: "Get in touch with Cao Thien An Nguyen via email, LinkedIn, or GitH
   .cf-state-actions{flex-direction:column;align-items:stretch;}
   .cf-state-btn{width:100%;}
 }
-@media(max-width:340px){
-  .contact-open{font-size:.70rem;padding:3px 8px;letter-spacing:.06em;}
+@media(max-width:380px){
+  .contact-open{gap:6px;font-size:.66rem;padding:4px 8px;letter-spacing:.03em;}
 }
+.contact-card .contact-icons{margin-bottom:18px;}
+@media(max-width:480px){.contact-card p.contact-open{font-size:clamp(11.5px,3.45vw,14px)!important;}}
 body.an-day-mode .contact-chapter{color:#006666;opacity:.8;}
 body.an-day-mode .contact-card{background:rgba(255,255,255,.72);border-color:rgba(0,102,102,.26);box-shadow:0 12px 40px rgba(19,60,90,.2),inset 0 1px 0 rgba(255,255,255,.7);}
 body.an-day-mode .contact-card::before{background:linear-gradient(to right,transparent,#0f8a8a,transparent);}

@@ -389,19 +389,25 @@
      layout stays in CSS so delayed sidebar refreshes cannot force a vertical link stack. */
   @media (max-width: 768px) {
     html body .sidebar {
-      padding: 20px 18px 12px !important;
+      padding: 12px 18px 16px !important;
     }
 
+    body .sidebar > .h-card {
+      margin: 0 !important;
+    }
+
+    /* the two outer columns share the spare width, so the picture and name sit centred as one group */
     html body .sidebar:has(> .author__avatar),
     html body .sidebar > .h-card,
     html body .sidebar > [itemscope] {
       display: grid !important;
-      grid-template-columns: 76px minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) 100px minmax(0, auto) minmax(0, 1fr);
       align-items: center;
-      gap: 8px 14px;
+      gap: 8px 2px;
     }
 
     body .sidebar .author__avatar {
+      grid-column: 2;
       display: block;
       width: auto;
       margin: 0;
@@ -422,9 +428,11 @@
     }
 
     body .sidebar .author__content {
+      grid-column: 3;
       display: block;
       min-width: 0;
       padding: 0;
+      text-align: center;
     }
 
     body .sidebar .author__name {
@@ -447,9 +455,10 @@
     }
 
     html body .sidebar .author__urls-wrapper .author__urls {
-      display: grid !important;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0 4px !important;
+      display: flex !important;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0 clamp(14px, 6vw, 30px) !important;
       width: 100% !important;
       min-width: 0;
       margin: 0 !important;
@@ -457,8 +466,13 @@
       clip-path: none;
     }
 
+    html body .sidebar .author__urls li {
+      flex: 0 0 auto;
+      width: auto !important;
+    }
+
     html body .sidebar .author__urls li[itemprop="homeLocation"] {
-      grid-column: 1 / -1;
+      flex: 0 0 100%;
       justify-content: center;
       min-height: 28px;
       padding: 0 4px;
@@ -471,7 +485,8 @@
       justify-content: center !important;
       gap: 5px !important;
       min-height: 44px;
-      padding: 4px !important;
+      margin: 0 !important;
+      padding: 4px 0 !important;
       font-size: .84rem !important;
       letter-spacing: 0;
     }

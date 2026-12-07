@@ -249,6 +249,14 @@
     }
   }
 
+  /* narrow phones tighten the subtitle so it stays on one line */
+  @media(max-width:400px) {
+    #an-nav-subtitle {
+      font-size: min(.7rem, 2.95vw) !important;
+      letter-spacing: .01em !important;
+    }
+  }
+
   /* fix mobile */
   @media(max-width:768px) {
     #an-ham-btn {
