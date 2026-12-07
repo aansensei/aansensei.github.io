@@ -181,7 +181,7 @@ body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);bor
   <ul>
     <li>It is cold. Not "grab a hoodie" cold. Cold cold.</li>
     <li>The wind does not just blow. It can knock you right down onto the street.</li>
-    <li>My laptop's <strong>Network Interface Card</strong> gave up and took the Wi-Fi with it. Yes, the very NIC from CS 544. Extremely hands-on lab.</li>
+    <li>My laptop's <strong>Network Interface Card</strong> (CS 544 Networking Anki flashcard) gave up and took the Wi-Fi with it.</li>
     <li>A 20 minute walk is just a normal walk.</li>
   </ul>
 
