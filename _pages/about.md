@@ -110,7 +110,7 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
 .about-content figure.about-photo img{display:block;width:100%;height:auto;margin:0;border-radius:12px;border:1px solid rgba(201,162,39,.25);box-shadow:0 10px 25px rgba(0,0,0,.4);}
 .about-content figure.about-photo figcaption{width:100%;margin-top:8px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;line-height:1.4;opacity:.8;}
 body.an-day-mode .about-content figure.about-photo img{border-color:rgba(0,102,102,.22);box-shadow:0 10px 25px rgba(19,60,90,.22);}
-.catchphrases{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0 8px;}
+.about-content figure.about-photo.about-photo-wide{float:none;width:min(520px,100%);margin:22px auto 18px;}.catchphrases{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0 8px;}
 .catchphrases span{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;font-size:1.15rem;line-height:1.35;padding:10px 18px;border-radius:18px 18px 18px 4px;border:1px solid rgba(201,162,39,.35);background:rgba(201,162,39,.1);}
 .catchphrases span:nth-child(2){border-radius:18px 18px 4px 18px;}
 body.an-day-mode .catchphrases span{border-color:rgba(0,102,102,.3);background:rgba(0,128,128,.08);}
@@ -168,6 +168,19 @@ body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);bor
   <p>I spent twelve school years at The Asian International School in Saigon, where I also picked up an essential life skill: crossing the street. Motorbikes roar in from every direction, nobody really stops, and you walk through them anyway. It is a live action Crossy Road, except you only get one life. The trick is to keep a steady pace, not panic, and let the river of bikes flow around you.</p>
 
   <p>And if you ask what I miss the most, the answer is definitely <strong>mì xào giòn</strong>: a nest of crispy fried noodles under a saucy stir fry, crunchy on the first bite and perfectly soft by the last.</p>
+
+  <p>When those twelve years ended, my school uniform turned into a guest book. Classmates and teachers filled it with signatures, wishes, and a few things that are easier to say in marker.</p>
+
+  <figure class="about-photo about-photo-wide">
+    <img src="/assets/images/about-signed-shirt.jpg" alt="A white Asian International School uniform shirt covered in handwritten messages and signatures" width="1000" height="929" loading="lazy" decoding="async">
+    <figcaption>Twelve years, written by hand.</figcaption>
+  </figure>
+
+  <p>Every line on it leads back to a memory: the jokes that got us in trouble, the advice from teachers that I only understood much later, and the long conversations with friends about who we wanted to become. None of them felt important while they were happening. Looking back, they are exactly what shaped me.</p>
+
+  <p>We are scattered now, across different cities and time zones, and the ink will fade someday. What those people gave me will not. Whenever I doubt myself, I remember that a whole shirt of people once believed I would be fine.</p>
+
+  <div class="highlight-quote">"I am a little bit of everyone who wrote on this shirt."</div>
 
   <h2 id="madison">Landing in Madison</h2>
 
