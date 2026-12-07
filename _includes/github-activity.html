@@ -1,0 +1,583 @@
+<!-- bánh xe sao: một năm contribution trên GitHub, dữ liệu do workflow github-activity cập nhật mỗi ngày -->
+<style>
+  .gh-activity { container-type: inline-size; }
+  .gh-activity[hidden] { display: none; }
+
+  .gh-card {
+    --gh-ink: #f6efdc;
+    --gh-soft: rgba(246, 239, 220, .68);
+    --gh-accent: #f0c84a;
+    --gh-line: rgba(201, 162, 39, .3);
+    --gh-tile: rgba(255, 236, 170, .055);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 10px 20px;
+    border: 1px solid var(--gh-line);
+    border-radius: 20px;
+    background: radial-gradient(120% 70% at 50% 0%, rgba(70, 48, 140, .45), transparent 62%), rgba(8, 6, 28, .88);
+    box-shadow: 0 24px 54px -24px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 228, 150, .1);
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body.an-day-mode .gh-card {
+    --gh-ink: #123946;
+    --gh-soft: #3f5f6b;
+    --gh-accent: #0a7490;
+    --gh-line: rgba(10, 116, 144, .26);
+    --gh-tile: rgba(255, 255, 255, .72);
+    background: radial-gradient(120% 70% at 50% 0%, rgba(255, 226, 180, .6), transparent 62%), rgba(231, 245, 251, .9);
+    box-shadow: 0 24px 54px -28px rgba(8, 66, 96, .45), inset 0 1px 0 #fff;
+  }
+
+  /* bánh xe vuông, thu lại theo chiều cao màn hình khi điện thoại xoay ngang */
+  .gh-wheel {
+    container-type: inline-size;
+    position: relative;
+    width: min(100%, 440px);
+    max-width: max(250px, calc(100vh - 130px));
+    aspect-ratio: 1;
+  }
+  .gh-wheel > .gh-orbit,
+  .gh-wheel > .gh-canvas,
+  .gh-wheel > .gh-sparks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+  .gh-orbit {
+    color: var(--gh-accent);
+    pointer-events: none;
+    will-change: transform;
+    animation: ghSpin 120s linear infinite paused;
+  }
+  .gh-orbit svg { width: 100%; height: 100%; overflow: visible; }
+  @keyframes ghSpin { to { transform: rotate(360deg); } }
+
+  .gh-canvas { cursor: pointer; transition: opacity .25s ease; }
+  .gh-canvas:focus:not(:focus-visible) { outline: none; }
+  .gh-canvas:focus-visible { outline: 2px solid var(--gh-accent); border-radius: 50%; }
+
+  .gh-sparks { pointer-events: none; }
+  .gh-sparks i {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 244, 200, .95) 0%, rgba(255, 208, 90, .35) 35%, transparent 68%);
+    opacity: 0;
+    translate: -50% -50%;
+    animation: ghTwinkle 3.4s ease-in-out infinite paused;
+  }
+  body.an-day-mode .gh-sparks i {
+    background: radial-gradient(circle, rgba(255, 255, 255, .95) 0%, rgba(255, 190, 90, .35) 35%, transparent 68%);
+  }
+  @keyframes ghTwinkle { 0%, 100% { opacity: 0; scale: .5; } 50% { opacity: .85; scale: 1.15; } }
+
+  .gh-pick,
+  .gh-today {
+    position: absolute;
+    border-radius: 50%;
+    translate: -50% -50%;
+    pointer-events: none;
+    box-sizing: border-box;
+  }
+  .gh-pick { border: 2px solid var(--gh-accent); box-shadow: 0 0 10px var(--gh-accent); }
+  .gh-pick[hidden] { display: none; }
+  .gh-today { border: 1px solid var(--gh-accent); animation: ghPulse 2.4s ease-out infinite paused; }
+  @keyframes ghPulse { 0% { opacity: .9; scale: .7; } 100% { opacity: 0; scale: 2.1; } }
+
+  .gh-core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: 33%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    pointer-events: none;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gh-ink);
+  }
+  .gh-num {
+    font-size: 34px;
+    font-size: clamp(24px, 10.5cqw, 46px);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+  }
+  .gh-cap {
+    margin-top: 4px;
+    font-size: clamp(11px, 3.6cqw, 15px);
+    font-style: italic;
+    line-height: 1.2;
+    text-wrap: balance;
+    color: var(--gh-soft);
+  }
+
+  .gh-side {
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gh-ink);
+  }
+  .gh-activity .gh-title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.2;
+    color: var(--gh-ink);
+  }
+  .gh-title .gh-bloom, body.an-day-mode .gh-title .gh-stars { display: none; }
+  body.an-day-mode .gh-title .gh-bloom { display: inline; }
+  .gh-activity .gh-hint { margin: 4px 0 0; font-size: .82rem; color: var(--gh-soft); }
+
+  .gh-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 8px;
+    margin: 14px 0 0;
+  }
+  .gh-stats div {
+    padding: 10px 6px 9px;
+    border: 1px solid var(--gh-line);
+    border-radius: 14px;
+    background: var(--gh-tile);
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: center;
+    align-items: center;
+  }
+  .gh-activity .gh-stats dt,
+  .gh-activity .gh-stats dd,
+  .gh-activity .gh-stats small { font-family: 'Cormorant Garamond', serif; }
+  .gh-activity .gh-stats dt {
+    margin: 2px 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--gh-soft);
+  }
+  .gh-activity .gh-stats dd {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: lining-nums;
+  }
+  .gh-stats dd small { margin-left: 3px; font-size: .8rem; font-weight: 600; color: var(--gh-soft); }
+
+  .gh-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: .8rem;
+    color: var(--gh-soft);
+  }
+  .gh-legend canvas { width: 20px; height: 20px; margin: 0; }
+
+  .gh-activity a.gh-link,
+  .gh-activity a.gh-link:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 0 22px;
+    border: 1px solid var(--gh-line);
+    border-radius: 999px;
+    font-size: .95rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-decoration: none;
+    color: var(--gh-accent);
+  }
+  .gh-activity a.gh-link:hover { border-color: var(--gh-accent); }
+  .gh-activity .gh-updated { margin: 8px 0 0; font-size: .74rem; color: var(--gh-soft); }
+
+  .gh-activity.is-live .gh-orbit,
+  .gh-activity.is-live .gh-sparks i,
+  .gh-activity.is-live .gh-today { animation-play-state: running; }
+
+  /* khung đủ rộng (máy tính, điện thoại xoay ngang) thì bánh xe một bên, số liệu một bên */
+  @container (min-width: 600px) {
+    .gh-card { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; padding: 24px; }
+    .gh-side { text-align: left; }
+    .gh-legend { justify-content: flex-start; }
+    .gh-stats div { align-items: flex-start; padding-left: 14px; }
+  }
+
+  @container (max-width: 300px) {
+    .gh-activity .gh-stats dt { font-size: 11px; letter-spacing: .02em; }
+  }
+
+  /* điện thoại xoay ngang: cả khung nằm gọn dưới thanh đầu trang */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .gh-activity .gh-card { gap: 16px; padding: 12px 16px; }
+    .gh-wheel { max-width: max(250px, calc(100vh - 114px)); }
+    .gh-activity .gh-title { font-size: 1.1rem; }
+    .gh-activity .gh-hint { display: none; }
+    .gh-stats { gap: 6px; margin-top: 8px; }
+    .gh-stats div { padding-top: 3px; padding-bottom: 3px; }
+    .gh-activity .gh-stats dd { font-size: 1.2rem; }
+    .gh-legend { margin-top: 6px; }
+    .gh-activity a.gh-link { min-height: 36px; margin-top: 6px; }
+    .gh-activity .gh-updated { margin-top: 4px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gh-orbit, .gh-sparks i, .gh-today { animation: none !important; }
+  }
+</style>
+
+<section class="gh-activity" id="gh-activity" aria-label="GitHub activity" hidden>
+  <div class="home-divider" style="margin-top: 3rem;"><span class="home-divider-text">GitHub Activity</span></div>
+  <div class="gh-card">
+
+    <div class="gh-wheel">
+      <div class="gh-orbit" aria-hidden="true">
+        <svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor">
+          <circle r="99" stroke-width=".5" opacity=".5" />
+          <circle r="97" stroke-width=".4" stroke-dasharray=".6 3.2" opacity=".8" />
+          <circle r="40.5" stroke-width=".6" stroke-dasharray="1 3" opacity=".8" />
+          <circle r="38.5" stroke-width=".3" opacity=".4" />
+          <path d="M0 -99v-2.5M70 -70l1.8-1.8M99 0h2.5M70 70l1.8 1.8M0 99v2.5M-70 70l-1.8 1.8M-99 0h-2.5M-70 -70l-1.8-1.8" stroke-width="1.4" />
+        </svg>
+      </div>
+      <canvas class="gh-canvas" tabindex="0" role="img"></canvas>
+      <div class="gh-sparks" aria-hidden="true"></div>
+      <span class="gh-today" aria-hidden="true"></span>
+      <span class="gh-pick" aria-hidden="true" hidden></span>
+      <div class="gh-core" aria-live="polite">
+        <span class="gh-num"></span>
+        <span class="gh-cap"></span>
+      </div>
+    </div>
+
+    <div class="gh-side">
+      <p class="gh-title"><span class="gh-stars">A year written in stars</span><span class="gh-bloom">A year in bloom</span></p>
+      <p class="gh-hint"></p>
+      <dl class="gh-stats">
+        <div><dt>Current streak</dt><dd data-gh="current"></dd></div>
+        <div><dt>Longest streak</dt><dd data-gh="longest"></dd></div>
+        <div><dt>Best day</dt><dd data-gh="best"></dd></div>
+        <div><dt>Active days</dt><dd data-gh="active"></dd></div>
+      </dl>
+      <div class="gh-legend" aria-hidden="true">Quiet<canvas></canvas><canvas></canvas><canvas></canvas><canvas></canvas><canvas></canvas>Radiant</div>
+      <a class="gh-link" href="https://github.com/aansensei" target="_blank" rel="noopener">View on GitHub</a>
+      <p class="gh-updated"></p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  (function () {
+    const SOURCE = 'https://raw.githubusercontent.com/aansensei/aansensei.github.io/activity-data/contributions.json';
+    const section = document.getElementById('gh-activity');
+
+    // phần này chỉ hiện khi có dữ liệu thật, lỗi tải thì trang giữ nguyên
+    fetch(SOURCE)
+      .then((reply) => reply.ok ? reply.json() : Promise.reject(new Error(reply.status)))
+      .then(build)
+      .catch(() => {});
+
+    function build(data) {
+      const q = (selector) => section.querySelector(selector);
+      const wheel = q('.gh-wheel'), canvas = q('.gh-canvas'), ctx = canvas.getContext('2d');
+      const sparks = q('.gh-sparks'), pickRing = q('.gh-pick'), todayRing = q('.gh-today');
+      const num = q('.gh-num'), cap = q('.gh-cap');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const counts = data.counts, days = counts.length;
+      const first = new Date(data.start + 'T00:00:00Z');
+      const offset = first.getUTCDay();
+      const weeks = Math.floor((days - 1 + offset) / 7) + 1;
+      const dateOf = (i) => new Date(first.getTime() + i * 86400000);
+      const format = (date, options) => date.toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC' }, options));
+
+      // độ sáng chia theo thứ hạng giữa các ngày có hoạt động, một ngày đột biến không làm mờ cả năm
+      const ranked = counts.filter((c) => c > 0).sort((a, b) => a - b);
+      const cut = [.4, .7, .9].map((share) => ranked[Math.floor((ranked.length - 1) * share)]);
+      const levels = counts.map((c) => !c ? 0 : c <= cut[0] ? 1 : c <= cut[1] ? 2 : c <= cut[2] ? 3 : 4);
+
+      const total = counts.reduce((sum, c) => sum + c, 0);
+      let longest = 0, run = 0;
+      for (const c of counts) {
+        run = c ? run + 1 : 0;
+        longest = Math.max(longest, run);
+      }
+      // hôm nay chưa có commit thì chuỗi vẫn tính tới hôm qua
+      let current = 0;
+      for (let i = counts[days - 1] ? days - 1 : days - 2; i >= 0 && counts[i]; i--) current++;
+      const best = Math.max(...counts);
+
+      const stat = (name, value, unit) => {
+        const cell = q('[data-gh="' + name + '"]');
+        cell.textContent = value.toLocaleString('en-US');
+        if (unit) cell.appendChild(document.createElement('small')).textContent = unit;
+      };
+      stat('current', current, current === 1 ? 'day' : 'days');
+      stat('longest', longest, longest === 1 ? 'day' : 'days');
+      stat('best', best);
+      stat('active', counts.filter((c) => c > 0).length, 'days');
+      q('.gh-hint').textContent = (window.matchMedia('(hover: hover)').matches ? 'Hover over' : 'Tap') + ' a day to read it';
+      q('.gh-updated').textContent = 'Updated ' + format(new Date(data.updated + 'T00:00:00Z'), { month: 'short', day: 'numeric', year: 'numeric' });
+      canvas.setAttribute('aria-label', total + ' GitHub contributions in the last year. Use the arrow keys to read single days.');
+
+      const isDay = () => document.body.classList.contains('an-day-mode');
+      let size = 0, radius = 0, inner = 0, step = 0, box = 0, picked = null, revealed = 0, frame = 0, dayTheme = isDay();
+      const GAP = 18;
+      const angleOf = (week) => (GAP / 2 + week * (360 - GAP) / (weeks - 1)) * Math.PI / 180;
+      const point = (r, angle) => [radius + r * Math.sin(angle), radius - r * Math.cos(angle)];
+      const spot = (i) => {
+        const week = Math.floor((i + offset) / 7), dow = (i + offset) % 7;
+        const [x, y] = point(inner + dow * step, angleOf(week));
+        return { x, y, week, scale: .8 + .2 * dow / 6 };
+      };
+
+      // đa giác hình sao với số cánh tuỳ chọn
+      function starPath(g, tips, outer, waist) {
+        g.beginPath();
+        for (let i = 0; i < tips * 2; i++) {
+          const r = i % 2 ? waist : outer, a = i * Math.PI / tips;
+          g.lineTo(32 + r * Math.sin(a), 32 - r * Math.cos(a));
+        }
+        g.closePath();
+      }
+      function dot(g, r, color, x, y) {
+        g.fillStyle = color;
+        g.beginPath();
+        g.arc(x === undefined ? 32 : x, y === undefined ? 32 : y, r, 0, Math.PI * 2);
+        g.fill();
+      }
+      function halo(g, r, color) {
+        const glow = g.createRadialGradient(32, 32, 0, 32, 32, r);
+        glow.addColorStop(0, 'rgba(' + color + ',.55)');
+        glow.addColorStop(1, 'rgba(' + color + ',0)');
+        dot(g, r, glow);
+      }
+      function petals(g, count, length, width, color) {
+        g.fillStyle = color;
+        for (let i = 0; i < count; i++) {
+          g.save();
+          g.translate(32, 32);
+          g.rotate(i * Math.PI * 2 / count);
+          g.beginPath();
+          g.ellipse(0, -length / 2, width, length / 2, 0, 0, Math.PI * 2);
+          g.fill();
+          g.restore();
+        }
+      }
+
+      // mầm non: một cuống ngắn và hai lá nhọn xoè hai bên
+      function sprout(g) {
+        g.strokeStyle = '#3b8a50';
+        g.lineWidth = 4;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(32, 50);
+        g.lineTo(32, 36);
+        g.stroke();
+        g.fillStyle = '#4fa564';
+        for (const side of [-1, 1]) {
+          g.beginPath();
+          g.moveTo(32, 38);
+          g.quadraticCurveTo(32 + side * 2, 20, 32 + side * 22, 19);
+          g.quadraticCurveTo(32 + side * 20, 37, 32, 38);
+          g.fill();
+        }
+      }
+
+      // mỗi mức sáng vẽ sẵn một lần: đêm là sao, ngày là hạt mầm, nụ và hoa
+      function sprite(level, day) {
+        const c = document.createElement('canvas');
+        c.width = c.height = 64;
+        const g = c.getContext('2d');
+        if (level === 0) {
+          dot(g, 5, day ? 'rgba(10,116,144,.24)' : 'rgba(170,190,255,.3)');
+        } else if (!day) {
+          if (level === 1) { halo(g, 18, '143,184,255'); dot(g, 9, '#8fb8ff'); }
+          if (level === 2) { halo(g, 24, '126,232,242'); dot(g, 12, '#7ee8f2'); }
+          if (level === 3) { halo(g, 30, '255,211,107'); g.fillStyle = '#ffd36b'; starPath(g, 4, 25, 8); g.fill(); }
+          if (level === 4) { halo(g, 32, '255,226,150'); g.fillStyle = '#fff0b8'; starPath(g, 8, 31, 13); g.fill(); dot(g, 7, '#fff'); }
+        } else {
+          if (level === 1) sprout(g);
+          if (level === 2) { petals(g, 3, 19, 8, '#ec86aa'); dot(g, 6, '#f6b3ca'); }
+          if (level === 3) { petals(g, 5, 25, 10, '#e25587'); dot(g, 8, '#ffd45e'); }
+          if (level === 4) { petals(g, 8, 31, 8.5, '#b93272'); g.save(); g.translate(32, 32); g.rotate(Math.PI / 8); g.translate(-32, -32); petals(g, 8, 21, 6, '#f57aa9'); g.restore(); dot(g, 8, '#ffcb3d'); }
+        }
+        return c;
+      }
+      const sets = {};
+      const sprites = (day) => sets[day] || (sets[day] = [0, 1, 2, 3, 4].map((level) => sprite(level, day)));
+
+      function drawDays(from, to) {
+        const art = sprites(dayTheme);
+        for (let i = 0; i < days; i++) {
+          const p = spot(i);
+          if (p.week < from || p.week >= to) continue;
+          const d = box * p.scale;
+          ctx.drawImage(art[levels[i]], p.x - d / 2, p.y - d / 2, d, d);
+        }
+      }
+
+      // nền gồm tên tháng và ngôi sao đánh dấu điểm khép vòng ở đỉnh
+      function drawFrame() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = canvas.height = Math.round(size * ratio);
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.fillStyle = dayTheme ? '#3f5f6b' : 'rgba(246,239,220,.66)';
+        ctx.font = '700 ' + Math.max(10, radius * .072).toFixed(1) + "px 'Cormorant Garamond', serif";
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (let week = 1; week < weeks; week++) {
+          const month = dateOf(week * 7 - offset).getUTCMonth();
+          if (month === dateOf((week - 1) * 7 - offset).getUTCMonth()) continue;
+          const [x, y] = point(radius * .928, angleOf(week));
+          ctx.fillText(format(dateOf(week * 7 - offset), { month: 'short' }), x, y);
+        }
+        const [x, y] = point(inner + step * 3, 0);
+        ctx.save();
+        ctx.translate(x - radius * .036, y - radius * .036);
+        ctx.scale(radius * .072 / 64, radius * .072 / 64);
+        ctx.fillStyle = dayTheme ? '#c98a12' : '#f0c84a';
+        starPath(ctx, 8, 31, 11);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function redraw() {
+        if (!size) return;
+        drawFrame();
+        drawDays(0, revealed);
+      }
+
+      function place(element, p, diameter) {
+        element.style.left = (p.x / size * 100) + '%';
+        element.style.top = (p.y / size * 100) + '%';
+        element.style.width = element.style.height = diameter + 'px';
+      }
+
+      function layout() {
+        const next = wheel.clientWidth;
+        if (!next || next === size) return;
+        size = next;
+        radius = size / 2;
+        inner = radius * .455;
+        step = radius * .365 / 6;
+        box = step * 1.7;
+        redraw();
+        sparks.textContent = '';
+        const bright = levels.map((level, i) => level === 4 ? i : -1).filter((i) => i >= 0).slice(-18);
+        bright.forEach((i, n) => {
+          const spark = sparks.appendChild(document.createElement('i'));
+          place(spark, spot(i), box * 1.9);
+          spark.style.animationDelay = ((n * .73) % 3.4).toFixed(2) + 's';
+        });
+        place(todayRing, spot(days - 1), box);
+        pick(picked);
+      }
+
+      // vòng giữa hiện tổng cả năm, hoặc số của ngày đang chọn
+      function pick(i) {
+        picked = i;
+        pickRing.hidden = i === null;
+        const value = i === null ? total : counts[i];
+        num.textContent = value.toLocaleString('en-US');
+        cap.textContent = i === null ? 'contributions in the last year'
+          : (value === 1 ? 'contribution' : 'contributions') + ' on ' + format(dateOf(i), { month: 'short', day: 'numeric', year: 'numeric' }).replace(/ /g, '\u00a0');
+        if (i !== null) place(pickRing, spot(i), box * 1.15);
+      }
+
+      // đổi toạ độ con trỏ thành ngày: bán kính cho ra thứ, góc cho ra tuần
+      function find(event) {
+        const rect = canvas.getBoundingClientRect();
+        const dx = event.clientX - rect.left - radius, dy = event.clientY - rect.top - radius;
+        const r = Math.hypot(dx, dy);
+        if (r < inner - step || r > inner + step * 7) return null;
+        const dow = Math.max(0, Math.min(6, Math.round((r - inner) / step)));
+        const degrees = (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360;
+        const week = Math.round((degrees - GAP / 2) / (360 - GAP) * (weeks - 1));
+        const i = week * 7 + dow - offset;
+        return i >= 0 && i < days ? i : null;
+      }
+      canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') pick(find(e)); });
+      canvas.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') pick(null); });
+      canvas.addEventListener('click', (e) => pick(find(e)));
+      canvas.addEventListener('keydown', (e) => {
+        const move = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: 1, ArrowDown: -1 }[e.key];
+        if (e.key === 'Escape') return pick(null);
+        if (!move) return;
+        e.preventDefault();
+        pick(Math.max(0, Math.min(days - 1, picked === null ? days - 1 : picked + move)));
+      });
+
+      function legend() {
+        section.querySelectorAll('.gh-legend canvas').forEach((c, level) => {
+          c.width = c.height = 40;
+          const g = c.getContext('2d');
+          g.drawImage(sprites(dayTheme)[level], 0, 0, 40, 40);
+        });
+      }
+
+      // lần đầu lọt vào màn hình, các tuần hiện lần lượt theo chiều kim đồng hồ
+      function reveal() {
+        if (reduced) {
+          revealed = weeks;
+          return redraw();
+        }
+        const began = performance.now();
+        const tick = (now) => {
+          const target = Math.min(weeks, Math.ceil((now - began) / 1400 * weeks));
+          if (target > revealed) {
+            drawDays(revealed, target);
+            revealed = target;
+          }
+          if (revealed < weeks) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+      }
+
+      new MutationObserver(() => {
+        if (isDay() === dayTheme) return;
+        dayTheme = isDay();
+        canvas.style.opacity = '0';
+        setTimeout(() => {
+          redraw();
+          legend();
+          canvas.style.opacity = '1';
+        }, 260);
+      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+      let started = false;
+      new IntersectionObserver((entries) => {
+        const visible = entries[entries.length - 1].isIntersecting;
+        section.classList.toggle('is-live', visible);
+        if (visible && !started) {
+          started = true;
+          layout();
+          reveal();
+        }
+      }, { rootMargin: '0px 0px -60px 0px' }).observe(wheel);
+
+      section.hidden = false;
+      pick(null);
+      legend();
+      new ResizeObserver(layout).observe(wheel);
+      if (document.fonts) document.fonts.ready.then(redraw);
+    }
+  })();
+</script>
