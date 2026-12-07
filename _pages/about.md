@@ -193,6 +193,11 @@ body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);bor
 
   <div class="highlight-quote">"Where data whispers untold stories"</div>
 
+  <figure class="about-photo">
+    <img src="/assets/images/about-business.jpg" alt="An in a black suit with one hand on the glasses frame" width="960" height="1200" loading="lazy" decoding="async">
+    <figcaption>This picture looks good by the way.<br>Source: Trust me bro</figcaption>
+  </figure>
+
   <p>To me, this phrase is the absolute core of how I see the world. I truly believe that behind every massive spreadsheet or raw dataset, there are real human experiences and hidden economic trends waiting to be discovered. Data does not just hand you the answers. It whispers them. You have to be patient, clean the noise, and listen closely with the right tools to uncover the truth.</p>
 
   <p>The moment I realized my true passion was when I started blending my Economics coursework with Data Science. Watching theoretical concepts like market structures or supply and demand come to life through Python visualizations was a game changer for me. I saw firsthand that numbers are not just cold statistics. They are powerful tools for telling compelling stories about human behavior and the economy.</p>
