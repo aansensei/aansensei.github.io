@@ -2021,11 +2021,6 @@
     box-shadow: inset 0 -2px 0 rgba(184, 134, 11, .9), 0 2px 8px rgba(0, 102, 102, .14);
   }
 
-  body #an-ham-menu li a.is-current {
-    color: var(--gold-l) !important;
-    background: rgba(201, 162, 39, .12) !important;
-  }
-
   @media (max-width: 768px) {
 
     /* keeps the logo clear of the background peek button, and the menu button gets a full touch size */
@@ -3856,7 +3851,7 @@
       var KTHEME = 'an_theme', KTS = 'an_ts', KACT = 'an_act', TTL = 300000;
       setTimeout(function () {
         var d = document.body.classList.contains('an-day-mode');
-        ['an-theme-icon-desktop', 'an-theme-icon-mobile'].forEach(function (id) {
+        ['an-theme-icon-desktop'].forEach(function (id) {
           var ic = document.getElementById(id);
           if (!ic) return;
           ic.className = ic.className.replace(/fa-sun|fa-moon/g, '').trim();
@@ -3878,7 +3873,7 @@
           try {
             if (Date.now() - (+sessionStorage.getItem(KACT) || 0) > TTL) {
               sessionStorage.removeItem(KTHEME); sessionStorage.removeItem(KTS); document.body.classList.add('an-day-mode');
-              ['an-theme-icon-desktop', 'an-theme-icon-mobile'].forEach(function (id) {
+              ['an-theme-icon-desktop'].forEach(function (id) {
                 var ic = document.getElementById(id);
                 if (!ic) return;
                 ic.className = ic.className.replace(/fa-sun|fa-moon/g, '').trim();
@@ -3898,7 +3893,7 @@
         if (blocker) blocker.remove();
         document.body.classList.toggle('an-day-mode');
         var nd = document.body.classList.contains('an-day-mode');
-        ['an-theme-icon-desktop', 'an-theme-icon-mobile'].forEach(function (id) {
+        ['an-theme-icon-desktop'].forEach(function (id) {
           var ic = document.getElementById(id);
           if (!ic) return;
           ic.className = ic.className.replace(/fa-sun|fa-moon/g, '').trim();
