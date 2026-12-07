@@ -1,0 +1,44 @@
+name: GitHub activity
+
+on:
+  schedule:
+    # moi ngay mot lan
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/github-activity.yml'
+      - '.github/scripts/github_activity.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-activity
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+
+      - name: Collect the contribution calendar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_LOGIN: ${{ github.repository_owner }}
+        run: python3 .github/scripts/github_activity.py "$RUNNER_TEMP/activity/contributions.json"
+
+      # nhanh du lieu chi giu mot commit, nhanh chinh khong co commit cua bot
+      - name: Publish to the activity-data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/activity"
+          git init -q -b activity-data
+          git add contributions.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Update GitHub activity data"
+          gh auth setup-git
+          git push -qf "https://github.com/$GITHUB_REPOSITORY.git" activity-data
