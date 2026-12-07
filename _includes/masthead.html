@@ -84,6 +84,11 @@
     border-color: rgba(184, 134, 11, .4);
   }
 
+  /* a tap leaves no focus ring, keyboard focus still shows one */
+  #an-ham-btn:focus:not(:focus-visible) {
+    outline: none;
+  }
+
   #an-ham-btn:hover {
     background: rgba(201, 162, 39, .28);
     border-color: rgba(201, 162, 39, .65);
@@ -118,71 +123,303 @@
     transform: rotate(-45deg) translate(5px, -5px);
   }
 
-  /* dropdown menu mobile */
+  /* dropdown menu on phones and tablets: a grid of tiles that unfolds from the menu button */
   #an-ham-menu {
-    display: none;
+    --ink: #f3ead2;
+    --accent: #f0c84a;
+    --tile: rgba(255, 236, 170, .055);
+    --line: rgba(201, 162, 39, .2);
     position: absolute;
-    top: calc(100% + 8px);
-    right: 12px;
-    background: rgba(3, 2, 16, .97);
-    backdrop-filter: blur(18px);
-    border: 1px solid rgba(201, 162, 39, .28);
-    border-radius: 12px;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, .55);
-    padding: 8px;
-    min-width: 185px;
-    z-index: 9999;
-    list-style: none;
+    top: calc(100% + 16px);
+    right: -4px;
+    width: min(380px, calc(100vw - 24px));
+    max-height: calc(100vh - 110px);
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
     margin: 0;
-    transition: background 1.5s ease;
+    padding: 10px;
+    list-style: none;
+    border: 1px solid rgba(201, 162, 39, .34);
+    border-radius: 24px;
+    background: linear-gradient(180deg, #151132, #090719);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 236, 170, .1);
+    z-index: 9999;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-10px) scale(.94);
+    transform-origin: calc(100% - 28px) -10px;
+    transition: opacity .18s ease, transform .22s ease, visibility 0s linear .22s;
   }
 
   body.an-day-mode #an-ham-menu {
-    background: rgba(255, 255, 255, .97);
-    border-color: rgba(184, 134, 11, .3);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, .15);
+    --ink: #123946;
+    --accent: #0a7490;
+    --tile: #fff;
+    --line: rgba(10, 116, 144, .16);
+    border-color: rgba(10, 116, 144, .24);
+    background: linear-gradient(180deg, #f7fcfe, #e9f5fa);
+    box-shadow: 0 24px 60px rgba(8, 60, 90, .24), inset 0 1px 0 #fff;
   }
 
   #an-ham-menu.show {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity .2s ease, transform .38s cubic-bezier(.2, .9, .25, 1.2), visibility 0s;
+  }
+
+  #an-ham-menu li {
     display: block;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .2s ease, transform .3s cubic-bezier(.2, .9, .25, 1.2);
   }
 
-  #an-ham-menu li a {
-    color: rgba(248, 244, 236, .9) !important;
-    font-family: 'Cormorant Garamond', serif !important;
-    font-size: 1.05rem !important;
-    padding: 10px 18px !important;
-    border-radius: 8px !important;
-    transition: all .2s !important;
+  #an-ham-menu.show li {
+    opacity: 1;
+    transform: none;
+  }
+
+  #an-ham-menu.show li:nth-child(1) { transition-delay: 40ms; }
+  #an-ham-menu.show li:nth-child(2) { transition-delay: 65ms; }
+  #an-ham-menu.show li:nth-child(3) { transition-delay: 90ms; }
+  #an-ham-menu.show li:nth-child(4) { transition-delay: 115ms; }
+  #an-ham-menu.show li:nth-child(5) { transition-delay: 140ms; }
+  #an-ham-menu.show li:nth-child(6) { transition-delay: 165ms; }
+
+  #an-ham-menu li.an-wide {
+    grid-column: 1 / -1;
+  }
+
+  body .masthead #an-ham-menu li a {
     display: flex !important;
-    align-items: center;
-    gap: 10px;
-    border-bottom: 1px solid rgba(201, 162, 39, .08) !important;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 96px;
+    margin: 0 !important;
+    padding: 15px 16px 13px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 16px !important;
+    background: var(--tile) !important;
+    color: var(--ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 1.12rem !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+    letter-spacing: .02em !important;
     text-decoration: none !important;
+    box-shadow: none !important;
+    transition: scale .18s ease, border-color .2s ease !important;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  body.an-day-mode #an-ham-menu li a {
-    color: #2c2c2c !important;
-    border-bottom-color: rgba(184, 134, 11, .1) !important;
+  body .masthead #an-ham-menu li.an-wide a {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    min-height: 56px;
+    padding: 0 16px !important;
   }
 
-  #an-ham-menu li:last-child a {
-    border-bottom: none !important;
+  body .masthead #an-ham-menu li a:active {
+    scale: .96;
   }
 
-  #an-ham-menu li a:hover {
-    background: rgba(201, 162, 39, .16) !important;
-    color: #f0c84a !important;
-    padding-left: 24px !important;
+  body .masthead #an-ham-menu li a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 
-  body.an-day-mode #an-ham-menu li a:hover {
-    background: rgba(184, 134, 11, .15) !important;
-    color: #b8860b !important;
+  @media (hover: hover) {
+    body .masthead #an-ham-menu li a:hover {
+      border-color: var(--accent) !important;
+    }
   }
 
-  #an-ham-menu li a i {
-    color: #b8860b;
+  /* line icons with a soft second tone */
+  #an-ham-menu .an-ico,
+  #an-ham-menu .an-go,
+  #an-ham-menu .an-switch svg {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* the negative margin lines the drawn edge of each icon up with the label under it */
+  #an-ham-menu .an-ico {
+    margin-left: -2px;
+    color: var(--accent);
+  }
+
+  #an-ham-menu .an-ico .tone {
+    fill: currentColor;
+    fill-opacity: .2;
+    stroke: none;
+  }
+
+  #an-ham-menu li.an-wide .an-ico {
+    width: 24px;
+    height: 24px;
+  }
+
+  #an-ham-menu .an-go {
+    width: 18px;
+    height: 18px;
+    margin-left: auto;
+    opacity: .55;
+  }
+
+  /* the page being viewed is the filled tile */
+  body .masthead #an-ham-menu li a.is-current {
+    border-color: transparent !important;
+    background: linear-gradient(150deg, #f9db6f, #dcab20 55%, #b98a17) !important;
+    color: #1a1206 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 8px 20px rgba(240, 200, 74, .26) !important;
+  }
+
+  body.an-day-mode .masthead #an-ham-menu li a.is-current {
+    background: linear-gradient(150deg, #2fb4d0, #0f8aa8 50%, #0a6074) !important;
+    color: #fff !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 8px 20px rgba(10, 116, 144, .3) !important;
+  }
+
+  #an-ham-menu a.is-current .an-ico {
+    color: inherit;
+  }
+
+  /* theme row: a sun and moon switch whose knob sits on the current time of day */
+  #an-ham-menu .an-switch {
+    position: relative;
+    display: flex;
+    margin-left: auto;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .28);
+  }
+
+  body.an-day-mode #an-ham-menu .an-switch {
+    background: rgba(10, 116, 144, .1);
+  }
+
+  #an-ham-menu .an-switch svg {
+    position: relative;
+    z-index: 1;
+    width: 32px;
+    height: 32px;
+    padding: 7px;
+    box-sizing: border-box;
+    transition: color .3s ease;
+  }
+
+  #an-ham-menu .an-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateX(100%);
+    transition: transform .45s cubic-bezier(.2, .9, .25, 1.25), background .3s ease;
+  }
+
+  body.an-day-mode #an-ham-menu .an-knob {
+    transform: none;
+  }
+
+  #an-ham-menu .an-moon,
+  body.an-day-mode #an-ham-menu .an-sun {
+    color: #120d28;
+  }
+
+  body.an-day-mode #an-ham-menu .an-sun {
+    color: #fff;
+  }
+
+  body.an-day-mode #an-ham-menu .an-moon {
+    color: #0a7490;
+  }
+
+  /* dims the page behind the open menu and takes the tap that closes it */
+  #an-ham-scrim {
+    position: absolute;
+    top: calc(100% + 9px);
+    left: -16px;
+    right: -16px;
+    height: 100vh;
+    height: 100dvh;
+    background: rgba(3, 2, 14, .5);
+    cursor: pointer;
+    z-index: 9998;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .25s ease, visibility 0s linear .25s;
+  }
+
+  body.an-day-mode #an-ham-scrim {
+    background: rgba(8, 52, 76, .26);
+  }
+
+  #an-ham-btn.open ~ #an-ham-scrim {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity .25s ease, visibility 0s;
+  }
+
+  /* the floating back to top figure steps aside while the menu is open */
+  body:has(#an-ham-btn.open) #an-top {
+    visibility: hidden !important;
+  }
+
+  @media (min-width: 1025px) {
+    #an-ham-menu,
+    #an-ham-scrim {
+      display: none;
+    }
+  }
+
+  /* short landscape phones keep every entry on screen */
+  @media (max-height: 520px) {
+    body .masthead #an-ham-menu li a {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 50px;
+      padding: 0 16px !important;
+    }
+
+    body .masthead #an-ham-menu li.an-wide a {
+      min-height: 46px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #an-ham-menu,
+    #an-ham-menu li,
+    #an-ham-menu .an-knob,
+    #an-ham-scrim {
+      transition: none !important;
+    }
   }
 
   /* tên web + subtitle */
@@ -456,15 +693,15 @@
 
         <!-- dropdown -->
         <ul id="an-ham-menu">
-          <li><a href="{{ '/' | relative_url }}"><i class="fas fa-home"></i>Home</a></li>
-          <li><a href="{{ '/about/' | relative_url }}"><i class="fas fa-user"></i>About Me</a></li>
-          <li><a href="{{ '/experience/' | relative_url }}"><i class="fas fa-briefcase"></i>Experience</a></li>
-          <li><a href="{{ '/projects/' | relative_url }}"><i class="fas fa-book-open"></i>Projects</a></li>
-          <li><a href="{{ '/contact/' | relative_url }}"><i class="fas fa-paper-plane"></i>Contact</a></li>
+          <li><a href="{{ '/' | relative_url }}"><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.2 12 2.8l9 7.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" class="tone"/><path d="M3 10.2 12 2.8l9 7.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9.5 21v-5a2.500 2.500 0 0 1 5 0v5"/></svg><span>Home</span></a></li>
+          <li><a href="{{ '/about/' | relative_url }}"><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.5" class="tone"/><circle cx="12" cy="8" r="4.5"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>About Me</span></a></li>
+          <li><a href="{{ '/experience/' | relative_url }}"><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13.5" rx="3" class="tone"/><rect x="2.5" y="7" width="19" height="13.5" rx="3"/><path d="M8.5 7V5.500a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7M2.500 12.500c6 3 13 3 19 0M12 13.200v1.800"/></svg><span>Experience</span></a></li>
+          <li><a href="{{ '/projects/' | relative_url }}"><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a4 4 0 0 0-4-3.5H3.5a1 1 0 0 0-1 1v12.600a1 1 0 0 0 1 1H9a3 3 0 0 1 3 2.600 3 3 0 0 1 3-2.600h5.5a1 1 0 0 0 1-1V4.5a1 1 0 0 0-1-1H16A4 4 0 0 0 12 7z" class="tone"/><path d="M12 7a4 4 0 0 0-4-3.5H3.5a1 1 0 0 0-1 1v12.600a1 1 0 0 0 1 1H9a3 3 0 0 1 3 2.600 3 3 0 0 1 3-2.600h5.5a1 1 0 0 0 1-1V4.5a1 1 0 0 0-1-1H16A4 4 0 0 0 12 7z"/><path d="M12 7v13"/></svg><span>Projects</span></a></li>
+          <li class="an-wide"><a href="{{ '/contact/' | relative_url }}"><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 2.5 14.6 21.2a.6.6 0 0 1-1.1 0L10.2 13.8 2.8 10.5a.6.6 0 0 1 0-1.1z" class="tone"/><path d="M21.5 2.5 14.6 21.2a.6.6 0 0 1-1.1 0L10.2 13.8 2.8 10.5a.6.6 0 0 1 0-1.1z"/><path d="M21.500 2.500 10.200 13.800"/></svg><span>Contact</span><svg class="an-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></a></li>
           <!-- đổi theme mobile -->
-          <li><a href="#" id="an-theme-toggle-mobile"><i class="fas fa-sun" id="an-theme-icon-mobile"></i>Change
-              Time</a></li>
+          <li class="an-wide"><a href="#" id="an-theme-toggle-mobile"><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="tone" d="M7 3v3.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V3z"/><path d="M5 3h14M5 21h14M17 21v-3.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V21M7 3v3.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V3"/></svg><span>Change Time</span><span class="an-switch" aria-hidden="true"><span class="an-knob"></span><svg class="an-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg><svg class="an-moon" viewBox="0 0 24 24"><path d="M20.500 14.500A8.500 8.500 0 0 1 9.500 3.500a8.500 8.500 0 1 0 11 11z"/></svg></span></a></li>
         </ul>
+        <div id="an-ham-scrim" aria-hidden="true"></div>
 
       </nav>
     </div>
@@ -509,14 +746,11 @@
 
       var isDay = document.body.classList.contains('an-day-mode');
       var iconDesk = document.getElementById('an-theme-icon-desktop');
-      var iconMob = document.getElementById('an-theme-icon-mobile');
 
       if (isDay) {
         if (iconDesk) { iconDesk.classList.remove('fa-sun'); iconDesk.classList.add('fa-moon'); iconDesk.style.transform = 'rotate(360deg)'; }
-        if (iconMob) { iconMob.classList.remove('fa-sun'); iconMob.classList.add('fa-moon'); }
       } else {
         if (iconDesk) { iconDesk.classList.remove('fa-moon'); iconDesk.classList.add('fa-sun'); iconDesk.style.transform = 'rotate(0deg)'; }
-        if (iconMob) { iconMob.classList.remove('fa-moon'); iconMob.classList.add('fa-sun'); }
       }
     }
 
