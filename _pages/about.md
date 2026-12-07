@@ -211,7 +211,9 @@ body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);bor
     <figcaption>On stage at I "See" Your Voice.</figcaption>
   </figure>
 
-  <p>The violin and I have a complicated history. I learned it, got discouraged, and took what I generously call "a break". Then I watched Ray Chen and TwoSet Violin make it look ridiculously fun, and the regret crept in, <em>pianissimo</em> at first and then very much <em>fortissimo</em>. I can still hear "go practice" in my head.</p>
+  <p>The violin and I have a complicated history. I learned it, got discouraged, and took what I generously call "a break". Then I watched Ray Chen and TwoSet Violin make it look ridiculously fun, and the regret crept in, <em>pianissimo</em> at first and then very much <em>fortissimo</em>. I can still hear "practice 40 hours a day" in my head.</p>
+
+  <p>It took kinda some time for my violin to go from sounding like a car engine starting up to something like a song straight from the heart. Music is the language of the heart, after all.</p>
 
   <p>The piano came with less drama. One day I simply wanted to brush up on music theory and try composing, and the piano is a friendly place to do both.</p>
 
