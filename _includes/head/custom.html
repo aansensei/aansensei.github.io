@@ -2123,13 +2123,13 @@
     var autoCanFull = false;
     function refreshAutoCanFull() { autoCanFull = !isTouch && autoCores >= 6 && autoMemory >= 8 && !autoCap; }
     refreshAutoCanFull();
-    var drawCostAvg = 0;
+    var drawCostAvg = 0, drawSamples = 0;
 
     function setAutoTier(tier, cap) {
       sceneQuality = tier;
       slowFrameCount = 0;
       autoGraceUntil = performance.now() + 2500;
-      drawCostAvg = 0;
+      drawCostAvg = 0; drawSamples = 0;
       document.body.classList.toggle('an-scene-lite', tier === 'lite');
       document.body.setAttribute('data-scene-tier', tier);
       refreshQualityLabel();
@@ -2158,7 +2158,7 @@
       sceneQuality = sceneQualityPreference === 'auto' ? getAutoSceneQuality() : sceneQualityPreference;
       document.body.classList.toggle('an-scene-lite', sceneQuality === 'lite');
       document.body.setAttribute('data-scene-tier', sceneQuality);
-      slowFrameCount = 0; drawCostAvg = 0;
+      slowFrameCount = 0; drawCostAvg = 0; drawSamples = 0;
       autoGraceUntil = performance.now() + 2500;
       refreshQualityLabel();
     }
@@ -3751,13 +3751,16 @@
       ctx.globalCompositeOperation = 'source-over';
 
       /* Promotion only counts while the castle is on screen, because that is where full adds
-         work (mist, cherry trees). Judging at the top of the page would promote too eagerly. */
-      if (sceneQualityPreference === 'auto' && (sceneQuality === 'balanced' || sceneQuality === 'full')) {
+         work (mist, cherry trees). Judging at the top of the page would promote too eagerly.
+         A tier that has just started builds its layers on the first frames, which are many times
+         slower than the rest, so the cost is measured after the grace period only. */
+      if (sceneQualityPreference === 'auto' && (sceneQuality === 'balanced' || sceneQuality === 'full') && now > autoGraceUntil) {
+        drawSamples++;
         var drawCost = performance.now() - drawStart;
         drawCostAvg = drawCostAvg === 0 ? drawCost : drawCostAvg * 0.9 + drawCost * 0.1;
         if (sceneQuality === 'balanced' && autoCanFull && casA > 0.5 && activeTime > 6000 && slowFrameCount === 0 && drawCostAvg < 5) {
           setAutoTier('full');
-        } else if (sceneQuality === 'full' && drawCostAvg > 13) {
+        } else if (sceneQuality === 'full' && drawSamples > 45 && drawCostAvg > 13) {
           setAutoTier('balanced', 'balanced');
         }
       }
