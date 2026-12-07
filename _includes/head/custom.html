@@ -60,6 +60,14 @@
     stroke: #f0c84a !important;
   }
 
+  /* the touch area reaches past the small round button */
+  #an-bg-peek::after {
+    content: '';
+    position: absolute;
+    inset: -9px;
+    border-radius: 50%;
+  }
+
   #an-bg-peek:hover {
     opacity: 1;
     transform: scale(1.1);
@@ -879,7 +887,9 @@
 
   @media (max-width: 768px) {
     #an-scene-quality {
-      right: 8.6rem;
+      right: auto;
+      left: 50%;
+      translate: -50% 0;
       bottom: 2.1rem;
       font-size: .72rem;
       padding: 6px 12px 5px;
@@ -1560,6 +1570,13 @@
     #an-top span {
       font-size: .72rem;
       padding: 3px 8px 2px;
+    }
+  }
+
+  /* the back to top label shares its baseline with the floating contents button */
+  @media (max-width: 1024px) {
+    #an-top {
+      bottom: max(14px, env(safe-area-inset-bottom));
     }
   }
 
@@ -3935,10 +3952,19 @@
 
 <style>
 img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;-moz-user-select:none;user-select:none;pointer-events:auto;}
+/* pictures and the masthead cannot be selected, dragged or lifted with a long press */
+img,svg,canvas,video,.masthead,.masthead *,.greedy-nav,.greedy-nav *{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+/* a sideways swipe never drags the page, and a pinch-zoomed page can still be panned */
+html{overscroll-behavior-x:none;}
+html:not(.an-zoomed){touch-action:pan-y pinch-zoom;}
 </style>
 <script>
 document.addEventListener('dragstart', function(e){
-  if(e.target && e.target.tagName === 'IMG') e.preventDefault();
+  var el = e.target && (e.target.nodeType === 1 ? e.target : e.target.parentElement);
+  if(el && (el.closest('img,svg,canvas,video,.masthead') || el.querySelector('img'))) e.preventDefault();
+});
+if (window.visualViewport) window.visualViewport.addEventListener('resize', function(){
+  document.documentElement.classList.toggle('an-zoomed', window.visualViewport.scale > 1.01);
 });
 </script>
 

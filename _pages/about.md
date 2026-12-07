@@ -23,7 +23,8 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
 .about-content strong{color:#f0c84a!important;}
 .highlight-quote{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#c94f7c;text-align:center;margin:28px 0;font-style:italic;}
 .spotify-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:22px;}
-.artist-card{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.05);border-radius:14px;padding:18px;text-align:center;transition:all .3s ease;}
+.artist-card{display:flex;flex-direction:column;align-items:center;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.05);border-radius:14px;padding:18px;text-align:center;transition:all .3s ease;}
+.artist-card .btn-spotify{margin-top:auto!important;}
 .artist-card:hover{transform:translateY(-5px);background:rgba(29,185,84,.1);border-color:#1DB954;box-shadow:0 10px 20px rgba(29,185,84,.2);}
 .artist-img{width:100px;height:100px;border-radius:50%;object-fit:cover;margin-bottom:12px;border:3px solid #282828;transition:border-color .3s;}
 .artist-card:hover .artist-img{border-color:#1DB954;}
@@ -114,15 +115,14 @@ body.an-day-mode .about-content figure.about-photo img{border-color:rgba(0,102,1
 .catchphrases span{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;font-size:1.15rem;line-height:1.35;padding:10px 18px;border-radius:18px 18px 18px 4px;border:1px solid rgba(201,162,39,.35);background:rgba(201,162,39,.1);}
 .catchphrases span:nth-child(2){border-radius:18px 18px 4px 18px;}
 body.an-day-mode .catchphrases span{border-color:rgba(0,102,102,.3);background:rgba(0,128,128,.08);}
-/* on phones the cards run the full column width, like the project pages */
+/* phones keep the same outer margins as the other pages and drop the inner card so the text stays wide */
 @media(max-width:640px){
-  #main .sidebar,#main .page__inner-wrap{width:100%!important;box-sizing:border-box;margin-left:0!important;margin-right:0!important;}
-  #main .page__inner-wrap{padding-left:10px!important;padding-right:10px!important;}
-  .about-content{padding:20px 12px;}
+  #main .about-content{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
   .about-content ul{padding-left:20px;}
   .about-content figure.about-photo{float:none;width:100%;margin:18px 0;}
   .spotify-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
   .artist-card{padding:14px 8px;}
+  .spotify-grid .artist-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px);}
   .artist-img{width:76px;height:76px;}
   .artist-name{font-size:.95rem;line-height:1.3;}
   .song-why-box h4{padding-right:36px;}
