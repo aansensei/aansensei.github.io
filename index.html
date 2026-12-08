@@ -1477,8 +1477,18 @@ title: "Xin chào! I'm An"
       ctx.stroke();
     }
 
+    const rightHalf = scene.querySelector('.mb-right-half');
+
+    // góc giữa hai bìa tại khung hình này: 0 khi sách khép, 180 khi mở phẳng
+    function spread() {
+      const cos = new DOMMatrix(getComputedStyle(rightHalf).transform).m11;
+      return Math.max(0, 180 - Math.acos(Math.max(-1, Math.min(1, cos))) * 360 / Math.PI);
+    }
+
     // trang giấy lật theo pha chung, tăng tốc khi rê chuột và bung nhanh lúc vừa mở
+    // trang chỉ lật trong góc hai bìa đang mở nên không xuyên qua bìa lúc sách còn mở dở
     function flip(dt) {
+      const range = spread();
       const target = isHovered ? 1.4 : .18;
       flipSpeed += (target - flipSpeed) * Math.min(1, dt * 6);
       burst *= Math.exp(-dt * 1.7);
@@ -1486,8 +1496,8 @@ title: "Xin chào! I'm An"
       pages.forEach((page, i) => {
         const p = (phase + i / pages.length) % 1;
         const eased = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-        const lift = Math.sin(eased * Math.PI);
-        page.style.transform = 'translateZ(' + (3 + lift * 2).toFixed(1) + 'px) rotateY(' + (-180 * eased).toFixed(1) + 'deg) skewY(' + (-6 * lift).toFixed(1) + 'deg)';
+        const lift = Math.sin(eased * Math.PI) * range / 180;
+        page.style.transform = 'translateZ(' + (3 + lift * 2).toFixed(1) + 'px) rotateY(' + (-range * eased).toFixed(1) + 'deg) skewY(' + (-6 * lift).toFixed(1) + 'deg)';
         page.style.opacity = p < .07 ? p / .07 : p > .9 ? (1 - p) / .1 : 1;
         page.style.setProperty('--shade', lift.toFixed(2));
       });
@@ -1537,6 +1547,8 @@ title: "Xin chào! I'm An"
       if (!open) {
         growth = 0;
         scene.classList.remove('is-ready');
+        // vòng vẽ dừng nên cất các trang đang lật dở trước khi bìa khép lại
+        pages.forEach((page) => { page.style.opacity = 0; page.style.transform = ''; });
         return;
       }
       burst = 2.2;
@@ -2044,6 +2056,20 @@ title: "Xin chào! I'm An"
     box-shadow: 0 14px 26px -14px var(--pm-g1);
   }
 
+  /* bốn nút thì thu lề lại để nằm trên cùng một hàng */
+  .pm-actions:has(> :nth-child(4)) {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  body .pm .pm-actions:has(> :nth-child(4)) .pm-btn {
+    flex: 1 1 auto;
+    padding: 0 10px;
+    white-space: nowrap;
+    font-size: 15px;
+    letter-spacing: .02em;
+  }
+
   .pm .pm-eyebrow,
   .pm .pm-metric,
   .pm .pm-chips li,
@@ -2074,6 +2100,12 @@ title: "Xin chào! I'm An"
 
     .pm-actions .pm-btn {
       flex: 1 1 100%;
+    }
+
+    /* màn hẹp không đủ chỗ cho một hàng nên bốn nút chia hai hàng đều nhau */
+    .pm-actions:has(> :nth-child(4)) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
