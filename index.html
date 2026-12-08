@@ -554,10 +554,9 @@ title: "Xin chào! I'm An"
   </figure>
   <ul class="pm-chips"><li>Python</li><li>Polars</li><li>DuckDB</li><li>Parquet</li><li>LightGBM</li><li>Power BI</li><li>DAX</li><li>React</li><li>TypeScript</li><li>Pytest</li><li>Hypothesis</li><li>Vitest</li><li>GitHub Actions</li></ul>
   <div class="pm-actions">
-    <a class="pm-btn pm-btn-primary" href="https://aansensei.dev/macro-event-lab/" target="_blank" rel="noopener">Live site</a>
+    <button type="button" class="pm-btn pm-btn-primary" data-pm-tale>Open the Tale</button>
     <a class="pm-btn pm-btn-ghost" href="https://github.com/aansensei/macro-event-lab" target="_blank" rel="noopener">Source on GitHub</a>
     <a class="pm-btn pm-btn-ghost" href="https://github.com/aansensei/macro-event-lab/tree/main/powerbi" target="_blank" rel="noopener">Power BI report</a>
-    <button type="button" class="pm-btn pm-btn-ghost" data-pm-tale>Open the Tale</button>
   </div>
 </template>
 
@@ -2056,20 +2055,6 @@ title: "Xin chào! I'm An"
     box-shadow: 0 14px 26px -14px var(--pm-g1);
   }
 
-  /* bốn nút thì thu lề lại để nằm trên cùng một hàng */
-  .pm-actions:has(> :nth-child(4)) {
-    flex-wrap: nowrap;
-    gap: 8px;
-  }
-
-  body .pm .pm-actions:has(> :nth-child(4)) .pm-btn {
-    flex: 1 1 auto;
-    padding: 0 10px;
-    white-space: nowrap;
-    font-size: 15px;
-    letter-spacing: .02em;
-  }
-
   .pm .pm-eyebrow,
   .pm .pm-metric,
   .pm .pm-chips li,
@@ -2100,12 +2085,6 @@ title: "Xin chào! I'm An"
 
     .pm-actions .pm-btn {
       flex: 1 1 100%;
-    }
-
-    /* màn hẹp không đủ chỗ cho một hàng nên bốn nút chia hai hàng đều nhau */
-    .pm-actions:has(> :nth-child(4)) {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
