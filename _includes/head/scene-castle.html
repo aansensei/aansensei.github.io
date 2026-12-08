@@ -877,7 +877,8 @@
          about a fifteenth of the time redrawing itself. Lite, the low power tier, always rebuilds less often. */
       var baseAge = isReflection ? 160 : (sceneQuality === 'lite' ? 150 : 70);
       var maxAge = Math.min(isReflection ? 700 : 300, Math.max(baseAge, (c.cost || 0) * (isReflection ? 24 : 14)));
-      if (c.w !== W || c.h !== H || Math.abs(c.t - t) > 0.004 || activeTime - c.at > maxAge) {
+      /* mid theme switch it repaints every 3% of the fade, and always at the final day or night */
+      if (c.w !== W || c.h !== H || (c.t !== t && (Math.abs(c.t - t) > 0.03 || t === 0 || t === 1)) || activeTime - c.at > maxAge) {
         if (c.w !== W || c.h !== H) { c.cv.width = W; c.cv.height = H - y0; c.w = W; c.h = H; }
         var screenCtx = ctx, buildStart = performance.now();
         ctx = c.cx;

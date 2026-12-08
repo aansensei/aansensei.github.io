@@ -325,7 +325,9 @@
     background: #03010a;
     font-family: 'EB Garamond', Georgia, serif;
     color: var(--parch);
-    transition: background 1.5s ease, color 1.5s ease;
+    /* color has no transition here: every element inherits it, so fading it on body restyles the whole
+       page on each frame. Text fades through its own element rules */
+    transition: background 1.5s ease;
   }
 
   /* This class is present only while the JS custom cursor exists and is drawing. Any
@@ -2781,7 +2783,8 @@
           c = MTN_CACHE[i] = { cv: document.createElement('canvas'), t: -1, top: 0, w: 0, h: 0 };
           c.cx = c.cv.getContext('2d');
         }
-        if (Math.abs(c.t - t) > 0.004) {
+        /* mid switch a layer is repainted every 3% of the fade, and always at the final day or night */
+        if (c.t !== t && (Math.abs(c.t - t) > 0.03 || t === 0 || t === 1)) {
           var layerTop = 1e9, pts = MTN_LAYERS[i];
           for (var k = 0; k < pts.length; k++) { var yy = peakY(pts[k]); if (yy < layerTop) layerTop = yy; }
           c.top = Math.max(0, Math.floor(layerTop) - MTN_CACHE_MARGIN);
@@ -2938,9 +2941,11 @@
         ctx.lineWidth = 1.2 * fsc; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(-sway * 0.4, 28 * fsc); ctx.quadraticCurveTo(0, 13 * fsc, 0, 0); ctx.stroke();
 
-        /* the head never changes shape, so it is painted once per size and fade and then stamped */
-        var head = riverSprite(fl, '_head', fsc + ':' + Math.round(alp * 1000),
+        /* the head never changes shape, so it is painted once per size in full day colour and then stamped.
+           The theme fade is applied while stamping, so a switch never repaints the 220 heads */
+        var head = riverSprite(fl, '_head', String(fsc),
           Math.ceil(22 * fsc) + 2, Math.ceil(33 * fsc) + 2, function (ctx) {
+        var alp = 0.62 + fl.layer * 0.32;
         if (fl.type === 'poppy') {
           for (var i = 0; i < 5; i++) {
             ctx.save(); ctx.rotate(i * Math.PI * 2 / 5);
@@ -2995,6 +3000,7 @@
           }
         }
         });
+        ctx.globalAlpha = a * t * t;
         ctx.drawImage(head.cv, -head.ox, -head.oy);
         ctx.restore();
       });
@@ -3113,20 +3119,20 @@
       ctx.restore();
     }
 
-    /* Balanced quality shows the same trees as full, drawn once into a bitmap. Each frame only pastes
-       the two halves with a tiny rotation around the trunk, so the trees still sway and shake when
-       clicked, without redrawing thousands of blossoms. Full keeps the live version, which also
-       reacts to the cursor. */
+    /* Balanced quality shows the same trees as full, drawn once per window size into a bitmap. Each frame
+       only pastes the two halves with a tiny rotation around the trunk, so the trees still sway and shake
+       when clicked, without redrawing thousands of blossoms. The theme fade is the paste opacity. Full
+       keeps the live version, which also reacts to the cursor. */
     function drawCherryTreesCached(a, t) {
       if (t < 0.01 || a <= 0.003) return;
       var y0 = Math.floor(H * 0.2), ch = H - y0, halfW = Math.ceil(W / 2);
       var c = CHERRY_CACHE;
       if (!c) {
-        c = CHERRY_CACHE = { l: document.createElement('canvas'), r: document.createElement('canvas'), t: -1, w: 0, h: 0 };
+        c = CHERRY_CACHE = { l: document.createElement('canvas'), r: document.createElement('canvas'), w: 0, h: 0 };
         c.lx = c.l.getContext('2d'); c.rx = c.r.getContext('2d');
       }
-      if (c.w !== W || c.h !== H || Math.abs(c.t - t) > 0.02) {
-        if (c.w !== W || c.h !== H) { c.l.width = c.r.width = halfW; c.l.height = c.r.height = ch; c.w = W; c.h = H; }
+      if (c.w !== W || c.h !== H) {
+        c.l.width = c.r.width = halfW; c.l.height = c.r.height = ch; c.w = W; c.h = H;
         var screenCtx = ctx;
         cherryStill = true;
         try {
@@ -3136,21 +3142,20 @@
             ctx.clearRect(0, 0, halfW, ch);
             ctx.translate(side ? -halfW : 0, -y0);
             ctx.beginPath(); ctx.rect(side ? halfW : 0, y0, halfW, ch); ctx.clip();
-            drawCherryBlossomTrees(1, t);
+            drawCherryBlossomTrees(1, 1);
           }
         } finally {
           ctx = screenCtx; cherryStill = false;
         }
-        c.t = t;
       }
       var nt = activeTime * 0.001, decay = Math.pow(0.92, frameScale);
       treeLeftShock *= decay; treeRightShock *= decay;
-      ctx.save(); ctx.globalAlpha = a;
+      ctx.save(); ctx.globalAlpha = a * t * t;
       ctx.translate(W * 0.05, H);
       ctx.rotate(Math.sin(nt * 0.9) * 0.006 + Math.sin(nt * 22) * treeLeftShock * 0.012);
       ctx.drawImage(c.l, -W * 0.05, y0 - H);
       ctx.restore();
-      ctx.save(); ctx.globalAlpha = a;
+      ctx.save(); ctx.globalAlpha = a * t * t;
       ctx.translate(W * 0.95, H);
       ctx.rotate(Math.sin(nt * 0.9 + 1.7) * -0.006 + Math.sin(nt * 22) * treeRightShock * 0.012);
       ctx.drawImage(c.r, halfW - W * 0.95, y0 - H);
@@ -3586,6 +3591,10 @@
       var now = frameTime || performance.now();
       var rafGap = now - lastRafTick;
       lastRafTick = now;
+      var themeGoal = document.body.classList.contains('an-day-mode') ? 1 : 0;
+      /* a theme switch repaints the page and rebuilds the layers for a moment, which says nothing about
+         the machine, so Auto judges frames again only after the switch has settled */
+      if (themeT !== themeGoal) { autoGraceUntil = Math.max(autoGraceUntil, now + 1500); slowFrameCount = 0; }
       if (sceneQualityPreference === 'auto') {
         if (sceneQuality === 'balanced') {
           if (activeTime > 2500 && now > autoGraceUntil) slowFrameCount = rafGap > 50 ? slowFrameCount + 1 : Math.max(0, slowFrameCount - 1);
@@ -3617,8 +3626,10 @@
       var nt = activeTime * .001;
       _lerpCCache = {};
 
-      var isDayMode = document.body.classList.contains('an-day-mode');
-      themeT += ((isDayMode ? 1 : 0) - themeT) * 0.04;
+      /* the sky follows elapsed time, so a switch lasts as long as the page fade on every tier and a slow
+         machine does not keep rebuilding layers for many seconds */
+      themeT += (themeGoal - themeT) * (1 - Math.pow(0.96, frameScale));
+      if (Math.abs(themeGoal - themeT) < 0.004) themeT = themeGoal;
 
       var sky = ctx.createLinearGradient(0, 0, 0, H);
       sky.addColorStop(0, 'rgb(' + lerpC('#010108', '#135c9e', themeT) + ')');
