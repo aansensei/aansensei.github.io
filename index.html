@@ -527,6 +527,7 @@ title: "Xin chào! I'm An"
   <div class="home-project-links">
     <a href="https://aansensei.dev/macro-event-lab/" target="_blank" class="home-link">View Live Site</a>
     <a href="https://github.com/aansensei/macro-event-lab" target="_blank" class="home-link">View Code on GitHub</a>
+    <a href="https://github.com/aansensei/macro-event-lab/tree/main/powerbi" target="_blank" class="home-link">Power BI Report</a>
   </div>
   <div class="grim-footer-row">
     <a href="/macro-event-lab/" class="btn-cta-project btn-blue"
@@ -541,13 +542,21 @@ title: "Xin chào! I'm An"
   <p class="pm-metric">Rebuilt daily from public data · scored on the first published number</p>
   <ul class="pm-points">
     <li>Replays US releases for jobs, inflation and GDP using only the data that was public on each forecast date, then shows how much each number changed in later revisions.</li>
-    <li>Scores forecasters and models against the first published number. The arena has a naive baseline, autoregression, ridge, principal component ridge and LASSO, plus the survey median for GDP growth.</li>
-    <li>Results are labelled preliminary because the two time series foundation models have not run yet. Every forecast passes a leakage check, and the scoring rules are fixed in advance.</li>
+    <li>Scores forecasters and models against the first published number: classical regressions, LightGBM, an online ensemble and two pretrained time series models (Chronos-2 and TimesFM 2.5), plus the survey median for GDP growth.</li>
+    <li>Results are labelled preliminary and the arena names no winner. Every forecast passes a leakage check, and the scoring rules are written down.</li>
+    <li>A Power BI report reviews past CPI forecasts against the first published estimate, with a model selector, a date range and DAX measures for MAE, RMSE and sample size.</li>
   </ul>
-  <ul class="pm-chips"><li>Python</li><li>Polars</li><li>DuckDB</li><li>Parquet</li><li>React</li><li>TypeScript</li><li>Pytest</li><li>Hypothesis</li><li>Vitest</li><li>GitHub Actions</li></ul>
+  <figure class="pm-shot">
+    <a href="https://github.com/aansensei/macro-event-lab/tree/main/powerbi" target="_blank" rel="noopener">
+      <img src="/assets/images/macro-event-lab-powerbi.webp" width="1200" height="671" alt="Power BI page with a model selector, MAE, RMSE and period cards, and a chart of CPI forecasts against first releases" draggable="false">
+    </a>
+    <figcaption>Power BI report, data as of 7 December 2026</figcaption>
+  </figure>
+  <ul class="pm-chips"><li>Python</li><li>Polars</li><li>DuckDB</li><li>Parquet</li><li>LightGBM</li><li>Power BI</li><li>DAX</li><li>React</li><li>TypeScript</li><li>Pytest</li><li>Hypothesis</li><li>Vitest</li><li>GitHub Actions</li></ul>
   <div class="pm-actions">
     <a class="pm-btn pm-btn-primary" href="https://aansensei.dev/macro-event-lab/" target="_blank" rel="noopener">Live site</a>
     <a class="pm-btn pm-btn-ghost" href="https://github.com/aansensei/macro-event-lab" target="_blank" rel="noopener">Source on GitHub</a>
+    <a class="pm-btn pm-btn-ghost" href="https://github.com/aansensei/macro-event-lab/tree/main/powerbi" target="_blank" rel="noopener">Power BI report</a>
     <button type="button" class="pm-btn pm-btn-ghost" data-pm-tale>Open the Tale</button>
   </div>
 </template>
@@ -1570,7 +1579,7 @@ title: "Xin chào! I'm An"
   </div>
   <div class="tech-group">
     <div class="tech-group-label">Tools</div>
-    <div class="tech-tags"><span class="tech-tag">Tableau</span><span class="tech-tag">Streamlit</span><span class="tech-tag">Git</span><span class="tech-tag">Docker</span><span class="tech-tag">GitHub Actions</span><span class="tech-tag">Jupyter</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Supabase</span><span class="tech-tag">Redis</span><span class="tech-tag">RStudio</span></div>
+    <div class="tech-tags"><span class="tech-tag">Tableau</span><span class="tech-tag">Power BI</span><span class="tech-tag">Streamlit</span><span class="tech-tag">Git</span><span class="tech-tag">Docker</span><span class="tech-tag">GitHub Actions</span><span class="tech-tag">Jupyter</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Supabase</span><span class="tech-tag">Redis</span><span class="tech-tag">RStudio</span></div>
   </div>
   <div class="tech-group">
     <div class="tech-group-label">Soft Skills</div>
@@ -1949,6 +1958,31 @@ title: "Xin chào! I'm An"
     top: .12em;
     font-size: 15px;
     color: var(--pm-acc);
+  }
+
+  .pm .pm-shot {
+    margin: 0 0 20px;
+  }
+
+  .pm .pm-shot a {
+    display: block;
+    border: 1px solid var(--pm-line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .pm .pm-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+  .pm .pm-shot figcaption {
+    margin: 6px 0 0;
+    text-align: center;
+    font: italic 500 14px/1.4 'Cormorant Garamond', serif;
+    color: var(--pm-gold);
   }
 
   .pm-chips {
