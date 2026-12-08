@@ -1092,6 +1092,7 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
             <span class="cover-back-tag">Polars</span>
             <span class="cover-back-tag">DuckDB</span>
             <span class="cover-back-tag">Parquet</span>
+            <span class="cover-back-tag">Power BI</span>
             <span class="cover-back-tag">React</span>
             <span class="cover-back-tag">TypeScript</span>
             <span class="cover-back-tag">Pytest</span>
