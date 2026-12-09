@@ -592,7 +592,7 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
   </defs>
 </svg>
 
-  <div class="book-container book-1 reveal-item" data-category="academic" data-url="/projects/tech-layoffs/" data-bg="linear-gradient(160deg,#0a1520,#1a3a55)" data-title="Tech Layoffs Analysis">
+  <div class="book-container book-5 reveal-item" data-category="academic" data-url="/projects/chatrag/" data-bg="linear-gradient(160deg,#050b18,#0e3157,#1f6fa8)" data-title="ChatRAG · Ciel">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
@@ -604,211 +604,6 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
           <svg class="cv-c cv-c-br" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 2 V31 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 6 V27 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="22" x2="27" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="14" x2="27" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="31" x2="22" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="31" x2="14" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
           <span class="cv-spine">VOL · I</span>
           <div class="cv-vol">Volumen · I</div>
-          <div class="cv-rule"><span>✦</span></div>
-          <div class="cv-med">
-            <svg class="cv-rings" viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="43" stroke="rgba(201,162,39,.36)" stroke-width="1.5"/><line x1="45" y1="2" x2="45" y2="13" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="45" y1="77" x2="45" y2="88" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="2" y1="45" x2="13" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="77" y1="45" x2="88" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><circle cx="45" cy="3" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="87" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="87" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="3" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="45" r="34" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 3"/><polygon points="45,14 49,34 62,23 53,40 75,45 53,50 62,67 49,56 45,76 41,56 28,67 37,50 15,45 37,40 28,23 41,34" stroke="rgba(201,162,39,.13)" stroke-width="0.8"/><circle cx="45" cy="45" r="22" fill="rgba(0,0,0,.38)"/><circle cx="45" cy="45" r="22" stroke="rgba(201,162,39,.45)" stroke-width="1.5"/><circle cx="45" cy="45" r="16" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 2"/><polyline points="35,52 39,46 43,49 48,40 53,35" fill="none" stroke="#52c9b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="53" cy="35" r="2.2" fill="#52c9b9"/><circle cx="35" cy="52" r="1.4" fill="rgba(82,201,185,.55)"/></svg>
-            <div class="cv-symbol"></div>
-          </div>
-          <div class="cv-rule"><span>✦</span></div>
-          <h3 class="cv-title">Tech Layoffs<br>Analysis</h3>
-          <div class="cv-sub-rule"></div>
-          <p class="cv-sub">Chronicles of Economic Storms</p>
-        </div>
-        <div class="cover-back">
-          <div class="cover-back-graph">
-            <img src="/assets/images/dashboard_preview.png" alt="Dashboard">
-          </div>
-          <div class="cover-back-tags">
-            <span class="cover-back-tag">Python</span>
-            <span class="cover-back-tag">Pandas</span>
-            <span class="cover-back-tag">Scikit-Learn</span>
-            <span class="cover-back-tag">SQLite</span>
-            <span class="cover-back-tag">FRED API</span>
-            <span class="cover-back-tag">yfinance</span>
-            <span class="cover-back-tag">Streamlit</span>
-            <span class="cover-back-tag">Tableau</span>
-            <span class="cover-back-tag">Matplotlib</span>
-            <span class="cover-back-tag">Seaborn</span>
-          </div>
-        </div>
-      </div>
-      <div class="inside-pages">
-        <h4>Data Story &amp; Dashboard</h4>
-        <p>End-to-end analysis predicting tech layoff trends using Random Forest &amp; macro indicators (GDP, CPI, rates)</p>
-        <button class="btn-view-story btn-story-blue" onclick="openBookCard(this)">✦ Read the Tale</button>
-      </div>
-    </div>
-    <div class="shelf-ornament">
-      <div class="ornament-float">
-        <svg class="ornament-icon" viewBox="0 0 90 130" fill="none">
-          <g stroke="rgba(201,162,39,.30)" stroke-width="1">
-            <path d="M22 118 L45 78 M68 118 L45 78 M45 78 L45 122"/>
-          </g>
-          <circle cx="45" cy="78" r="3.2" fill="url(#orn-brass)" stroke="rgba(201,162,39,.6)" stroke-width="1"/>
-          <g transform="rotate(-32 45 78)">
-            <rect x="18" y="72" width="56" height="12" rx="4" fill="url(#orn-brass)" stroke="rgba(201,162,39,.7)" stroke-width="1.3"/>
-            <rect x="60" y="70" width="16" height="16" rx="3" fill="url(#orn-brass)" stroke="rgba(201,162,39,.75)" stroke-width="1.3"/>
-            <circle cx="72" cy="78" r="6.5" fill="url(#orn-glass)" stroke="rgba(240,200,74,.85)" stroke-width="1.3"/>
-            <circle class="orn-glint" cx="70" cy="76" r="1.6" fill="#fff" opacity=".8"/>
-            <rect x="14" y="74.5" width="7" height="7" rx="1.5" fill="url(#orn-brass)" stroke="rgba(201,162,39,.7)" stroke-width="1"/>
-          </g>
-          <ellipse cx="45" cy="123" rx="26" ry="3.5" fill="rgba(0,0,0,.35)"/>
-        </svg>
-      </div>
-      <span class="ornament-label">Spyglass</span>
-    </div>
-  </div>
-
-  <div class="book-container book-2 reveal-item" data-category="academic" data-url="/projects/semiconductor-hr/" data-bg="linear-gradient(145deg,#2d0035,#6a0080,#00b4cc)" data-title="Semiconductor HR">
-    <div class="book">
-      <div class="front-cover">
-        <div class="cover-content">
-          <div class="cvf-a"></div><div class="cvf-b"></div><div class="cvf-c"></div>
-          <div class="cvf-tp"></div><div class="cvf-bp"></div>
-          <svg class="cv-c cv-c-tl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 32 V3 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 28 V7 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="12" x2="7" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="20" x2="7" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="3" x2="12" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="3" x2="20" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-tr" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 32 V3 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 28 V7 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="12" x2="27" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="20" x2="27" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="3" x2="22" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="3" x2="14" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-bl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 2 V31 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 6 V27 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="22" x2="7" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="14" x2="7" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="31" x2="12" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="31" x2="20" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-br" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 2 V31 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 6 V27 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="22" x2="27" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="14" x2="27" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="31" x2="22" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="31" x2="14" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <span class="cv-spine">VOL · II</span>
-          <div class="cv-vol">Volumen · II</div>
-          <div class="cv-rule"><span>✦</span></div>
-          <div class="cv-med">
-            <svg class="cv-rings" viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="43" stroke="rgba(201,162,39,.36)" stroke-width="1.5"/><line x1="45" y1="2" x2="45" y2="13" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="45" y1="77" x2="45" y2="88" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="2" y1="45" x2="13" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="77" y1="45" x2="88" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><circle cx="45" cy="3" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="87" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="87" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="3" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="45" r="34" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 3"/><polygon points="45,14 49,34 62,23 53,40 75,45 53,50 62,67 49,56 45,76 41,56 28,67 37,50 15,45 37,40 28,23 41,34" stroke="rgba(201,162,39,.13)" stroke-width="0.8"/><circle cx="45" cy="45" r="22" fill="rgba(0,0,0,.38)"/><circle cx="45" cy="45" r="22" stroke="rgba(201,162,39,.45)" stroke-width="1.5"/><circle cx="45" cy="45" r="16" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 2"/><polygon points="45,31 55,37 55,53 45,59 35,53 35,37" fill="none" stroke="#00e5ff" stroke-width="1.6"/><circle cx="45" cy="45" r="5" fill="none" stroke="#00e5ff" stroke-width="1.2"/><line x1="40" y1="45" x2="35" y2="45" stroke="#00e5ff" stroke-width="1" opacity=".6"/><line x1="50" y1="45" x2="55" y2="45" stroke="#00e5ff" stroke-width="1" opacity=".6"/><line x1="45" y1="40" x2="45" y2="31" stroke="#00e5ff" stroke-width="1" opacity=".6"/><line x1="45" y1="50" x2="45" y2="59" stroke="#00e5ff" stroke-width="1" opacity=".6"/></svg>
-            <div class="cv-symbol"></div>
-          </div>
-          <div class="cv-rule"><span>✦</span></div>
-          <h3 class="cv-title cv-title-sm">Semiconductor<br>HR Research</h3>
-          <div class="cv-sub-rule"></div>
-          <p class="cv-sub">Codex of Silicon Dreams</p>
-        </div>
-        <div class="cover-back">
-          <div class="cover-back-graph" style="display:flex;align-items:center;justify-content:center;background:#0a0014;">
-            <img src="/assets/images/irjems-preview.png" alt="IRJEMS Paper" style="width:100%;height:100%;object-fit:contain;">
-          </div>
-          <div class="cover-back-tags">
-            <span class="cover-back-tag">Literature Review</span>
-            <span class="cover-back-tag">Quantitative Research</span>
-            <span class="cover-back-tag">Data-Driven Policy Analysis</span>
-            <span class="cover-back-tag">Cross-Country Benchmarking</span>
-            <span class="cover-back-tag">Academic Publishing</span>
-          </div>
-        </div>
-      </div>
-      <div class="inside-pages">
-        <span class="pub-badge">IRJEMS</span>
-        <i class="fas fa-microchip" style="color:#7209b7;margin-bottom:8px;"></i>
-        <h4>Vol 3, Issue 8 (2024)</h4>
-        <p>Peer-reviewed publication</p>
-        <button class="btn-view-story btn-story-neon" onclick="openBookCard(this)">✦ Read the Tale</button>
-      </div>
-    </div>
-    <div class="shelf-ornament">
-      <div class="ornament-float">
-        <svg class="ornament-icon" viewBox="0 0 90 130" fill="none">
-          <path d="M28 118 L45 100 L62 118 Z" fill="url(#orn-brass)" stroke="rgba(201,162,39,.6)" stroke-width="1.2"/>
-          <rect x="41" y="80" width="8" height="22" fill="url(#orn-brass)" stroke="rgba(201,162,39,.6)" stroke-width="1"/>
-          <path d="M20 92 Q45 80 70 92" stroke="rgba(201,162,39,.55)" stroke-width="1.3" fill="none"/>
-          <g transform="rotate(-8 45 55)">
-            <circle cx="45" cy="55" r="30" fill="url(#orn-globe)" stroke="rgba(201,162,39,.75)" stroke-width="1.4"/>
-            <g class="orn-globe-spin">
-              <ellipse cx="45" cy="55" rx="30" ry="9" fill="none" stroke="rgba(201,162,39,.35)" stroke-width=".8"/>
-              <ellipse cx="45" cy="55" rx="30" ry="20" fill="none" stroke="rgba(201,162,39,.30)" stroke-width=".8"/>
-              <ellipse cx="45" cy="55" rx="10" ry="30" fill="none" stroke="rgba(201,162,39,.30)" stroke-width=".8"/>
-              <ellipse cx="45" cy="55" rx="20" ry="30" fill="none" stroke="rgba(201,162,39,.30)" stroke-width=".8"/>
-              <line x1="45" y1="25" x2="45" y2="85" stroke="rgba(201,162,39,.5)" stroke-width="1"/>
-              <circle cx="45" cy="25" r="1.8" fill="rgba(240,200,74,.8)"/>
-              <circle cx="45" cy="85" r="1.8" fill="rgba(240,200,74,.8)"/>
-            </g>
-            <circle class="orn-glint" cx="36" cy="46" r="2.4" fill="rgba(255,255,255,.55)"/>
-          </g>
-        </svg>
-      </div>
-      <span class="ornament-label">Sphaera</span>
-    </div>
-  </div>
-
-  <div class="book-container book-3 reveal-item" data-category="academic" data-url="/projects/shadow-rent/" data-bg="linear-gradient(160deg,#1a0010,#7b1040,#c9477a)" data-title="Shadow Rent Index">
-    <div class="book">
-      <div class="front-cover">
-        <div class="cover-content">
-          <div class="cvf-a"></div><div class="cvf-b"></div><div class="cvf-c"></div>
-          <div class="cvf-tp"></div><div class="cvf-bp"></div>
-          <svg class="cv-c cv-c-tl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 32 V3 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 28 V7 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="12" x2="7" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="20" x2="7" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="3" x2="12" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="3" x2="20" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-tr" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 32 V3 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 28 V7 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="12" x2="27" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="20" x2="27" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="3" x2="22" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="3" x2="14" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-bl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 2 V31 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 6 V27 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="22" x2="7" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="14" x2="7" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="31" x2="12" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="31" x2="20" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-br" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 2 V31 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 6 V27 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="22" x2="27" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="14" x2="27" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="31" x2="22" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="31" x2="14" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <span class="cv-spine">VOL · III</span>
-          <div class="cv-vol">Volumen · III</div>
-          <div class="cv-rule"><span>✦</span></div>
-          <div class="cv-med">
-            <svg class="cv-rings" viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="43" stroke="rgba(201,162,39,.36)" stroke-width="1.5"/><line x1="45" y1="2" x2="45" y2="13" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="45" y1="77" x2="45" y2="88" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="2" y1="45" x2="13" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="77" y1="45" x2="88" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><circle cx="45" cy="3" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="87" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="87" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="3" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="45" r="34" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 3"/><polygon points="45,14 49,34 62,23 53,40 75,45 53,50 62,67 49,56 45,76 41,56 28,67 37,50 15,45 37,40 28,23 41,34" stroke="rgba(201,162,39,.13)" stroke-width="0.8"/><circle cx="45" cy="45" r="22" fill="rgba(0,0,0,.38)"/><circle cx="45" cy="45" r="22" stroke="rgba(201,162,39,.45)" stroke-width="1.5"/><circle cx="45" cy="45" r="16" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 2"/><path d="M29,45 Q37,33 45,33 Q53,33 61,45 Q53,57 45,57 Q37,57 29,45 Z" fill="none" stroke="#e87a9c" stroke-width="1.6"/><circle cx="45" cy="45" r="6.5" fill="none" stroke="#e87a9c" stroke-width="1.2"/><circle cx="45" cy="45" r="3" fill="#e87a9c"/><circle cx="47" cy="43" r="1" fill="rgba(255,255,255,.55)"/></svg>
-            <div class="cv-symbol"></div>
-          </div>
-          <div class="cv-rule"><span>✦</span></div>
-          <h3 class="cv-title cv-title-sm">Shadow Rent<br>Index</h3>
-          <div class="cv-sub-rule"></div>
-          <p class="cv-sub">The Oracle of Hidden Rents</p>
-        </div>
-        <div class="cover-back">
-          <div class="cover-back-graph">
-            <img src="/assets/images/shadow-dashboard.png" alt="Dashboard">
-          </div>
-          <div class="cover-back-tags">
-            <span class="cover-back-tag">Python</span>
-            <span class="cover-back-tag">SQL</span>
-            <span class="cover-back-tag">Selenium</span>
-            <span class="cover-back-tag">PostgreSQL</span>
-            <span class="cover-back-tag">Pandas</span>
-            <span class="cover-back-tag">Regex</span>
-            <span class="cover-back-tag">Streamlit</span>
-            <span class="cover-back-tag">Plotly</span>
-            <span class="cover-back-tag">Mapbox</span>
-          </div>
-        </div>
-      </div>
-      <div class="inside-pages">
-        <i class="fas fa-home" style="color:#c9477a;"></i>
-        <h4>Data Story &amp; Dashboard</h4>
-        <p>Automated ETL pipeline scraping live Madison rental listings to track housing inflation 6–9 months ahead of CPI</p>
-        <button class="btn-view-story btn-story-rose" onclick="openBookCard(this)">✦ Read the Tale</button>
-      </div>
-    </div>
-    <div class="shelf-ornament">
-      <div class="ornament-float">
-        <svg class="ornament-icon" viewBox="0 0 90 130" fill="none">
-          <ellipse cx="38" cy="120" rx="24" ry="4" fill="rgba(0,0,0,.35)"/>
-          <path d="M20 110 Q18 92 26 84 Q38 76 50 84 Q58 92 56 110 Q56 116 38 116 Q20 116 20 110 Z"
-                fill="url(#orn-ink)" stroke="rgba(201,162,39,.65)" stroke-width="1.3"/>
-          <ellipse cx="38" cy="86" rx="12" ry="4" fill="#1a0028" stroke="rgba(201,162,39,.55)" stroke-width="1"/>
-          <ellipse class="orn-ink-shimmer" cx="38" cy="85.5" rx="9" ry="2.6" fill="#3a0060" opacity=".85"/>
-          <g transform="rotate(18 44 40)">
-            <g class="orn-quill-sway" style="transform-origin:44px 80px;">
-              <path d="M44 20 C 30 34, 26 58, 40 82 C 42 70, 40 55, 48 42 C 44 55, 46 66, 42 76 C 52 60, 56 34, 44 20 Z"
-                    fill="url(#orn-brass)" stroke="rgba(201,162,39,.7)" stroke-width="1.1"/>
-              <path d="M44 24 C 36 40, 34 58, 41 78" stroke="rgba(90,55,5,.55)" stroke-width=".8" fill="none"/>
-              <rect x="41.5" y="76" width="3.5" height="14" rx="1.5" fill="#e8d9a0" stroke="rgba(201,162,39,.6)" stroke-width=".8"/>
-            </g>
-          </g>
-          <circle cx="30" cy="80" r="1.4" fill="rgba(240,200,74,.7)"/>
-          <circle cx="52" cy="76" r="1" fill="rgba(240,200,74,.5)"/>
-        </svg>
-      </div>
-      <span class="ornament-label">Scriptorium</span>
-    </div>
-  </div>
-
-  <div class="book-container book-5 reveal-item" data-category="academic" data-url="/projects/chatrag/" data-bg="linear-gradient(160deg,#050b18,#0e3157,#1f6fa8)" data-title="ChatRAG · Ciel">
-    <div class="book">
-      <div class="front-cover">
-        <div class="cover-content">
-          <div class="cvf-a"></div><div class="cvf-b"></div><div class="cvf-c"></div>
-          <div class="cvf-tp"></div><div class="cvf-bp"></div>
-          <svg class="cv-c cv-c-tl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 32 V3 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 28 V7 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="12" x2="7" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="20" x2="7" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="3" x2="12" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="3" x2="20" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-tr" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 32 V3 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 28 V7 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="12" x2="27" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="20" x2="27" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="3" x2="22" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="3" x2="14" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-bl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 2 V31 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 6 V27 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="22" x2="7" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="14" x2="7" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="31" x2="12" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="31" x2="20" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-br" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 2 V31 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 6 V27 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="22" x2="27" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="14" x2="27" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="31" x2="22" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="31" x2="14" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <span class="cv-spine">VOL · IV</span>
-          <div class="cv-vol">Volumen · IV</div>
           <div class="cv-rule"><span>✦</span></div>
           <div class="cv-med">
             <svg class="cv-rings" viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="43" stroke="rgba(201,162,39,.36)" stroke-width="1.5"/><line x1="45" y1="2" x2="45" y2="13" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="45" y1="77" x2="45" y2="88" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="2" y1="45" x2="13" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="77" y1="45" x2="88" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><circle cx="45" cy="3" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="87" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="87" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="3" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="45" r="34" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 3"/><polygon points="45,14 49,34 62,23 53,40 75,45 53,50 62,67 49,56 45,76 41,56 28,67 37,50 15,45 37,40 28,23 41,34" stroke="rgba(201,162,39,.13)" stroke-width="0.8"/><circle cx="45" cy="45" r="22" fill="rgba(0,0,0,.38)"/><circle cx="45" cy="45" r="22" stroke="rgba(201,162,39,.45)" stroke-width="1.5"/><circle cx="45" cy="45" r="16" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 2"/><rect x="39" y="35" width="12" height="16" rx="1" fill="none" stroke="#4d9fff" stroke-width="1.6"/><line x1="41.5" y1="39" x2="48.5" y2="39" stroke="#4d9fff" stroke-width="1"/><line x1="41.5" y1="43" x2="48.5" y2="43" stroke="#4d9fff" stroke-width="1"/><line x1="41.5" y1="47" x2="46" y2="47" stroke="#4d9fff" stroke-width="1"/><circle cx="30" cy="33" r="1.8" fill="#4d9fff"/><circle cx="60" cy="33" r="1.8" fill="#4d9fff"/><circle cx="30" cy="55" r="1.8" fill="#4d9fff"/><circle cx="58" cy="56" r="1.8" fill="#4d9fff"/><line x1="39" y1="38" x2="30" y2="33" stroke="#4d9fff" stroke-width="0.9" opacity=".6"/><line x1="51" y1="38" x2="60" y2="33" stroke="#4d9fff" stroke-width="0.9" opacity=".6"/><line x1="39" y1="47" x2="30" y2="55" stroke="#4d9fff" stroke-width="0.9" opacity=".6"/><line x1="51" y1="47" x2="58" y2="56" stroke="#4d9fff" stroke-width="0.9" opacity=".6"/></svg>
@@ -858,127 +653,71 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
     </div>
   </div>
 
-  <div class="book-container book-4 reveal-item" data-category="academic" data-url="/shrinkflation-detective/" data-bg="linear-gradient(160deg,#0d0b07,#19150a,#3a2f10)" data-title="Shrinkflation Detective">
+  <div class="book-container book-8 reveal-item" data-category="academic" data-url="/macro-event-lab/" data-bg="linear-gradient(160deg,#0a0e13,#243040,#46566a)" data-title="Macro Event Lab">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
           <div class="cvf-a"></div><div class="cvf-b"></div><div class="cvf-c"></div>
           <div class="cvf-tp"></div><div class="cvf-bp"></div>
-          <svg class="cv-c cv-c-tl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 32 V3 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 28 V7 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="12" x2="7" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="20" x2="7" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="3" x2="12" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="3" x2="20" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-tr" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 32 V3 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 28 V7 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="12" x2="27" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="20" x2="27" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="3" x2="22" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="3" x2="14" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-bl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 2 V31 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 6 V27 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="22" x2="7" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="14" x2="7" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="31" x2="12" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="31" x2="20" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-br" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 2 V31 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 6 V27 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="22" x2="27" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="14" x2="27" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="31" x2="22" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="31" x2="14" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <span class="cv-spine">VOL · V</span>
-          <div class="cv-vol">Volumen · V</div>
-          <div class="cv-rule"><span>✦</span></div>
+          <svg class="cv-c cv-c-tl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 32 V3 H32" stroke="rgba(190,208,226,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 28 V7 H28" stroke="rgba(190,208,226,.28)" stroke-width="0.85"/><circle cx="3" cy="3" r="3.8" stroke="rgba(190,208,226,.62)" stroke-width="1.2"/><circle cx="3" cy="3" r="1.5" fill="rgba(190,208,226,.70)"/><circle cx="7" cy="7" r="0.9" fill="rgba(190,208,226,.35)"/><line x1="3" y1="12" x2="7" y2="12" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="3" y1="20" x2="7" y2="20" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="12" y1="3" x2="12" y2="7" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="20" y1="3" x2="20" y2="7" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-tr" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 32 V3 H2" stroke="rgba(190,208,226,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 28 V7 H6" stroke="rgba(190,208,226,.28)" stroke-width="0.85"/><circle cx="31" cy="3" r="3.8" stroke="rgba(190,208,226,.62)" stroke-width="1.2"/><circle cx="31" cy="3" r="1.5" fill="rgba(190,208,226,.70)"/><circle cx="27" cy="7" r="0.9" fill="rgba(190,208,226,.35)"/><line x1="31" y1="12" x2="27" y2="12" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="31" y1="20" x2="27" y2="20" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="22" y1="3" x2="22" y2="7" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="14" y1="3" x2="14" y2="7" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-bl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 2 V31 H32" stroke="rgba(190,208,226,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 6 V27 H28" stroke="rgba(190,208,226,.28)" stroke-width="0.85"/><circle cx="3" cy="31" r="3.8" stroke="rgba(190,208,226,.62)" stroke-width="1.2"/><circle cx="3" cy="31" r="1.5" fill="rgba(190,208,226,.70)"/><circle cx="7" cy="27" r="0.9" fill="rgba(190,208,226,.35)"/><line x1="3" y1="22" x2="7" y2="22" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="3" y1="14" x2="7" y2="14" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="12" y1="31" x2="12" y2="27" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="20" y1="31" x2="20" y2="27" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-br" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 2 V31 H2" stroke="rgba(190,208,226,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 6 V27 H6" stroke="rgba(190,208,226,.28)" stroke-width="0.85"/><circle cx="31" cy="31" r="3.8" stroke="rgba(190,208,226,.62)" stroke-width="1.2"/><circle cx="31" cy="31" r="1.5" fill="rgba(190,208,226,.70)"/><circle cx="27" cy="27" r="0.9" fill="rgba(190,208,226,.35)"/><line x1="31" y1="22" x2="27" y2="22" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="31" y1="14" x2="27" y2="14" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="22" y1="31" x2="22" y2="27" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="14" y1="31" x2="14" y2="27" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/></svg>
+          <span class="cv-spine">VOL · II</span>
+          <div class="cv-vol">Volumen · II</div>
+          <div class="cv-rule"><span aria-hidden="true">&#183;</span></div>
           <div class="cv-med">
-            <svg class="cv-rings" viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="43" stroke="rgba(201,162,39,.36)" stroke-width="1.5"/><line x1="45" y1="2" x2="45" y2="13" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="45" y1="77" x2="45" y2="88" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="2" y1="45" x2="13" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="77" y1="45" x2="88" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><circle cx="45" cy="3" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="87" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="87" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="3" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="45" r="34" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 3"/><polygon points="45,14 49,34 62,23 53,40 75,45 53,50 62,67 49,56 45,76 41,56 28,67 37,50 15,45 37,40 28,23 41,34" stroke="rgba(201,162,39,.13)" stroke-width="0.8"/><circle cx="45" cy="45" r="22" fill="rgba(0,0,0,.38)"/><circle cx="45" cy="45" r="22" stroke="rgba(201,162,39,.45)" stroke-width="1.5"/><circle cx="45" cy="45" r="16" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 2"/><circle cx="41" cy="41" r="9" fill="none" stroke="#c9a227" stroke-width="1.8"/><circle cx="41" cy="41" r="5" fill="none" stroke="#c9a227" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.6"/><line x1="47.4" y1="47.4" x2="55" y2="55" stroke="#c9a227" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <svg class="cv-rings" viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="43" stroke="rgba(190,208,226,.36)" stroke-width="1.5"/><line x1="45" y1="2" x2="45" y2="13" stroke="rgba(190,208,226,.30)" stroke-width="0.9"/><line x1="45" y1="77" x2="45" y2="88" stroke="rgba(190,208,226,.30)" stroke-width="0.9"/><line x1="2" y1="45" x2="13" y2="45" stroke="rgba(190,208,226,.30)" stroke-width="0.9"/><line x1="77" y1="45" x2="88" y2="45" stroke="rgba(190,208,226,.30)" stroke-width="0.9"/><circle cx="45" cy="3" r="2.3" fill="rgba(190,208,226,.68)"/><circle cx="87" cy="45" r="2.3" fill="rgba(190,208,226,.68)"/><circle cx="45" cy="87" r="2.3" fill="rgba(190,208,226,.68)"/><circle cx="3" cy="45" r="2.3" fill="rgba(190,208,226,.68)"/><circle cx="45" cy="45" r="34" stroke="rgba(190,208,226,.20)" stroke-width="0.8" stroke-dasharray="2 3"/><polygon points="45,14 49,34 62,23 53,40 75,45 53,50 62,67 49,56 45,76 41,56 28,67 37,50 15,45 37,40 28,23 41,34" stroke="rgba(190,208,226,.13)" stroke-width="0.8"/><circle cx="45" cy="45" r="22" fill="rgba(0,0,0,.38)"/><circle cx="45" cy="45" r="22" stroke="rgba(190,208,226,.45)" stroke-width="1.5"/><g transform="translate(20 20) scale(.78)"><g stroke="#00d2ee" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="24"/><line x1="8.19" y1="35" x2="55.81" y2="35"/><path d="M12.51 46C22 45 23.5 18 32 18C40.5 18 42 45 51.49 46"/></g><circle cx="32" cy="18" r="3.9" fill="#00d2ee"/></g></svg>
             <div class="cv-symbol"></div>
           </div>
-          <div class="cv-rule"><span>✦</span></div>
-          <h3 class="cv-title cv-title-sm">Shrinkflation<br>Detective</h3>
+          <div class="cv-rule"><span aria-hidden="true">&#183;</span></div>
+          <h3 class="cv-title cv-title-sm">Macro Event Lab</h3>
           <div class="cv-sub-rule"></div>
-          <p class="cv-sub">The Hidden Ledger of Prices</p>
+          <p class="cv-sub">Scored on the First Print</p>
         </div>
         <div class="cover-back">
-          <div class="cover-back-graph" style="background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(84,228,187,.16) 0%,transparent 72%),#0e1311;">
-            <img src="/assets/images/shrinkflation-detective-logo.svg" alt="Shrinkflation Detective logo" title="Copyright (c) 2026 Cao Thien An Nguyen · github.com/aansensei" style="width:100%;height:100%;object-fit:contain;padding:12px 10px;box-sizing:border-box;">
+          <div class="cover-back-graph" style="background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(0,210,238,.16) 0%,transparent 72%),#04090e;">
+            <img src="/assets/images/macro-event-lab-logo.svg" alt="Macro Event Lab logo" title="Copyright (c) 2026 Cao Thien An Nguyen · github.com/aansensei" style="width:100%;height:100%;object-fit:contain;padding:12px 10px;box-sizing:border-box;">
           </div>
           <div class="cover-back-tags">
             <span class="cover-back-tag">Python</span>
-            <span class="cover-back-tag">Neon PostgreSQL</span>
+            <span class="cover-back-tag">Polars</span>
             <span class="cover-back-tag">DuckDB</span>
-            <span class="cover-back-tag">FastAPI</span>
-            <span class="cover-back-tag">Apache Kafka</span>
-            <span class="cover-back-tag">Apache Spark</span>
-            <span class="cover-back-tag">Cassandra</span>
-            <span class="cover-back-tag">Redis</span>
-            <span class="cover-back-tag">LightGBM</span>
-            <span class="cover-back-tag">Next.js</span>
+            <span class="cover-back-tag">Parquet</span>
+            <span class="cover-back-tag">Power BI</span>
+            <span class="cover-back-tag">React</span>
+            <span class="cover-back-tag">TypeScript</span>
+            <span class="cover-back-tag">Pytest</span>
+            <span class="cover-back-tag">Hypothesis</span>
+            <span class="cover-back-tag">Vitest</span>
+            <span class="cover-back-tag">GitHub Actions</span>
           </div>
         </div>
       </div>
       <div class="inside-pages">
-        <i class="fas fa-search" style="color:#888;"></i>
-        <h4>Shrinkflation Detective</h4>
-        <p>A retail price integrity engine that compares package sizes and price per unit over time</p>
-        <button class="btn-view-story btn-story-dark" onclick="openBookCard(this)">✦ Read the Tale</button>
+        <i class="fa-solid fa-chart-line" style="color:#0e7490;"></i>
+        <h4>Macroeconomic Forecasting Lab</h4>
+        <p>Scoring forecasts of US jobs, inflation and GDP against the first published number, using only data known at the time</p>
+        <button class="btn-view-story btn-story-cyan" onclick="openBookCard(this)">✦ Read the Tale</button>
       </div>
     </div>
     <div class="shelf-ornament">
       <div class="ornament-float">
         <svg class="ornament-icon" viewBox="0 0 90 130" fill="none">
-          <ellipse cx="42" cy="120" rx="24" ry="3.5" fill="rgba(0,0,0,.35)"/>
-          <circle cx="40" cy="42" r="20" fill="url(#orn-glass)" stroke="url(#orn-brass)" stroke-width="3.5"/>
-          <circle cx="40" cy="42" r="14" fill="none" stroke="rgba(201,162,39,.30)" stroke-width="1" stroke-dasharray="2 2"/>
-          <circle class="orn-glint" cx="33" cy="35" r="2.6" fill="#fff" opacity=".75"/>
-          <rect x="53" y="53" width="9" height="50" rx="4" fill="url(#orn-brass)" stroke="rgba(201,162,39,.7)" stroke-width="1.2" transform="rotate(42 57.5 58)"/>
+          <defs><linearGradient id="orn-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f0f8"/><stop offset=".45" stop-color="#8d9db0"/><stop offset="1" stop-color="#3c4958"/></linearGradient></defs>
+          <ellipse cx="45" cy="120" rx="21" ry="3.5" fill="rgba(0,0,0,.35)"/>
+          <rect x="19" y="108" width="52" height="7" rx="2" fill="url(#orn-steel)" stroke="rgba(190,208,226,.6)" stroke-width="1"/>
+          <rect x="19" y="14" width="52" height="7" rx="2" fill="url(#orn-steel)" stroke="rgba(190,208,226,.6)" stroke-width="1"/>
+          <rect x="21" y="21" width="3.6" height="87" rx="1.5" fill="url(#orn-steel)" stroke="rgba(190,208,226,.7)" stroke-width="1"/>
+          <rect x="65.4" y="21" width="3.6" height="87" rx="1.5" fill="url(#orn-steel)" stroke="rgba(190,208,226,.7)" stroke-width="1"/>
+          <path d="M27 21 H63 C63 43 50 52 47.5 64 C50 76 63 85 63 108 H27 C27 85 40 76 42.5 64 C40 52 27 43 27 21 Z" fill="url(#orn-glass)" stroke="rgba(214,228,242,.85)" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M33 28 H57 C55 40 49 47 45 55 C41 47 35 40 33 28 Z" fill="#00d2ee" opacity=".72"/>
+          <path d="M45 58 V90" stroke="#00d2ee" stroke-width="1.2" opacity=".85"/>
+          <path d="M31 105 Q45 86 59 105 Z" fill="#00d2ee" opacity=".88"/>
+          <path class="orn-glint" d="M31 30 Q29 40 36 50" stroke="#fff" stroke-width="1.4" fill="none" opacity=".7"/>
         </svg>
       </div>
-      <span class="ornament-label">Loupe</span>
-    </div>
-  </div>
-
-  <div class="book-container book-6 reveal-item" data-category="recreational" data-url="/projects/pisces-space-journey/" data-bg="linear-gradient(168deg,#062b2a,#075985,#1e3a8a)" data-title="Pisces: Space Journey">
-    <div class="book">
-      <div class="front-cover">
-        <div class="cover-content">
-          <div class="cvf-a"></div><div class="cvf-b"></div><div class="cvf-c"></div>
-          <div class="cvf-tp"></div><div class="cvf-bp"></div>
-          <svg class="cv-c cv-c-tl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 32 V3 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 28 V7 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="12" x2="7" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="20" x2="7" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="3" x2="12" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="3" x2="20" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-tr" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 32 V3 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 28 V7 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="12" x2="27" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="20" x2="27" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="3" x2="22" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="3" x2="14" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-bl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 2 V31 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 6 V27 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="22" x2="7" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="14" x2="7" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="31" x2="12" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="31" x2="20" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-br" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 2 V31 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 6 V27 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="22" x2="27" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="14" x2="27" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="31" x2="22" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="31" x2="14" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <span class="cv-spine">VOL · VI</span>
-          <div class="cv-vol">Volumen · VI</div>
-          <div class="cv-rule"><span>✦</span></div>
-          <div class="cv-med">
-            <svg class="cv-rings" viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="43" stroke="rgba(201,162,39,.36)" stroke-width="1.5"/><line x1="45" y1="2" x2="45" y2="13" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="45" y1="77" x2="45" y2="88" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="2" y1="45" x2="13" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="77" y1="45" x2="88" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><circle cx="45" cy="3" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="87" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="87" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="3" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="45" r="34" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 3"/><polygon points="45,14 49,34 62,23 53,40 75,45 53,50 62,67 49,56 45,76 41,56 28,67 37,50 15,45 37,40 28,23 41,34" stroke="rgba(201,162,39,.13)" stroke-width="0.8"/><circle cx="45" cy="45" r="22" fill="rgba(0,0,0,.38)"/><circle cx="45" cy="45" r="22" stroke="rgba(201,162,39,.45)" stroke-width="1.5"/><circle cx="45" cy="45" r="16" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 2"/><path d="M45 30 L51 43 L57 48 L51 49 L47 59 L45 53 L43 59 L39 49 L33 48 L39 43 Z" fill="none" stroke="#40c4ff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="31" cy="36" r="1.4" fill="#4d6cff"/><circle cx="59" cy="57" r="1.2" fill="#40c4ff"/></svg>
-            <div class="cv-symbol"></div>
-          </div>
-          <div class="cv-rule"><span>✦</span></div>
-          <h3 class="cv-title cv-title-sm">Pisces:<br>Space Journey</h3>
-          <div class="cv-sub-rule"></div>
-          <p class="cv-sub">A Voyage Through the Stars</p>
-        </div>
-        <div class="cover-back">
-          <div class="cover-back-graph" style="background:#050b18;">
-            <img src="/assets/images/pisces-space-journey-cover.webp" data-fallback-src="/assets/images/pisces-space-journey-cover.png" alt="Pisces: Space Journey artwork" style="object-fit:cover;object-position:center 45%;">
-          </div>
-          <div class="cover-back-tags">
-            <span class="cover-back-tag">HTML</span>
-            <span class="cover-back-tag">CSS</span>
-            <span class="cover-back-tag">JavaScript</span>
-            <span class="cover-back-tag">PixiJS</span>
-            <span class="cover-back-tag">GitHub Pages</span>
-            <span class="cover-back-tag">PWA</span>
-          </div>
-        </div>
-      </div>
-      <div class="inside-pages">
-        <i class="fas fa-rocket" style="color:#1689d4;"></i>
-        <h4>Pisces: Space Journey</h4>
-        <p>Pilot a starship through hostile constellations and forge a combat build with zodiac sigils.</p>
-        <button class="btn-view-story btn-story-blue" onclick="openBookCard(this)">✦ Read the Tale</button>
-      </div>
-    </div>
-    <div class="shelf-ornament">
-      <div class="ornament-float">
-        <svg class="ornament-icon" viewBox="0 0 90 130" fill="none">
-          <ellipse cx="45" cy="120" rx="20" ry="3.5" fill="rgba(0,0,0,.35)"/>
-          <path d="M34 62 L20 90 L34 82 Z" fill="url(#orn-brass)" stroke="rgba(201,162,39,.6)" stroke-width="1.2" stroke-linejoin="round"/>
-          <path d="M56 62 L70 90 L56 82 Z" fill="url(#orn-brass)" stroke="rgba(201,162,39,.6)" stroke-width="1.2" stroke-linejoin="round"/>
-          <path d="M45 8 C57 26 59 52 56 82 L34 82 C31 52 33 26 45 8 Z" fill="url(#orn-brass)" stroke="rgba(201,162,39,.7)" stroke-width="1.3" stroke-linejoin="round"/>
-          <circle cx="45" cy="42" r="8" fill="url(#orn-glass)" stroke="rgba(201,162,39,.75)" stroke-width="1.5"/>
-          <circle cx="45" cy="42" r="5" fill="none" stroke="rgba(201,162,39,.3)" stroke-width=".8" stroke-dasharray="2 2"/>
-          <path class="orn-glint" d="M41 38 Q43 35 46 36" stroke="#fff" stroke-width="1.4" fill="none" opacity=".7"/>
-          <path d="M37 62 H53" stroke="rgba(201,162,39,.5)" stroke-width="1"/>
-          <rect x="38" y="82" width="14" height="6" rx="1.5" fill="url(#orn-brass)" stroke="rgba(201,162,39,.6)" stroke-width="1"/>
-          <path d="M39 88 Q45 116 51 88 Z" fill="#ff6b4a" opacity=".85"/>
-          <path d="M42 88 Q45 104 48 88 Z" fill="#ffd27a" opacity=".9"/>
-        </svg>
-      </div>
-      <span class="ornament-label">Starship</span>
+      <span class="ornament-label">Hourglass</span>
     </div>
   </div>
 
@@ -992,8 +731,8 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
           <svg class="cv-c cv-c-tr" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 32 V3 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 28 V7 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="12" x2="27" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="20" x2="27" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="3" x2="22" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="3" x2="14" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
           <svg class="cv-c cv-c-bl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 2 V31 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 6 V27 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="22" x2="7" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="14" x2="7" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="31" x2="12" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="31" x2="20" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
           <svg class="cv-c cv-c-br" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 2 V31 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 6 V27 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="22" x2="27" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="14" x2="27" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="31" x2="22" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="31" x2="14" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <span class="cv-spine">VOL · VII</span>
-          <div class="cv-vol">Volumen · VII</div>
+          <span class="cv-spine">VOL · III</span>
+          <div class="cv-vol">Volumen · III</div>
           <div class="cv-rule"><span aria-hidden="true">&#183;</span></div>
           <div class="cv-med">
             <svg class="cv-rings" viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="43" stroke="rgba(201,162,39,.36)" stroke-width="1.5"/><line x1="45" y1="2" x2="45" y2="13" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="45" y1="77" x2="45" y2="88" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="2" y1="45" x2="13" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="77" y1="45" x2="88" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><circle cx="45" cy="3" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="87" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="87" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="3" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="45" r="34" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 3"/><polygon points="45,14 49,34 62,23 53,40 75,45 53,50 62,67 49,56 45,76 41,56 28,67 37,50 15,45 37,40 28,23 41,34" stroke="rgba(201,162,39,.13)" stroke-width="0.8"/><circle cx="45" cy="45" r="22" fill="rgba(0,0,0,.38)"/><circle cx="45" cy="45" r="22" stroke="rgba(201,162,39,.45)" stroke-width="1.5"/><circle cx="45" cy="45" r="16" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 2"/><path d="M30 45 L35 45 L37 41 L40 51 L43 36 L46 49 L48 45 L52 45" fill="none" stroke="#ff7a45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="40" r="1.8" fill="#ff7a45"/><circle cx="60" cy="45" r="1.8" fill="#ff7a45"/><circle cx="56" cy="50" r="1.8" fill="#ff7a45"/><line x1="52" y1="45" x2="56" y2="40" stroke="#ff7a45" stroke-width="0.9" opacity="0.6"/><line x1="52" y1="45" x2="60" y2="45" stroke="#ff7a45" stroke-width="0.9" opacity="0.6"/><line x1="52" y1="45" x2="56" y2="50" stroke="#ff7a45" stroke-width="0.9" opacity="0.6"/></svg>
@@ -1060,72 +799,332 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
     </div>
   </div>
 
-
-  <div class="book-container book-8 reveal-item" data-category="academic" data-url="/macro-event-lab/" data-bg="linear-gradient(160deg,#0a0e13,#243040,#46566a)" data-title="Macro Event Lab">
+  <div class="book-container book-3 reveal-item" data-category="academic" data-url="/projects/shadow-rent/" data-bg="linear-gradient(160deg,#1a0010,#7b1040,#c9477a)" data-title="Shadow Rent Index">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
           <div class="cvf-a"></div><div class="cvf-b"></div><div class="cvf-c"></div>
           <div class="cvf-tp"></div><div class="cvf-bp"></div>
-          <svg class="cv-c cv-c-tl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 32 V3 H32" stroke="rgba(190,208,226,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 28 V7 H28" stroke="rgba(190,208,226,.28)" stroke-width="0.85"/><circle cx="3" cy="3" r="3.8" stroke="rgba(190,208,226,.62)" stroke-width="1.2"/><circle cx="3" cy="3" r="1.5" fill="rgba(190,208,226,.70)"/><circle cx="7" cy="7" r="0.9" fill="rgba(190,208,226,.35)"/><line x1="3" y1="12" x2="7" y2="12" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="3" y1="20" x2="7" y2="20" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="12" y1="3" x2="12" y2="7" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="20" y1="3" x2="20" y2="7" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-tr" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 32 V3 H2" stroke="rgba(190,208,226,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 28 V7 H6" stroke="rgba(190,208,226,.28)" stroke-width="0.85"/><circle cx="31" cy="3" r="3.8" stroke="rgba(190,208,226,.62)" stroke-width="1.2"/><circle cx="31" cy="3" r="1.5" fill="rgba(190,208,226,.70)"/><circle cx="27" cy="7" r="0.9" fill="rgba(190,208,226,.35)"/><line x1="31" y1="12" x2="27" y2="12" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="31" y1="20" x2="27" y2="20" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="22" y1="3" x2="22" y2="7" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="14" y1="3" x2="14" y2="7" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-bl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 2 V31 H32" stroke="rgba(190,208,226,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 6 V27 H28" stroke="rgba(190,208,226,.28)" stroke-width="0.85"/><circle cx="3" cy="31" r="3.8" stroke="rgba(190,208,226,.62)" stroke-width="1.2"/><circle cx="3" cy="31" r="1.5" fill="rgba(190,208,226,.70)"/><circle cx="7" cy="27" r="0.9" fill="rgba(190,208,226,.35)"/><line x1="3" y1="22" x2="7" y2="22" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="3" y1="14" x2="7" y2="14" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="12" y1="31" x2="12" y2="27" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="20" y1="31" x2="20" y2="27" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-br" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 2 V31 H2" stroke="rgba(190,208,226,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 6 V27 H6" stroke="rgba(190,208,226,.28)" stroke-width="0.85"/><circle cx="31" cy="31" r="3.8" stroke="rgba(190,208,226,.62)" stroke-width="1.2"/><circle cx="31" cy="31" r="1.5" fill="rgba(190,208,226,.70)"/><circle cx="27" cy="27" r="0.9" fill="rgba(190,208,226,.35)"/><line x1="31" y1="22" x2="27" y2="22" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="31" y1="14" x2="27" y2="14" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="22" y1="31" x2="22" y2="27" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/><line x1="14" y1="31" x2="14" y2="27" stroke="rgba(190,208,226,.44)" stroke-width="0.9"/></svg>
-          <span class="cv-spine">VOL · VIII</span>
-          <div class="cv-vol">Volumen · VIII</div>
-          <div class="cv-rule"><span aria-hidden="true">&#183;</span></div>
+          <svg class="cv-c cv-c-tl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 32 V3 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 28 V7 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="12" x2="7" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="20" x2="7" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="3" x2="12" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="3" x2="20" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-tr" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 32 V3 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 28 V7 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="12" x2="27" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="20" x2="27" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="3" x2="22" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="3" x2="14" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-bl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 2 V31 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 6 V27 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="22" x2="7" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="14" x2="7" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="31" x2="12" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="31" x2="20" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-br" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 2 V31 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 6 V27 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="22" x2="27" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="14" x2="27" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="31" x2="22" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="31" x2="14" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <span class="cv-spine">VOL · IV</span>
+          <div class="cv-vol">Volumen · IV</div>
+          <div class="cv-rule"><span>✦</span></div>
           <div class="cv-med">
-            <svg class="cv-rings" viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="43" stroke="rgba(190,208,226,.36)" stroke-width="1.5"/><line x1="45" y1="2" x2="45" y2="13" stroke="rgba(190,208,226,.30)" stroke-width="0.9"/><line x1="45" y1="77" x2="45" y2="88" stroke="rgba(190,208,226,.30)" stroke-width="0.9"/><line x1="2" y1="45" x2="13" y2="45" stroke="rgba(190,208,226,.30)" stroke-width="0.9"/><line x1="77" y1="45" x2="88" y2="45" stroke="rgba(190,208,226,.30)" stroke-width="0.9"/><circle cx="45" cy="3" r="2.3" fill="rgba(190,208,226,.68)"/><circle cx="87" cy="45" r="2.3" fill="rgba(190,208,226,.68)"/><circle cx="45" cy="87" r="2.3" fill="rgba(190,208,226,.68)"/><circle cx="3" cy="45" r="2.3" fill="rgba(190,208,226,.68)"/><circle cx="45" cy="45" r="34" stroke="rgba(190,208,226,.20)" stroke-width="0.8" stroke-dasharray="2 3"/><polygon points="45,14 49,34 62,23 53,40 75,45 53,50 62,67 49,56 45,76 41,56 28,67 37,50 15,45 37,40 28,23 41,34" stroke="rgba(190,208,226,.13)" stroke-width="0.8"/><circle cx="45" cy="45" r="22" fill="rgba(0,0,0,.38)"/><circle cx="45" cy="45" r="22" stroke="rgba(190,208,226,.45)" stroke-width="1.5"/><g transform="translate(20 20) scale(.78)"><g stroke="#00d2ee" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="24"/><line x1="8.19" y1="35" x2="55.81" y2="35"/><path d="M12.51 46C22 45 23.5 18 32 18C40.5 18 42 45 51.49 46"/></g><circle cx="32" cy="18" r="3.9" fill="#00d2ee"/></g></svg>
+            <svg class="cv-rings" viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="43" stroke="rgba(201,162,39,.36)" stroke-width="1.5"/><line x1="45" y1="2" x2="45" y2="13" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="45" y1="77" x2="45" y2="88" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="2" y1="45" x2="13" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="77" y1="45" x2="88" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><circle cx="45" cy="3" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="87" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="87" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="3" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="45" r="34" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 3"/><polygon points="45,14 49,34 62,23 53,40 75,45 53,50 62,67 49,56 45,76 41,56 28,67 37,50 15,45 37,40 28,23 41,34" stroke="rgba(201,162,39,.13)" stroke-width="0.8"/><circle cx="45" cy="45" r="22" fill="rgba(0,0,0,.38)"/><circle cx="45" cy="45" r="22" stroke="rgba(201,162,39,.45)" stroke-width="1.5"/><circle cx="45" cy="45" r="16" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 2"/><path d="M29,45 Q37,33 45,33 Q53,33 61,45 Q53,57 45,57 Q37,57 29,45 Z" fill="none" stroke="#e87a9c" stroke-width="1.6"/><circle cx="45" cy="45" r="6.5" fill="none" stroke="#e87a9c" stroke-width="1.2"/><circle cx="45" cy="45" r="3" fill="#e87a9c"/><circle cx="47" cy="43" r="1" fill="rgba(255,255,255,.55)"/></svg>
             <div class="cv-symbol"></div>
           </div>
-          <div class="cv-rule"><span aria-hidden="true">&#183;</span></div>
-          <h3 class="cv-title cv-title-sm">Macro Event Lab</h3>
+          <div class="cv-rule"><span>✦</span></div>
+          <h3 class="cv-title cv-title-sm">Shadow Rent<br>Index</h3>
           <div class="cv-sub-rule"></div>
-          <p class="cv-sub">Scored on the First Print</p>
+          <p class="cv-sub">The Oracle of Hidden Rents</p>
         </div>
         <div class="cover-back">
-          <div class="cover-back-graph" style="background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(0,210,238,.16) 0%,transparent 72%),#04090e;">
-            <img src="/assets/images/macro-event-lab-logo.svg" alt="Macro Event Lab logo" title="Copyright (c) 2026 Cao Thien An Nguyen · github.com/aansensei" style="width:100%;height:100%;object-fit:contain;padding:12px 10px;box-sizing:border-box;">
+          <div class="cover-back-graph">
+            <img src="/assets/images/shadow-dashboard.png" alt="Dashboard">
           </div>
           <div class="cover-back-tags">
             <span class="cover-back-tag">Python</span>
-            <span class="cover-back-tag">Polars</span>
-            <span class="cover-back-tag">DuckDB</span>
-            <span class="cover-back-tag">Parquet</span>
-            <span class="cover-back-tag">Power BI</span>
-            <span class="cover-back-tag">React</span>
-            <span class="cover-back-tag">TypeScript</span>
-            <span class="cover-back-tag">Pytest</span>
-            <span class="cover-back-tag">Hypothesis</span>
-            <span class="cover-back-tag">Vitest</span>
-            <span class="cover-back-tag">GitHub Actions</span>
+            <span class="cover-back-tag">SQL</span>
+            <span class="cover-back-tag">Selenium</span>
+            <span class="cover-back-tag">PostgreSQL</span>
+            <span class="cover-back-tag">Pandas</span>
+            <span class="cover-back-tag">Regex</span>
+            <span class="cover-back-tag">Streamlit</span>
+            <span class="cover-back-tag">Plotly</span>
+            <span class="cover-back-tag">Mapbox</span>
           </div>
         </div>
       </div>
       <div class="inside-pages">
-        <i class="fa-solid fa-chart-line" style="color:#0e7490;"></i>
-        <h4>Macroeconomic Forecasting Lab</h4>
-        <p>Scoring forecasts of US jobs, inflation and GDP against the first published number, using only data known at the time</p>
-        <button class="btn-view-story btn-story-cyan" onclick="openBookCard(this)">✦ Read the Tale</button>
+        <i class="fas fa-home" style="color:#c9477a;"></i>
+        <h4>Data Story &amp; Dashboard</h4>
+        <p>Automated ETL pipeline scraping live Madison rental listings to track housing inflation 6–9 months ahead of CPI</p>
+        <button class="btn-view-story btn-story-rose" onclick="openBookCard(this)">✦ Read the Tale</button>
       </div>
     </div>
     <div class="shelf-ornament">
       <div class="ornament-float">
         <svg class="ornament-icon" viewBox="0 0 90 130" fill="none">
-          <defs><linearGradient id="orn-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f0f8"/><stop offset=".45" stop-color="#8d9db0"/><stop offset="1" stop-color="#3c4958"/></linearGradient></defs>
-          <ellipse cx="45" cy="120" rx="21" ry="3.5" fill="rgba(0,0,0,.35)"/>
-          <rect x="19" y="108" width="52" height="7" rx="2" fill="url(#orn-steel)" stroke="rgba(190,208,226,.6)" stroke-width="1"/>
-          <rect x="19" y="14" width="52" height="7" rx="2" fill="url(#orn-steel)" stroke="rgba(190,208,226,.6)" stroke-width="1"/>
-          <rect x="21" y="21" width="3.6" height="87" rx="1.5" fill="url(#orn-steel)" stroke="rgba(190,208,226,.7)" stroke-width="1"/>
-          <rect x="65.4" y="21" width="3.6" height="87" rx="1.5" fill="url(#orn-steel)" stroke="rgba(190,208,226,.7)" stroke-width="1"/>
-          <path d="M27 21 H63 C63 43 50 52 47.5 64 C50 76 63 85 63 108 H27 C27 85 40 76 42.5 64 C40 52 27 43 27 21 Z" fill="url(#orn-glass)" stroke="rgba(214,228,242,.85)" stroke-width="1.3" stroke-linejoin="round"/>
-          <path d="M33 28 H57 C55 40 49 47 45 55 C41 47 35 40 33 28 Z" fill="#00d2ee" opacity=".72"/>
-          <path d="M45 58 V90" stroke="#00d2ee" stroke-width="1.2" opacity=".85"/>
-          <path d="M31 105 Q45 86 59 105 Z" fill="#00d2ee" opacity=".88"/>
-          <path class="orn-glint" d="M31 30 Q29 40 36 50" stroke="#fff" stroke-width="1.4" fill="none" opacity=".7"/>
+          <ellipse cx="38" cy="120" rx="24" ry="4" fill="rgba(0,0,0,.35)"/>
+          <path d="M20 110 Q18 92 26 84 Q38 76 50 84 Q58 92 56 110 Q56 116 38 116 Q20 116 20 110 Z"
+                fill="url(#orn-ink)" stroke="rgba(201,162,39,.65)" stroke-width="1.3"/>
+          <ellipse cx="38" cy="86" rx="12" ry="4" fill="#1a0028" stroke="rgba(201,162,39,.55)" stroke-width="1"/>
+          <ellipse class="orn-ink-shimmer" cx="38" cy="85.5" rx="9" ry="2.6" fill="#3a0060" opacity=".85"/>
+          <g transform="rotate(18 44 40)">
+            <g class="orn-quill-sway" style="transform-origin:44px 80px;">
+              <path d="M44 20 C 30 34, 26 58, 40 82 C 42 70, 40 55, 48 42 C 44 55, 46 66, 42 76 C 52 60, 56 34, 44 20 Z"
+                    fill="url(#orn-brass)" stroke="rgba(201,162,39,.7)" stroke-width="1.1"/>
+              <path d="M44 24 C 36 40, 34 58, 41 78" stroke="rgba(90,55,5,.55)" stroke-width=".8" fill="none"/>
+              <rect x="41.5" y="76" width="3.5" height="14" rx="1.5" fill="#e8d9a0" stroke="rgba(201,162,39,.6)" stroke-width=".8"/>
+            </g>
+          </g>
+          <circle cx="30" cy="80" r="1.4" fill="rgba(240,200,74,.7)"/>
+          <circle cx="52" cy="76" r="1" fill="rgba(240,200,74,.5)"/>
         </svg>
       </div>
-      <span class="ornament-label">Hourglass</span>
+      <span class="ornament-label">Scriptorium</span>
+    </div>
+  </div>
+
+  <div class="book-container book-4 reveal-item" data-category="academic" data-url="/shrinkflation-detective/" data-bg="linear-gradient(160deg,#0d0b07,#19150a,#3a2f10)" data-title="Shrinkflation Detective">
+    <div class="book">
+      <div class="front-cover">
+        <div class="cover-content">
+          <div class="cvf-a"></div><div class="cvf-b"></div><div class="cvf-c"></div>
+          <div class="cvf-tp"></div><div class="cvf-bp"></div>
+          <svg class="cv-c cv-c-tl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 32 V3 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 28 V7 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="12" x2="7" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="20" x2="7" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="3" x2="12" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="3" x2="20" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-tr" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 32 V3 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 28 V7 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="12" x2="27" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="20" x2="27" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="3" x2="22" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="3" x2="14" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-bl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 2 V31 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 6 V27 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="22" x2="7" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="14" x2="7" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="31" x2="12" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="31" x2="20" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-br" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 2 V31 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 6 V27 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="22" x2="27" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="14" x2="27" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="31" x2="22" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="31" x2="14" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <span class="cv-spine">VOL · V</span>
+          <div class="cv-vol">Volumen · V</div>
+          <div class="cv-rule"><span>✦</span></div>
+          <div class="cv-med">
+            <svg class="cv-rings" viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="43" stroke="rgba(201,162,39,.36)" stroke-width="1.5"/><line x1="45" y1="2" x2="45" y2="13" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="45" y1="77" x2="45" y2="88" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="2" y1="45" x2="13" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="77" y1="45" x2="88" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><circle cx="45" cy="3" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="87" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="87" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="3" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="45" r="34" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 3"/><polygon points="45,14 49,34 62,23 53,40 75,45 53,50 62,67 49,56 45,76 41,56 28,67 37,50 15,45 37,40 28,23 41,34" stroke="rgba(201,162,39,.13)" stroke-width="0.8"/><circle cx="45" cy="45" r="22" fill="rgba(0,0,0,.38)"/><circle cx="45" cy="45" r="22" stroke="rgba(201,162,39,.45)" stroke-width="1.5"/><circle cx="45" cy="45" r="16" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 2"/><circle cx="41" cy="41" r="9" fill="none" stroke="#c9a227" stroke-width="1.8"/><circle cx="41" cy="41" r="5" fill="none" stroke="#c9a227" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.6"/><line x1="47.4" y1="47.4" x2="55" y2="55" stroke="#c9a227" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <div class="cv-symbol"></div>
+          </div>
+          <div class="cv-rule"><span>✦</span></div>
+          <h3 class="cv-title cv-title-sm">Shrinkflation<br>Detective</h3>
+          <div class="cv-sub-rule"></div>
+          <p class="cv-sub">The Hidden Ledger of Prices</p>
+        </div>
+        <div class="cover-back">
+          <div class="cover-back-graph" style="background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(84,228,187,.16) 0%,transparent 72%),#0e1311;">
+            <img src="/assets/images/shrinkflation-detective-logo.svg" alt="Shrinkflation Detective logo" title="Copyright (c) 2026 Cao Thien An Nguyen · github.com/aansensei" style="width:100%;height:100%;object-fit:contain;padding:12px 10px;box-sizing:border-box;">
+          </div>
+          <div class="cover-back-tags">
+            <span class="cover-back-tag">Python</span>
+            <span class="cover-back-tag">Neon PostgreSQL</span>
+            <span class="cover-back-tag">DuckDB</span>
+            <span class="cover-back-tag">FastAPI</span>
+            <span class="cover-back-tag">Apache Kafka</span>
+            <span class="cover-back-tag">Apache Spark</span>
+            <span class="cover-back-tag">Cassandra</span>
+            <span class="cover-back-tag">Redis</span>
+            <span class="cover-back-tag">LightGBM</span>
+            <span class="cover-back-tag">Next.js</span>
+          </div>
+        </div>
+      </div>
+      <div class="inside-pages">
+        <i class="fas fa-search" style="color:#888;"></i>
+        <h4>Shrinkflation Detective</h4>
+        <p>A retail price integrity engine that compares package sizes and price per unit over time</p>
+        <button class="btn-view-story btn-story-dark" onclick="openBookCard(this)">✦ Read the Tale</button>
+      </div>
+    </div>
+    <div class="shelf-ornament">
+      <div class="ornament-float">
+        <svg class="ornament-icon" viewBox="0 0 90 130" fill="none">
+          <ellipse cx="42" cy="120" rx="24" ry="3.5" fill="rgba(0,0,0,.35)"/>
+          <circle cx="40" cy="42" r="20" fill="url(#orn-glass)" stroke="url(#orn-brass)" stroke-width="3.5"/>
+          <circle cx="40" cy="42" r="14" fill="none" stroke="rgba(201,162,39,.30)" stroke-width="1" stroke-dasharray="2 2"/>
+          <circle class="orn-glint" cx="33" cy="35" r="2.6" fill="#fff" opacity=".75"/>
+          <rect x="53" y="53" width="9" height="50" rx="4" fill="url(#orn-brass)" stroke="rgba(201,162,39,.7)" stroke-width="1.2" transform="rotate(42 57.5 58)"/>
+        </svg>
+      </div>
+      <span class="ornament-label">Loupe</span>
+    </div>
+  </div>
+
+  <div class="book-container book-2 reveal-item" data-category="academic" data-url="/projects/semiconductor-hr/" data-bg="linear-gradient(145deg,#2d0035,#6a0080,#00b4cc)" data-title="Semiconductor HR">
+    <div class="book">
+      <div class="front-cover">
+        <div class="cover-content">
+          <div class="cvf-a"></div><div class="cvf-b"></div><div class="cvf-c"></div>
+          <div class="cvf-tp"></div><div class="cvf-bp"></div>
+          <svg class="cv-c cv-c-tl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 32 V3 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 28 V7 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="12" x2="7" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="20" x2="7" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="3" x2="12" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="3" x2="20" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-tr" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 32 V3 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 28 V7 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="12" x2="27" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="20" x2="27" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="3" x2="22" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="3" x2="14" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-bl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 2 V31 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 6 V27 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="22" x2="7" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="14" x2="7" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="31" x2="12" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="31" x2="20" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-br" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 2 V31 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 6 V27 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="22" x2="27" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="14" x2="27" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="31" x2="22" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="31" x2="14" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <span class="cv-spine">VOL · VI</span>
+          <div class="cv-vol">Volumen · VI</div>
+          <div class="cv-rule"><span>✦</span></div>
+          <div class="cv-med">
+            <svg class="cv-rings" viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="43" stroke="rgba(201,162,39,.36)" stroke-width="1.5"/><line x1="45" y1="2" x2="45" y2="13" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="45" y1="77" x2="45" y2="88" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="2" y1="45" x2="13" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="77" y1="45" x2="88" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><circle cx="45" cy="3" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="87" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="87" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="3" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="45" r="34" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 3"/><polygon points="45,14 49,34 62,23 53,40 75,45 53,50 62,67 49,56 45,76 41,56 28,67 37,50 15,45 37,40 28,23 41,34" stroke="rgba(201,162,39,.13)" stroke-width="0.8"/><circle cx="45" cy="45" r="22" fill="rgba(0,0,0,.38)"/><circle cx="45" cy="45" r="22" stroke="rgba(201,162,39,.45)" stroke-width="1.5"/><circle cx="45" cy="45" r="16" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 2"/><polygon points="45,31 55,37 55,53 45,59 35,53 35,37" fill="none" stroke="#00e5ff" stroke-width="1.6"/><circle cx="45" cy="45" r="5" fill="none" stroke="#00e5ff" stroke-width="1.2"/><line x1="40" y1="45" x2="35" y2="45" stroke="#00e5ff" stroke-width="1" opacity=".6"/><line x1="50" y1="45" x2="55" y2="45" stroke="#00e5ff" stroke-width="1" opacity=".6"/><line x1="45" y1="40" x2="45" y2="31" stroke="#00e5ff" stroke-width="1" opacity=".6"/><line x1="45" y1="50" x2="45" y2="59" stroke="#00e5ff" stroke-width="1" opacity=".6"/></svg>
+            <div class="cv-symbol"></div>
+          </div>
+          <div class="cv-rule"><span>✦</span></div>
+          <h3 class="cv-title cv-title-sm">Semiconductor<br>HR Research</h3>
+          <div class="cv-sub-rule"></div>
+          <p class="cv-sub">Codex of Silicon Dreams</p>
+        </div>
+        <div class="cover-back">
+          <div class="cover-back-graph" style="display:flex;align-items:center;justify-content:center;background:#0a0014;">
+            <img src="/assets/images/irjems-preview.png" alt="IRJEMS Paper" style="width:100%;height:100%;object-fit:contain;">
+          </div>
+          <div class="cover-back-tags">
+            <span class="cover-back-tag">Literature Review</span>
+            <span class="cover-back-tag">Quantitative Research</span>
+            <span class="cover-back-tag">Data-Driven Policy Analysis</span>
+            <span class="cover-back-tag">Cross-Country Benchmarking</span>
+            <span class="cover-back-tag">Academic Publishing</span>
+          </div>
+        </div>
+      </div>
+      <div class="inside-pages">
+        <span class="pub-badge">IRJEMS</span>
+        <i class="fas fa-microchip" style="color:#7209b7;margin-bottom:8px;"></i>
+        <h4>Vol 3, Issue 8 (2024)</h4>
+        <p>Peer-reviewed publication</p>
+        <button class="btn-view-story btn-story-neon" onclick="openBookCard(this)">✦ Read the Tale</button>
+      </div>
+    </div>
+    <div class="shelf-ornament">
+      <div class="ornament-float">
+        <svg class="ornament-icon" viewBox="0 0 90 130" fill="none">
+          <path d="M28 118 L45 100 L62 118 Z" fill="url(#orn-brass)" stroke="rgba(201,162,39,.6)" stroke-width="1.2"/>
+          <rect x="41" y="80" width="8" height="22" fill="url(#orn-brass)" stroke="rgba(201,162,39,.6)" stroke-width="1"/>
+          <path d="M20 92 Q45 80 70 92" stroke="rgba(201,162,39,.55)" stroke-width="1.3" fill="none"/>
+          <g transform="rotate(-8 45 55)">
+            <circle cx="45" cy="55" r="30" fill="url(#orn-globe)" stroke="rgba(201,162,39,.75)" stroke-width="1.4"/>
+            <g class="orn-globe-spin">
+              <ellipse cx="45" cy="55" rx="30" ry="9" fill="none" stroke="rgba(201,162,39,.35)" stroke-width=".8"/>
+              <ellipse cx="45" cy="55" rx="30" ry="20" fill="none" stroke="rgba(201,162,39,.30)" stroke-width=".8"/>
+              <ellipse cx="45" cy="55" rx="10" ry="30" fill="none" stroke="rgba(201,162,39,.30)" stroke-width=".8"/>
+              <ellipse cx="45" cy="55" rx="20" ry="30" fill="none" stroke="rgba(201,162,39,.30)" stroke-width=".8"/>
+              <line x1="45" y1="25" x2="45" y2="85" stroke="rgba(201,162,39,.5)" stroke-width="1"/>
+              <circle cx="45" cy="25" r="1.8" fill="rgba(240,200,74,.8)"/>
+              <circle cx="45" cy="85" r="1.8" fill="rgba(240,200,74,.8)"/>
+            </g>
+            <circle class="orn-glint" cx="36" cy="46" r="2.4" fill="rgba(255,255,255,.55)"/>
+          </g>
+        </svg>
+      </div>
+      <span class="ornament-label">Sphaera</span>
+    </div>
+  </div>
+
+  <div class="book-container book-1 reveal-item" data-category="academic" data-url="/projects/tech-layoffs/" data-bg="linear-gradient(160deg,#0a1520,#1a3a55)" data-title="Tech Layoffs Analysis">
+    <div class="book">
+      <div class="front-cover">
+        <div class="cover-content">
+          <div class="cvf-a"></div><div class="cvf-b"></div><div class="cvf-c"></div>
+          <div class="cvf-tp"></div><div class="cvf-bp"></div>
+          <svg class="cv-c cv-c-tl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 32 V3 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 28 V7 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="12" x2="7" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="20" x2="7" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="3" x2="12" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="3" x2="20" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-tr" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 32 V3 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 28 V7 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="12" x2="27" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="20" x2="27" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="3" x2="22" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="3" x2="14" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-bl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 2 V31 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 6 V27 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="22" x2="7" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="14" x2="7" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="31" x2="12" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="31" x2="20" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-br" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 2 V31 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 6 V27 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="22" x2="27" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="14" x2="27" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="31" x2="22" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="31" x2="14" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <span class="cv-spine">VOL · VII</span>
+          <div class="cv-vol">Volumen · VII</div>
+          <div class="cv-rule"><span>✦</span></div>
+          <div class="cv-med">
+            <svg class="cv-rings" viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="43" stroke="rgba(201,162,39,.36)" stroke-width="1.5"/><line x1="45" y1="2" x2="45" y2="13" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="45" y1="77" x2="45" y2="88" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="2" y1="45" x2="13" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="77" y1="45" x2="88" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><circle cx="45" cy="3" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="87" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="87" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="3" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="45" r="34" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 3"/><polygon points="45,14 49,34 62,23 53,40 75,45 53,50 62,67 49,56 45,76 41,56 28,67 37,50 15,45 37,40 28,23 41,34" stroke="rgba(201,162,39,.13)" stroke-width="0.8"/><circle cx="45" cy="45" r="22" fill="rgba(0,0,0,.38)"/><circle cx="45" cy="45" r="22" stroke="rgba(201,162,39,.45)" stroke-width="1.5"/><circle cx="45" cy="45" r="16" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 2"/><polyline points="35,52 39,46 43,49 48,40 53,35" fill="none" stroke="#52c9b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="53" cy="35" r="2.2" fill="#52c9b9"/><circle cx="35" cy="52" r="1.4" fill="rgba(82,201,185,.55)"/></svg>
+            <div class="cv-symbol"></div>
+          </div>
+          <div class="cv-rule"><span>✦</span></div>
+          <h3 class="cv-title">Tech Layoffs<br>Analysis</h3>
+          <div class="cv-sub-rule"></div>
+          <p class="cv-sub">Chronicles of Economic Storms</p>
+        </div>
+        <div class="cover-back">
+          <div class="cover-back-graph">
+            <img src="/assets/images/dashboard_preview.png" alt="Dashboard">
+          </div>
+          <div class="cover-back-tags">
+            <span class="cover-back-tag">Python</span>
+            <span class="cover-back-tag">Pandas</span>
+            <span class="cover-back-tag">Scikit-Learn</span>
+            <span class="cover-back-tag">SQLite</span>
+            <span class="cover-back-tag">FRED API</span>
+            <span class="cover-back-tag">yfinance</span>
+            <span class="cover-back-tag">Streamlit</span>
+            <span class="cover-back-tag">Tableau</span>
+            <span class="cover-back-tag">Matplotlib</span>
+            <span class="cover-back-tag">Seaborn</span>
+          </div>
+        </div>
+      </div>
+      <div class="inside-pages">
+        <h4>Data Story &amp; Dashboard</h4>
+        <p>End-to-end analysis predicting tech layoff trends using Random Forest &amp; macro indicators (GDP, CPI, rates)</p>
+        <button class="btn-view-story btn-story-blue" onclick="openBookCard(this)">✦ Read the Tale</button>
+      </div>
+    </div>
+    <div class="shelf-ornament">
+      <div class="ornament-float">
+        <svg class="ornament-icon" viewBox="0 0 90 130" fill="none">
+          <g stroke="rgba(201,162,39,.30)" stroke-width="1">
+            <path d="M22 118 L45 78 M68 118 L45 78 M45 78 L45 122"/>
+          </g>
+          <circle cx="45" cy="78" r="3.2" fill="url(#orn-brass)" stroke="rgba(201,162,39,.6)" stroke-width="1"/>
+          <g transform="rotate(-32 45 78)">
+            <rect x="18" y="72" width="56" height="12" rx="4" fill="url(#orn-brass)" stroke="rgba(201,162,39,.7)" stroke-width="1.3"/>
+            <rect x="60" y="70" width="16" height="16" rx="3" fill="url(#orn-brass)" stroke="rgba(201,162,39,.75)" stroke-width="1.3"/>
+            <circle cx="72" cy="78" r="6.5" fill="url(#orn-glass)" stroke="rgba(240,200,74,.85)" stroke-width="1.3"/>
+            <circle class="orn-glint" cx="70" cy="76" r="1.6" fill="#fff" opacity=".8"/>
+            <rect x="14" y="74.5" width="7" height="7" rx="1.5" fill="url(#orn-brass)" stroke="rgba(201,162,39,.7)" stroke-width="1"/>
+          </g>
+          <ellipse cx="45" cy="123" rx="26" ry="3.5" fill="rgba(0,0,0,.35)"/>
+        </svg>
+      </div>
+      <span class="ornament-label">Spyglass</span>
+    </div>
+  </div>
+
+  <div class="book-container book-6 reveal-item" data-category="recreational" data-url="/projects/pisces-space-journey/" data-bg="linear-gradient(168deg,#062b2a,#075985,#1e3a8a)" data-title="Pisces: Space Journey">
+    <div class="book">
+      <div class="front-cover">
+        <div class="cover-content">
+          <div class="cvf-a"></div><div class="cvf-b"></div><div class="cvf-c"></div>
+          <div class="cvf-tp"></div><div class="cvf-bp"></div>
+          <svg class="cv-c cv-c-tl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 32 V3 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 28 V7 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="12" x2="7" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="20" x2="7" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="3" x2="12" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="3" x2="20" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-tr" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 32 V3 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 28 V7 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="12" x2="27" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="20" x2="27" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="3" x2="22" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="3" x2="14" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-bl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 2 V31 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 6 V27 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="22" x2="7" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="14" x2="7" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="31" x2="12" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="31" x2="20" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <svg class="cv-c cv-c-br" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 2 V31 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 6 V27 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="22" x2="27" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="14" x2="27" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="31" x2="22" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="31" x2="14" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <span class="cv-spine">VOL · VIII</span>
+          <div class="cv-vol">Volumen · VIII</div>
+          <div class="cv-rule"><span>✦</span></div>
+          <div class="cv-med">
+            <svg class="cv-rings" viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="43" stroke="rgba(201,162,39,.36)" stroke-width="1.5"/><line x1="45" y1="2" x2="45" y2="13" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="45" y1="77" x2="45" y2="88" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="2" y1="45" x2="13" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="77" y1="45" x2="88" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><circle cx="45" cy="3" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="87" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="87" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="3" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="45" r="34" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 3"/><polygon points="45,14 49,34 62,23 53,40 75,45 53,50 62,67 49,56 45,76 41,56 28,67 37,50 15,45 37,40 28,23 41,34" stroke="rgba(201,162,39,.13)" stroke-width="0.8"/><circle cx="45" cy="45" r="22" fill="rgba(0,0,0,.38)"/><circle cx="45" cy="45" r="22" stroke="rgba(201,162,39,.45)" stroke-width="1.5"/><circle cx="45" cy="45" r="16" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 2"/><path d="M45 30 L51 43 L57 48 L51 49 L47 59 L45 53 L43 59 L39 49 L33 48 L39 43 Z" fill="none" stroke="#40c4ff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="31" cy="36" r="1.4" fill="#4d6cff"/><circle cx="59" cy="57" r="1.2" fill="#40c4ff"/></svg>
+            <div class="cv-symbol"></div>
+          </div>
+          <div class="cv-rule"><span>✦</span></div>
+          <h3 class="cv-title cv-title-sm">Pisces:<br>Space Journey</h3>
+          <div class="cv-sub-rule"></div>
+          <p class="cv-sub">A Voyage Through the Stars</p>
+        </div>
+        <div class="cover-back">
+          <div class="cover-back-graph" style="background:#050b18;">
+            <img src="/assets/images/pisces-space-journey-cover.webp" data-fallback-src="/assets/images/pisces-space-journey-cover.png" alt="Pisces: Space Journey artwork" style="object-fit:cover;object-position:center 45%;">
+          </div>
+          <div class="cover-back-tags">
+            <span class="cover-back-tag">HTML</span>
+            <span class="cover-back-tag">CSS</span>
+            <span class="cover-back-tag">JavaScript</span>
+            <span class="cover-back-tag">PixiJS</span>
+            <span class="cover-back-tag">GitHub Pages</span>
+            <span class="cover-back-tag">PWA</span>
+          </div>
+        </div>
+      </div>
+      <div class="inside-pages">
+        <i class="fas fa-rocket" style="color:#1689d4;"></i>
+        <h4>Pisces: Space Journey</h4>
+        <p>Pilot a starship through hostile constellations and forge a combat build with zodiac sigils.</p>
+        <button class="btn-view-story btn-story-blue" onclick="openBookCard(this)">✦ Read the Tale</button>
+      </div>
+    </div>
+    <div class="shelf-ornament">
+      <div class="ornament-float">
+        <svg class="ornament-icon" viewBox="0 0 90 130" fill="none">
+          <ellipse cx="45" cy="120" rx="20" ry="3.5" fill="rgba(0,0,0,.35)"/>
+          <path d="M34 62 L20 90 L34 82 Z" fill="url(#orn-brass)" stroke="rgba(201,162,39,.6)" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M56 62 L70 90 L56 82 Z" fill="url(#orn-brass)" stroke="rgba(201,162,39,.6)" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M45 8 C57 26 59 52 56 82 L34 82 C31 52 33 26 45 8 Z" fill="url(#orn-brass)" stroke="rgba(201,162,39,.7)" stroke-width="1.3" stroke-linejoin="round"/>
+          <circle cx="45" cy="42" r="8" fill="url(#orn-glass)" stroke="rgba(201,162,39,.75)" stroke-width="1.5"/>
+          <circle cx="45" cy="42" r="5" fill="none" stroke="rgba(201,162,39,.3)" stroke-width=".8" stroke-dasharray="2 2"/>
+          <path class="orn-glint" d="M41 38 Q43 35 46 36" stroke="#fff" stroke-width="1.4" fill="none" opacity=".7"/>
+          <path d="M37 62 H53" stroke="rgba(201,162,39,.5)" stroke-width="1"/>
+          <rect x="38" y="82" width="14" height="6" rx="1.5" fill="url(#orn-brass)" stroke="rgba(201,162,39,.6)" stroke-width="1"/>
+          <path d="M39 88 Q45 116 51 88 Z" fill="#ff6b4a" opacity=".85"/>
+          <path d="M42 88 Q45 104 48 88 Z" fill="#ffd27a" opacity=".9"/>
+        </svg>
+      </div>
+      <span class="ornament-label">Starship</span>
     </div>
   </div>
 </div>
