@@ -714,6 +714,7 @@
   #an-resume:hover::after { transform: translateX(290%); transition: transform .7s ease; }
   #an-resume:hover .an-resume-seal svg,
   #an-resume:focus-visible .an-resume-seal svg { transform: rotate(-10deg) scale(1.15); }
+  body .masthead #an-resume:focus:not(:focus-visible) { outline: none; }
   #an-resume:focus-visible { outline: 2px solid #f0c84a; outline-offset: 3px; }
   body.an-day-mode #an-resume:focus-visible { outline-color: #0a7490; }
 
@@ -794,18 +795,18 @@
           <li class="masthead__menu-item"><a href="{{ '/experience/' | relative_url }}">Experience</a></li>
           <li class="masthead__menu-item"><a href="{{ '/projects/' | relative_url }}">Projects</a></li>
           <li class="masthead__menu-item"><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
-          <!-- nút đổi theme -->
-          <li class="masthead__menu-item" style="margin-left: 8px;">
-            <a href="#" id="an-theme-toggle-desktop" title="Space-Time Alteration" aria-label="Toggle light and dark theme"
-              style="padding: 6px 12px !important; border-radius: 50% !important;">
-              <i class="fas fa-sun" id="an-theme-icon-desktop" style="font-size: 1rem; transition: transform 0.5s;"></i>
-            </a>
-          </li>
           <!-- nút Resume -->
           <li class="masthead__menu-item">
             <a id="an-resume" href="{{ '/assets/files/Nguyen_Cao_Thien_An_Resume.pdf' | relative_url }}" target="_blank" rel="noopener" title="Resume (PDF)" aria-label="Resume, PDF, opens in a new tab">
               <span class="an-resume-seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h11a2 2 0 0 1 2 2v1.500h-4"/><path d="M16 7.500V18a2.500 2.500 0 0 1-5 0v-1H4v1a2.500 2.500 0 0 0 2.500 2.500h7"/><path d="M7 4a2.500 2.500 0 0 1 2.500 2.500V17M7 4a2.500 2.500 0 0 0-2.500 2.500V17"/><path d="M12 8.500h1.500M12 12h1.500"/></svg></span>
               <span class="an-resume-text">Resume</span>
+            </a>
+          </li>
+          <!-- nút đổi theme -->
+          <li class="masthead__menu-item" style="margin-left: 8px;">
+            <a href="#" id="an-theme-toggle-desktop" title="Space-Time Alteration" aria-label="Toggle light and dark theme"
+              style="padding: 6px 12px !important; border-radius: 50% !important;">
+              <i class="fas fa-sun" id="an-theme-icon-desktop" style="font-size: 1rem; transition: transform 0.5s;"></i>
             </a>
           </li>
         </ul>
