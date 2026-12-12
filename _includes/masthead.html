@@ -640,6 +640,128 @@
   #an-theme-toggle-desktop:active::before {
     opacity: .5;
   }
+
+  /* nút Resume: viên thuốc viền đôi, con dấu tròn ôm cuộn giấy, vệt sáng lướt khi rê chuột */
+  .an-resume-seal {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #ffedb0, #e2b23c 58%, #a9781a);
+    box-shadow: inset 0 0 0 1px rgba(255, 244, 200, .65), 0 1px 4px rgba(0, 0, 0, .35);
+    color: #2a1a05;
+  }
+  body.an-day-mode .an-resume-seal {
+    background: radial-gradient(circle at 32% 28%, #fff, #f1fafc 60%, #cfe7ee);
+    color: #0a5f78;
+  }
+  .an-resume-seal svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+    transition: transform .35s cubic-bezier(.2, .9, .25, 1.4);
+  }
+  body .masthead .masthead__menu-item a#an-resume {
+    position: relative;
+    overflow: hidden;
+    gap: 8px;
+    margin-left: 10px !important;
+    padding: 4px 16px 4px 4px !important;
+    border: 1px solid #e8c35a !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, #43308a 0%, #2a1b62 55%, #190f42 100%) !important;
+    color: #ffe9a8 !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-weight: 700 !important;
+    letter-spacing: .05em !important;
+    white-space: nowrap;
+    box-shadow: 0 8px 18px -8px rgba(240, 190, 60, .65), inset 0 1px 0 rgba(255, 228, 150, .32) !important;
+  }
+  body.an-day-mode .masthead .masthead__menu-item a#an-resume {
+    border-color: #0b6a85 !important;
+    background: linear-gradient(135deg, #1593b0 0%, #0c718d 55%, #085469 100%) !important;
+    color: #fff !important;
+    box-shadow: 0 8px 18px -8px rgba(8, 92, 120, .75), inset 0 1px 0 rgba(255, 255, 255, .38) !important;
+  }
+  #an-resume::before {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border: 1px solid rgba(240, 200, 74, .34);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  body.an-day-mode #an-resume::before { border-color: rgba(255, 255, 255, .4); }
+  #an-resume::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 40% !important;
+    height: auto !important;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .34), transparent) !important;
+    transform: translateX(-130%);
+    pointer-events: none;
+  }
+  #an-resume:hover::after { transform: translateX(290%); transition: transform .7s ease; }
+  #an-resume:hover .an-resume-seal svg,
+  #an-resume:focus-visible .an-resume-seal svg { transform: rotate(-10deg) scale(1.15); }
+  #an-resume:focus-visible { outline: 2px solid #f0c84a; outline-offset: 3px; }
+  body.an-day-mode #an-resume:focus-visible { outline-color: #0a7490; }
+
+  /* khung hẹp hơn máy tính chỉ giữ con dấu để thanh nav không chật */
+  @media (max-width: 1100px) {
+    body .masthead .masthead__menu-item a#an-resume { gap: 0; margin-left: 6px !important; padding: 3px !important; }
+    #an-resume .an-resume-text { display: none; }
+  }
+
+  /* trong menu điện thoại: một dải lụa nổi bật riêng cho Resume */
+  body .masthead #an-ham-menu li a#an-resume-mobile {
+    position: relative;
+    overflow: hidden;
+    min-height: 62px;
+    border: 1px solid #e8c35a !important;
+    background: linear-gradient(120deg, #43308a 0%, #2a1b62 55%, #190f42 100%) !important;
+    color: #ffe9a8 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 228, 150, .3) !important;
+  }
+  body.an-day-mode .masthead #an-ham-menu li a#an-resume-mobile {
+    border-color: #0b6a85 !important;
+    background: linear-gradient(120deg, #1593b0 0%, #0c718d 55%, #085469 100%) !important;
+    color: #fff !important;
+  }
+  #an-resume-mobile::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(240, 200, 74, .34);
+    border-radius: 13px;
+    pointer-events: none;
+  }
+  body.an-day-mode #an-resume-mobile::before { border-color: rgba(255, 255, 255, .4); }
+  #an-resume-mobile .an-resume-seal { width: 38px; height: 38px; }
+  #an-resume-mobile .an-resume-seal svg { width: 22px; height: 22px; }
+  #an-ham-menu.show li:nth-child(7) { transition-delay: 190ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #an-resume::after { display: none !important; }
+    .an-resume-seal svg { transition: none; }
+  }
+
+  /* điện thoại xoay ngang: Contact và Resume chung một hàng để mọi mục vẫn nằm trên màn hình */
+  @media (max-height: 520px) {
+    #an-ham-menu li.an-wide.an-pair { grid-column: auto; }
+    body .masthead #an-ham-menu li a#an-resume-mobile { min-height: 46px; gap: 10px; padding: 0 12px !important; }
+    #an-resume-mobile .an-resume-seal { width: 30px; height: 30px; }
+  }
 </style>
 
 <div class="masthead" style="position:relative;">
@@ -679,6 +801,13 @@
               <i class="fas fa-sun" id="an-theme-icon-desktop" style="font-size: 1rem; transition: transform 0.5s;"></i>
             </a>
           </li>
+          <!-- nút Resume -->
+          <li class="masthead__menu-item">
+            <a id="an-resume" href="{{ '/assets/files/Nguyen_Cao_Thien_An_Resume.pdf' | relative_url }}" target="_blank" rel="noopener" title="Resume (PDF)" aria-label="Resume, PDF, opens in a new tab">
+              <span class="an-resume-seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h11a2 2 0 0 1 2 2v1.500h-4"/><path d="M16 7.500V18a2.500 2.500 0 0 1-5 0v-1H4v1a2.500 2.500 0 0 0 2.500 2.500h7"/><path d="M7 4a2.500 2.500 0 0 1 2.500 2.500V17M7 4a2.500 2.500 0 0 0-2.500 2.500V17"/><path d="M12 8.500h1.500M12 12h1.500"/></svg></span>
+              <span class="an-resume-text">Resume</span>
+            </a>
+          </li>
         </ul>
 
         <!-- hamburger mobile -->
@@ -694,7 +823,8 @@
           <li><a href="{{ '/about/' | relative_url }}"><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.5" class="tone"/><circle cx="12" cy="8" r="4.5"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>About Me</span></a></li>
           <li><a href="{{ '/experience/' | relative_url }}"><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13.5" rx="3" class="tone"/><rect x="2.5" y="7" width="19" height="13.5" rx="3"/><path d="M8.5 7V5.500a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7M2.500 12.500c6 3 13 3 19 0M12 13.200v1.800"/></svg><span>Experience</span></a></li>
           <li><a href="{{ '/projects/' | relative_url }}"><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a4 4 0 0 0-4-3.5H3.5a1 1 0 0 0-1 1v12.600a1 1 0 0 0 1 1H9a3 3 0 0 1 3 2.600 3 3 0 0 1 3-2.600h5.5a1 1 0 0 0 1-1V4.5a1 1 0 0 0-1-1H16A4 4 0 0 0 12 7z" class="tone"/><path d="M12 7a4 4 0 0 0-4-3.5H3.5a1 1 0 0 0-1 1v12.600a1 1 0 0 0 1 1H9a3 3 0 0 1 3 2.600 3 3 0 0 1 3-2.600h5.5a1 1 0 0 0 1-1V4.5a1 1 0 0 0-1-1H16A4 4 0 0 0 12 7z"/><path d="M12 7v13"/></svg><span>Projects</span></a></li>
-          <li class="an-wide"><a href="{{ '/contact/' | relative_url }}"><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 2.5 14.6 21.2a.6.6 0 0 1-1.1 0L10.2 13.8 2.8 10.5a.6.6 0 0 1 0-1.1z" class="tone"/><path d="M21.5 2.5 14.6 21.2a.6.6 0 0 1-1.1 0L10.2 13.8 2.8 10.5a.6.6 0 0 1 0-1.1z"/><path d="M21.500 2.500 10.200 13.800"/></svg><span>Contact</span><svg class="an-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></a></li>
+          <li class="an-wide an-pair"><a href="{{ '/contact/' | relative_url }}"><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 2.5 14.6 21.2a.6.6 0 0 1-1.1 0L10.2 13.8 2.8 10.5a.6.6 0 0 1 0-1.1z" class="tone"/><path d="M21.5 2.5 14.6 21.2a.6.6 0 0 1-1.1 0L10.2 13.8 2.8 10.5a.6.6 0 0 1 0-1.1z"/><path d="M21.500 2.500 10.200 13.800"/></svg><span>Contact</span><svg class="an-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></a></li>
+          <li class="an-wide an-pair"><a id="an-resume-mobile" href="{{ '/assets/files/Nguyen_Cao_Thien_An_Resume.pdf' | relative_url }}" target="_blank" rel="noopener"><span class="an-resume-seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h11a2 2 0 0 1 2 2v1.500h-4"/><path d="M16 7.500V18a2.500 2.500 0 0 1-5 0v-1H4v1a2.500 2.500 0 0 0 2.500 2.500h7"/><path d="M7 4a2.500 2.500 0 0 1 2.500 2.500V17M7 4a2.500 2.500 0 0 0-2.500 2.500V17"/><path d="M12 8.500h1.500M12 12h1.500"/></svg></span><span>Resume</span><svg class="an-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
           <!-- đổi theme mobile -->
           <li class="an-wide"><a href="#" id="an-theme-toggle-mobile"><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="tone" d="M7 3v3.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V3z"/><path d="M5 3h14M5 21h14M17 21v-3.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V21M7 3v3.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V3"/></svg><span>Change Time</span><span class="an-switch" aria-hidden="true"><span class="an-knob"></span><svg class="an-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg><svg class="an-moon" viewBox="0 0 24 24"><path d="M20.500 14.500A8.500 8.500 0 0 1 9.500 3.500a8.500 8.500 0 1 0 11 11z"/></svg></span></a></li>
         </ul>
