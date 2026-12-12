@@ -1,0 +1,45 @@
+name: LeetCode activity
+
+on:
+  schedule:
+    # moi ngay mot lan
+    - cron: '41 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/leetcode-activity.yml'
+      - '.github/scripts/leetcode_activity.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: leetcode-activity
+
+jobs:
+  publish:
+    # chua dat bien LEETCODE_USERNAME thi bo qua, trang chu khong hien tab LeetCode
+    if: vars.LEETCODE_USERNAME != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+
+      - name: Collect the solved counts
+        env:
+          LEETCODE_USERNAME: ${{ vars.LEETCODE_USERNAME }}
+        run: python3 .github/scripts/leetcode_activity.py "$RUNNER_TEMP/leetcode/leetcode.json"
+
+      # nhanh du lieu chi giu mot commit, nhanh chinh khong co commit cua bot
+      - name: Publish to the leetcode-data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/leetcode"
+          git init -q -b leetcode-data
+          git add leetcode.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Update LeetCode data"
+          gh auth setup-git
+          git push -qf "https://github.com/$GITHUB_REPOSITORY.git" leetcode-data

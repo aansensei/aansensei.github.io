@@ -1,0 +1,819 @@
+<!-- ba đèn lồng Huế cho tiến độ LeetCode, dữ liệu do workflow cập nhật mỗi ngày -->
+<style>
+  .lc-section {
+    container-type: inline-size;
+  }
+  .lc-section[hidden] { display: none; }
+
+  .lc-card {
+    --lc-ink: #f6efdc;
+    --lc-soft: rgba(246, 239, 220, .68);
+    --lc-accent: #f0c84a;
+    --lc-line: rgba(201, 162, 39, .3);
+    --lc-tile: rgba(255, 236, 170, .055);
+    --lc-wood: #2a1816;
+    --lc-wood-hi: #522e26;
+    --lc-wood-trim: #dfb552;
+    --lc-cord: #c9a23b;
+    --lc-rib: rgba(34, 16, 12, .52);
+    --lc-rib-hi: rgba(255, 240, 198, .26);
+    --lc-badge-bg: rgba(10, 7, 26, .46);
+    --lc-count-ink: #fff8e4;
+    --lc-count-shadow: rgba(8, 5, 20, .78);
+
+    --lc-jade-dim-a: #10322b;
+    --lc-jade-dim-b: #081e1a;
+    --lc-jade-lit-a: #98f6d8;
+    --lc-jade-lit-b: #25b88c;
+    --lc-jade-lit-c: #0f6e55;
+    --lc-jade-glow: #58e6b8;
+    --lc-jade-tassel: #2ea885;
+
+    --lc-amber-dim-a: #3b240c;
+    --lc-amber-dim-b: #211306;
+    --lc-amber-lit-a: #fff2b8;
+    --lc-amber-lit-b: #f0a732;
+    --lc-amber-lit-c: #a85b0e;
+    --lc-amber-glow: #ffcb5c;
+    --lc-amber-tassel: #d88f28;
+
+    --lc-crimson-dim-a: #3b121b;
+    --lc-crimson-dim-b: #21090f;
+    --lc-crimson-lit-a: #ffc2b2;
+    --lc-crimson-lit-b: #de4859;
+    --lc-crimson-lit-c: #8e1c2c;
+    --lc-crimson-glow: #ff7a70;
+    --lc-crimson-tassel: #c43c4d;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 12px 18px;
+    border: 1px solid var(--lc-line);
+    border-radius: 20px;
+    background: radial-gradient(120% 70% at 50% 0%, rgba(70, 48, 140, .45), transparent 62%), rgba(8, 6, 28, .88);
+    box-shadow: 0 24px 54px -24px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 228, 150, .1);
+    overflow: hidden;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--lc-ink);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body.an-day-mode .lc-card {
+    --lc-ink: #123946;
+    --lc-soft: #3f5f6b;
+    --lc-accent: #0a7490;
+    --lc-line: rgba(10, 116, 144, .26);
+    --lc-tile: rgba(255, 255, 255, .72);
+    --lc-wood: #512c22;
+    --lc-wood-hi: #7c4838;
+    --lc-wood-trim: #cfa03b;
+    --lc-cord: #9b7325;
+    --lc-rib: rgba(78, 36, 24, .34);
+    --lc-rib-hi: rgba(255, 255, 255, .48);
+    --lc-badge-bg: rgba(16, 36, 46, .34);
+    --lc-count-ink: #ffffff;
+    --lc-count-shadow: rgba(12, 30, 38, .62);
+
+    --lc-jade-dim-a: #b8dfd2;
+    --lc-jade-dim-b: #89beae;
+    --lc-jade-lit-a: #6ee4be;
+    --lc-jade-lit-b: #1b9b74;
+    --lc-jade-lit-c: #0f6f52;
+    --lc-jade-glow: #38c99b;
+    --lc-jade-tassel: #188565;
+
+    --lc-amber-dim-a: #f2dfb7;
+    --lc-amber-dim-b: #d9ba7c;
+    --lc-amber-lit-a: #ffe694;
+    --lc-amber-lit-b: #e2961c;
+    --lc-amber-lit-c: #b0660a;
+    --lc-amber-glow: #f5b942;
+    --lc-amber-tassel: #c47a14;
+
+    --lc-crimson-dim-a: #efc6cb;
+    --lc-crimson-dim-b: #d4969f;
+    --lc-crimson-lit-a: #ffa8a4;
+    --lc-crimson-lit-b: #cf3d4f;
+    --lc-crimson-lit-c: #961e2e;
+    --lc-crimson-glow: #e85f6b;
+    --lc-crimson-tassel: #b02d3d;
+
+    background: radial-gradient(120% 70% at 50% 0%, rgba(255, 226, 180, .6), transparent 62%), rgba(231, 245, 251, .9);
+    box-shadow: 0 24px 54px -28px rgba(8, 66, 96, .45), inset 0 1px 0 #fff;
+  }
+
+  /* khung xà gỗ và hàng ba đèn lồng */
+  .lc-stage {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    padding-top: 2px;
+  }
+
+  .lc-beam {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .lc-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 0;
+    /* đỉnh dây đèn chạm đúng tâm vòng móc ở mọi bề ngang */
+    margin-top: -1.667%;
+    padding: 0 3.5%;
+  }
+
+  .lc-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+    padding: 0 3px;
+  }
+
+  /* nút bao quanh từng đèn để nhận phản hồi khi rê chuột, chạm hoặc nhấn bàn phím */
+  .lc-lantern {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 108px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transform-origin: 50% 2%;
+    transition: transform .28s ease;
+    -webkit-user-drag: none;
+  }
+  .lc-lantern:focus { outline: none; }
+  .lc-lantern:focus-visible {
+    outline: 2px solid var(--lc-accent);
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+
+  .lc-sway {
+    display: block;
+    transform-origin: 50% 2%;
+    will-change: transform;
+    animation: lcSway var(--lc-dur, 5.8s) ease-in-out var(--lc-delay, 0s) infinite alternate paused;
+  }
+  .lc-section.lc-live .lc-sway { animation-play-state: running; }
+
+  .lc-easy { --lc-dur: 5.4s; --lc-delay: -0.6s; --lc-angle: 2.1deg; }
+  .lc-medium { --lc-dur: 6.3s; --lc-delay: -2.4s; --lc-angle: -1.8deg; }
+  .lc-hard { --lc-dur: 5.7s; --lc-delay: -3.9s; --lc-angle: 2.2deg; }
+
+  @keyframes lcSway {
+    0% { transform: rotate(calc(var(--lc-angle) * -1)); }
+    100% { transform: rotate(var(--lc-angle)); }
+  }
+
+  /* phản hồi nhẹ khi rê chuột hoặc chạm vào đèn */
+  .lc-lantern:hover,
+  .lc-lantern:focus-visible {
+    transform: translateY(-2px) scale(1.03);
+  }
+  .lc-lantern.lc-pulse {
+    animation: lcNudge .55s ease-out;
+  }
+  @keyframes lcNudge {
+    0% { transform: rotate(0deg) scale(1); }
+    28% { transform: rotate(3.6deg) scale(1.04); }
+    62% { transform: rotate(-2.2deg) scale(1.02); }
+    100% { transform: rotate(0deg) scale(1); }
+  }
+
+  .lc-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  /* vầng sáng quanh thân đèn: ấm rõ vào ban đêm, dịu nhẹ vào ban ngày */
+  .lc-aura {
+    opacity: calc(.22 + var(--lc-lit, 0) * .68);
+    transition: opacity .3s ease;
+  }
+  body.an-day-mode .lc-aura {
+    opacity: calc(.06 + var(--lc-lit, 0) * .16);
+  }
+  .lc-lantern:hover .lc-aura,
+  .lc-lantern:focus-visible .lc-aura,
+  .lc-lantern.lc-pulse .lc-aura {
+    opacity: calc(.42 + var(--lc-lit, 0) * .58);
+  }
+  body.an-day-mode .lc-lantern:hover .lc-aura,
+  body.an-day-mode .lc-lantern:focus-visible .lc-aura,
+  body.an-day-mode .lc-lantern.lc-pulse .lc-aura {
+    opacity: calc(.16 + var(--lc-lit, 0) * .26);
+  }
+
+  .lc-meniscus {
+    opacity: .72;
+    transition: opacity .3s ease;
+  }
+  body.an-day-mode .lc-meniscus { opacity: .45; }
+
+  .lc-count {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    font-weight: 700;
+    font-variant-numeric: lining-nums;
+    fill: var(--lc-count-ink);
+  }
+  .lc-count-back {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    font-weight: 700;
+    font-variant-numeric: lining-nums;
+    fill: none;
+    stroke: var(--lc-count-shadow);
+    stroke-width: 4.5;
+    stroke-linejoin: round;
+    opacity: .85;
+  }
+
+  .lc-section .lc-label {
+    margin: 2px 0 0;
+    font-size: .95rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1.15;
+    color: var(--lc-ink);
+  }
+  .lc-section .lc-left {
+    margin: 2px 0 0;
+    font-size: .78rem;
+    font-style: italic;
+    line-height: 1.2;
+    color: var(--lc-soft);
+    text-wrap: balance;
+  }
+
+  /* cột tổng hợp bên phải trên màn hình rộng, xuống dưới trên điện thoại */
+  .lc-side {
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+  }
+
+  .lc-section .lc-title {
+    margin: 0;
+    font-size: 1.18rem;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.2;
+    color: var(--lc-ink);
+  }
+  .lc-title-day,
+  body.an-day-mode .lc-title-night { display: none; }
+  body.an-day-mode .lc-title-day { display: inline; }
+
+  .lc-total-wrap {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+    margin: 6px 0 0;
+  }
+  .lc-total {
+    font-size: 2.35rem;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+    color: var(--lc-ink);
+  }
+  .lc-total-cap {
+    font-size: .95rem;
+    font-style: italic;
+    color: var(--lc-soft);
+  }
+
+  /* nút huy hiệu đồng bộ với thẻ GitHub: khung đôi, biểu tượng trong vòng tròn, vệt sáng lướt qua */
+  .lc-section a.lc-link,
+  .lc-section a.lc-link:visited {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    margin-top: 12px;
+    padding: 5px 18px 5px 6px;
+    border: 1px solid #e8c35a;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #3b2a78 0%, #261857 55%, #180f3c 100%);
+    box-shadow: 0 10px 22px -10px rgba(240, 190, 60, .55), inset 0 1px 0 rgba(255, 228, 150, .3);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    color: #ffe9a8;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  body.an-day-mode .lc-section a.lc-link,
+  body.an-day-mode .lc-section a.lc-link:visited {
+    border-color: #0b6a85;
+    background: linear-gradient(135deg, #1593b0 0%, #0c718d 55%, #085469 100%);
+    box-shadow: 0 10px 22px -10px rgba(8, 92, 120, .65), inset 0 1px 0 rgba(255, 255, 255, .35);
+    color: #fff;
+  }
+  .lc-link::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(240, 200, 74, .38);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  body.an-day-mode .lc-link::before { border-color: rgba(255, 255, 255, .42); }
+  .lc-link::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .3), transparent);
+    transform: translateX(-130%);
+    pointer-events: none;
+  }
+  .lc-mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f8dd84, #d3a12c);
+    color: #1c1138;
+  }
+  body.an-day-mode .lc-mark { background: #fff; color: #0a5f78; }
+  .lc-mark svg { width: 19px; height: 19px; fill: currentColor; }
+  .lc-arrow {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .2s ease;
+  }
+  .lc-section a.lc-link:hover,
+  .lc-section a.lc-link:focus-visible {
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 28px -10px rgba(240, 190, 60, .75), inset 0 1px 0 rgba(255, 228, 150, .3);
+  }
+  body.an-day-mode .lc-section a.lc-link:hover,
+  body.an-day-mode .lc-section a.lc-link:focus-visible {
+    box-shadow: 0 16px 28px -10px rgba(8, 92, 120, .8), inset 0 1px 0 rgba(255, 255, 255, .35);
+  }
+  .lc-link:hover::after { transform: translateX(260%); transition: transform .7s ease; }
+  .lc-link:hover .lc-arrow { transform: translate(2px, -2px); }
+  .lc-section a.lc-link:active { transform: translateY(0) scale(.97); }
+  .lc-section a.lc-link:focus { outline: none; }
+  .lc-section a.lc-link:focus-visible { outline: 2px solid var(--lc-accent); outline-offset: 3px; }
+
+  .lc-section .lc-updated {
+    margin: 7px 0 0;
+    font-size: .74rem;
+    color: var(--lc-soft);
+  }
+
+  /* bố cục hai cột gọn gàng trên máy tính và máy tính bảng, tổng chiều cao dưới 260px */
+  @container (min-width: 600px) {
+    .lc-card {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, .95fr);
+      gap: 20px;
+      padding: 14px 22px 16px;
+    }
+    .lc-stage { max-width: none; }
+    .lc-lantern { max-width: 110px; }
+    .lc-side { text-align: left; }
+    .lc-total-wrap { justify-content: flex-start; }
+  }
+
+  /* màn hình điện thoại nhỏ khoảng 344px: thu nhẹ chữ để cả ba đèn đứng ngang thoải mái */
+  @container (max-width: 360px) {
+    .lc-card { padding: 12px 8px 16px; }
+    .lc-slot { padding: 0 2px; }
+    .lc-section .lc-label { font-size: .86rem; }
+    .lc-section .lc-left { font-size: .71rem; }
+  }
+
+  /* điện thoại xoay ngang: nén khoảng trống dọc để toàn thẻ nằm gọn trong khung nhìn */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .lc-card { gap: 14px; padding: 10px 16px 12px; }
+    .lc-lantern { max-width: 86px; }
+    .lc-section .lc-title { font-size: 1.02rem; }
+    .lc-total { font-size: 1.9rem; }
+    .lc-section .lc-label { font-size: .86rem; }
+    .lc-section .lc-left { font-size: .72rem; }
+    .lc-section a.lc-link { min-height: 40px; margin-top: 8px; padding-top: 3px; padding-bottom: 3px; }
+    .lc-mark { width: 30px; height: 30px; }
+    .lc-section .lc-updated { margin-top: 4px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lc-sway,
+    .lc-lantern.lc-pulse { animation: none !important; }
+    .lc-lantern { transition: none; }
+    .lc-link::after { display: none; }
+  }
+</style>
+
+<section class="lc-section" id="lc-lanterns" aria-label="LeetCode progress" hidden>
+  <div class="home-divider" style="margin-top: 3rem;"><span class="home-divider-text">LeetCode</span></div>
+  <div class="lc-card">
+
+    <div class="lc-stage">
+      <!-- xà gỗ chạm đầu mây kiểu Huế cùng ba móc đồng treo đèn -->
+      <svg class="lc-beam" viewBox="0 0 360 18" aria-hidden="true">
+        <defs>
+          <linearGradient id="lc-beam-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--lc-wood-hi)" />
+            <stop offset="55%" stop-color="var(--lc-wood)" />
+            <stop offset="100%" stop-color="#170c0a" />
+          </linearGradient>
+        </defs>
+        <path d="M12 6 C4 6, 2 11, 7 13 C11 14, 15 11, 18 10 L342 10 C345 11, 349 14, 353 13 C358 11, 356 6, 348 6 Z" fill="url(#lc-beam-grad)" />
+        <path d="M18 5 L342 5 L342 10 L18 10 Z" fill="url(#lc-beam-grad)" />
+        <path d="M22 6.8 L338 6.8" stroke="var(--lc-wood-trim)" stroke-width=".9" opacity=".78" />
+        <path d="M14 9 C9 9, 8 11, 11 11.5" fill="none" stroke="var(--lc-wood-trim)" stroke-width=".85" opacity=".72" />
+        <path d="M346 9 C351 9, 352 11, 349 11.5" fill="none" stroke="var(--lc-wood-trim)" stroke-width=".85" opacity=".72" />
+        <circle cx="68.4" cy="12" r="2.6" fill="none" stroke="var(--lc-wood-trim)" stroke-width="1.3" />
+        <circle cx="180" cy="12" r="2.6" fill="none" stroke="var(--lc-wood-trim)" stroke-width="1.3" />
+        <circle cx="291.6" cy="12" r="2.6" fill="none" stroke="var(--lc-wood-trim)" stroke-width="1.3" />
+      </svg>
+
+      <div class="lc-row">
+
+        <!-- đèn lồng Easy sắc ngọc bích -->
+        <div class="lc-slot">
+          <button type="button" class="lc-lantern lc-easy" data-lc-key="easy">
+            <span class="lc-sway">
+              <svg class="lc-svg" viewBox="0 0 120 166" aria-hidden="true">
+                <defs>
+                  <clipPath id="lc-body-easy">
+                    <path d="M43 26 C22 33, 16 52, 16 71 C16 90, 22 109, 43 116 L77 116 C98 109, 104 90, 104 71 C104 52, 98 33, 77 26 Z" />
+                  </clipPath>
+                  <clipPath id="lc-fill-easy">
+                    <rect class="lc-fill-rect" x="12" y="116" width="96" height="0" />
+                  </clipPath>
+                  <radialGradient id="lc-aura-easy" cx="50%" cy="54%" r="50%">
+                    <stop offset="0%" stop-color="var(--lc-jade-glow)" stop-opacity=".85" />
+                    <stop offset="52%" stop-color="var(--lc-jade-glow)" stop-opacity=".22" />
+                    <stop offset="100%" stop-color="var(--lc-jade-glow)" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="lc-dim-easy" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="var(--lc-jade-dim-b)" />
+                    <stop offset="38%" stop-color="var(--lc-jade-dim-a)" />
+                    <stop offset="100%" stop-color="var(--lc-jade-dim-b)" />
+                  </linearGradient>
+                  <radialGradient id="lc-lit-easy" cx="50%" cy="76%" r="64%">
+                    <stop offset="0%" stop-color="var(--lc-jade-lit-a)" />
+                    <stop offset="52%" stop-color="var(--lc-jade-lit-b)" />
+                    <stop offset="100%" stop-color="var(--lc-jade-lit-c)" />
+                  </radialGradient>
+                </defs>
+                <ellipse class="lc-aura" cx="60" cy="72" rx="56" ry="54" fill="url(#lc-aura-easy)" />
+                <line x1="60" y1="0" x2="60" y2="17" stroke="var(--lc-cord)" stroke-width="1.8" />
+                <circle cx="60" cy="16" r="3" fill="none" stroke="var(--lc-wood-trim)" stroke-width="1.3" />
+                <g clip-path="url(#lc-body-easy)">
+                  <rect x="14" y="24" width="92" height="94" fill="url(#lc-dim-easy)" />
+                  <g clip-path="url(#lc-fill-easy)">
+                    <rect x="14" y="24" width="92" height="94" fill="url(#lc-lit-easy)" />
+                  </g>
+                  <ellipse class="lc-meniscus" cx="60" cy="116" rx="44" ry="5.5" fill="var(--lc-jade-lit-a)" />
+                  <path d="M47 26 C31 43, 27 58, 27 71 C27 84, 31 99, 47 116" fill="none" stroke="var(--lc-rib)" stroke-width="1.2" />
+                  <path d="M55 26 C46 44, 44 59, 44 71 C44 83, 46 98, 55 116" fill="none" stroke="var(--lc-rib)" stroke-width="1.15" />
+                  <path d="M65 26 C74 44, 76 59, 76 71 C76 83, 74 98, 65 116" fill="none" stroke="var(--lc-rib)" stroke-width="1.15" />
+                  <path d="M73 26 C89 43, 93 58, 93 71 C93 84, 89 99, 73 116" fill="none" stroke="var(--lc-rib)" stroke-width="1.2" />
+                  <path d="M49 28 C37 45, 34 59, 34 71 C34 83, 37 97, 49 114" fill="none" stroke="var(--lc-rib-hi)" stroke-width="1.4" />
+                </g>
+                <path d="M43 26 C22 33, 16 52, 16 71 C16 90, 22 109, 43 116 L77 116 C98 109, 104 90, 104 71 C104 52, 98 33, 77 26 Z" fill="none" stroke="var(--lc-wood-trim)" stroke-width="1.1" opacity=".62" />
+                <!-- nắp gỗ chạm phía trên -->
+                <path d="M44 19 L76 19 L80 24 L40 24 Z" fill="var(--lc-wood-hi)" />
+                <rect x="38" y="23.5" width="44" height="4.5" rx="1.5" fill="var(--lc-wood)" />
+                <line x1="41" y1="25.7" x2="79" y2="25.7" stroke="var(--lc-wood-trim)" stroke-width="1" opacity=".82" />
+                <path d="M45 28 Q50 30.5, 55 28 Q60 30.5, 65 28 Q70 30.5, 75 28" fill="none" stroke="var(--lc-wood-trim)" stroke-width=".9" opacity=".65" />
+                <!-- nắp gỗ chạm phía dưới -->
+                <path d="M45 114 Q50 111.5, 55 114 Q60 111.5, 65 114 Q70 111.5, 75 114" fill="none" stroke="var(--lc-wood-trim)" stroke-width=".9" opacity=".65" />
+                <rect x="39" y="114.5" width="42" height="4.5" rx="1.5" fill="var(--lc-wood)" />
+                <path d="M42 119 L78 119 L74 124 L46 124 Z" fill="var(--lc-wood-hi)" />
+                <line x1="42" y1="116.8" x2="78" y2="116.8" stroke="var(--lc-wood-trim)" stroke-width="1" opacity=".82" />
+                <!-- nút thắt lụa và tua rua -->
+                <line x1="60" y1="124" x2="60" y2="130" stroke="var(--lc-cord)" stroke-width="1.5" />
+                <circle cx="60" cy="132.5" r="3.4" fill="var(--lc-wood-trim)" />
+                <circle cx="55.2" cy="132.5" r="1.8" fill="none" stroke="var(--lc-wood-trim)" stroke-width="1.1" />
+                <circle cx="64.8" cy="132.5" r="1.8" fill="none" stroke="var(--lc-wood-trim)" stroke-width="1.1" />
+                <path d="M56.5 137 L63.5 137 L65 141.5 L55 141.5 Z" fill="var(--lc-wood-trim)" />
+                <path d="M56.5 141.5 Q54.5 152, 54 162 M58.5 141.5 Q57.5 153, 57.2 164 M60 141.5 L60 165 M61.5 141.5 Q62.5 153, 62.8 164 M63.5 141.5 Q65.5 152, 66 162" fill="none" stroke="var(--lc-jade-tassel)" stroke-width="1.35" stroke-linecap="round" />
+                <!-- ô chữ trung tâm hiển thị số bài đã giải -->
+                <ellipse cx="60" cy="71" rx="26" ry="20" fill="var(--lc-badge-bg)" stroke="var(--lc-wood-trim)" stroke-width=".65" stroke-opacity=".42" />
+                <text class="lc-count-back" x="60" y="72" text-anchor="middle" dominant-baseline="central" data-lc-count="easy"></text>
+                <text class="lc-count" x="60" y="72" text-anchor="middle" dominant-baseline="central" data-lc-count="easy"></text>
+              </svg>
+            </span>
+          </button>
+          <p class="lc-label">Easy</p>
+          <p class="lc-left" data-lc-left="easy"></p>
+        </div>
+
+        <!-- đèn lồng Medium sắc hổ phách -->
+        <div class="lc-slot">
+          <button type="button" class="lc-lantern lc-medium" data-lc-key="medium">
+            <span class="lc-sway">
+              <svg class="lc-svg" viewBox="0 0 120 166" aria-hidden="true">
+                <defs>
+                  <clipPath id="lc-body-medium">
+                    <path d="M43 21 C22 28, 16 47, 16 66 C16 85, 22 104, 43 111 L77 111 C98 104, 104 85, 104 66 C104 47, 98 28, 77 21 Z" />
+                  </clipPath>
+                  <clipPath id="lc-fill-medium">
+                    <rect class="lc-fill-rect" x="12" y="111" width="96" height="0" />
+                  </clipPath>
+                  <radialGradient id="lc-aura-medium" cx="50%" cy="52%" r="50%">
+                    <stop offset="0%" stop-color="var(--lc-amber-glow)" stop-opacity=".88" />
+                    <stop offset="52%" stop-color="var(--lc-amber-glow)" stop-opacity=".24" />
+                    <stop offset="100%" stop-color="var(--lc-amber-glow)" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="lc-dim-medium" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="var(--lc-amber-dim-b)" />
+                    <stop offset="38%" stop-color="var(--lc-amber-dim-a)" />
+                    <stop offset="100%" stop-color="var(--lc-amber-dim-b)" />
+                  </linearGradient>
+                  <radialGradient id="lc-lit-medium" cx="50%" cy="76%" r="64%">
+                    <stop offset="0%" stop-color="var(--lc-amber-lit-a)" />
+                    <stop offset="52%" stop-color="var(--lc-amber-lit-b)" />
+                    <stop offset="100%" stop-color="var(--lc-amber-lit-c)" />
+                  </radialGradient>
+                </defs>
+                <ellipse class="lc-aura" cx="60" cy="67" rx="56" ry="54" fill="url(#lc-aura-medium)" />
+                <line x1="60" y1="0" x2="60" y2="12" stroke="var(--lc-cord)" stroke-width="1.8" />
+                <circle cx="60" cy="11" r="3" fill="none" stroke="var(--lc-wood-trim)" stroke-width="1.3" />
+                <g clip-path="url(#lc-body-medium)">
+                  <rect x="14" y="19" width="92" height="94" fill="url(#lc-dim-medium)" />
+                  <g clip-path="url(#lc-fill-medium)">
+                    <rect x="14" y="19" width="92" height="94" fill="url(#lc-lit-medium)" />
+                  </g>
+                  <ellipse class="lc-meniscus" cx="60" cy="111" rx="44" ry="5.5" fill="var(--lc-amber-lit-a)" />
+                  <path d="M47 21 C31 38, 27 53, 27 66 C27 79, 31 94, 47 111" fill="none" stroke="var(--lc-rib)" stroke-width="1.2" />
+                  <path d="M55 21 C46 39, 44 54, 44 66 C44 78, 46 93, 55 111" fill="none" stroke="var(--lc-rib)" stroke-width="1.15" />
+                  <path d="M65 21 C74 39, 76 54, 76 66 C76 78, 74 93, 65 111" fill="none" stroke="var(--lc-rib)" stroke-width="1.15" />
+                  <path d="M73 21 C89 38, 93 53, 93 66 C93 79, 89 94, 73 111" fill="none" stroke="var(--lc-rib)" stroke-width="1.2" />
+                  <path d="M49 23 C37 40, 34 54, 34 66 C34 78, 37 92, 49 109" fill="none" stroke="var(--lc-rib-hi)" stroke-width="1.4" />
+                </g>
+                <path d="M43 21 C22 28, 16 47, 16 66 C16 85, 22 104, 43 111 L77 111 C98 104, 104 85, 104 66 C104 47, 98 28, 77 21 Z" fill="none" stroke="var(--lc-wood-trim)" stroke-width="1.1" opacity=".62" />
+                <path d="M44 14 L76 14 L80 19 L40 19 Z" fill="var(--lc-wood-hi)" />
+                <rect x="38" y="18.5" width="44" height="4.5" rx="1.5" fill="var(--lc-wood)" />
+                <line x1="41" y1="20.7" x2="79" y2="20.7" stroke="var(--lc-wood-trim)" stroke-width="1" opacity=".82" />
+                <path d="M45 23 Q50 25.5, 55 23 Q60 25.5, 65 23 Q70 25.5, 75 23" fill="none" stroke="var(--lc-wood-trim)" stroke-width=".9" opacity=".65" />
+                <path d="M45 109 Q50 106.5, 55 109 Q60 106.5, 65 109 Q70 106.5, 75 109" fill="none" stroke="var(--lc-wood-trim)" stroke-width=".9" opacity=".65" />
+                <rect x="39" y="109.5" width="42" height="4.5" rx="1.5" fill="var(--lc-wood)" />
+                <path d="M42 114 L78 114 L74 119 L46 119 Z" fill="var(--lc-wood-hi)" />
+                <line x1="42" y1="111.8" x2="78" y2="111.8" stroke="var(--lc-wood-trim)" stroke-width="1" opacity=".82" />
+                <line x1="60" y1="119" x2="60" y2="125" stroke="var(--lc-cord)" stroke-width="1.5" />
+                <circle cx="60" cy="127.5" r="3.4" fill="var(--lc-wood-trim)" />
+                <circle cx="55.2" cy="127.5" r="1.8" fill="none" stroke="var(--lc-wood-trim)" stroke-width="1.1" />
+                <circle cx="64.8" cy="127.5" r="1.8" fill="none" stroke="var(--lc-wood-trim)" stroke-width="1.1" />
+                <path d="M56.5 132 L63.5 132 L65 136.5 L55 136.5 Z" fill="var(--lc-wood-trim)" />
+                <path d="M56.5 136.5 Q54.5 147, 54 157 M58.5 136.5 Q57.5 148, 57.2 159 M60 136.5 L60 160 M61.5 136.5 Q62.5 148, 62.8 159 M63.5 136.5 Q65.5 147, 66 157" fill="none" stroke="var(--lc-amber-tassel)" stroke-width="1.35" stroke-linecap="round" />
+                <ellipse cx="60" cy="66" rx="26" ry="20" fill="var(--lc-badge-bg)" stroke="var(--lc-wood-trim)" stroke-width=".65" stroke-opacity=".42" />
+                <text class="lc-count-back" x="60" y="67" text-anchor="middle" dominant-baseline="central" data-lc-count="medium"></text>
+                <text class="lc-count" x="60" y="67" text-anchor="middle" dominant-baseline="central" data-lc-count="medium"></text>
+              </svg>
+            </span>
+          </button>
+          <p class="lc-label">Medium</p>
+          <p class="lc-left" data-lc-left="medium"></p>
+        </div>
+
+        <!-- đèn lồng Hard sắc đỏ son -->
+        <div class="lc-slot">
+          <button type="button" class="lc-lantern lc-hard" data-lc-key="hard">
+            <span class="lc-sway">
+              <svg class="lc-svg" viewBox="0 0 120 166" aria-hidden="true">
+                <defs>
+                  <clipPath id="lc-body-hard">
+                    <path d="M43 28 C22 35, 16 54, 16 73 C16 92, 22 111, 43 118 L77 118 C98 111, 104 92, 104 73 C104 54, 98 35, 77 28 Z" />
+                  </clipPath>
+                  <clipPath id="lc-fill-hard">
+                    <rect class="lc-fill-rect" x="12" y="118" width="96" height="0" />
+                  </clipPath>
+                  <radialGradient id="lc-aura-hard" cx="50%" cy="55%" r="50%">
+                    <stop offset="0%" stop-color="var(--lc-crimson-glow)" stop-opacity=".85" />
+                    <stop offset="52%" stop-color="var(--lc-crimson-glow)" stop-opacity=".22" />
+                    <stop offset="100%" stop-color="var(--lc-crimson-glow)" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="lc-dim-hard" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="var(--lc-crimson-dim-b)" />
+                    <stop offset="38%" stop-color="var(--lc-crimson-dim-a)" />
+                    <stop offset="100%" stop-color="var(--lc-crimson-dim-b)" />
+                  </linearGradient>
+                  <radialGradient id="lc-lit-hard" cx="50%" cy="76%" r="64%">
+                    <stop offset="0%" stop-color="var(--lc-crimson-lit-a)" />
+                    <stop offset="52%" stop-color="var(--lc-crimson-lit-b)" />
+                    <stop offset="100%" stop-color="var(--lc-crimson-lit-c)" />
+                  </radialGradient>
+                </defs>
+                <ellipse class="lc-aura" cx="60" cy="74" rx="56" ry="54" fill="url(#lc-aura-hard)" />
+                <line x1="60" y1="0" x2="60" y2="19" stroke="var(--lc-cord)" stroke-width="1.8" />
+                <circle cx="60" cy="18" r="3" fill="none" stroke="var(--lc-wood-trim)" stroke-width="1.3" />
+                <g clip-path="url(#lc-body-hard)">
+                  <rect x="14" y="26" width="92" height="94" fill="url(#lc-dim-hard)" />
+                  <g clip-path="url(#lc-fill-hard)">
+                    <rect x="14" y="26" width="92" height="94" fill="url(#lc-lit-hard)" />
+                  </g>
+                  <ellipse class="lc-meniscus" cx="60" cy="118" rx="44" ry="5.5" fill="var(--lc-crimson-lit-a)" />
+                  <path d="M47 28 C31 45, 27 60, 27 73 C27 86, 31 101, 47 118" fill="none" stroke="var(--lc-rib)" stroke-width="1.2" />
+                  <path d="M55 28 C46 46, 44 61, 44 73 C44 85, 46 100, 55 118" fill="none" stroke="var(--lc-rib)" stroke-width="1.15" />
+                  <path d="M65 28 C74 46, 76 61, 76 73 C76 85, 74 100, 65 118" fill="none" stroke="var(--lc-rib)" stroke-width="1.15" />
+                  <path d="M73 28 C89 45, 93 60, 93 73 C93 86, 89 101, 73 118" fill="none" stroke="var(--lc-rib)" stroke-width="1.2" />
+                  <path d="M49 30 C37 47, 34 61, 34 73 C34 85, 37 99, 49 116" fill="none" stroke="var(--lc-rib-hi)" stroke-width="1.4" />
+                </g>
+                <path d="M43 28 C22 35, 16 54, 16 73 C16 92, 22 111, 43 118 L77 118 C98 111, 104 92, 104 73 C104 54, 98 35, 77 28 Z" fill="none" stroke="var(--lc-wood-trim)" stroke-width="1.1" opacity=".62" />
+                <path d="M44 21 L76 21 L80 26 L40 26 Z" fill="var(--lc-wood-hi)" />
+                <rect x="38" y="25.5" width="44" height="4.5" rx="1.5" fill="var(--lc-wood)" />
+                <line x1="41" y1="27.7" x2="79" y2="27.7" stroke="var(--lc-wood-trim)" stroke-width="1" opacity=".82" />
+                <path d="M45 30 Q50 32.5, 55 30 Q60 32.5, 65 30 Q70 32.5, 75 30" fill="none" stroke="var(--lc-wood-trim)" stroke-width=".9" opacity=".65" />
+                <path d="M45 116 Q50 113.5, 55 116 Q60 113.5, 65 116 Q70 113.5, 75 116" fill="none" stroke="var(--lc-wood-trim)" stroke-width=".9" opacity=".65" />
+                <rect x="39" y="116.5" width="42" height="4.5" rx="1.5" fill="var(--lc-wood)" />
+                <path d="M42 121 L78 121 L74 126 L46 126 Z" fill="var(--lc-wood-hi)" />
+                <line x1="42" y1="118.8" x2="78" y2="118.8" stroke="var(--lc-wood-trim)" stroke-width="1" opacity=".82" />
+                <line x1="60" y1="126" x2="60" y2="132" stroke="var(--lc-cord)" stroke-width="1.5" />
+                <circle cx="60" cy="134.5" r="3.4" fill="var(--lc-wood-trim)" />
+                <circle cx="55.2" cy="134.5" r="1.8" fill="none" stroke="var(--lc-wood-trim)" stroke-width="1.1" />
+                <circle cx="64.8" cy="134.5" r="1.8" fill="none" stroke="var(--lc-wood-trim)" stroke-width="1.1" />
+                <path d="M56.5 139 L63.5 139 L65 143.5 L55 143.5 Z" fill="var(--lc-wood-trim)" />
+                <path d="M56.5 143.5 Q54.5 154, 54 163 M58.5 143.5 Q57.5 155, 57.2 165 M60 143.5 L60 165.5 M61.5 143.5 Q62.5 155, 62.8 165 M63.5 143.5 Q65.5 154, 66 163" fill="none" stroke="var(--lc-crimson-tassel)" stroke-width="1.35" stroke-linecap="round" />
+                <ellipse cx="60" cy="73" rx="26" ry="20" fill="var(--lc-badge-bg)" stroke="var(--lc-wood-trim)" stroke-width=".65" stroke-opacity=".42" />
+                <text class="lc-count-back" x="60" y="74" text-anchor="middle" dominant-baseline="central" data-lc-count="hard"></text>
+                <text class="lc-count" x="60" y="74" text-anchor="middle" dominant-baseline="central" data-lc-count="hard"></text>
+              </svg>
+            </span>
+          </button>
+          <p class="lc-label">Hard</p>
+          <p class="lc-left" data-lc-left="hard"></p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="lc-side">
+      <p class="lc-title">
+        <span class="lc-title-night">Lanterns of the citadel</span>
+        <span class="lc-title-day">Silk lanterns in daylight</span>
+      </p>
+      <div class="lc-total-wrap">
+        <span class="lc-total"></span>
+        <span class="lc-total-cap"></span>
+      </div>
+      <a class="lc-link" href="https://leetcode.com/" target="_blank" rel="noopener">
+        <span class="lc-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M13.48 0a1.37 1.37 0 0 0-.96.42L7.12 5.83l-.07.08L2.88 10.1a4.72 4.72 0 0 0 0 6.66l4.38 4.38a4.72 4.72 0 0 0 6.66 0l3.08-3.08a1.37 1.37 0 1 0-1.94-1.94l-3.08 3.08a1.98 1.98 0 0 1-2.78 0l-4.38-4.38a1.98 1.98 0 0 1 0-2.78l4.38-4.38a1.98 1.98 0 0 1 2.78 0l1.94 1.94a1.37 1.37 0 1 0 1.94-1.94l-1.94-1.94a4.72 4.72 0 0 0-3.11-1.36l3.61-3.61A1.37 1.37 0 0 0 13.48 0z" />
+            <path d="M11.6 12.63h8.84a1.37 1.37 0 1 1 0 2.74H11.6a1.37 1.37 0 1 1 0-2.74z" />
+          </svg>
+        </span>
+        View on LeetCode
+        <svg class="lc-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" /></svg>
+      </a>
+      <p class="lc-updated"></p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  (function () {
+    const SOURCE = 'https://raw.githubusercontent.com/aansensei/aansensei.github.io/leetcode-data/leetcode.json';
+    const MILESTONES = [10, 25, 50, 100, 200, 350, 500, 750, 1000];
+    const BOUNDS = {
+      easy: { top: 26, bottom: 116 },
+      medium: { top: 21, bottom: 111 },
+      hard: { top: 28, bottom: 118 }
+    };
+    const section = document.getElementById('lc-lanterns');
+    if (!section) return;
+
+    // chỉ hiện thẻ khi dữ liệu hợp lệ được tải về, mọi lỗi đều giữ ẩn lặng lẽ
+    fetch(SOURCE)
+      .then((reply) => reply.ok ? reply.json() : Promise.reject(new Error(reply.status)))
+      .then((data) => { if (isValid(data)) render(data); })
+      .catch(() => {});
+
+    function isValid(data) {
+      if (!data || typeof data !== 'object' || !data.solved || typeof data.username !== 'string') return false;
+      const s = data.solved;
+      return ['easy', 'medium', 'hard'].every((key) => Array.isArray(s[key]) && typeof s[key][0] === 'number' && s[key][0] >= 0);
+    }
+
+    function render(data) {
+      const q = (selector) => section.querySelector(selector);
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const counts = {
+        easy: Math.floor(data.solved.easy[0]),
+        medium: Math.floor(data.solved.medium[0]),
+        hard: Math.floor(data.solved.hard[0])
+      };
+      const total = counts.easy + counts.medium + counts.hard;
+
+      // cập nhật mức sáng từ đáy lên mốc tiếp theo cho từng đèn lồng
+      ['easy', 'medium', 'hard'].forEach((key) => {
+        const count = counts[key];
+        const next = MILESTONES.find((m) => m > count);
+        const ratio = next ? Math.min(1, count / next) : 1;
+        const left = next ? next - count : 0;
+        const leftText = next ? left.toLocaleString('en-US') + ' to light it fully' : 'Lit in full';
+
+        const button = q('[data-lc-key="' + key + '"]');
+        const rect = button.querySelector('.lc-fill-rect');
+        const meniscus = button.querySelector('.lc-meniscus');
+        const span = BOUNDS[key].bottom - BOUNDS[key].top;
+        const fillH = span * ratio;
+        const fillY = BOUNDS[key].bottom - fillH;
+
+        rect.setAttribute('y', fillY.toFixed(1));
+        rect.setAttribute('height', fillH.toFixed(1));
+        if (ratio > 0 && ratio < 1) {
+          meniscus.setAttribute('cy', fillY.toFixed(1));
+          meniscus.removeAttribute('display');
+        } else {
+          meniscus.setAttribute('display', 'none');
+        }
+
+        button.style.setProperty('--lc-lit', ratio.toFixed(3));
+        const label = key.charAt(0).toUpperCase() + key.slice(1);
+        button.setAttribute('aria-label', label + ': ' + count.toLocaleString('en-US') + ' solved, ' + leftText);
+
+        // thu nhỏ cỡ chữ nhẹ nếu số có từ bốn chữ số trở lên
+        const countText = count.toLocaleString('en-US');
+        section.querySelectorAll('[data-lc-count="' + key + '"]').forEach((node) => {
+          node.textContent = countText;
+          if (count >= 1000) node.style.fontSize = '27px';
+        });
+        q('[data-lc-left="' + key + '"]').textContent = leftText;
+
+        // rung nhẹ một nhịp khi người dùng chạm hoặc nhấn vào đèn
+        button.addEventListener('click', () => {
+          if (reduced) return;
+          button.classList.remove('lc-pulse');
+          void button.offsetWidth;
+          button.classList.add('lc-pulse');
+        });
+        button.addEventListener('animationend', () => button.classList.remove('lc-pulse'));
+      });
+
+      q('.lc-total').textContent = total.toLocaleString('en-US');
+      q('.lc-total-cap').textContent = total === 1 ? 'problem solved' : 'problems solved';
+      q('.lc-link').href = 'https://leetcode.com/u/' + encodeURIComponent(data.username) + '/';
+
+      if (typeof data.updated === 'string') {
+        const date = new Date(data.updated + 'T00:00:00Z');
+        if (!isNaN(date.getTime())) {
+          q('.lc-updated').textContent = 'Updated ' + date.toLocaleDateString('en-US', {
+            timeZone: 'UTC',
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
+          });
+        }
+      }
+
+      // tạm dừng chuyển động đung đưa khi thẻ cuộn ra khỏi màn hình
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          const visible = entries[entries.length - 1].isIntersecting;
+          section.classList.toggle('lc-live', visible);
+        }, { rootMargin: '0px 0px -40px 0px' }).observe(section);
+      } else {
+        section.classList.add('lc-live');
+      }
+
+      section.hidden = false;
+    }
+  })();
+</script>
