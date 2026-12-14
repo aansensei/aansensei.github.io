@@ -10,6 +10,7 @@ description: "Data storytelling projects by Cao Thien An Nguyen, from tech layof
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&text=%E5%85%B5%E4%BB%99%E6%B2%99%E7%9B%A4%E5%9C%96%E5%B8%A5&display=swap');
 .page__title{font-family:'Cinzel Decorative',serif!important;color:#f0c84a!important;}
 
 .bookshelf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:60px;justify-content:center;padding:100px 16px 68px;perspective:2500px;position:relative;z-index:1;background-color:#0e0b26!important;background-image:url("{{ '/assets/images/dong-son-drum.svg' | relative_url }}"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Ccircle cx='98.6' cy='48.0' r='1.22' fill='rgba(240,225,255,0.28)'/%3E%3Ccircle cx='160.5' cy='110.8' r='0.56' fill='rgba(240,225,255,0.48)'/%3E%3Ccircle cx='14.9' cy='130.6' r='0.58' fill='rgba(240,225,255,0.29)'/%3E%3Ccircle cx='128.0' cy='245.4' r='0.64' fill='rgba(240,225,255,0.35)'/%3E%3Ccircle cx='187.2' cy='280.7' r='1.13' fill='rgba(240,225,255,0.43)'/%3E%3Ccircle cx='289.1' cy='17.6' r='1.44' fill='rgba(240,225,255,0.38)'/%3E%3Ccircle cx='46.1' cy='38.4' r='0.84' fill='rgba(240,225,255,0.62)'/%3E%3Ccircle cx='56.8' cy='173.8' r='1.2' fill='rgba(240,225,255,0.42)'/%3E%3Ccircle cx='163.9' cy='22.3' r='0.57' fill='rgba(240,225,255,0.34)'/%3E%3Ccircle cx='202.7' cy='128.9' r='0.85' fill='rgba(240,225,255,0.51)'/%3E%3Ccircle cx='136.3' cy='91.5' r='1.37' fill='rgba(240,225,255,0.56)'/%3E%3Ccircle cx='75.3' cy='171.7' r='1.08' fill='rgba(240,225,255,0.64)'/%3E%3Ccircle cx='217.0' cy='88.1' r='1.58' fill='rgba(240,225,255,0.3)'/%3E%3Ccircle cx='126.1' cy='225.1' r='0.67' fill='rgba(240,225,255,0.47)'/%3E%3Ccircle cx='15.4' cy='199.1' r='1.34' fill='rgba(240,225,255,0.51)'/%3E%3Ccircle cx='259.6' cy='95.6' r='1.26' fill='rgba(240,225,255,0.52)'/%3E%3Ccircle cx='173.3' cy='137.2' r='1.42' fill='rgba(240,225,255,0.68)'/%3E%3Ccircle cx='142.4' cy='197.9' r='0.57' fill='rgba(240,225,255,0.57)'/%3E%3Ccircle cx='193.0' cy='294.0' r='1.4' fill='rgba(240,225,255,0.38)'/%3E%3Ccircle cx='116.7' cy='199.2' r='0.52' fill='rgba(240,225,255,0.46)'/%3E%3Ccircle cx='53.1' cy='38.2' r='0.56' fill='rgba(240,225,255,0.6)'/%3E%3Ccircle cx='41.8' cy='76.3' r='0.93' fill='rgba(240,225,255,0.64)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='14.5' cy='54.4' r='0.81' fill='rgba(60,40,15,0.15)'/%3E%3Ccircle cx='18.4' cy='62.2' r='0.95' fill='rgba(60,40,15,0.15)'/%3E%3Ccircle cx='40.4' cy='19.9' r='0.3' fill='rgba(60,40,15,0.13)'/%3E%3Ccircle cx='46.5' cy='7.3' r='0.94' fill='rgba(60,40,15,0.11)'/%3E%3Ccircle cx='19.7' cy='5.2' r='1.1' fill='rgba(60,40,15,0.18)'/%3E%3Ccircle cx='68.5' cy='48.8' r='0.33' fill='rgba(60,40,15,0.13)'/%3E%3Ccircle cx='39.8' cy='10.8' r='1.06' fill='rgba(60,40,15,0.13)'/%3E%3Ccircle cx='13.8' cy='64.1' r='0.4' fill='rgba(60,40,15,0.21)'/%3E%3Ccircle cx='36.4' cy='44.0' r='0.57' fill='rgba(60,40,15,0.15)'/%3E%3Ccircle cx='16.2' cy='4.8' r='0.99' fill='rgba(60,40,15,0.11)'/%3E%3Ccircle cx='61.3' cy='17.9' r='1.08' fill='rgba(60,40,15,0.21)'/%3E%3Ccircle cx='59.4' cy='60.0' r='0.76' fill='rgba(60,40,15,0.18)'/%3E%3Ccircle cx='11.3' cy='38.2' r='0.96' fill='rgba(60,40,15,0.11)'/%3E%3Ccircle cx='72.2' cy='69.5' r='0.63' fill='rgba(60,40,15,0.13)'/%3E%3Ccircle cx='36.3' cy='31.3' r='1.1' fill='rgba(60,40,15,0.13)'/%3E%3Ccircle cx='4.0' cy='9.1' r='0.87' fill='rgba(60,40,15,0.22)'/%3E%3Ccircle cx='39.7' cy='39.4' r='0.74' fill='rgba(60,40,15,0.18)'/%3E%3Ccircle cx='18.9' cy='48.3' r='0.75' fill='rgba(60,40,15,0.17)'/%3E%3Ccircle cx='15.7' cy='14.9' r='0.58' fill='rgba(60,40,15,0.21)'/%3E%3Ccircle cx='28.3' cy='47.4' r='0.55' fill='rgba(60,40,15,0.09)'/%3E%3Ccircle cx='7.0' cy='63.8' r='0.92' fill='rgba(60,40,15,0.13)'/%3E%3Ccircle cx='53.9' cy='53.4' r='1.02' fill='rgba(60,40,15,0.21)'/%3E%3Ccircle cx='32.9' cy='77.2' r='1.07' fill='rgba(60,40,15,0.16)'/%3E%3Ccircle cx='69.1' cy='39.3' r='0.6' fill='rgba(60,40,15,0.11)'/%3E%3Ccircle cx='68.6' cy='14.3' r='0.36' fill='rgba(60,40,15,0.19)'/%3E%3Ccircle cx='60.8' cy='38.7' r='0.97' fill='rgba(60,40,15,0.09)'/%3E%3Ccircle cx='21.6' cy='24.0' r='0.64' fill='rgba(60,40,15,0.1)'/%3E%3Ccircle cx='7.3' cy='27.7' r='1.02' fill='rgba(60,40,15,0.22)'/%3E%3Ccircle cx='58.7' cy='38.4' r='0.5' fill='rgba(60,40,15,0.21)'/%3E%3Ccircle cx='41.9' cy='57.4' r='0.32' fill='rgba(60,40,15,0.11)'/%3E%3Ccircle cx='65.7' cy='62.4' r='1.01' fill='rgba(60,40,15,0.16)'/%3E%3Ccircle cx='34.4' cy='46.2' r='0.98' fill='rgba(60,40,15,0.12)'/%3E%3Ccircle cx='42.6' cy='23.0' r='0.91' fill='rgba(60,40,15,0.08)'/%3E%3Ccircle cx='54.1' cy='74.5' r='0.32' fill='rgba(60,40,15,0.16)'/%3E%3Ccircle cx='50.9' cy='66.7' r='0.77' fill='rgba(60,40,15,0.12)'/%3E%3C/svg%3E"),radial-gradient(ellipse 70% 60% at 50% 46%,rgba(0,0,0,.5) 0%,transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0px,rgba(255,255,255,.02) 1px,transparent 1px,transparent 48px),radial-gradient(ellipse 90% 70% at 50% 8%,rgba(60,44,110,.4) 0%,transparent 70%),linear-gradient(160deg,#1c1440 0%,#0a0718 55%,#170f36 100%)!important;background-repeat:no-repeat,repeat,repeat,no-repeat,repeat,no-repeat,no-repeat!important;background-size:820px 820px,300px 300px,80px 80px,auto,auto,auto,auto!important;background-position:center center,0 0,0 0,0 0,0 0,0 0,0 0!important;border-style:solid!important;border-width:12px 12px 0 12px!important;border-image:linear-gradient(180deg,#f0c84a 0%,#c9a655 15%,#8a7228 40%,#5a5a1c 60%,#3a3308 80%,#1a1602 100%) 1!important;border-radius:8px 8px 0 0;box-shadow:inset 0 0 170px rgba(0,0,0,.85),inset 0 60px 80px -20px rgba(0,0,0,.65),inset 0 -30px 45px -15px rgba(0,0,0,.5),inset 0 10px 14px -4px rgba(0,0,0,.75),inset 16px 0 26px -10px rgba(0,0,0,.65),inset -16px 0 26px -10px rgba(0,0,0,.65),0 18px 48px rgba(0,0,0,.6),0 0 0 1px rgba(201,162,39,.07)!important;}
@@ -488,6 +489,74 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 @media(pointer:coarse){.shelf-tab{min-height:44px;}}
 @media(prefers-reduced-motion:reduce){.shelf-tab,.shelf-thumb{transition:none;}}
 .book-container[hidden]{display:none!important;}
+
+/* Sand Stratagem is a thread bound war manual: aged paper, ink wash and one cinnabar accent */
+.book-9{--ss-ink:#241f19;--ss-soft:#564b3e;--ss-paper:#e9dcbe;--ss-red:#9e3024;--ss-edge:#8f7c58;--ss-han:'LXGW WenKai TC','Noto Serif TC',PMingLiU,serif;user-select:none;-webkit-user-select:none;}
+.book-9 svg{pointer-events:none;}
+.book-9 .front-cover{position:relative;background:var(--ss-paper) url("{{ '/assets/images/sand-stratagem-inkwash.webp' | relative_url }}") center bottom/cover no-repeat;border:1px solid var(--ss-edge);border-radius:2px 4px 4px 2px;box-shadow:4px 6px 18px #0007;}
+/* four hole thread binding down the spine */
+.book-9 .front-cover::before{width:17px;border-radius:2px 0 0 2px;box-shadow:inset -1px 0 0 #8f7c5899;background:linear-gradient(var(--ss-ink),var(--ss-ink)) 0 9%/13px 2px no-repeat,linear-gradient(var(--ss-ink),var(--ss-ink)) 0 36%/13px 2px no-repeat,linear-gradient(var(--ss-ink),var(--ss-ink)) 0 64%/13px 2px no-repeat,linear-gradient(var(--ss-ink),var(--ss-ink)) 0 91%/13px 2px no-repeat,linear-gradient(var(--ss-ink),var(--ss-ink)) 12px 0/1.5px 100% no-repeat,linear-gradient(90deg,#bfa877,#d9c79d);}
+.book-9 .cover-content{padding:16px 10px 10px 24px;}
+.book-9 .cv-spine{color:var(--ss-ink)!important;}
+.book-9 .cv-vol{color:var(--ss-soft)!important;margin:0 0 9px!important;text-shadow:none!important;}
+.book-9 .ss-face{display:flex;justify-content:center;align-items:flex-start;gap:24px;width:100%;margin-bottom:8px;}
+.book-9 .ss-slip{writing-mode:vertical-rl;font:700 19px/1.2 var(--ss-han);letter-spacing:.1em;color:var(--ss-ink);background:#f1e7cc;padding:9px 6px 6px;border:1px solid var(--ss-ink);box-shadow:0 0 0 2px #f1e7cc,0 0 0 3px #241f19aa,2px 4px 7px 2px #241f1922;}
+.book-9 .ss-seal{width:70px;height:70px;align-self:flex-end;margin-bottom:6px;transform:rotate(-4deg);opacity:.94;}
+.book-9 .cv-title,body.an-day-mode .book-9 .cv-title{color:var(--ss-ink)!important;-webkit-text-fill-color:var(--ss-ink)!important;text-shadow:0 0 8px var(--ss-paper),0 0 3px var(--ss-paper)!important;margin:0!important;}
+.book-9 .cv-sub-rule{border-top:1px solid #9e302499;margin:5px auto!important;}
+.book-9 .cv-sub{color:var(--ss-soft)!important;font-style:normal!important;letter-spacing:.02em!important;text-shadow:0 0 6px var(--ss-paper),0 0 3px var(--ss-paper)!important;margin:0!important;}
+
+.book-9 .cover-back{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;padding-right:17px;background:linear-gradient(#e9dcbee6,#e9dcbee6),var(--ss-paper) url("{{ '/assets/images/sand-stratagem-inkwash.webp' | relative_url }}") center bottom/cover no-repeat;border-radius:2px 4px 4px 2px;overflow:hidden;transform:scaleX(-1);opacity:0;pointer-events:none;}
+.book-9:is(:hover,:has(:focus-visible)) .cover-back{opacity:1;}
+.book-9:is(:hover,:has(:focus-visible)) .cover-content{opacity:0;}
+.book-9 .cover-back-graph{height:38%;margin:11px 8px 6px;background:#f1e7cc99;border:1px solid var(--ss-ink);border-radius:0;box-shadow:0 0 0 2px var(--ss-paper),0 0 0 3px #241f1966;}
+.book-9 .ss-war-table{display:block;width:100%;height:100%;}
+.book-9 .ss-route{stroke-dasharray:4 5;animation:ss-route-march 8s linear infinite paused;}
+.book-9:is(:hover,:has(:focus-visible)) .ss-route{animation-play-state:running;}
+@keyframes ss-route-march{to{stroke-dashoffset:-54;}}
+.book-9 .ss-muster{display:flex;justify-content:space-around;margin:2px 8px 3px;padding-bottom:4px;border-bottom:1px solid #241f1944;color:var(--ss-soft);font:.5rem 'Cormorant Garamond',serif;text-align:center;}
+.book-9 .ss-muster b{display:block;color:var(--ss-red);font-size:.88rem;line-height:1.2;font-weight:700;}
+.book-9 .cover-back-tags{gap:3px;justify-content:center;}
+.book-9 .cover-back-tag{color:var(--ss-ink)!important;background:transparent;border-color:#241f1955;border-radius:2px;}
+
+.book-9 .inside-pages{background:linear-gradient(90deg,#d6c49d,#efe4c8 14%,#eadcbb)!important;border:1px solid var(--ss-edge);border-radius:2px 4px 4px 2px;outline:1px solid #241f1966;outline-offset:-7px;}
+.book-9 .inside-pages h4{color:var(--ss-ink)!important;-webkit-text-fill-color:var(--ss-ink)!important;}
+.book-9 .inside-pages p{color:#3f372e!important;}
+.book-9 .ss-page-seal{width:32px;height:32px;margin-bottom:6px;}
+.book-9 .btn-story-seal{background:var(--ss-red)!important;color:#f1e7cc!important;border-radius:2px;box-shadow:0 0 0 2px #efe4c8,0 0 0 3px #9e302488;}
+.book-9 .btn-view-story:focus-visible{outline:2px solid var(--ss-ink);outline-offset:5px;}
+.book-9.book-container::after{background:#7d4a38;animation-duration:4.3s;animation-delay:-1.5s;}
+.book-9 .ornament-float{animation-duration:4.7s;animation-delay:-.8s;}
+@container (max-width:900px){
+  .book-9 .ss-face{gap:20px;margin-bottom:10px;}
+  .book-9 .ss-slip{font-size:16px;}
+  .book-9 .ss-seal{width:60px;height:60px;}
+}
+@media(max-width:640px){
+  .book-9 .cover-content{padding:7px 6px 6px 20px;}
+  .book-9 .cv-title{line-height:1.15!important;}
+  .book-9 .cv-sub{color:var(--ss-ink)!important;}
+  .book-9 .cv-sub-rule{margin:3px auto!important;}
+  .book-9 .cv-vol{margin-bottom:4px!important;}
+  .book-9 .ss-face{gap:16px;margin-bottom:3px;}
+  .book-9 .ss-slip{font-size:13px;padding:7px 4px 4px;}
+  .book-9 .ss-seal{width:47px;height:47px;}
+  .book-9 .ss-page-seal{width:25px;height:25px;margin-bottom:3px;}
+  .book-9 .cover-back-graph{margin:9px 7px 4px;}
+  .book-9 .ss-muster{font-size:.4rem;margin-bottom:0;}
+  .book-9 .ss-muster b{font-size:.7rem;}
+}
+@media(max-width:400px){
+  .book-9 .cv-vol{margin-bottom:3px!important;}
+  .book-9 .ss-face{gap:13px;margin-bottom:2px;}
+  .book-9 .ss-slip{font-size:11px;padding:6px 3px 3px;}
+  .book-9 .ss-seal{width:40px;height:40px;}
+  .book-9 .ss-page-seal{width:21px;height:21px;}
+  .book-9 .cover-back-tag{font-size:.44rem;padding:1px 4px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .book-9 .ss-route{animation:none;}
+}
 </style>
 
 <div class="shelf-filter" role="group" aria-label="Filter the collection">
@@ -1125,6 +1194,66 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
         </svg>
       </div>
       <span class="ornament-label">Starship</span>
+    </div>
+  </div>
+
+  <div class="book-container book-9 reveal-item" data-category="recreational" data-url="/under-construction.html" data-bg="linear-gradient(160deg,#1c1813,#4a3a2a,#8a3326)" data-title="Sand Stratagem">
+    <div class="book">
+      <div class="front-cover">
+        <div class="cover-content">
+          <span class="cv-spine">VOL · IX</span>
+          <div class="cv-vol">Volumen · IX</div>
+          <div class="ss-face">
+            <span class="ss-slip" lang="zh-Hant" aria-hidden="true">兵仙沙盤圖</span>
+            <svg class="ss-seal" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="2" y="2" width="60" height="60" rx="5" fill="#9e3024"/><path d="M21 13 L52 18 L43 26 L52 34 L21 36 Z" fill="#f1e7cc"/><line x1="21" y1="11" x2="21" y2="49" stroke="#f1e7cc" stroke-width="4.8" stroke-linecap="round"/><path d="M10 51 Q31 41 54 52" fill="none" stroke="#f1e7cc" stroke-width="4.8" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="cv-title">Sand<br>Stratagem</h3>
+          <div class="cv-sub-rule"></div>
+          <p class="cv-sub" lang="vi">Binh Tiên Sa Bàn Đồ</p>
+        </div>
+        <div class="cover-back">
+          <div class="cover-back-graph">
+            <svg class="ss-war-table" viewBox="0 0 190 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <g fill="#241f19">
+                <path d="M2 62 L24 34 L33 44 L46 18 L62 46 L71 40 L92 66 Q48 58 2 70 Z" opacity=".2"/>
+                <path d="M14 66 L34 44 L43 55 L53 40 L70 66 Q42 60 14 70 Z" opacity=".32"/>
+                <path d="M96 138 L122 108 L132 117 L150 94 L172 122 L190 112 V140 H96 Z" opacity=".22"/>
+              </g>
+              <g fill="none" stroke="#241f19" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M-6 96 C34 72 66 106 104 88 S158 54 196 66" stroke-width="11" opacity=".13"/>
+                <path d="M-6 92 C34 68 66 102 104 84 S158 50 196 62 M-6 101 C34 77 66 111 104 93 S158 59 196 71" stroke-width=".8" opacity=".45"/>
+                <path d="M132 46 V34 H139 V39 H147 V34 H155 V39 H163 V34 H170 V46 M128 46 H174 M145 46 V39 Q151 32 157 39 V46" stroke-width="1.8"/>
+                <path d="M137 27 Q151 25 151 17 Q151 25 165 27 M143 27 V33 M159 27 V33" stroke-width="1.6"/>
+                <path class="ss-route" d="M26 122 C64 124 70 96 98 86 S128 56 146 54" stroke="#9e3024" stroke-width="2"/>
+              </g>
+              <path d="M22 122 V101 L38 105 L32 110 L38 115 L22 116" fill="#9e3024" stroke="#9e3024" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="ss-muster"><span><b>24</b>Battles</span><span><b>13</b>Unit types</span><span><b>7</b>Stratagems</span></div>
+          <div class="cover-back-tags">
+            <span class="cover-back-tag">Vanilla JavaScript</span>
+            <span class="cover-back-tag">Canvas 2D</span>
+            <span class="cover-back-tag">Web Audio</span>
+            <span class="cover-back-tag">30 Hz engine</span>
+            <span class="cover-back-tag">Map editor</span>
+            <span class="cover-back-tag">VI / EN</span>
+          </div>
+        </div>
+      </div>
+      <div class="inside-pages">
+        <svg class="ss-page-seal" viewBox="0 0 64 64" role="img" aria-label="Command seal, 帥">
+          <rect x="2" y="2" width="60" height="60" rx="5" fill="#9e3024"/>
+          <rect x="7" y="7" width="50" height="50" rx="2" fill="none" stroke="#f1e7cc" stroke-width="1.6"/>
+          <text x="32" y="47" text-anchor="middle" fill="#f1e7cc" style="font-family:var(--ss-han);font-weight:700" font-size="42">帥</text>
+        </svg>
+        <h4>Sand Stratagem</h4>
+        <p>Become the War Immortal. Raise your army and command your generals.</p>
+        <button type="button" class="btn-view-story btn-story-seal" onclick="openBookCard(this)">Open the Tale</button>
+      </div>
+    </div>
+    <div class="shelf-ornament" aria-hidden="true">
+      <div class="ornament-float"><svg class="ornament-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="2" y="2" width="60" height="60" rx="5" fill="#9e3024"/><path d="M21 13 L52 18 L43 26 L52 34 L21 36 Z" fill="#f1e7cc"/><line x1="21" y1="11" x2="21" y2="49" stroke="#f1e7cc" stroke-width="4.8" stroke-linecap="round"/><path d="M10 51 Q31 41 54 52" fill="none" stroke="#f1e7cc" stroke-width="4.8" stroke-linecap="round"/></svg></div>
+      <span class="ornament-label">Command seal</span>
     </div>
   </div>
 </div>
