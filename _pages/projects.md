@@ -557,6 +557,77 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 @media(prefers-reduced-motion:reduce){
   .book-9 .ss-route{animation:none;}
 }
+
+/* Pisces uses painted cover art and an engraved atlas on the reverse. */
+.book-6{--ps-silver:#dae6f6;--ps-gold:#d3bb8c;--ps-art:url("{{ '/assets/images/pisces-celestial-codex.webp' | relative_url }}?v=1");}
+.book-6 svg{pointer-events:none;}
+.book-6 .front-cover{background:#0a0c25;border:1px solid #9a9bb5;border-radius:4px 11px 11px 4px;box-shadow:inset 0 0 0 3px #17182f,4px 6px 18px #0008;}
+.book-6 .front-cover::before{background:repeating-linear-gradient(180deg,transparent 0 33px,#d3bb8c88 34px 36px,transparent 37px 65px),linear-gradient(90deg,#10162b,#758399 45%,#c7d0dd 60%,#38445f 85%,#11172f);}
+.book-6 .cover-content{padding:14px 10px 14px 26px!important;isolation:isolate;}
+.book-6 .ps-cover-art{position:absolute;inset:0 0 0 16px;background:var(--ps-art) center/100% 100% no-repeat;z-index:-2;}
+.book-6 .ps-stardust{position:absolute;inset:14% 10% 35% 20%;pointer-events:none;background:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 82% 48%,#a4f3ec 0 1px,transparent 2px),radial-gradient(circle at 65% 13%,#eed4a7 0 .8px,transparent 1.5px),radial-gradient(circle at 32% 83%,#d9c5ff 0 1px,transparent 2px);animation:ps-twinkle 4s ease-in-out infinite alternate paused;}
+.book-6 .cv-vol{position:relative;background:#080b22d9;border:1px solid #d3bb8c66;border-radius:99px;padding:2px 7px;white-space:nowrap;color:#ded2b5!important;font-size:.47rem!important;letter-spacing:.2em!important;text-shadow:0 1px 4px #05071a,0 0 5px #05071a!important;}
+.book-6 .cv-spine{color:#e1e5ee!important;}
+.book-6 .ps-lettering{position:absolute;left:24px;right:8px;bottom:17px;padding:9px 2px 0;background:linear-gradient(0deg,#080b22 65%,#080b22e8 85%,#080b2200);}
+.book-6 .cv-title,body.an-day-mode .book-6 .cv-title{font-size:.76rem!important;line-height:1.3!important;letter-spacing:.02em!important;color:#eef0ff!important;-webkit-text-fill-color:#eef0ff!important;text-shadow:0 1px 3px #000!important;margin:0!important;}
+.book-6 .cv-sub-rule{width:55%;border-color:#d3bb8c80;margin:7px auto!important;}
+.book-6 .cv-sub{font-size:.65rem!important;color:#c6cde0!important;letter-spacing:.01em!important;margin:0!important;}
+.book-6 .cover-back{padding:18px 23px 12px 10px;background:linear-gradient(#0b1025df,#151831f5),var(--ps-art) center/cover;border:1px solid #8291ad;outline:1px solid #b6a27b66;outline-offset:-6px;align-items:center;}
+.book-6 .ps-atlas-label,.book-6 .ps-page-label{font: .58rem/1.3 'IM Fell English SC',serif;letter-spacing:.14em;color:#dac9a8;text-align:center;}
+.book-6 .ps-medallion{position:relative;flex-shrink:0;width:122px;height:122px;margin:12px 0 9px;border-radius:50%;background:var(--ps-art) 50% 11.6%/145% auto;border:1px solid #d3bb8c;box-shadow:0 0 0 3px #0b1025,0 0 0 4px #b9c7e066,0 0 16px #6fc8d455;}
+.book-6 .ps-medallion::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px dashed #d3bb8c99;animation:ps-orbit 40s linear infinite paused;}
+.book-6 .ps-atlas-caption{font:italic .62rem/1.4 'Cormorant Garamond',serif;color:#c8d3e9;text-align:center;margin:0 0 12px;}
+.book-6 .cover-back-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:0;margin:0;}
+.book-6 .cover-back-tag{font-size:.49rem;color:#d6e5f3!important;background:#5a82951a;border:1px solid #99bdcc55;border-radius:3px;padding:3px 6px;}
+.book-6 .ps-logo{flex-shrink:0;border-radius:50%;background:url("{{ '/assets/images/pisces-game-logo.webp' | relative_url }}?v=1") center/cover;border:1px solid #d3bb8c;box-shadow:0 0 0 2px #0b1025,0 0 10px #23d3d855;}
+.book-6 .ps-logo-cover{width:34px;height:34px;margin:0 auto 6px;}
+.book-6 .ps-logo-page{width:52px;height:52px;margin-bottom:7px;}
+.book-6 .ps-back-seal{font:19px/1 Georgia,serif;color:#adccda;margin-top:auto;padding-top:8px;}
+.book-6 .inside-pages{background:linear-gradient(90deg,#060a1ce6,#111831f7 18%,#171a36f7),var(--ps-art) center/cover!important;border-color:#8e9bb1;outline:1px solid #9aaac044;outline-offset:-7px;padding:18px 16px;}
+.book-6 .ps-page-label{font-size:.48rem;margin:0 0 6px;}
+.book-6 .inside-pages h4{color:#eef0ff!important;-webkit-text-fill-color:#eef0ff!important;line-height:1.2!important;}
+.book-6 .inside-pages p{color:#cdd8e9!important;font-size:.76rem!important;line-height:1.5!important;margin:9px 0!important;}
+.book-6 .btn-story-blue{background:linear-gradient(130deg,#305b70,#3e355f);border:1px solid #a7c3d4;color:#f5f3ec!important;box-shadow:0 0 0 3px #a7c3d414;font-size:.7rem;padding:8px 12px;}
+/* the codex moves only while it is open */
+.book-6:is(:hover,:has(:focus-visible)) .ps-stardust,.book-6:is(:hover,:has(:focus-visible)) .ps-medallion::after{animation-play-state:running;}
+@keyframes ps-twinkle{from{opacity:.3;}to{opacity:1;}}
+@keyframes ps-orbit{to{transform:rotate(360deg);}}
+@media(max-width:900px){.book-6 .ps-lettering{bottom:13px;}.book-6 .cv-sub{font-size:.59rem!important;}}
+@media(max-width:640px){
+ .book-6 .cover-content{padding-top:10px!important;}.book-6 .cv-vol{font-size:.38rem!important;}
+ .book-6 .ps-lettering{left:22px;right:7px;bottom:12px;padding-top:6px;}.book-6 .cv-title{font-size:.66rem!important;}.book-6 .cv-sub{font-size:.53rem!important;}.book-6 .cv-sub-rule{margin:4px auto!important;}
+ .book-6 .cover-back{padding:13px 22px 10px 8px;}.book-6 .ps-atlas-label{font-size:.47rem;}.book-6 .ps-atlas-caption{font-size:.51rem;margin-bottom:7px;}.book-6 .cover-back-tag{font-size:.42rem;padding:2px 4px;}.book-6 .cover-back-tags{gap:4px;}.book-6 .ps-back-seal{font-size:15px;}
+ .book-6 .inside-pages{padding:13px 11px;}.book-6 .inside-pages p{font-size:.64rem!important;line-height:1.4!important;margin:6px 0!important;}.book-6 .btn-story-blue{font-size:.61rem;padding:6px 8px;margin-top:6px;}.book-6 .ps-page-label{font-size:.4rem;letter-spacing:.08em;}
+}
+@media(max-width:400px){.book-6 .cv-title{font-size:.6rem!important;}.book-6 .cv-sub{font-size:.48rem!important;}.book-6 .ps-lettering{bottom:10px;}.book-6 .inside-pages h4{font-size:.74rem!important;}.book-6 .inside-pages p{font-size:.6rem!important;}.book-6 .ps-back-seal{padding-top:4px;}.book-6 .cover-back-tag{font-size:.39rem;}}
+@media(prefers-reduced-motion:reduce){.book-6 .ps-stardust,.book-6 .ps-medallion::after{animation:none;}}
+
+/* Fixed type sizes keep the atlas legible within its physical page dimensions. */
+.book-6 .ps-back-seal svg{display:block;width:19px;height:19px;margin:auto;}
+.book-6 .cover-back-tags{height:auto!important;max-height:none!important;overflow:visible!important;flex:0 0 auto;}
+.book-6 .cover-back-tag{font-size:10px!important;line-height:1.25!important;padding:3px 5px!important;}
+.book-6 .ps-atlas-label{font-size:10px;}
+.book-6 .ps-atlas-caption{font-size:12px;margin-bottom:10px;}
+.book-6 .inside-pages p{font-size:13px!important;font-style:normal!important;line-height:1.45!important;}
+.book-6 .inside-pages h4{font-size:19px!important;}
+.book-6 .ps-page-label{font-size:9px;}
+.book-6 .btn-story-blue{font-size:12px!important;line-height:1.4!important;}
+@media(max-width:640px){
+ .book-6 .cover-back-tag{font-size:8px!important;padding:2px 4px!important;}
+ .book-6 .ps-atlas-label{font-size:8px;}.book-6 .ps-atlas-caption{font-size:10px;margin-bottom:6px;}
+ .book-6 .ps-medallion{width:96px;height:96px;margin:10px 0 7px;}.book-6 .ps-back-seal svg{width:16px;height:16px;}
+ .book-6 .inside-pages h4{font-size:16px!important;}.book-6 .inside-pages p{font-size:12px!important;}
+ .book-6 .ps-page-label{font-size:8px;}.book-6 .btn-story-blue{font-size:11px!important;}
+}
+@media(max-width:400px){
+ .book-6 .inside-pages h4{font-size:14px!important;}.book-6 .inside-pages p{font-size:11px!important;}
+ .book-6 .ps-atlas-caption{font-size:9px;}.book-6 .cover-back-tag{font-size:7px!important;}
+}
+
+
+@media(max-width:400px){.book-6 .inside-pages{padding:9px 8px;}.book-6 .ps-page-label{margin-bottom:3px;}.book-6 .inside-pages p{font-size:10.5px!important;line-height:1.35!important;margin:5px 0!important;}.book-6 .btn-story-blue{font-size:10px!important;padding:5px 7px;margin-top:5px;}}
+@media(max-width:640px){.book-6 .ps-logo-cover{width:26px;height:26px;margin-bottom:4px;}.book-6 .ps-logo-page{width:40px;height:40px;margin-bottom:8px;}}
+@media(max-width:400px){.book-6 .ps-medallion{width:76px;height:76px;margin:8px 0 6px;}.book-6 .ps-back-seal{display:none;}.book-6 .ps-logo-cover{width:22px;height:22px;margin-bottom:3px;}.book-6 .ps-logo-page{width:30px;height:30px;margin-bottom:6px;}}
 </style>
 
 <div class="shelf-filter" role="group" aria-label="Filter the collection">
@@ -1134,44 +1205,36 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
     </div>
   </div>
 
-  <div class="book-container book-6 reveal-item" data-category="recreational" data-url="/projects/pisces-space-journey/" data-bg="linear-gradient(168deg,#062b2a,#075985,#1e3a8a)" data-title="Pisces: Space Journey">
+  <div class="book-container book-6 reveal-item" data-category="recreational" data-url="/projects/pisces-space-journey/" data-bg="linear-gradient(160deg,#090c25,#312355,#166067)" data-title="Pisces: Space Journey">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
-          <div class="cvf-a"></div><div class="cvf-b"></div><div class="cvf-c"></div>
-          <div class="cvf-tp"></div><div class="cvf-bp"></div>
-          <svg class="cv-c cv-c-tl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 32 V3 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 28 V7 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="12" x2="7" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="20" x2="7" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="3" x2="12" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="3" x2="20" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-tr" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 32 V3 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 28 V7 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="3" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="3" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="7" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="12" x2="27" y2="12" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="20" x2="27" y2="20" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="3" x2="22" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="3" x2="14" y2="7" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-bl" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M3 2 V31 H32" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M7 6 V27 H28" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="3" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="3" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="7" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="3" y1="22" x2="7" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="3" y1="14" x2="7" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="12" y1="31" x2="12" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="20" y1="31" x2="20" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
-          <svg class="cv-c cv-c-br" viewBox="0 0 34 34" width="34" height="34" fill="none"><path d="M31 2 V31 H2" stroke="rgba(201,162,39,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M27 6 V27 H6" stroke="rgba(201,162,39,.28)" stroke-width="0.85"/><circle cx="31" cy="31" r="3.8" stroke="rgba(201,162,39,.62)" stroke-width="1.2"/><circle cx="31" cy="31" r="1.5" fill="rgba(201,162,39,.70)"/><circle cx="27" cy="27" r="0.9" fill="rgba(201,162,39,.35)"/><line x1="31" y1="22" x2="27" y2="22" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="31" y1="14" x2="27" y2="14" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="22" y1="31" x2="22" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/><line x1="14" y1="31" x2="14" y2="27" stroke="rgba(201,162,39,.44)" stroke-width="0.9"/></svg>
+          <div class="ps-cover-art" aria-hidden="true"></div>
+          <div class="ps-stardust" aria-hidden="true"></div>
           <span class="cv-spine">VOL · VIII</span>
           <div class="cv-vol">Volumen · VIII</div>
-          <div class="cv-rule"><span>✦</span></div>
-          <div class="cv-med">
-            <svg class="cv-rings" viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="43" stroke="rgba(201,162,39,.36)" stroke-width="1.5"/><line x1="45" y1="2" x2="45" y2="13" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="45" y1="77" x2="45" y2="88" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="2" y1="45" x2="13" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><line x1="77" y1="45" x2="88" y2="45" stroke="rgba(201,162,39,.30)" stroke-width="0.9"/><circle cx="45" cy="3" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="87" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="87" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="3" cy="45" r="2.3" fill="rgba(201,162,39,.68)"/><circle cx="45" cy="45" r="34" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 3"/><polygon points="45,14 49,34 62,23 53,40 75,45 53,50 62,67 49,56 45,76 41,56 28,67 37,50 15,45 37,40 28,23 41,34" stroke="rgba(201,162,39,.13)" stroke-width="0.8"/><circle cx="45" cy="45" r="22" fill="rgba(0,0,0,.38)"/><circle cx="45" cy="45" r="22" stroke="rgba(201,162,39,.45)" stroke-width="1.5"/><circle cx="45" cy="45" r="16" stroke="rgba(201,162,39,.20)" stroke-width="0.8" stroke-dasharray="2 2"/><path d="M45 30 L51 43 L57 48 L51 49 L47 59 L45 53 L43 59 L39 49 L33 48 L39 43 Z" fill="none" stroke="#40c4ff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="31" cy="36" r="1.4" fill="#4d6cff"/><circle cx="59" cy="57" r="1.2" fill="#40c4ff"/></svg>
-            <div class="cv-symbol"></div>
+          <div class="ps-lettering">
+            <div class="ps-logo ps-logo-cover" aria-hidden="true"></div>
+            <h3 class="cv-title cv-title-sm">Pisces:<br>Space&nbsp;Journey</h3>
+            <div class="cv-sub-rule"></div>
+            <p class="cv-sub">A Voyage Through the Stars</p>
           </div>
-          <div class="cv-rule"><span>✦</span></div>
-          <h3 class="cv-title cv-title-sm">Pisces:<br>Space Journey</h3>
-          <div class="cv-sub-rule"></div>
-          <p class="cv-sub">A Voyage Through the Stars</p>
         </div>
         <div class="cover-back">
-          <div class="cover-back-graph" style="background:#050b18;">
-            <img src="/assets/images/pisces-space-journey-cover.webp" data-fallback-src="/assets/images/pisces-space-journey-cover.png" alt="Pisces: Space Journey artwork" style="object-fit:cover;object-position:center 45%;">
-          </div>
+          <div class="ps-atlas-label">The Celestial Atlas</div>
+          <div class="ps-medallion" aria-hidden="true"></div>
+          <div class="ps-atlas-caption">Two souls. One constellation.</div>
           <div class="cover-back-tags">
-            <span class="cover-back-tag">HTML</span>
-            <span class="cover-back-tag">CSS</span>
-            <span class="cover-back-tag">JavaScript</span>
-            <span class="cover-back-tag">PixiJS</span>
-            <span class="cover-back-tag">GitHub Pages</span>
-            <span class="cover-back-tag">PWA</span>
+            <span class="cover-back-tag">HTML</span><span class="cover-back-tag">CSS</span>
+            <span class="cover-back-tag">JavaScript</span><span class="cover-back-tag">PixiJS</span>
+            <span class="cover-back-tag">GitHub Pages</span><span class="cover-back-tag">PWA</span>
           </div>
+          <span class="ps-back-seal" aria-hidden="true"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" aria-hidden="true"><path d="M4 3Q12 14 4 25M24 3Q16 14 24 25M6 14H22" stroke="currentColor" stroke-width="1.3"/></svg></span>
         </div>
       </div>
       <div class="inside-pages">
-        <i class="fas fa-rocket" style="color:#1689d4;"></i>
+        <div class="ps-logo ps-logo-page" role="img" aria-label="Pisces: Space Journey game logo"></div>
+        <span class="ps-page-label">Chart your destiny</span>
         <h4>Pisces: Space Journey</h4>
         <p>Pilot a starship through hostile constellations and forge a combat build with zodiac sigils.</p>
         <button class="btn-view-story btn-story-blue" onclick="openBookCard(this)">✦ Read the Tale</button>
