@@ -320,6 +320,16 @@
     background: #f0f8ff;
   }
 
+  /* the page backdrop carries the sky's own colours, so no pale or black band can show where the sky canvas has not covered yet */
+  body {
+    background-image: linear-gradient(180deg, #010107, #061528 30%, #091135 60%, #18083e) !important;
+    background-attachment: fixed !important;
+  }
+
+  body.an-day-mode {
+    background-image: linear-gradient(180deg, #2c5e97, #4992b4 30%, #54c7cb 60%, #b3dfc5 75%, #ffe4aa 87%, #ffcc69) !important;
+  }
+
   html,
   body {
     overflow-x: hidden !important;
