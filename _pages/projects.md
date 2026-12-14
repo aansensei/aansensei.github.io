@@ -292,6 +292,8 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
 
 @keyframes bottomBreath{0%,100%{opacity:.35;transform:scaleX(.78);}50%{opacity:.62;transform:scaleX(1);}}
 .book-container::before{content:'';position:absolute;left:0;right:0;top:100%;height:12px;}
+/* while a book is open its hit area covers both pages, so the pointer can rest on the gutter or the left page */
+.book-container:is(:hover,:has(:focus-visible))::before{left:calc(var(--open-shift,0px) - 100%);right:calc(-1 * var(--open-shift,0px));top:0;height:calc(100% + 16px);}
 .book-container::after{content:'';position:absolute;bottom:-5px;left:14%;right:14%;height:16px;border-radius:50%;filter:blur(14px);animation:bottomBreath 3.5s ease-in-out infinite;pointer-events:none;z-index:0;}
 .book-1.book-container::after{background:rgba(42,157,143,1);animation-duration:3.2s;animation-delay:0s;}
 .book-2.book-container::after{background:rgba(90,20,180,1);animation-duration:3.8s;animation-delay:-1.4s;}
