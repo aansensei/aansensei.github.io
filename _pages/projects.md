@@ -279,7 +279,7 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
 .inside-pages p,.inside-pages small{color:#4a3a28!important;font-family:'Cormorant Garamond',serif!important;font-size:.88rem!important;font-style:italic!important;margin:0!important;text-shadow:none!important;}
 .pub-badge{font-family:'Cinzel Decorative',serif!important;font-size:.95rem!important;color:#1a0080!important;font-weight:900!important;font-style:normal!important;pointer-events:none!important;}
 
-.btn-view-story{display:inline-flex;align-items:center;gap:7px;padding:8px 20px;margin-top:12px;color:#fff!important;text-decoration:none!important;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:.9rem;letter-spacing:.05em;border-radius:22px;cursor:pointer!important;position:relative;z-index:9999!important;pointer-events:auto!important;border:none;outline:none;transition:filter .3s,transform .3s;}
+.btn-view-story{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;margin-top:12px;white-space:nowrap;color:#fff!important;text-decoration:none!important;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:min(.9rem,15px);letter-spacing:.05em;border-radius:22px;cursor:pointer!important;position:relative;z-index:9999!important;pointer-events:auto!important;border:none;outline:none;transition:filter .3s,transform .3s;}
 .btn-view-story:hover{filter:brightness(1.2);transform:scale(1.05);}
 .btn-view-story::after{content:'';position:absolute;inset:-9px -6px;}
 .btn-story-blue{background:linear-gradient(135deg,#2a9d8f,#0e4f8f);box-shadow:0 0 12px rgba(42,157,143,.55);}
@@ -652,6 +652,21 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 .book-6.book-container .cover-content,.book-6.book-container .cover-back{transition:opacity .01s linear .13s!important;will-change:opacity;}
 @media(max-width:640px){.book-6 .cv-sub{font-size:.48rem!important;}}
 @media(max-width:400px){.book-6 .cv-sub{font-size:.43rem!important;}}
+/* quiet motion for the page: motes rising over the shelf, a light running along the title hairline,
+   the plank inscription catching the lamp and a glint crossing each closed cover as it arrives */
+.shelf-motes{position:absolute;inset:12px;z-index:1;overflow:hidden;pointer-events:none;}
+.shelf-motes i{position:absolute;left:var(--x);bottom:-8px;width:var(--s);height:var(--s);border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px 2px #f0c84a99;opacity:0;animation:moteRise var(--d) linear var(--w) infinite;}
+body.an-day-mode .shelf-motes i{background:#fffdf2;box-shadow:0 0 8px 2px #fff3c4cc;}
+@keyframes moteRise{0%{opacity:0;transform:translate(0,0);}12%{opacity:.75;}70%{opacity:.4;}100%{opacity:0;transform:translate(var(--dx),-520px);}}
+body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
+@keyframes titleGleam{0%,100%{filter:drop-shadow(0 0 0 transparent);}50%{filter:drop-shadow(0 0 6px var(--r-orn));}}
+.shelf-inscription{animation:inscriptionLamp 6s ease-in-out infinite;}
+@keyframes inscriptionLamp{0%,100%{opacity:.75;}50%{opacity:1;}}
+.book-container .front-cover::after{content:'';position:absolute;top:-10%;bottom:-10%;left:0;width:45%;z-index:25;pointer-events:none;background:linear-gradient(100deg,#0000 20%,#ffffff40 50%,#0000 80%);opacity:0;transform:translateX(-130%) skewX(-14deg);}
+.book-container.reveal-visible .front-cover::after{animation:coverGlint 1.1s cubic-bezier(.4,0,.2,1) var(--glint,0s) 1;}
+@keyframes coverGlint{0%{opacity:0;transform:translateX(-130%) skewX(-14deg);}15%,85%{opacity:1;}100%{opacity:0;transform:translateX(330%) skewX(-14deg);}}
+.book-1{--glint:0.25s;}.book-2{--glint:0.37s;}.book-3{--glint:0.49s;}.book-4{--glint:0.61s;}.book-5{--glint:0.73s;}.book-6{--glint:0.85s;}.book-7{--glint:0.97s;}.book-8{--glint:1.09s;}.book-9{--glint:1.21s;}
+@media(prefers-reduced-motion:reduce){.shelf-motes{display:none;}body h1.page__title::after,.shelf-inscription,.book-container.reveal-visible .front-cover::after{animation:none!important;}}
 </style>
 
 <div class="shelf-filter" role="group" aria-label="Filter the collection">
@@ -664,6 +679,7 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 <div class="bookshelf">
 
 <div class="shelf-glow-sweep"></div>
+<div class="shelf-motes" aria-hidden="true"><i style="--x:6%;--s:3px;--d:13s;--w:0s;--dx:24px"></i><i style="--x:17%;--s:2px;--d:17s;--w:6s;--dx:-18px"></i><i style="--x:29%;--s:4px;--d:15s;--w:2s;--dx:30px"></i><i style="--x:41%;--s:2px;--d:19s;--w:9s;--dx:-26px"></i><i style="--x:54%;--s:3px;--d:14s;--w:4s;--dx:20px"></i><i style="--x:66%;--s:2px;--d:18s;--w:11s;--dx:-22px"></i><i style="--x:77%;--s:4px;--d:16s;--w:1s;--dx:26px"></i><i style="--x:88%;--s:3px;--d:20s;--w:7s;--dx:-30px"></i><i style="--x:95%;--s:2px;--d:15s;--w:12s;--dx:-16px"></i></div>
 <div class="shelf-inscription">✦ Bibliotheca Arcana ✦</div>
 
 <div class="shelf-corner shelf-corner-tl">
@@ -1334,7 +1350,7 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
         </svg>
         <h4>Sand Stratagem</h4>
         <p>Become the War Immortal. Raise your army and command your generals.</p>
-        <button type="button" class="btn-view-story btn-story-seal" onclick="openBookCard(this)">Open the Tale</button>
+        <button type="button" class="btn-view-story btn-story-seal" onclick="openBookCard(this)">✦ Read the Tale</button>
       </div>
     </div>
     <div class="shelf-ornament" aria-hidden="true">

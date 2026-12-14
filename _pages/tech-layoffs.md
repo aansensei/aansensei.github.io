@@ -29,19 +29,19 @@ description: "A data analysis of tech industry layoff trends, built with Python 
 
 .col-main{min-height:800px;color:rgba(240,230,208,.9);line-height:1.85;}
 .col-main h1{font-family:'Cinzel Decorative',serif!important;font-size:1.25rem!important;color:#f0c84a!important;text-shadow:0 0 18px rgba(201,162,39,.4)!important;border-bottom:1px solid rgba(201,162,39,.2);padding-bottom:14px;margin-top:0;}
-.col-main h2,.col-main h3{color:#52c9b9!important;font-family:'Cormorant Garamond',serif!important;font-size:1.15rem!important;font-weight:700!important;margin-top:28px;margin-bottom:10px;}
+.col-main h2,.col-main h3{color:var(--teal-l)!important;font-family:'Cormorant Garamond',serif!important;font-size:1.15rem!important;font-weight:700!important;margin-top:28px;margin-bottom:10px;}
 .col-main img{border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.5),0 0 0 1px rgba(201,162,39,.1);margin:18px 0;max-width:100%;display:block;}
 .col-main blockquote{border-left:3px solid #c9a227;padding:10px 15px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:#f0c84a!important;background:rgba(201,162,39,.06);border-radius:0 8px 8px 0;margin:18px 0;text-shadow:none!important;}
 .col-main p,.col-main ul,.col-main ol{margin-bottom:14px;}
 .col-main ul{padding-left:20px;}.col-main li{margin-bottom:8px;}
-.col-main strong{color:#faeab1!important;}.col-main em{color:#52c9b9!important;font-style:italic;}
+.col-main strong{color:#faeab1!important;}.col-main em{color:var(--teal-l)!important;font-style:italic;}
 
 .col-right{position:sticky;top:100px;text-align:center;}
 .cover-img{width:100%;border-radius:12px;margin-bottom:8px;box-shadow:0 0 22px rgba(0,0,0,.6),0 0 0 1px rgba(201,162,39,.12);}
 .proj-title{font-family:'Cinzel Decorative',serif!important;font-size:1.05rem!important;color:#f0c84a!important;text-shadow:0 0 14px rgba(201,162,39,.4)!important;margin-bottom:18px;line-height:1.4;}
 .btn-action{display:block;width:100%;padding:11px;border-radius:28px;margin-bottom:11px;text-decoration:none!important;font-weight:700;font-family:'Cormorant Garamond',serif;font-size:.97rem;letter-spacing:.05em;transition:all .3s;color:#fff!important;}
-.btn-live{background:linear-gradient(135deg,#2a9d8f,#0e4f8f);box-shadow:0 4px 14px rgba(42,157,143,.4);}
-.btn-live:hover{transform:translateY(-3px);box-shadow:0 0 20px rgba(42,157,143,.7);}
+.btn-live{background:linear-gradient(135deg,var(--teal),color-mix(in srgb,var(--teal) 55%,#000));box-shadow:0 4px 14px color-mix(in srgb,var(--teal) 40%,transparent);}
+.btn-live:hover{transform:translateY(-3px);box-shadow:0 0 20px color-mix(in srgb,var(--teal) 70%,transparent);}
 .btn-git{background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.3);}
 .btn-git:hover{background:rgba(201,162,39,.2);border-color:#c9a227;transform:translateY(-3px);box-shadow:0 4px 14px rgba(201,162,39,.3);}
 

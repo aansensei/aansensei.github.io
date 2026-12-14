@@ -9,7 +9,7 @@
   --recovery-soft: rgba(201, 162, 39, .08);
   --recovery-action: #f0c84a;
   --recovery-action-ink: #2a1c05;
-  --recovery-orbit: #52c9b9;
+  --recovery-orbit: #e6bd4a;
   --recovery-error: #ff9aa8;
 }
 html[data-recovery-theme="day"], body.an-day-mode {

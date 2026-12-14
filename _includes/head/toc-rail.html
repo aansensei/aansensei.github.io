@@ -148,9 +148,26 @@
     }
 
     .an-toc__head {
-      margin: 0;
+      margin: 0 0 6px;
       padding: 0;
       border: 0;
+    }
+
+    /* without the left card behind it, the back link carries its own panel so it reads against the sky */
+    body .col-left .an-toc__head a.back-btn,
+    body .pisces-sidebar .an-toc__head a.pisces-back {
+      padding: 0 20px;
+      border: 1px solid var(--rail-line);
+      border-radius: 999px;
+      background: var(--rail-panel);
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 20, .55);
+      color: var(--rail-acc) !important;
+      opacity: 1;
+    }
+
+    body .col-left .an-toc__head a.back-btn:active,
+    body .pisces-sidebar .an-toc__head a.pisces-back:active {
+      transform: scale(.97);
     }
   }
 

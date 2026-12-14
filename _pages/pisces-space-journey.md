@@ -28,30 +28,30 @@ header:
 .pisces-main{color:rgba(240,230,208,.85);line-height:1.85;min-width:0;}
 .pisces-main h1{font-family:'Cinzel Decorative',serif!important;font-size:1.35rem!important;color:#f0c84a!important;text-shadow:0 0 18px rgba(201,162,39,.4)!important;border-bottom:1px solid rgba(201,162,39,.22);padding-bottom:14px;margin-top:0;}
 .pisces-main h2{color:#f0c84a!important;font-family:'Cinzel Decorative',serif!important;font-size:1rem!important;letter-spacing:.04em;margin:36px 0 12px!important;}
-.pisces-main h3{color:#79c7ff!important;font-family:'Cormorant Garamond',serif!important;font-size:1.18rem!important;font-weight:700!important;margin:28px 0 10px!important;}
+.pisces-main h3{color:var(--teal-l)!important;font-family:'Cormorant Garamond',serif!important;font-size:1.18rem!important;font-weight:700!important;margin:28px 0 10px!important;}
 .pisces-main p,.pisces-main ul{margin-bottom:14px;}
 .pisces-main ul{padding-left:20px;}
 .pisces-main li{margin-bottom:8px;}
 .pisces-main strong{color:#faeab1!important;}
-.pisces-main em{color:#79c7ff!important;}
-.pisces-main code{background:rgba(77,159,255,.12)!important;color:#9dd6ff!important;padding:2px 7px!important;border:1px solid rgba(77,159,255,.25)!important;border-radius:5px!important;font-family:Consolas,monospace!important;font-size:.86em!important;}
+.pisces-main em{color:var(--teal-l)!important;}
+.pisces-main code{background:rgba(230,189,74,.12)!important;color:#f5d98a!important;padding:2px 7px!important;border:1px solid rgba(230,189,74,.28)!important;border-radius:5px!important;font-family:Consolas,monospace!important;font-size:.86em!important;}
 .pisces-hook{border-left:3px solid #c9a227;padding:12px 17px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.14rem;color:#f0c84a!important;background:rgba(201,162,39,.06);border-radius:0 8px 8px 0;margin:20px 0;}
-.pisces-note{background:rgba(77,159,255,.08);border:1px solid rgba(77,159,255,.24);border-radius:10px;padding:15px 17px;margin:18px 0;color:rgba(240,230,208,.82);}
+.pisces-note{background:rgba(230,189,74,.08);border:1px solid rgba(230,189,74,.28);border-radius:10px;padding:15px 17px;margin:18px 0;color:rgba(240,230,208,.82);}
 .pisces-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0;}
 .pisces-card{background:linear-gradient(145deg,rgba(20,35,77,.42),rgba(10,7,20,.5));border:1px solid rgba(201,162,39,.2);border-radius:12px;padding:16px;}
 .pisces-card h4{font-family:'Cinzel Decorative',serif!important;font-size:.76rem!important;color:#f0c84a!important;margin:0 0 8px!important;line-height:1.5!important;}
 .pisces-card p{margin:0!important;font-family:'Cormorant Garamond',serif;font-style:italic;}
 .pisces-card-wide{grid-column:1/-1;}
-.pisces-tier{display:block;margin:0 0 6px;font-family:'Cormorant Garamond',serif;font-style:normal;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#79c7ff;}
+.pisces-tier{display:block;margin:0 0 6px;font-family:'Cormorant Garamond',serif;font-style:normal;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-l);}
 .pisces-card ul{margin:8px 0 0;padding-left:18px;}
 .pisces-card li{margin-bottom:4px;font-family:'Cormorant Garamond',serif;font-style:italic;}
 .pisces-sigils{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0;}
-.pisces-sigil{padding:12px 14px;border:1px solid rgba(77,159,255,.3);border-radius:10px;background:rgba(77,159,255,.07);}
-.pisces-sigil h4{margin:0 0 4px!important;font-family:'Cinzel Decorative',serif!important;font-size:.82rem!important;color:#9dd6ff!important;letter-spacing:.03em;}
+.pisces-sigil{padding:12px 14px;border:1px solid rgba(230,189,74,.3);border-radius:10px;background:rgba(230,189,74,.07);}
+.pisces-sigil h4{margin:0 0 4px!important;font-family:'Cinzel Decorative',serif!important;font-size:.82rem!important;color:#f0c84a!important;letter-spacing:.03em;}
 .pisces-sigil p{margin:0!important;font-family:'Cormorant Garamond',serif;font-size:.9rem;color:rgba(240,230,208,.78);}
 .pisces-sigil p+p{margin-top:6px!important;}
 .pisces-sigil strong{color:#faeab1!important;}
-.pisces-sigil .pisces-origin{font-style:italic;color:rgba(157,214,255,.85);}
+.pisces-sigil .pisces-origin{font-style:italic;color:rgba(245,217,138,.85);}
 .pisces-figure{margin:22px 0;padding:12px;background:rgba(3,5,16,.55);border:1px solid rgba(201,162,39,.18);border-radius:12px;overflow:auto;}
 .pisces-figure svg{display:block;width:100%;min-width:760px;height:auto;}
 .pisces-caption{font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(240,230,208,.62);font-size:.92rem;margin:8px 4px 0;}
@@ -116,6 +116,21 @@ body.an-day-mode .pisces-actions .btn-git{background:rgba(0,128,128,.08);border-
 body.an-day-mode .pisces-actions .btn-git:hover{background:rgba(0,128,128,.16);border-color:#006666;box-shadow:0 8px 20px rgba(0,102,102,.25);}
 @media(max-width:1024px){.pisces-grid{grid-template-columns:1fr;}.pisces-sidebar{position:relative;top:0;max-height:none;overflow:visible;}.pisces-cards{grid-template-columns:1fr;}}
 @media(max-width:560px){.page__inner-wrap{padding:0 10px!important;}.pisces-box{padding:18px;}.pisces-sigils{grid-template-columns:1fr;}}
+/* the architecture diagram is drawn in blues, which night repaints in the gold family */
+body:not(.an-day-mode) .pisces-main svg [fill="#9dd6ff"]{fill:#f5d98a;}
+body:not(.an-day-mode) .pisces-main svg [fill="#79c7ff"]{fill:#e6bd4a;}
+body:not(.an-day-mode) .pisces-main svg [stroke="#79c7ff"]{stroke:#e6bd4a;}
+body:not(.an-day-mode) .pisces-main svg [stroke="#4d9fff"]{stroke:#c98f2a;}
+body:not(.an-day-mode) .pisces-main svg [stroke="#52c9b9"]{stroke:#d9a441;}
+body:not(.an-day-mode) .pisces-main svg [fill="#17255c"]{fill:#35270c;}
+body:not(.an-day-mode) .pisces-main svg [fill="#122653"]{fill:#2e220b;}
+body:not(.an-day-mode) .pisces-main svg [fill="#123f5e"]{fill:#4a3510;}
+body:not(.an-day-mode) .pisces-main svg [fill="#10162f"]{fill:#17120a;}
+body:not(.an-day-mode) .pisces-main svg [fill="#111635"]{fill:#17120a;}
+body:not(.an-day-mode) .pisces-main svg [stroke="rgba(121,199,255,.65)"]{stroke:rgba(230,189,74,.55);}
+body:not(.an-day-mode) .pisces-main svg [stop-color="#16245c"]{stop-color:#3a2a0c;}
+body:not(.an-day-mode) .pisces-main svg [stop-color="#0e3157"]{stop-color:#2e2108;}
+body:not(.an-day-mode) .pisces-main svg [stop-color="#0e173c"]{stop-color:#1c1506;}
 </style>
 
 <div class="pisces-grid">

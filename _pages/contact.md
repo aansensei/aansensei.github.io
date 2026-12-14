@@ -33,8 +33,8 @@ description: "Get in touch with Cao Thien An Nguyen via email, LinkedIn, or GitH
 .contact-poem span{color:rgba(201,162,39,.85);}
 .contact-status{max-width:380px;margin:18px auto 20px;padding:14px 16px 12px;border-radius:16px;border:1px solid rgba(201,162,39,.2);background:rgba(201,162,39,.05);}
 .contact-open{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;padding:4px 14px;border-radius:999px;border:1px solid rgba(201,162,39,.4);background:rgba(201,162,39,.1);font-family:'Cormorant Garamond',serif;font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;line-height:1.3;white-space:normal;max-width:100%;box-sizing:border-box;justify-content:center;text-align:center;color:#f0c84a;}
-.contact-open-dot{width:8px;height:8px;border-radius:50%;background:#52c9b9;box-shadow:0 0 0 0 rgba(82,201,185,.6);animation:contactPulse 2.4s ease-out infinite;}
-@keyframes contactPulse{0%{box-shadow:0 0 0 0 rgba(82,201,185,.55);}70%,100%{box-shadow:0 0 0 8px rgba(82,201,185,0);}}
+.contact-open-dot{width:8px;height:8px;border-radius:50%;background:var(--teal-l);box-shadow:0 0 0 0 rgba(230,189,74,.6);animation:contactPulse 2.4s ease-out infinite;}
+@keyframes contactPulse{0%{box-shadow:0 0 0 0 rgba(230,189,74,.55);}70%,100%{box-shadow:0 0 0 8px rgba(230,189,74,0);}}
 @media(prefers-reduced-motion:reduce){.contact-open-dot{animation:none;}}
 .contact-welcome{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.02rem;line-height:1.5;color:rgba(240,230,208,.88);letter-spacing:.03em;margin:0;text-wrap:balance;}
 .contact-form-card{margin-top:28px;}
@@ -72,7 +72,7 @@ description: "Get in touch with Cao Thien An Nguyen via email, LinkedIn, or GitH
   .cf-send.is-sending::after,.cf-send.is-sending .cf-plane,.cf-send.is-sent .cf-plane,.cf-send.is-fail,.cf-conf,.cf-state-mascot,.cf-state-sparkle{animation:none !important;}
 }
 .cf-status{min-height:0;margin:8px 0 0;text-align:center;font-family:'Cormorant Garamond',serif;font-size:1rem;line-height:1.5;}
-.cf-status.ok{color:#52c9b9;}
+.cf-status.ok{color:var(--teal-l);}
 .cf-status.err{color:#ff9aa8;}
 @media(max-width:480px){
   .contact-card{padding:34px 20px;}

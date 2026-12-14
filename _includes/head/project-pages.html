@@ -600,4 +600,16 @@
       padding: 0 12px !important;
     }
   }
+
+  /* night keeps the launch button in the gold of the rest of the page */
+  body:not(.an-day-mode) .col-right .btn-live,
+  body:not(.an-day-mode) .pisces-meta .pisces-actions .btn-live {
+    background: linear-gradient(135deg, #f0c84a, #b8860b) !important;
+    color: #2a1c05 !important;
+  }
+
+  body:not(.an-day-mode) .col-right .btn-live:hover,
+  body:not(.an-day-mode) .pisces-meta .pisces-actions .btn-live:hover {
+    box-shadow: 0 14px 26px -14px rgba(240, 200, 74, .8) !important;
+  }
 </style>
