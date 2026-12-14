@@ -559,7 +559,7 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 }
 
 /* Pisces uses painted cover art and an engraved atlas on the reverse. */
-.book-6{--ps-silver:#dae6f6;--ps-gold:#d3bb8c;--ps-art:url("{{ '/assets/images/pisces-celestial-codex.webp' | relative_url }}?v=1");}
+.book-6{--ps-silver:#dae6f6;--ps-gold:#d3bb8c;--ps-art:url("{{ '/assets/images/pisces-celestial-codex.webp' | relative_url }}?v=2");}
 .book-6 svg{pointer-events:none;}
 .book-6 .front-cover{background:#0a0c25;border:1px solid #9a9bb5;border-radius:4px 11px 11px 4px;box-shadow:inset 0 0 0 3px #17182f,4px 6px 18px #0008;}
 .book-6 .front-cover::before{background:repeating-linear-gradient(180deg,transparent 0 33px,#d3bb8c88 34px 36px,transparent 37px 65px),linear-gradient(90deg,#10162b,#758399 45%,#c7d0dd 60%,#38445f 85%,#11172f);}
@@ -568,7 +568,7 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 .book-6 .ps-stardust{position:absolute;inset:14% 10% 35% 20%;pointer-events:none;background:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 82% 48%,#a4f3ec 0 1px,transparent 2px),radial-gradient(circle at 65% 13%,#eed4a7 0 .8px,transparent 1.5px),radial-gradient(circle at 32% 83%,#d9c5ff 0 1px,transparent 2px);animation:ps-twinkle 4s ease-in-out infinite alternate paused;}
 .book-6 .cv-vol{position:relative;background:#080b22d9;border:1px solid #d3bb8c66;border-radius:99px;padding:2px 7px;white-space:nowrap;color:#ded2b5!important;font-size:.47rem!important;letter-spacing:.2em!important;text-shadow:0 1px 4px #05071a,0 0 5px #05071a!important;}
 .book-6 .cv-spine{color:#e1e5ee!important;}
-.book-6 .ps-lettering{position:absolute;left:24px;right:8px;bottom:17px;padding:9px 2px 0;background:linear-gradient(0deg,#080b22 65%,#080b22e8 85%,#080b2200);}
+.book-6 .ps-lettering{position:absolute;left:24px;right:8px;bottom:17px;padding:9px 2px 0;background:radial-gradient(ellipse 75% 62% at 50% 55%,#0b0828c4 30%,#0b082870 68%,#0b082800);}
 .book-6 .cv-title,body.an-day-mode .book-6 .cv-title{font-size:.76rem!important;line-height:1.3!important;letter-spacing:.02em!important;color:#eef0ff!important;-webkit-text-fill-color:#eef0ff!important;text-shadow:0 1px 3px #000!important;margin:0!important;}
 .book-6 .cv-sub-rule{width:55%;border-color:#d3bb8c80;margin:7px auto!important;}
 .book-6 .cv-sub{font-size:.65rem!important;color:#c6cde0!important;letter-spacing:.01em!important;margin:0!important;}
@@ -582,7 +582,7 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 .book-6 .ps-logo{flex-shrink:0;border-radius:50%;background:url("{{ '/assets/images/pisces-game-logo.webp' | relative_url }}?v=1") center/cover;border:1px solid #d3bb8c;box-shadow:0 0 0 2px #0b1025,0 0 10px #23d3d855;}
 .book-6 .ps-logo-cover{width:34px;height:34px;margin:0 auto 6px;}
 .book-6 .ps-logo-page{width:52px;height:52px;margin-bottom:7px;}
-.book-6 .ps-back-seal{font:19px/1 Georgia,serif;color:#adccda;margin-top:auto;padding-top:8px;}
+
 .book-6 .inside-pages{background:linear-gradient(90deg,#060a1ce6,#111831f7 18%,#171a36f7),var(--ps-art) center/cover!important;border-color:#8e9bb1;outline:1px solid #9aaac044;outline-offset:-7px;padding:18px 16px;}
 .book-6 .ps-page-label{font-size:.48rem;margin:0 0 6px;}
 .book-6 .inside-pages h4{color:#eef0ff!important;-webkit-text-fill-color:#eef0ff!important;line-height:1.2!important;}
@@ -596,14 +596,14 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 @media(max-width:640px){
  .book-6 .cover-content{padding-top:10px!important;}.book-6 .cv-vol{font-size:.38rem!important;}
  .book-6 .ps-lettering{left:22px;right:7px;bottom:12px;padding-top:6px;}.book-6 .cv-title{font-size:.66rem!important;}.book-6 .cv-sub{font-size:.53rem!important;}.book-6 .cv-sub-rule{margin:4px auto!important;}
- .book-6 .cover-back{padding:13px 22px 10px 8px;}.book-6 .ps-atlas-label{font-size:.47rem;}.book-6 .ps-atlas-caption{font-size:.51rem;margin-bottom:7px;}.book-6 .cover-back-tag{font-size:.42rem;padding:2px 4px;}.book-6 .cover-back-tags{gap:4px;}.book-6 .ps-back-seal{font-size:15px;}
+ .book-6 .cover-back{padding:13px 22px 10px 8px;}.book-6 .ps-atlas-label{font-size:.47rem;}.book-6 .ps-atlas-caption{font-size:.51rem;margin-bottom:7px;}.book-6 .cover-back-tag{font-size:.42rem;padding:2px 4px;}.book-6 .cover-back-tags{gap:4px;}
  .book-6 .inside-pages{padding:13px 11px;}.book-6 .inside-pages p{font-size:.64rem!important;line-height:1.4!important;margin:6px 0!important;}.book-6 .btn-story-blue{font-size:.61rem;padding:6px 8px;margin-top:6px;}.book-6 .ps-page-label{font-size:.4rem;letter-spacing:.08em;}
 }
-@media(max-width:400px){.book-6 .cv-title{font-size:.6rem!important;}.book-6 .cv-sub{font-size:.48rem!important;}.book-6 .ps-lettering{bottom:10px;}.book-6 .inside-pages h4{font-size:.74rem!important;}.book-6 .inside-pages p{font-size:.6rem!important;}.book-6 .ps-back-seal{padding-top:4px;}.book-6 .cover-back-tag{font-size:.39rem;}}
+@media(max-width:400px){.book-6 .cv-title{font-size:.6rem!important;}.book-6 .cv-sub{font-size:.48rem!important;}.book-6 .ps-lettering{bottom:10px;}.book-6 .inside-pages h4{font-size:.74rem!important;}.book-6 .inside-pages p{font-size:.6rem!important;}.book-6 .cover-back-tag{font-size:.39rem;}}
 @media(prefers-reduced-motion:reduce){.book-6 .ps-stardust,.book-6 .ps-medallion::after{animation:none;}}
 
 /* Fixed type sizes keep the atlas legible within its physical page dimensions. */
-.book-6 .ps-back-seal svg{display:block;width:19px;height:19px;margin:auto;}
+
 .book-6 .cover-back-tags{height:auto!important;max-height:none!important;overflow:visible!important;flex:0 0 auto;}
 .book-6 .cover-back-tag{font-size:10px!important;line-height:1.25!important;padding:3px 5px!important;}
 .book-6 .ps-atlas-label{font-size:10px;}
@@ -615,7 +615,7 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 @media(max-width:640px){
  .book-6 .cover-back-tag{font-size:8px!important;padding:2px 4px!important;}
  .book-6 .ps-atlas-label{font-size:8px;}.book-6 .ps-atlas-caption{font-size:10px;margin-bottom:6px;}
- .book-6 .ps-medallion{width:96px;height:96px;margin:10px 0 7px;}.book-6 .ps-back-seal svg{width:16px;height:16px;}
+ .book-6 .ps-medallion{width:96px;height:96px;margin:10px 0 7px;}
  .book-6 .inside-pages h4{font-size:16px!important;}.book-6 .inside-pages p{font-size:12px!important;}
  .book-6 .ps-page-label{font-size:8px;}.book-6 .btn-story-blue{font-size:11px!important;}
 }
@@ -627,7 +627,29 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 
 @media(max-width:400px){.book-6 .inside-pages{padding:9px 8px;}.book-6 .ps-page-label{margin-bottom:3px;}.book-6 .inside-pages p{font-size:10.5px!important;line-height:1.35!important;margin:5px 0!important;}.book-6 .btn-story-blue{font-size:10px!important;padding:5px 7px;margin-top:5px;}}
 @media(max-width:640px){.book-6 .ps-logo-cover{width:26px;height:26px;margin-bottom:4px;}.book-6 .ps-logo-page{width:40px;height:40px;margin-bottom:8px;}}
-@media(max-width:400px){.book-6 .ps-medallion{width:76px;height:76px;margin:8px 0 6px;}.book-6 .ps-back-seal{display:none;}.book-6 .ps-logo-cover{width:22px;height:22px;margin-bottom:3px;}.book-6 .ps-logo-page{width:30px;height:30px;margin-bottom:6px;}}
+@media(max-width:400px){.book-6 .ps-medallion{width:76px;height:76px;margin:8px 0 6px;}.book-6 .ps-logo-cover{width:22px;height:22px;margin-bottom:3px;}.book-6 .ps-logo-page{width:30px;height:30px;margin-bottom:6px;}}
+
+/* one nebula spread runs across both open pages, behind violet bindings and matching heights */
+.book-6{--ps-spread:url("{{ '/assets/images/pisces-nebula-spread.webp' | relative_url }}?v=1");--ps-edge:#9c85e6;}
+.book-6 .front-cover{border-color:var(--ps-edge);box-shadow:inset 0 0 0 1px #e9cf9a55,4px 6px 18px #0008,0 0 18px #7b4fd644;}
+.book-6 .front-cover::before{background:repeating-linear-gradient(180deg,transparent 0 33px,#f0d9a8cc 33px 34px,transparent 34px 37px,#f0d9a866 37px 38px,transparent 38px 66px),linear-gradient(90deg,#0009,#ffffff33 45%,#0000 70%,#0008),linear-gradient(180deg,#4a2a86,#2a2a7c 34%,#155a78 68%,#5a2a7c);box-shadow:none;}
+.book-6 .cover-back{justify-content:center;background:var(--ps-spread) left center/200% 100% no-repeat;border-color:var(--ps-edge);outline-color:#e9cf9a77;}
+.book-6 .inside-pages{top:0;width:100%;height:100%;box-sizing:border-box;justify-content:center;background:linear-gradient(90deg,#05031acc,#05031a00 14%),var(--ps-spread) right center/200% 100% no-repeat!important;border-color:var(--ps-edge);outline-color:#e9cf9a77;}
+.book-6 .ps-atlas-label,.book-6 .ps-page-label{color:#f4dcab;text-shadow:0 1px 4px #05031a;}
+.book-6 .ps-medallion{border-color:#f0d9a8;box-shadow:0 0 0 3px #140c34,0 0 0 4px #c8b4ff88,0 0 20px #a06cff99;}
+.book-6 .ps-atlas-caption{color:#f1eaff;text-shadow:0 1px 4px #05031a;}
+.book-6 .cover-back-tag{color:#f4efff!important;background:#140c3499;border-color:#b9a4ff88;border-radius:99px;}
+.book-6 .ps-logo{box-shadow:0 0 0 2px #140c34,0 0 14px #5fe3f088;}
+.book-6 .inside-pages h4{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 0 10px #a06cffcc,0 1px 3px #05031a!important;}
+.book-6 .inside-pages p{color:#eeeaff!important;text-shadow:0 1px 4px #05031a!important;}
+.book-6 .btn-story-blue{background:linear-gradient(120deg,#7b4fd6,#2b86ac);border-color:#d8c8ff;box-shadow:0 0 0 3px #a98cff2e,0 0 16px #7b4fd6aa;}
+.book-6 .cv-title,body.an-day-mode .book-6 .cv-title{text-shadow:0 0 12px #a06cffaa,0 1px 3px #05031a!important;}
+.book-6 .cv-sub{color:#e6e0fb!important;font-size:.57rem!important;text-shadow:0 1px 4px #05031a!important;}
+.book-6.book-container::after{background:#8a5ae6;}
+/* both faces swap on the compositor, in step with the turning cover */
+.book-6.book-container .cover-content,.book-6.book-container .cover-back{transition:opacity .01s linear .13s!important;will-change:opacity;}
+@media(max-width:640px){.book-6 .cv-sub{font-size:.48rem!important;}}
+@media(max-width:400px){.book-6 .cv-sub{font-size:.43rem!important;}}
 </style>
 
 <div class="shelf-filter" role="group" aria-label="Filter the collection">
@@ -1205,7 +1227,7 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
     </div>
   </div>
 
-  <div class="book-container book-6 reveal-item" data-category="recreational" data-url="/projects/pisces-space-journey/" data-bg="linear-gradient(160deg,#090c25,#312355,#166067)" data-title="Pisces: Space Journey">
+  <div class="book-container book-6 reveal-item" data-category="recreational" data-url="/projects/pisces-space-journey/" data-bg="linear-gradient(160deg,#141040,#4a1f7a,#146a86)" data-title="Pisces: Space Journey">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
@@ -1229,13 +1251,12 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
             <span class="cover-back-tag">JavaScript</span><span class="cover-back-tag">PixiJS</span>
             <span class="cover-back-tag">GitHub Pages</span><span class="cover-back-tag">PWA</span>
           </div>
-          <span class="ps-back-seal" aria-hidden="true"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" aria-hidden="true"><path d="M4 3Q12 14 4 25M24 3Q16 14 24 25M6 14H22" stroke="currentColor" stroke-width="1.3"/></svg></span>
         </div>
       </div>
       <div class="inside-pages">
         <div class="ps-logo ps-logo-page" role="img" aria-label="Pisces: Space Journey game logo"></div>
         <span class="ps-page-label">Chart your destiny</span>
-        <h4>Pisces: Space Journey</h4>
+        <h4>Pisces:<br>Space Journey</h4>
         <p>Pilot a starship through hostile constellations and forge a combat build with zodiac sigils.</p>
         <button class="btn-view-story btn-story-blue" onclick="openBookCard(this)">✦ Read the Tale</button>
       </div>
