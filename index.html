@@ -251,9 +251,9 @@ title: "Xin chào! I'm An"
     font-family: 'Cormorant Garamond', serif;
     font-size: 1.1rem;
     font-weight: 600;
-    color: #52c9b9 !important;
+    color: var(--teal-l) !important;
     text-decoration: none !important;
-    border-bottom: 1px dashed rgba(82, 201, 185, .4);
+    border-bottom: 1px dashed color-mix(in srgb, var(--teal-l) 40%, transparent);
     transition: color .25s, border-color .25s;
     display: inline;
   }
@@ -380,10 +380,10 @@ title: "Xin chào! I'm An"
     font-family: 'Cormorant Garamond', serif;
     font-size: .85rem;
     padding: .2rem .7rem;
-    background: rgba(42, 157, 143, .1);
-    border: 1px solid rgba(42, 157, 143, .25);
+    background: color-mix(in srgb, var(--teal) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent);
     border-radius: 12px;
-    color: #52c9b9 !important;
+    color: var(--teal-l) !important;
   }
 
   .home-project-card.is-hovered::before {
@@ -1718,9 +1718,9 @@ title: "Xin chào! I'm An"
     --pm-text: rgba(240, 230, 208, .94);
     --pm-line: rgba(201, 162, 39, .34);
     --pm-gold: #f0c84a;
-    --pm-acc: #52c9b9;
-    --pm-g1: #0a7490;
-    --pm-g2: #1a5fc0;
+    --pm-acc: var(--teal-l);
+    --pm-g1: var(--teal);
+    --pm-g2: color-mix(in srgb, var(--teal) 55%, #000);
     --pm-spine: linear-gradient(180deg, #8a6a12, #d9b43c 50%, #8a6a12);
     --pm-rune: '';
     position: fixed;
@@ -1888,8 +1888,17 @@ title: "Xin chào! I'm An"
     max-height: calc(100vh - 44px);
     overflow-y: auto;
     padding: clamp(26px, 4vw, 38px) clamp(22px, 4vw, 40px) clamp(24px, 3.4vw, 34px) clamp(30px, 4.6vw, 46px);
-    scrollbar-width: thin;
-    scrollbar-color: var(--pm-line) transparent;
+  }
+
+  .pm-body::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .pm-body {
+      scrollbar-width: thin;
+      scrollbar-color: var(--pm-line) transparent;
+    }
   }
 
   .pm-close {

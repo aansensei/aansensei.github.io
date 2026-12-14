@@ -272,6 +272,15 @@
   })();
 </script>
 
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var body = document.body;
+    function sync() { document.documentElement.classList.toggle('an-day', body.classList.contains('an-day-mode')); }
+    new MutationObserver(sync).observe(body, { attributes: true, attributeFilter: ['class'] });
+    sync();
+  });
+</script>
+
 <style>
   /* palette mặc định (đêm) */
   :root {
@@ -279,8 +288,8 @@
     --gold-l: #f0c84a;
     --gold-p: #faeab1;
     --gg: rgba(201, 162, 39, .4);
-    --teal: #2a9d8f;
-    --teal-l: #52c9b9;
+    --teal: #a87f16;
+    --teal-l: #e6bd4a;
     --rose: #c94f7c;
     --parch: #f8f4ec;
     --glass: rgba(6, 4, 25, 0.45);
@@ -577,38 +586,76 @@
     cursor: auto !important;
   }
 
+  /* Scrollbar: a jewelled pill riding a hairline, gold by night and teal by day */
   ::-webkit-scrollbar {
-    width: 5px;
-    height: 0
+    width: 12px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
   }
 
   ::-webkit-scrollbar-track {
-    background: rgba(2, 1, 8, .98)
+    background: linear-gradient(90deg, transparent calc(50% - .5px), rgba(201, 162, 39, .28) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)) #08061a;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(#8a6a10, #c9a227, #f0c84a, #c9a227, #8a6a10);
-    border-radius: 3px
+    min-height: 56px;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background:
+      radial-gradient(circle, #fffbe8 0 1.3px, rgba(255, 251, 232, .35) 2px, transparent 3px) padding-box,
+      linear-gradient(180deg, #7a5a12, #e2bb45 30%, #fbe08a 50%, #e2bb45 70%, #7a5a12) padding-box;
   }
 
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: #c9a227 rgba(2, 1, 8, .98)
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    border-width: 2px;
+    background:
+      radial-gradient(circle, #fff 0 1.6px, rgba(255, 255, 255, .5) 2.6px, transparent 4px) padding-box,
+      linear-gradient(180deg, #a57b1c, #f4cf5c 30%, #fff0ae 50%, #f4cf5c 70%, #a57b1c) padding-box;
   }
 
-  body.an-day-mode ::-webkit-scrollbar-track,
-  html:has(body.an-day-mode)::-webkit-scrollbar-track {
-    background: rgba(240, 248, 255, .98)
+  ::-webkit-scrollbar-track:horizontal {
+    background: transparent;
   }
 
-  body.an-day-mode ::-webkit-scrollbar-thumb,
-  html:has(body.an-day-mode)::-webkit-scrollbar-thumb {
-    background: linear-gradient(#006666, #0f8a8a, #135c9e, #0f8a8a, #006666);
+  /* scrollbar pseudo elements do not restyle through :has(), so the day theme is mirrored onto the root element */
+  html.an-day ::-webkit-scrollbar-track,
+  html.an-day::-webkit-scrollbar-track {
+    background: linear-gradient(90deg, transparent calc(50% - .5px), rgba(12, 113, 141, .24) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)) #e3f1f9;
   }
 
-  body.an-day-mode *,
-  html:has(body.an-day-mode) {
-    scrollbar-color: #0f8a8a rgba(240, 248, 255, .98)
+  html.an-day ::-webkit-scrollbar-thumb,
+  html.an-day::-webkit-scrollbar-thumb {
+    background:
+      radial-gradient(circle, #fff 0 1.3px, rgba(255, 255, 255, .4) 2px, transparent 3px) padding-box,
+      linear-gradient(180deg, #085469, #128aa8 30%, #43c0d4 50%, #128aa8 70%, #085469) padding-box;
+  }
+
+  html.an-day ::-webkit-scrollbar-thumb:hover,
+  html.an-day::-webkit-scrollbar-thumb:hover {
+    background:
+      radial-gradient(circle, #fff 0 1.6px, rgba(255, 255, 255, .55) 2.6px, transparent 4px) padding-box,
+      linear-gradient(180deg, #0a6a84, #17a6c8 30%, #6fdbea 50%, #17a6c8 70%, #0a6a84) padding-box;
+  }
+
+  /* browsers without the webkit pseudo elements get the same colours through the standard properties */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #c9a227 #08061a;
+    }
+
+    body.an-day-mode *,
+    html:has(body.an-day-mode) {
+      scrollbar-color: #0f8a8a #e3f1f9;
+    }
   }
 
   #an-moon {
@@ -1274,7 +1321,7 @@
   }
 
   .btn-blue {
-    background: linear-gradient(135deg, var(--teal), #1565c0);
+    background: linear-gradient(135deg, #2a9d8f, #1565c0);
     box-shadow: 0 0 14px rgba(42, 157, 143, .5);
     border: 1px solid rgba(82, 201, 185, .3);
   }
@@ -1842,7 +1889,7 @@
 
   .author__bio-cursor {
     display: inline-block;
-    color: #52c9b9;
+    color: var(--teal-l);
     animation: twBlink 0.7s step-end infinite;
     font-style: normal;
     margin-left: 1px;
@@ -2569,7 +2616,7 @@
       ctx.save(); ctx.globalAlpha = a;
       var time = activeTime * 0.0003;
       var mistLayers = isFront ? [
-        { y: 0.82, amp: 0.035, spd: 0.6, wv: 2.2, col: lerpC('#2a9d8f', '#ffffff', t) },
+        { y: 0.82, amp: 0.035, spd: 0.6, wv: 2.2, col: lerpC('#8a6a1c', '#ffffff', t) },
         { y: 0.88, amp: 0.045, spd: -0.4, wv: 1.5, col: lerpC('#645096', '#f0f8ff', t) }
       ] : [
         { y: 0.78, amp: 0.03, spd: -0.2, wv: 2.5, col: lerpC('#181228', '#ffffff', t) }
@@ -3803,13 +3850,14 @@
       }
     });
 
-    var PC = ['#c9a227', '#f0c84a', '#faeab1', '#2a9d8f', '#52c9b9', '#fff'], lastP = 0;
+    var PC = ['#c9a227', '#f0c84a', '#faeab1', '#e6bd4a', '#fff1c2', '#fff'], PD = ['#0a7490', '#17a6c8', '#6fdbea', '#2a9d8f', '#52c9b9', '#fff'], lastP = 0;
     if (!isTouch) {
       document.addEventListener('mousemove', function (ev) { var n = Date.now(); if (n - lastP < 32) return; lastP = n; spark(ev.clientX, ev.clientY); if (Math.random() > .7) spark(ev.clientX, ev.clientY); });
     }
     function spark(x, y, burst) {
       var p = document.createElement('div'); p.className = 'an-spark';
-      var c = PC[Math.floor(Math.random() * PC.length)], sz = Math.random() * 5 + 2;
+      var list = document.body.classList.contains('an-day-mode') ? PD : PC;
+      var c = list[Math.floor(Math.random() * list.length)], sz = Math.random() * 5 + 2;
       var sp = burst ? Math.random() * 70 + 28 : Math.random() * 26 + 5, ang = Math.random() * Math.PI * 2;
       p.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;left:' + (x - sz / 2) + 'px;top:' + (y - sz / 2) + 'px;background:' + c + ';box-shadow:0 0 5px ' + c + ';';
       p.style.setProperty('--tx', Math.cos(ang) * sp + 'px'); p.style.setProperty('--ty', Math.sin(ang) * sp + (burst ? 0 : 12) + 'px');
@@ -3817,7 +3865,7 @@
     }
 
     var SYMS = ['∑', '∫', '≈', 'Δ', 'μ', 'σ', 'λ', '∞', 'θ', 'π', 'β', 'ε', '{}', 'f(x)', 'def', '∂', '∇'];
-    var SCOL = ['rgba(201,162,39,O)', 'rgba(42,157,143,O)', 'rgba(240,200,74,O)', 'rgba(210,200,240,O)'];
+    var SCOL = ['rgba(201,162,39,O)', 'rgba(168,127,22,O)', 'rgba(240,200,74,O)', 'rgba(210,200,240,O)'];
     var storm = document.createElement('div'); storm.id = 'an-storm'; document.body.appendChild(storm);
     for (var i = 0; i < 22; i++) {
       var el = document.createElement('div'); el.className = 'an-sym';

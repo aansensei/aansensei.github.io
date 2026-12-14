@@ -29,12 +29,12 @@ description: "The Shadow Rent Index is a Python and PostgreSQL pipeline estimati
 
 .col-main{min-height:800px;color:rgba(240,230,208,.9);line-height:1.85;}
 .col-main h1{font-family:'Cinzel Decorative',serif!important;font-size:1.25rem!important;color:#f07aa0!important;text-shadow:0 0 18px rgba(201,71,122,.4)!important;border-bottom:1px solid rgba(201,71,122,.2);padding-bottom:14px;margin-top:0;}
-.col-main h2,.col-main h3{color:#52c9b9!important;font-family:'Cormorant Garamond',serif!important;font-size:1.15rem!important;font-weight:700!important;margin-top:28px;margin-bottom:10px;}
+.col-main h2,.col-main h3{color:var(--teal-l)!important;font-family:'Cormorant Garamond',serif!important;font-size:1.15rem!important;font-weight:700!important;margin-top:28px;margin-bottom:10px;}
 .col-main img{border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.5),0 0 0 1px rgba(201,71,122,.1);margin:18px 0;max-width:100%;display:block;}
 .col-main blockquote{border-left:3px solid #c9477a;padding:10px 15px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:#f07aa0!important;background:rgba(201,71,122,.06);border-radius:0 8px 8px 0;margin:18px 0;text-shadow:none!important;}
 .col-main p,.col-main ul,.col-main ol{margin-bottom:14px;}
 .col-main ul{padding-left:20px;}.col-main li{margin-bottom:8px;}
-.col-main strong{color:#faeab1!important;}.col-main em{color:#52c9b9!important;font-style:italic;}
+.col-main strong{color:#faeab1!important;}.col-main em{color:var(--teal-l)!important;font-style:italic;}
 .col-main code{font-family:'Courier New',monospace;font-size:.88em;padding:2px 7px;background:rgba(201,71,122,.15);border:1px solid rgba(201,71,122,.35);border-radius:6px;color:#f07aa0!important;}
 
 .col-right{position:sticky;top:100px;text-align:center;}
