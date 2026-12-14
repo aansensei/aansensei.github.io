@@ -491,25 +491,25 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 .book-container[hidden]{display:none!important;}
 
 /* Sand Stratagem is a thread bound war manual: aged paper, ink wash and one cinnabar accent */
-.book-9{--ss-ink:#241f19;--ss-soft:#564b3e;--ss-paper:#e9dcbe;--ss-red:#9e3024;--ss-edge:#8f7c58;--ss-han:'LXGW WenKai TC','Noto Serif TC',PMingLiU,serif;user-select:none;-webkit-user-select:none;}
+.book-9{--ss-ink:#241f19;--ss-soft:#3f3225;--ss-paper:#e0c99a;--ss-red:#9e3024;--ss-edge:#7a6038;--ss-han:'LXGW WenKai TC','Noto Serif TC',PMingLiU,serif;user-select:none;-webkit-user-select:none;}
 .book-9 svg{pointer-events:none;}
-.book-9 .front-cover{position:relative;background:var(--ss-paper) url("{{ '/assets/images/sand-stratagem-inkwash.webp' | relative_url }}") center bottom/cover no-repeat;border:1px solid var(--ss-edge);border-radius:2px 4px 4px 2px;box-shadow:4px 6px 18px #0007;}
+.book-9 .front-cover{position:relative;background:var(--ss-paper) url("{{ '/assets/images/sand-stratagem-inkwash.webp' | relative_url }}?v=2") center bottom/cover no-repeat;border:1px solid var(--ss-edge);border-radius:2px 4px 4px 2px;box-shadow:4px 6px 18px #0007;}
 /* four hole thread binding down the spine */
-.book-9 .front-cover::before{width:17px;border-radius:2px 0 0 2px;box-shadow:inset -1px 0 0 #8f7c5899;background:linear-gradient(var(--ss-ink),var(--ss-ink)) 0 9%/13px 2px no-repeat,linear-gradient(var(--ss-ink),var(--ss-ink)) 0 36%/13px 2px no-repeat,linear-gradient(var(--ss-ink),var(--ss-ink)) 0 64%/13px 2px no-repeat,linear-gradient(var(--ss-ink),var(--ss-ink)) 0 91%/13px 2px no-repeat,linear-gradient(var(--ss-ink),var(--ss-ink)) 12px 0/1.5px 100% no-repeat,linear-gradient(90deg,#bfa877,#d9c79d);}
+.book-9 .front-cover::before{width:17px;border-radius:2px 0 0 2px;box-shadow:inset -1px 0 0 #8f7c5899;background:linear-gradient(var(--ss-ink),var(--ss-ink)) 0 9%/13px 2px no-repeat,linear-gradient(var(--ss-ink),var(--ss-ink)) 0 36%/13px 2px no-repeat,linear-gradient(var(--ss-ink),var(--ss-ink)) 0 64%/13px 2px no-repeat,linear-gradient(var(--ss-ink),var(--ss-ink)) 0 91%/13px 2px no-repeat,linear-gradient(var(--ss-ink),var(--ss-ink)) 12px 0/1.5px 100% no-repeat,radial-gradient(ellipse 14px 26px at 30% 20%,#6e4a2288,#6e4a2200),radial-gradient(ellipse 10px 34px at 70% 74%,#3c28148c,#3c281400),linear-gradient(90deg,#a98c58,#cbb27c);}
 .book-9 .cover-content{padding:16px 10px 10px 24px;}
 .book-9 .cv-spine{color:var(--ss-ink)!important;}
 .book-9 .cv-vol{color:var(--ss-soft)!important;margin:0 0 9px!important;text-shadow:none!important;}
 .book-9 .ss-face{display:flex;justify-content:center;align-items:flex-start;gap:24px;width:100%;margin-bottom:8px;}
-.book-9 .ss-slip{writing-mode:vertical-rl;font:700 19px/1.2 var(--ss-han);letter-spacing:.1em;color:var(--ss-ink);background:#f1e7cc;padding:9px 6px 6px;border:1px solid var(--ss-ink);box-shadow:0 0 0 2px #f1e7cc,0 0 0 3px #241f19aa,2px 4px 7px 2px #241f1922;}
+.book-9 .ss-slip{writing-mode:vertical-rl;font:700 19px/1.2 var(--ss-han);letter-spacing:.1em;color:var(--ss-ink);background:#ead9aeb3;padding:9px 6px 6px;border:1px solid var(--ss-ink);box-shadow:0 0 0 2px #ead9ae99,0 0 0 3px #241f19aa,2px 4px 7px 2px #241f1922;}
 .book-9 .ss-seal{width:70px;height:70px;align-self:flex-end;margin-bottom:6px;transform:rotate(-4deg);opacity:.94;}
 .book-9 .cv-title,body.an-day-mode .book-9 .cv-title{color:var(--ss-ink)!important;-webkit-text-fill-color:var(--ss-ink)!important;text-shadow:0 0 8px var(--ss-paper),0 0 3px var(--ss-paper)!important;margin:0!important;}
 .book-9 .cv-sub-rule{border-top:1px solid #9e302499;margin:5px auto!important;}
 .book-9 .cv-sub{color:var(--ss-soft)!important;font-style:normal!important;letter-spacing:.02em!important;text-shadow:0 0 6px var(--ss-paper),0 0 3px var(--ss-paper)!important;margin:0!important;}
 
-.book-9 .cover-back{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;padding-right:17px;background:linear-gradient(#e9dcbee6,#e9dcbee6),var(--ss-paper) url("{{ '/assets/images/sand-stratagem-inkwash.webp' | relative_url }}") center bottom/cover no-repeat;border-radius:2px 4px 4px 2px;overflow:hidden;transform:scaleX(-1);opacity:0;pointer-events:none;}
+.book-9 .cover-back{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;padding-right:17px;background:var(--ss-paper) url("{{ '/assets/images/sand-stratagem-paper.webp' | relative_url }}?v=1") center/cover no-repeat;border-radius:2px 4px 4px 2px;overflow:hidden;transform:scaleX(-1);opacity:0;pointer-events:none;}
 .book-9:is(:hover,:has(:focus-visible)) .cover-back{opacity:1;}
 .book-9:is(:hover,:has(:focus-visible)) .cover-content{opacity:0;}
-.book-9 .cover-back-graph{height:38%;margin:11px 8px 6px;background:#f1e7cc99;border:1px solid var(--ss-ink);border-radius:0;box-shadow:0 0 0 2px var(--ss-paper),0 0 0 3px #241f1966;}
+.book-9 .cover-back-graph{height:38%;margin:11px 8px 6px;background:#f0e0b84d;border:1px solid var(--ss-ink);border-radius:0;box-shadow:0 0 0 2px var(--ss-paper),0 0 0 3px #241f1966;}
 .book-9 .ss-war-table{display:block;width:100%;height:100%;}
 .book-9 .ss-route{stroke-dasharray:4 5;animation:ss-route-march 8s linear infinite paused;}
 .book-9:is(:hover,:has(:focus-visible)) .ss-route{animation-play-state:running;}
@@ -519,9 +519,9 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 .book-9 .cover-back-tags{gap:3px;justify-content:center;}
 .book-9 .cover-back-tag{color:var(--ss-ink)!important;background:transparent;border-color:#241f1955;border-radius:2px;}
 
-.book-9 .inside-pages{background:linear-gradient(90deg,#d6c49d,#efe4c8 14%,#eadcbb)!important;border:1px solid var(--ss-edge);border-radius:2px 4px 4px 2px;outline:1px solid #241f1966;outline-offset:-7px;}
+.book-9 .inside-pages{background:linear-gradient(90deg,#6b4a2255,#6b4a2200 15%),var(--ss-paper) url("{{ '/assets/images/sand-stratagem-paper.webp' | relative_url }}?v=1") center/cover no-repeat!important;border:1px solid var(--ss-edge);border-radius:2px 4px 4px 2px;outline:1px solid #241f1966;outline-offset:-7px;}
 .book-9 .inside-pages h4{color:var(--ss-ink)!important;-webkit-text-fill-color:var(--ss-ink)!important;}
-.book-9 .inside-pages p{color:#3f372e!important;}
+.book-9 .inside-pages p{color:#2e241a!important;}
 .book-9 .ss-page-seal{width:32px;height:32px;margin-bottom:6px;}
 .book-9 .btn-story-seal{background:var(--ss-red)!important;color:#f1e7cc!important;border-radius:2px;box-shadow:0 0 0 2px #efe4c8,0 0 0 3px #9e302488;}
 .book-9 .btn-view-story:focus-visible{outline:2px solid var(--ss-ink);outline-offset:5px;}
