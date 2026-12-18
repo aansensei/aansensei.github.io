@@ -169,7 +169,6 @@ body.an-day-mode .exp-modal-close{background:rgba(0,102,102,.1);color:#1f2a33;}
 body.an-day-mode .exp-modal-close:hover{background:rgba(0,102,102,.2);}
 body.an-day-mode .exp-course{background:rgba(0,128,128,.06);}
 body.an-day-mode .exp-course.open{background:rgba(0,128,128,.12);}
-body.an-day-mode .exp-course-ip{color:#135c9e;}
 body.an-day-mode .exp-panel-role{color:var(--exp-gold)!important;-webkit-text-fill-color:var(--exp-gold)!important;text-shadow:none!important;}
 body.an-day-mode .exp-modal-body{scrollbar-color:rgba(0,102,102,.55) rgba(0,102,102,.08);}
 body.an-day-mode #expLineGrad stop:nth-child(1){stop-color:#139a9a;}
@@ -186,7 +185,6 @@ body.an-day-mode .exp-net-beam{stroke:#ffffff;}
 .exp-term{margin-top:16px;}
 .exp-term-head{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px;}
 .exp-term-name{font-family:'Cinzel',serif;font-weight:700;font-size:.98rem;text-align:center;color:var(--exp-text);}
-.exp-course-ip{margin-left:10px;font-family:'Cinzel',serif;font-weight:600;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--exp-ring-color);}
 
 .exp-course-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;}
 .exp-course{background:rgba(201,162,39,.06);border:1px solid var(--exp-border);border-radius:10px;transition:border-color .2s ease,background .2s ease;}
@@ -281,9 +279,9 @@ var EXP_DATA = {
     nodes: [
       {x:28,y:30,logo:"/assets/images/uwmadison-logo.jpg",role:"B.S. in Economics & Data Science",org:"University of Wisconsin–Madison · Madison, WI",date:"2025 – 2029",highlights:[],hint:"see related coursework",courses:{
         groups:[
-          {name:"Economics",items:[["ECON 101"],["ECON 102"],["ECON 302",true]]},
-          {name:"Mathematics",items:[["MATH 221 / 222"],["MATH 340"],["E C E 532",true]]},
-          {name:"Data Science & Computing",items:[["COMP SCI 220"],["COMP SCI 320"],["COMP SCI 544",true]]}
+          {name:"Economics",items:["ECON 101","ECON 102","ECON 302"]},
+          {name:"Mathematics",items:["MATH 221 / 222","MATH 340","E C E 532"]},
+          {name:"Data Science & Computing",items:["COMP SCI 220","COMP SCI 320","COMP SCI 544"]}
         ]
       }},
       {x:68,y:62,logo:"/assets/images/ais-logo.jpg",role:"High School Diploma",org:"The Asian International School · Ho Chi Minh City, Vietnam",date:"August 2013 – June 2025",highlights:[
@@ -491,14 +489,13 @@ var COURSE_KEYS = {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   }
 
-  function courseRow(code, inProgress){
+  function courseRow(code){
     var info = COURSE_INFO[code];
     var keys = (COURSE_KEYS[code] || []).map(function(k){ return '<li>' + esc(k) + '</li>'; }).join("");
     var id = "expCourseDesc" + (++courseSeq);
     return '<li class="exp-course">' +
       '<button type="button" class="exp-course-btn" aria-expanded="false" aria-controls="' + id + '">' +
-        '<span class="exp-course-main"><span class="exp-course-code">' + esc(code) +
-        (inProgress ? '<span class="exp-course-ip">In progress</span>' : '') + '</span>' +
+        '<span class="exp-course-main"><span class="exp-course-code">' + esc(code) + '</span>' +
         '<span class="exp-course-title">' + esc(info.title) + '</span></span>' +
         '<span class="exp-course-chev" aria-hidden="true"></span>' +
       '</button>' +
@@ -509,7 +506,7 @@ var COURSE_KEYS = {
 
   /* Courses keep the order they are listed in, foundations first. */
   function courseList(items){
-    return '<ul class="exp-course-list">' + items.map(function(it){ return courseRow(it[0], it[1]); }).join("") + '</ul>';
+    return '<ul class="exp-course-list">' + items.map(courseRow).join("") + '</ul>';
   }
 
   function groupBlock(group){
