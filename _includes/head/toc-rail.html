@@ -718,10 +718,14 @@
         }
         var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
         if (atEnd) idx = items.length - 1;
+        // A short block marked data-toc-hold stays current while all of it is still below the top bar
+        var held = !atEnd && idx > 0 && items[idx - 1].target.hasAttribute('data-toc-hold') &&
+          items[idx - 1].target.getBoundingClientRect().top >= 80;
+        if (held) idx -= 1;
 
         if (centres.length) {
           var pos = centres[idx];
-          if (idx < items.length - 1 && !atEnd) {
+          if (idx < items.length - 1 && !atEnd && !held) {
             var a0 = items[idx].target.getBoundingClientRect().top;
             var a1 = items[idx + 1].target.getBoundingClientRect().top;
             var f = a1 > a0 ? Math.min(1, Math.max(0, (line - a0) / (a1 - a0))) : 0;
