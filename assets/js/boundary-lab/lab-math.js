@@ -315,8 +315,8 @@
     for (var i = 0; i < model.alpha.length; i++) {
       var dx = x - model.xs[i];
       var dy = y - model.ys[i];
-      var vote = model.alpha[i] * Math.exp(-(dx * dx + dy * dy) * model.inv2s2);
-      votes.push({ x: model.xs[i], y: model.ys[i], vote: vote });
+      var k = Math.exp(-(dx * dx + dy * dy) * model.inv2s2);
+      votes.push({ x: model.xs[i], y: model.ys[i], alpha: model.alpha[i], k: k, vote: model.alpha[i] * k });
     }
     votes.sort(function (a, b) {
       return Math.abs(b.vote) - Math.abs(a.vote);

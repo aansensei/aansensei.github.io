@@ -85,6 +85,7 @@ body.an-day-mode .blab {
 }
 
 .blab .blab-workspace {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -137,8 +138,169 @@ body.an-day-mode .blab {
   align-items: stretch;
 }
 
-.blab .blab-shortcuts {
+.blab .blab-work {
   order: 5;
+  border-radius: 12px;
+  border: 1px solid var(--blab-line);
+  background: var(--blab-panel);
+  box-shadow: var(--blab-shadow);
+  font-size: 15px;
+  color: var(--blab-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.blab .blab-work summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 44px;
+  padding: 8px 16px;
+  margin: 0;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blab-accent);
+  list-style: none;
+}
+
+.blab .blab-work summary::-webkit-details-marker {
+  display: none;
+}
+
+.blab .blab-work summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid var(--blab-accent);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.blab .blab-work[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.blab .blab-work-at {
+  margin-left: auto;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--blab-soft);
+}
+
+.blab .blab-work-empty {
+  padding: 0 16px 14px;
+}
+
+.blab .blab-work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--blab-line);
+}
+
+.blab .blab-work-grid[hidden],
+.blab .blab-work-row[hidden],
+.blab .blab-work-empty[hidden] {
+  display: none;
+}
+
+.blab .blab-work-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.blab .blab-work-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--blab-accent);
+}
+
+.blab .blab-work b {
+  color: var(--blab-text);
+}
+
+.blab .blab-work-nums {
+  color: var(--blab-text);
+  overflow-wrap: anywhere;
+}
+
+.blab .blab-work-result {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px dashed var(--blab-line);
+}
+
+.blab .blab-work-result b {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 17px;
+}
+
+.blab .blab-work-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  text-align: right;
+  color: var(--blab-text);
+  line-height: 1.3;
+}
+
+.blab .blab-work-head {
+  color: var(--blab-soft);
+  border-bottom: 1px solid var(--blab-line);
+}
+
+.blab .blab-work-row [data-side="a"] {
+  color: var(--blab-a);
+  font-weight: 700;
+}
+
+.blab .blab-work-row [data-side="b"] {
+  color: var(--blab-b);
+  font-weight: 700;
+}
+
+/* One bar per neuron: above the middle it argues for class A, below for class B */
+.blab .blab-work-bars {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 3px;
+  height: 56px;
+  background: linear-gradient(var(--blab-line), var(--blab-line)) center / 100% 1px no-repeat;
+}
+
+.blab .blab-work-bars i {
+  height: calc(var(--h, 0) * 50%);
+  min-height: 2px;
+  align-self: end;
+  margin-bottom: 28px;
+  border-radius: 2px 2px 0 0;
+  background: var(--blab-a);
+  transition: height 180ms ease;
+}
+
+.blab .blab-work-bars i[data-side="b"] {
+  align-self: start;
+  margin-top: 28px;
+  margin-bottom: 0;
+  border-radius: 0 0 2px 2px;
+  background: var(--blab-b);
+}
+
+.blab .blab-work-loss {
+  display: block;
+  width: 100%;
+  height: 40px;
+}
+
+.blab .blab-shortcuts {
+  order: 6;
   padding: 6px 12px;
   border-radius: 10px;
   border: 1px solid var(--blab-line);
@@ -748,7 +910,8 @@ body.an-day-mode .blab .blab-canvas-wrap {
 
   .blab .blab-tabs,
   .blab .blab-controls-wrap,
-  .blab .blab-hint-bar {
+  .blab .blab-hint-bar,
+  .blab .blab-work {
     grid-column: 1 / -1;
   }
 
@@ -757,17 +920,21 @@ body.an-day-mode .blab .blab-canvas-wrap {
     order: 2;
   }
 
-  .blab .blab-controls-wrap {
+  .blab .blab-work {
     order: 3;
   }
 
-  .blab .blab-hint-bar {
+  .blab .blab-controls-wrap {
     order: 4;
+  }
+
+  .blab .blab-hint-bar {
+    order: 5;
   }
 
   .blab .blab-panel[data-active="false"] {
     grid-row: auto;
-    order: 5;
+    order: 6;
   }
 
   .blab .blab-controls {
@@ -784,6 +951,80 @@ body.an-day-mode .blab .blab-canvas-wrap {
     padding-bottom: 10px;
     border-top: 0;
     border-bottom: 1px solid var(--blab-line);
+  }
+}
+
+.blab .blab-energy {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.blab .blab-energy path,
+.blab .blab-energy circle {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.blab .blab-energy .blab-energy-guide {
+  stroke: var(--blab-accent);
+  stroke-width: 1;
+  opacity: 0;
+}
+
+.blab .blab-energy .blab-energy-burst {
+  stroke-width: 2.5;
+  opacity: 0;
+}
+
+/* The working lights up line by line while a new answer is computed */
+.blab .blab-work.is-computing .blab-work-col > * {
+  animation: blab-compute 260ms ease-out backwards;
+}
+
+.blab .blab-work.is-computing .blab-work-col > :nth-child(2) { animation-delay: 30ms; }
+.blab .blab-work.is-computing .blab-work-col > :nth-child(3) { animation-delay: 60ms; }
+.blab .blab-work.is-computing .blab-work-col > :nth-child(4) { animation-delay: 90ms; }
+.blab .blab-work.is-computing .blab-work-col > :nth-child(5) { animation-delay: 120ms; }
+.blab .blab-work.is-computing .blab-work-col > :nth-child(6) { animation-delay: 150ms; }
+.blab .blab-work.is-computing .blab-work-col > :nth-child(7) { animation-delay: 180ms; }
+.blab .blab-work.is-computing .blab-work-col > :nth-child(8) { animation-delay: 210ms; }
+.blab .blab-work.is-computing .blab-work-col > :nth-child(9) { animation-delay: 240ms; }
+.blab .blab-work.is-computing .blab-work-col > :nth-child(10) { animation-delay: 270ms; }
+
+@keyframes blab-compute {
+  from {
+    opacity: 0.15;
+    transform: translateY(5px);
+    text-shadow: 0 0 10px var(--blab-accent);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Smaller screens show the working for the model picked in the tabs */
+@media (max-width: 899px), (pointer: coarse) {
+  .blab .blab-work-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .blab[data-tab="ridge"] .blab-work-col:not([data-work="ridge"]),
+  .blab[data-tab="kernel"] .blab-work-col:not([data-work="kernel"]),
+  .blab[data-tab="network"] .blab-work-col:not([data-work="network"]) {
+    display: none;
+  }
+}
+
+@media (max-height: 500px) and (max-width: 899px), (max-height: 500px) and (pointer: coarse) {
+  .blab .blab-work {
+    grid-column: 1 / -1;
+    grid-row: 4;
   }
 }
 

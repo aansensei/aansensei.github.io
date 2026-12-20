@@ -108,28 +108,6 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
 /* story photos sit beside the text on wide columns and stack on phones */
 .about-content h2{clear:both;}
 /* The doorway to the Boundary Lab: a small card whose line bends into a ring around the points */
-.about-content .lab-door-wrap{display:flex;margin:6px 0 22px;}
-body .about-content a.lab-door{--door-a:#f0c84a;--door-b:#a9c1ea;--door-face:rgba(8,6,28,.72);--door-ink:rgba(255,248,235,.94);position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;width:100%;box-sizing:border-box;padding:14px 18px 14px 14px;border:1px solid var(--gbord)!important;border-radius:12px;background:var(--door-face);color:var(--door-ink)!important;text-decoration:none!important;box-shadow:0 18px 36px -28px rgba(0,0,20,.7);transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .25s ease,box-shadow .35s ease!important;}
-body.an-day-mode .about-content a.lab-door{--door-a:#0a7490;--door-b:#b8860b;--door-face:rgba(255,255,255,.8);--door-ink:#1f2a33;box-shadow:0 18px 36px -30px rgba(10,48,66,.45);}
-body .about-content a.lab-door:hover,body .about-content a.lab-door:focus-visible{transform:translateY(-3px);border-color:var(--door-a)!important;box-shadow:0 22px 40px -24px var(--door-a);}
-.lab-door::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:30%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,var(--door-a),transparent);opacity:.16;animation:lab-door-sweep 6s ease-in-out infinite;pointer-events:none;}
-@keyframes lab-door-sweep{0%,55%{left:-40%;}80%,100%{left:130%;}}
-.about-content .lab-door svg{flex-shrink:0;}
-.lab-door-scene{width:84px;height:84px;}
-.lab-door-a{fill:var(--door-a);}
-.lab-door-b{fill:var(--door-b);}
-.lab-door-line{fill:none;stroke:var(--door-a);stroke-width:2.2;stroke-linecap:round;}
-.lab-door-still{display:none;}
-.lab-door-a,.lab-door-b{transform-origin:48px 48px;transition:transform .6s cubic-bezier(.22,1,.36,1);}
-.lab-door:hover .lab-door-a{transform:scale(1.14) rotate(14deg);}
-.lab-door:hover .lab-door-b{transform:rotate(36deg);}
-.lab-door-text{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;text-align:left;}
-body .about-content .lab-door-kicker{font-family:'Cinzel',serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--door-a);}
-body .about-content .lab-door-title{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.3;color:var(--door-ink);}
-.lab-door-arrow{width:22px;height:22px;fill:none;stroke:var(--door-a);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.22,1,.36,1);}
-.lab-door:hover .lab-door-arrow{transform:translateX(6px);}
-@media (max-width:420px){body .about-content a.lab-door{gap:12px;padding:12px;}.lab-door-scene{width:64px;height:64px;}.lab-door-arrow{display:none;}body .about-content .lab-door-title{font-size:17px;}}
-@media (prefers-reduced-motion:reduce){.lab-door::after{display:none;}.lab-door-live{display:none;}.lab-door-still{display:inline;}}
 .about-content figure.about-photo{display:block;float:right;width:min(300px,44%);margin:8px 0 16px 24px;}
 .about-content figure.about-photo img{display:block;width:100%;height:auto;margin:0;border-radius:12px;border:1px solid rgba(201,162,39,.25);box-shadow:0 10px 25px rgba(0,0,0,.4);}
 .about-content figure.about-photo figcaption{width:100%;margin-top:8px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;line-height:1.4;opacity:.8;}
@@ -242,16 +220,7 @@ body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);bor
   <p>My biggest dream is to master the intersection of Data and Economics to solve real-world problems. I want to build models and dashboards that make complex economic shifts easy to understand for everyone, creating insights that can drive positive, impactful changes globally and back home in Vietnam.</p>
 
   <div class="lab-door-wrap" id="lab" data-toc-hold>
-    <a class="lab-door" href="/lab/boundary/" draggable="false">
-      <svg class="lab-door-scene" viewBox="0 0 96 96" aria-hidden="true">
-        <g class="lab-door-b"><circle cx="48" cy="9" r="3"/><circle cx="71" cy="17" r="3"/><circle cx="86" cy="37" r="3"/><circle cx="85" cy="61" r="3"/><circle cx="70" cy="79" r="3"/><circle cx="47" cy="87" r="3"/><circle cx="24" cy="79" r="3"/><circle cx="10" cy="60" r="3"/><circle cx="11" cy="36" r="3"/><circle cx="25" cy="17" r="3"/></g>
-        <g class="lab-door-a"><path d="M48 36 l4 4 l-4 4 l-4 -4 Z"/><path d="M39 43 l4 4 l-4 4 l-4 -4 Z"/><path d="M57 42 l4 4 l-4 4 l-4 -4 Z"/><path d="M45 52 l4 4 l-4 4 l-4 -4 Z"/><path d="M55 53 l4 4 l-4 4 l-4 -4 Z"/><path d="M48 45 l4 4 l-4 4 l-4 -4 Z"/></g>
-        <path class="lab-door-line lab-door-live" d="M4 62C18 59 32 55 48 50C64 45 78 41 92 38C78 41 64 45 48 50C32 55 18 59 4 62"><animate attributeName="d" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.18;.45;.78;1" keySplines=".6 0 .2 1;.6 0 .2 1;.6 0 .2 1;.6 0 .2 1" values="M4 62C18 59 32 55 48 50C64 45 78 41 92 38C78 41 64 45 48 50C32 55 18 59 4 62;M4 62C18 59 32 55 48 50C64 45 78 41 92 38C78 41 64 45 48 50C32 55 18 59 4 62;M23 48C23 34 34 23 48 23C62 23 73 34 73 48C73 62 62 73 48 73C34 73 23 62 23 48;M23 48C23 34 34 23 48 23C62 23 73 34 73 48C73 62 62 73 48 73C34 73 23 62 23 48;M4 62C18 59 32 55 48 50C64 45 78 41 92 38C78 41 64 45 48 50C32 55 18 59 4 62"/></path>
-        <path class="lab-door-line lab-door-still" d="M23 48C23 34 34 23 48 23C62 23 73 34 73 48C73 62 62 73 48 73C34 73 23 62 23 48"/>
-      </svg>
-      <span class="lab-door-text"><span class="lab-door-kicker">Boundary Lab</span><span class="lab-door-title">Draw a few points and watch three models listen</span></span>
-      <svg class="lab-door-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-    </a>
+{% include lab-door.html %}
   </div>
 
   <h2 id="music">In D Minor, 3/4</h2>

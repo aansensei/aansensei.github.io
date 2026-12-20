@@ -181,7 +181,7 @@ body.an-day-mode .exp-net-beam{stroke:#ffffff;}
 .exp-courses-title::before{background:linear-gradient(to left,var(--exp-border-strong),transparent);}
 .exp-courses-title::after{background:linear-gradient(to right,var(--exp-border-strong),transparent);}
 .exp-courses-note{margin:0 0 4px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.9rem;color:var(--exp-text-dimmer);}
-.exp-terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0 30px;align-items:start;}
+.exp-terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:0 30px;align-items:start;}
 .exp-term{margin-top:16px;}
 .exp-term-head{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px;}
 .exp-term-name{font-family:'Cinzel',serif;font-weight:700;font-size:.98rem;text-align:center;color:var(--exp-text);}
@@ -206,7 +206,17 @@ body.an-day-mode .exp-net-beam{stroke:#ffffff;}
 .exp-course-desc p:not(:last-child){padding-bottom:8px;}
 .exp-course-keys{list-style:none;margin:0;padding:0 14px 14px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
 .exp-course-keys li{font-family:'Cinzel',serif;font-weight:600;font-size:.62rem;letter-spacing:.04em;line-height:1.3;color:var(--exp-text-dim);background:var(--exp-tag-bg);padding:3px 9px;border-radius:999px;border:1px solid var(--exp-border);}
-@media(prefers-reduced-motion:reduce){.exp-course-desc,.exp-course-chev{transition:none;}}
+.exp-course-badge{flex:none;font-family:'Cinzel',serif;font-weight:700;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;line-height:1.3;padding:3px 9px;border-radius:999px;border:1px solid var(--exp-gold);color:var(--exp-gold);animation:exp-badge-glow 2.6s ease-in-out infinite;}
+.exp-course.open .exp-course-badge{animation:none;}
+@keyframes exp-badge-glow{0%,100%{box-shadow:0 0 0 0 transparent;}50%{box-shadow:0 0 10px 0 var(--exp-gold);}}
+body .exp-course a.exp-course-demo{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 12px 14px;padding:10px 12px;text-align:center;line-height:1.5;border:1px solid var(--exp-gold)!important;border-radius:999px;font-family:'Cinzel',serif;font-weight:700;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--exp-gold)!important;text-decoration:none!important;transition:background .25s ease,color .25s ease,box-shadow .25s ease;}
+body .exp-course a.exp-course-demo:hover,body .exp-course a.exp-course-demo:focus-visible{background:var(--exp-gold);color:#14112a!important;box-shadow:0 0 16px -2px var(--exp-gold);}
+body.an-day-mode .exp-course a.exp-course-demo:hover,body.an-day-mode .exp-course a.exp-course-demo:focus-visible{color:#fff!important;}
+.exp-course-spark{flex:none;width:11px;height:11px;background:currentColor;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);transition:transform .45s cubic-bezier(.22,1,.36,1);}
+body.an-day-mode .exp-course-spark{clip-path:ellipse(30% 50% at 50% 50%);}
+.exp-course-demo:hover .exp-course-spark{transform:rotate(180deg) scale(1.25);}
+@media(prefers-reduced-motion:reduce){.exp-course-desc,.exp-course-chev{transition:none;}.exp-course-badge{animation:none;}}
+@media(max-width:420px){body .exp-course a.exp-course-demo{letter-spacing:.04em;font-size:.66rem;}}
 
 @media(max-width:600px){
   .exp-content{padding:22px;}
@@ -336,7 +346,7 @@ var COURSE_INFO = {
   "MATH 340": {title:"Elementary Matrix and Linear Algebra", desc:"An introduction to linear algebra: matrix operations, systems of linear equations, vector spaces, and eigenvalues and eigenvectors."},
   "COMP SCI 220": {title:"Data Science Programming I", desc:"An introduction to data science programming in Python that needs no prior programming experience, emphasizing the analysis of real datasets in various forms and visual communication."},
   "COMP SCI 320": {title:"Data Science Programming II", desc:"An intermediate approach to data science programming in Python: implementing data structures such as graphs, version control and virtual environments for reproducible analysis, A/B testing, and basic classification, clustering, optimization, and simulation."},
-  "E C E 532": {title:"Matrix Methods in Machine Learning", desc:"The linear algebraic foundations of machine learning, with real-world applications of matrix methods ranging from classification and clustering to denoising and data analysis."},
+  "E C E 532": {title:"Matrix Methods in Machine Learning", desc:"The linear algebraic foundations of machine learning, with real-world applications of matrix methods ranging from classification and clustering to denoising and data analysis.", demo:{href:"/lab/boundary/", label:"Try the Boundary Lab demo"}},
   "COMP SCI 544": {title:"Introduction to Big Data Systems", desc:"Deploying and using distributed systems to store and analyze large datasets, covering structured and unstructured storage, query languages, streaming data, and training machine learning models, mostly in Python."}
 };
 
@@ -497,10 +507,12 @@ var COURSE_KEYS = {
       '<button type="button" class="exp-course-btn" aria-expanded="false" aria-controls="' + id + '">' +
         '<span class="exp-course-main"><span class="exp-course-code">' + esc(code) + '</span>' +
         '<span class="exp-course-title">' + esc(info.title) + '</span></span>' +
+        (info.demo ? '<span class="exp-course-badge">Demo</span>' : '') +
         '<span class="exp-course-chev" aria-hidden="true"></span>' +
       '</button>' +
       '<div class="exp-course-desc" id="' + id + '"><div><p>' + esc(info.desc) + '</p>' +
-        (keys ? '<ul class="exp-course-keys">' + keys + '</ul>' : '') + '</div></div>' +
+        (keys ? '<ul class="exp-course-keys">' + keys + '</ul>' : '') +
+        (info.demo ? '<a class="exp-course-demo" href="' + info.demo.href + '"><span class="exp-course-spark" aria-hidden="true"></span>' + esc(info.demo.label) + '</a>' : '') + '</div></div>' +
     '</li>';
   }
 

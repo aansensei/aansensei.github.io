@@ -6,7 +6,7 @@ author_profile: false
 description: "One set of points, three listeners: ridge regression, kernel ridge and a small neural network."
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/boundary-lab.css' | relative_url }}?v=1">
+<link rel="stylesheet" href="{{ '/assets/css/boundary-lab.css' | relative_url }}?v=2">
 
 <div class="blab" id="boundary-lab" data-mode="add">
 <a class="blab-back" href="/about/">Back to About</a>
@@ -96,6 +96,40 @@ description: "One set of points, three listeners: ridge regression, kernel ridge
 </div>
 </div>
 </div>
+<details class="blab-work" open>
+<summary>The working <span class="blab-work-at" data-work-at></span></summary>
+<div class="blab-work-empty" data-work-empty hidden>Add points to see the numbers.</div>
+<div class="blab-work-grid" data-work-grid>
+<div class="blab-work-col" data-work="ridge">
+<div class="blab-work-title">Ridge: one weighted sum</div>
+<div>s = w<sub>1</sub>x + w<sub>2</sub>y + b</div>
+<div class="blab-work-nums" data-r-sub></div>
+<div class="blab-work-nums">s = <b data-r-sum></b></div>
+<div class="blab-work-result">P(A) = 1 / (1 + e<sup>&minus;3s</sup>) = <b data-r-p></b></div>
+</div>
+<div class="blab-work-col" data-work="kernel">
+<div class="blab-work-title">Kernel: nearby points vote</div>
+<div>s = &Sigma; &alpha;<sub>i</sub> k<sub>i</sub>, where k<sub>i</sub> = e<sup>&minus;d&sup2; / 2&sigma;&sup2;</sup></div>
+<div class="blab-work-row blab-work-head"><span>&alpha;</span><span>k</span><span>&alpha; k</span></div>
+<div class="blab-work-row" data-k-row><span></span><span></span><span></span></div>
+<div class="blab-work-row" data-k-row><span></span><span></span><span></span></div>
+<div class="blab-work-row" data-k-row><span></span><span></span><span></span></div>
+<div class="blab-work-row" data-k-row><span></span><span></span><span></span></div>
+<div class="blab-work-nums" data-k-rest></div>
+<div class="blab-work-nums">s = <b data-k-sum></b></div>
+<div class="blab-work-result">P(A) = 1 / (1 + e<sup>&minus;3s</sup>) = <b data-k-p></b></div>
+</div>
+<div class="blab-work-col" data-work="network">
+<div class="blab-work-title">Network: 16 neurons add up</div>
+<div>z = &Sigma; v<sub>k</sub> h<sub>k</sub> + c</div>
+<div class="blab-work-bars" data-n-bars aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="blab-work-nums" data-n-sum></div>
+<div class="blab-work-result">P(A) = 1 / (1 + e<sup>&minus;z</sup>) = <b data-n-p></b></div>
+<canvas class="blab-work-loss" data-n-loss aria-hidden="true"></canvas>
+<div class="blab-work-nums" data-n-train></div>
+</div>
+</div>
+</details>
 <details class="blab-shortcuts">
 <summary>Keyboard shortcuts</summary>
 <ul class="blab-shortcuts-list">
@@ -110,6 +144,7 @@ description: "One set of points, three listeners: ridge regression, kernel ridge
 </div>
 </div>
 
-<script defer src="{{ '/assets/js/boundary-lab/lab-math.js' | relative_url }}?v=1"></script>
-<script defer src="{{ '/assets/js/boundary-lab/lab-fx.js' | relative_url }}?v=1"></script>
-<script defer src="{{ '/assets/js/boundary-lab/lab-ui.js' | relative_url }}?v=1"></script>
+<script defer src="{{ '/assets/js/boundary-lab/lab-math.js' | relative_url }}?v=2"></script>
+<script defer src="{{ '/assets/js/boundary-lab/lab-fx.js' | relative_url }}?v=2"></script>
+<script defer src="{{ '/assets/js/boundary-lab/lab-work.js' | relative_url }}?v=1"></script>
+<script defer src="{{ '/assets/js/boundary-lab/lab-ui.js' | relative_url }}?v=2"></script>

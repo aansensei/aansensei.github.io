@@ -8,6 +8,11 @@
   var REVEAL_MS = 750;
   var MORPH_MS = 800;
   var LEAVE_MS = 900;
+  // A change is worked out first, the result travels up, then the chart takes its new shape
+  var CHARGE_MS = 620;
+  var BEAM_DELAY = 180;
+  var BEAM_MS = 450;
+  var TRAIN_PULSE_MS = 650;
   var PROBE_HINT = 'Ridge measures to its line, Kernel asks its neighbors, Network lights its 16 neurons.';
   // Epochs per second: slow while the shape is still forming so it can be watched, then quicker
   var EARLY_EPOCHS = 60;
@@ -52,6 +57,13 @@
       netAcc: 0,
       celebrated: false,
       explained: false,
+      readAt: { x: 0.4, y: 0.3 },
+      lossHistory: [],
+      lastWork: 0,
+      workTimer: null,
+      beamTimer: null,
+      chargeUntil: 0,
+      lastPulse: 0,
       seedCounter: 1,
       fxState: fx.createState(coarseQuery.matches ? 24 : 60)
     };
@@ -126,6 +138,108 @@
         bRgb: fx.parseColor(bStr, [156, 133, 230]),
         accentRgb: fx.parseColor(accentStr, [240, 200, 74])
       };
+    }
+
+    // The back link names the page the visitor came from
+    var back = root.querySelector('.blab-back');
+    var from = document.referrer.indexOf(location.origin) === 0 ? new URL(document.referrer).pathname : '';
+    var places = { '/': 'Home', '/experience/': 'Experience' };
+    if (back && places[from]) {
+      back.setAttribute('href', from);
+      back.textContent = 'Back to ' + places[from];
+    }
+
+    var work = globalScope.BoundaryLab.work && globalScope.BoundaryLab.work.create(root);
+
+    // The numbers follow the probe, at most ten times a second
+    function syncWork() {
+      if (!work || !work.box.open || !state.net) return;
+      var now = performance.now();
+      var computing = state.chargeUntil - now > CHARGE_MS - 360;
+      if (now - state.lastWork < (computing ? 45 : 100)) {
+        if (!state.workTimer) {
+          state.workTimer = window.setTimeout(function () {
+            state.workTimer = null;
+            syncWork();
+          }, 110);
+        }
+        return;
+      }
+      state.lastWork = now;
+      var x = state.readAt.x;
+      var y = state.readAt.y;
+      if (!state.points.length) {
+        work.render({ count: 0 });
+        return;
+      }
+      work.render({
+        scramble: computing,
+        count: state.points.length,
+        at: state.readAt,
+        ridge: {
+          weights: state.ridgeModel.w,
+          score: math.ridgeScore(state.ridgeModel, x, y),
+          prob: math.predictRidge(state.ridgeModel, x, y)
+        },
+        kernel: {
+          votes: math.kernelVotes(state.kernelModel, x, y, 4),
+          score: math.kernelScore(state.kernelModel, x, y),
+          prob: math.predictKernel(state.kernelModel, x, y)
+        },
+        network: {
+          voices: state.net.voices(x, y),
+          bias: state.net.B[2][0],
+          prob: state.net.predict(x, y),
+          epoch: state.net.epoch,
+          loss: state.net.loss
+        },
+        history: state.lossHistory,
+        accent: palette.accentStr
+      });
+    }
+
+    var energy = globalScope.BoundaryLab.work && !state.reducedMotion
+      ? globalScope.BoundaryLab.work.createEnergy(root.querySelector('.blab-workspace'))
+      : null;
+
+    // Where a model's working sits, or the folded bar when it is closed
+    function beamSource(panel, host) {
+      var column = work.box.open && work.box.querySelector('[data-work="' + panel.name + '"]');
+      var shown = column && column.offsetParent;
+      var rect = (shown ? column : work.box.querySelector('summary')).getBoundingClientRect();
+      return { x: rect.left + rect.width / 2 - host.left, y: rect.top - host.top + 4 };
+    }
+
+    function fireEnergy(x, y, small, only) {
+      if (!energy || !work || state.reducedMotion) return;
+      var host = root.querySelector('.blab-workspace').getBoundingClientRect();
+      var isDay = state.theme === 'day';
+      for (var i = 0; i < 3; i++) {
+        var panel = panels[i];
+        if (only !== undefined && i !== only) continue;
+        if (state.isPhone && panel.section.getAttribute('data-active') === 'false') continue;
+        var rect = panel.wrap.getBoundingClientRect();
+        energy.fire(beamSource(panel, host), {
+          x: rect.left - host.left + ((x + 1) * 0.5) * rect.width,
+          y: rect.top - host.top + ((1 - y) * 0.5) * rect.height
+        }, {
+          color: palette.accentStr,
+          spark: [palette.aStr, palette.bStr, palette.accentStr],
+          isDay: isDay,
+          small: small,
+          duration: BEAM_MS
+        });
+      }
+    }
+
+    function keepLoss() {
+      var history = state.lossHistory;
+      history.push(state.net.loss);
+      if (history.length > 240) {
+        state.lossHistory = history.filter(function (v, i) {
+          return i % 2 === 0 || i === history.length - 1;
+        });
+      }
     }
 
     function nextRng() {
@@ -227,9 +341,20 @@
     // Call before the models are refitted, so the old answer can be kept on screen
     function startReveal(x, y) {
       if (state.reducedMotion) return;
-      for (var i = 0; i < 3; i++) snapshotField(panels[i]);
+      var now = performance.now();
+      // A change that has not landed yet keeps showing the answer from before it
+      if (!(state.reveal && now < state.reveal.start)) {
+        for (var i = 0; i < 3; i++) snapshotField(panels[i]);
+      }
       state.fadeStart = 0;
-      state.reveal = { x: x, y: y, start: performance.now() };
+      state.reveal = { x: x, y: y, start: now + CHARGE_MS, landed: false };
+      state.chargeUntil = now + CHARGE_MS;
+      state.lastWork = 0;
+      if (work) work.compute();
+      window.clearTimeout(state.beamTimer);
+      state.beamTimer = window.setTimeout(function () {
+        fireEnergy(x, y, false);
+      }, BEAM_DELAY);
     }
 
     function startMorph(from) {
@@ -284,7 +409,9 @@
 
       var accs = [rAcc, kAcc, nAcc];
       state.netAcc = n === 0 ? 0 : nAcc;
-      for (var i = 0; i < 3; i++) {
+      // Scores wait for the energy to reach the charts
+      var waiting = state.reveal && !state.reveal.landed;
+      for (var i = 0; i < 3 && !waiting; i++) {
         var pct = n === 0 ? 0 : Math.round(accs[i] * 100);
         if (panels[i].accEl.textContent !== pct + '%') {
           panels[i].accEl.textContent = pct + '%';
@@ -309,6 +436,10 @@
     }
 
     function drawFxLayer(now) {
+      if (state.probe.active) {
+        state.readAt = { x: state.probe.x, y: state.probe.y };
+      }
+      syncWork();
       var pack = fx.getPack(state.theme);
       var ghostAlpha = 0;
       if (state.fxState.ghostUntil > now) {
@@ -356,7 +487,7 @@
           ctx.clip();
           pack.drawBoundary(ctx, panel.segments, w, h, palette, now, boundaryOpts);
           ctx.restore();
-          fx.drawWave(ctx, c.x, c.y, c.r, c.t, palette, isDay);
+          if (c.t > 0) fx.drawWave(ctx, c.x, c.y, c.r, c.t, palette, isDay);
         } else {
           pack.drawBoundary(ctx, panel.segments, w, h, palette, now, boundaryOpts);
         }
@@ -369,6 +500,17 @@
 
         if (!state.reducedMotion) {
           pack.drawOverlay(ctx, state.fxState, i, w, h, palette);
+        }
+
+        if (!state.probe.active && !isThumb && work && work.box.open && state.points.length) {
+          ctx.save();
+          ctx.strokeStyle = palette.accentStr;
+          ctx.lineWidth = 1.4;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.arc(((state.readAt.x + 1) * 0.5) * w, ((1 - state.readAt.y) * 0.5) * h, 8, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
         }
 
         if (state.probe.active && !isThumb) {
@@ -522,8 +664,13 @@
           }
         }
         if (stepped) {
+          keepLoss();
           computeField(panels[2]);
           updateReadouts();
+          if (!state.reveal && now - state.lastPulse > TRAIN_PULSE_MS) {
+            state.lastPulse = now;
+            fireEnergy(state.readAt.x, state.readAt.y, true, 2);
+          }
           if (!state.celebrated && state.netAcc >= 0.95 && !state.reducedMotion) {
             state.celebrated = true;
             fx.celebrate(state.fxState, panels[2].segments, 2, palette, state.theme === 'day');
@@ -536,6 +683,10 @@
         }
       }
 
+      if (state.reveal && !state.reveal.landed && performance.now() >= state.reveal.start) {
+        state.reveal.landed = true;
+        updateReadouts();
+      }
       if (state.fadeStart || state.reveal) {
         if (state.fadeStart && now - state.fadeStart >= FADE_MS) state.fadeStart = 0;
         if (state.reveal && performance.now() - state.reveal.start >= REVEAL_MS) state.reveal = null;
@@ -586,6 +737,7 @@
         return false;
       }
       state.points.push({ x: cx, y: cy, label: label });
+      state.readAt = { x: cx, y: cy };
       var pack = fx.getPack(state.theme);
       var fxOpts = { reducedMotion: state.reducedMotion, isPhone: state.isPhone };
       if (isDraw) {
@@ -610,6 +762,7 @@
       startReveal(0, 0);
       startMorph(before);
       state.leaving = null;
+      state.lossHistory = [];
       state.celebrated = false;
       state.fxState.links.length = 0;
       var rng = nextRng();
@@ -631,6 +784,7 @@
     function resetNetwork() {
       startReveal(0, 0);
       state.celebrated = false;
+      state.lossHistory = [];
       state.net = new math.NeuralNet(nextRng(), { lam: state.lam, points: state.points });
       computeField(panels[2]);
       updateReadouts();
@@ -659,6 +813,7 @@
       }
       state.morph = null;
       state.celebrated = false;
+      state.lossHistory = [];
       state.fxState.links.length = 0;
       state.points = [];
       state.net = new math.NeuralNet(nextRng(), { lam: state.lam, points: state.points });
@@ -734,6 +889,7 @@
     function setActiveTab(name) {
       if (MODELS.indexOf(name) === -1) return;
       state.activeTab = name;
+      root.setAttribute('data-tab', name);
       for (var i = 0; i < els.tabButtons.length; i++) {
         var btn = els.tabButtons[i];
         btn.setAttribute('aria-selected', btn.getAttribute('data-tab') === name ? 'true' : 'false');
@@ -793,9 +949,13 @@
       state.fxState.sprouts.length = 0;
       state.fxState.comet = null;
       state.fxState.links.length = 0;
+      window.clearTimeout(state.beamTimer);
+      if (energy) energy.clear();
+      state.chargeUntil = 0;
       state.reveal = null;
       state.morph = null;
       state.leaving = null;
+      updateReadouts();
 
       var fade = animate && !state.reducedMotion;
       state.fadeStart = fade ? performance.now() : 0;
@@ -1166,6 +1326,15 @@
 
     if (coarseQuery.addEventListener) coarseQuery.addEventListener('change', onLayoutMediaChange);
     if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionMediaChange);
+
+    if (work) {
+      // Phones start with the numbers folded away so the buttons stay close to the panel
+      work.box.open = !state.isPhone;
+      work.box.addEventListener('toggle', function () {
+        state.lastWork = 0;
+        drawFxLayer(performance.now());
+      });
+    }
 
     setTouchMode('add');
     setActiveTab('ridge');
