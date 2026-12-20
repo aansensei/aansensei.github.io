@@ -189,6 +189,43 @@ title: "Xin chào! I'm An"
     box-shadow: 0 0 22px rgba(172,130,218,.55), inset 0 0 6px rgba(0,0,0,.5);
   }
 
+  /* Shrinkflation Detective keeps the shared card layout with an aquamarine spine and seal. */
+  body .home-project-card.card-aqua::before {
+    background: linear-gradient(180deg, #04201a 0%, #137a66 16%, #7fffd4 32%, #2fbf9c 52%, #54e4bb 72%, #06352b 100%);
+  }
+
+  body .home-project-card.card-aqua::after {
+    background: linear-gradient(to right, rgba(127,255,212,.85), rgba(47,191,156,.3), transparent);
+  }
+
+  body .home-project-card.card-aqua .home-project-title {
+    color: #7fffd4 !important;
+  }
+
+  body.an-day-mode .home-project-card.card-aqua .home-project-title {
+    color: #0b7a62 !important;
+  }
+
+  body .home-project-card.card-aqua .btn-aqua {
+    background: linear-gradient(135deg, #0f7a68, #2fbf9c 60%, #54e4bb);
+    border: 1px solid rgba(127,255,212,.35);
+    box-shadow: 0 0 14px rgba(84,228,187,.45);
+  }
+
+  body .home-project-card.card-aqua .btn-aqua:hover {
+    box-shadow: 0 0 24px rgba(127,255,212,.75);
+    transform: translateY(-2px);
+  }
+
+  .grim-seal.seal-aqua {
+    background: radial-gradient(circle at 38% 32%, #2fbf9c, #04201a 70%);
+  }
+
+  body .home-project-card.card-aqua.is-hovered::before,
+  body .home-project-card.card-aqua.is-hovered .grim-seal {
+    box-shadow: 0 0 22px rgba(84,228,187,.55), inset 0 0 6px rgba(0,0,0,.5);
+  }
+
   .grim-corner { position: absolute; width: 14px; height: 14px; transition: width .35s ease, height .35s ease, border-color .35s ease, filter .35s ease; }
   .grim-corner.tl { top:10px;    left:22px;  border-top:    1.5px solid rgba(201,162,39,.58); border-left:  1.5px solid rgba(201,162,39,.58); }
   .grim-corner.tr { top:10px;    right:10px; border-top:    1.5px solid rgba(201,162,39,.58); border-right: 1.5px solid rgba(201,162,39,.58); }
@@ -600,7 +637,7 @@ title: "Xin chào! I'm An"
   </div>
 </template>
 
-<div class="home-project-card card-crimson reveal-item">
+<div class="home-project-card card-aqua reveal-item">
   <span class="grim-corner tl"></span><span class="grim-corner tr"></span>
   <span class="grim-corner bl"></span><span class="grim-corner br"></span>
   <span class="grim-spine-vol">VOL · IV</span>
@@ -609,35 +646,33 @@ title: "Xin chào! I'm An"
   <p class="grim-chapter">Chapter the Fourth</p>
   <div class="home-project-title-row">
     <span class="grim-rune">ᛏ</span>
-    <a href="/projects/shadow-rent/" class="home-project-title" data-pm="pm-shadow-rent" aria-haspopup="dialog">Shadow Rent Index
-      — Real-Time Housing Inflation Tracker</a>
+    <a href="/shrinkflation-detective/" class="home-project-title" data-pm="pm-shrinkflation" aria-haspopup="dialog">Shrinkflation Detective: Do Package Sizes Shrink Behind the Same Barcode?</a>
   </div>
-  <p class="home-project-desc">An automated ETL data pipeline tracking real-time housing inflation. Generates a zero-lag
-    "Shadow Rent Index" as a leading macroeconomic indicator using Python, Selenium, and PostgreSQL.</p>
+  <p class="home-project-desc">A study of 189,576 package size updates in USDA branded food records, with a live site, a daily open price pipeline and tests that run on every change.</p>
   <div class="home-project-links">
-    <a href="https://aansensei-shadow-rent-index.hf.space" target="_blank" class="home-link">View Dashboard</a>
-    <a href="https://github.com/aansensei/shadow-rent-index" target="_blank" class="home-link">View Code on GitHub</a>
+    <a href="/shrinkflation-detective/" target="_blank" class="home-link">View Live Site</a>
+    <a href="https://github.com/aansensei/shrinkflation-detective" target="_blank" class="home-link">View Code on GitHub</a>
   </div>
   <div class="grim-footer-row">
-    <a href="/projects/shadow-rent/" class="btn-cta-project btn-crimson"
-      onclick="anBookOpen('/projects/shadow-rent/','linear-gradient(160deg,#1a0000,#4a0000,#8b0000)','Shadow Rent Index',event)">✦ Open the Tale</a>
-    <div class="grim-seal seal-crimson">ᛞ</div>
+    <a href="/shrinkflation-detective/" class="btn-cta-project btn-aqua"
+      onclick="anBookOpen('/shrinkflation-detective/','linear-gradient(160deg,#04201a,#137a66,#54e4bb)','Shrinkflation Detective',event)">✦ Open the Tale</a>
+    <div class="grim-seal seal-aqua">ᛞ</div>
   </div>
 </div>
 
-<template id="pm-shadow-rent">
-  <p class="pm-eyebrow">Chapter the Fourth · Data engineering</p>
-  <h2 class="pm-title" id="pm-title-text">Shadow Rent Index: Real-Time Housing Inflation Tracker</h2>
-  <p class="pm-metric">6 to 9 month CPI lag · weekly scrape · Madison, WI</p>
+<template id="pm-shrinkflation">
+  <p class="pm-eyebrow">Chapter the Fourth · Data engineering and economics</p>
+  <h2 class="pm-title" id="pm-title-text">Shrinkflation Detective: Do Package Sizes Shrink Behind the Same Barcode?</h2>
+  <p class="pm-metric">65% of 719 size changes are reductions · 95% interval 59% to 71%</p>
   <ul class="pm-points">
-    <li>Official CPI shelter data lags the rental market by 6 to 9 months because it relies on existing leases. This pipeline tracks current asking prices instead.</li>
-    <li>A stealth scraper (Selenium with undetected-chromedriver) collects hundreds of Madison listings every Sunday. Pandas and regex clean them, and PostgreSQL keeps the history.</li>
-    <li>A Streamlit dashboard shows interactive Plotly Mapbox maps, neighborhood price averages and supply levels.</li>
+    <li>Compares declared package sizes for the same barcode across USDA FoodData Central revisions. Of 189,576 comparable updates, 468 are reductions and 251 are enlargements in the primary 2% to 25% band, with a median reduction of 9.2%.</li>
+    <li>The write-up states its limits: intervals are clustered by brand owner, a hand graded 60 event sample gives wide precision bounds, and the rise over time holds inside one data provider only.</li>
+    <li>A daily Open Prices pipeline feeds Neon PostgreSQL, and the site is published only after CI and a four way browser acceptance suite pass. Real price forecasting is deliberately switched off until the data supports it.</li>
   </ul>
-  <ul class="pm-chips"><li>Python</li><li>SQL</li><li>Selenium</li><li>undetected-chromedriver</li><li>BeautifulSoup4</li><li>Pandas</li><li>Regex</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>psycopg2</li><li>Streamlit</li><li>Plotly Express</li><li>Mapbox</li><li>Batch Scripting</li><li>Windows Task Scheduler</li></ul>
+  <ul class="pm-chips"><li>Python</li><li>Neon PostgreSQL</li><li>DuckDB</li><li>NumPy</li><li>FastAPI</li><li>Kafka</li><li>Spark</li><li>LightGBM</li><li>Next.js</li><li>TypeScript</li><li>Playwright</li><li>GitHub Actions</li></ul>
   <div class="pm-actions">
-    <a class="pm-btn pm-btn-primary" href="https://aansensei-shadow-rent-index.hf.space" target="_blank" rel="noopener">Live dashboard</a>
-    <a class="pm-btn pm-btn-ghost" href="https://github.com/aansensei/shadow-rent-index" target="_blank" rel="noopener">Source on GitHub</a>
+    <a class="pm-btn pm-btn-primary" href="/shrinkflation-detective/" target="_blank" rel="noopener">Live site</a>
+    <a class="pm-btn pm-btn-ghost" href="https://github.com/aansensei/shrinkflation-detective" target="_blank" rel="noopener">Source on GitHub</a>
     <button type="button" class="pm-btn pm-btn-ghost" data-pm-tale>Open the Tale</button>
   </div>
 </template>
