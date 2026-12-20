@@ -671,9 +671,8 @@ title: "Xin chào! I'm An"
   </ul>
   <ul class="pm-chips"><li>Python</li><li>Neon PostgreSQL</li><li>DuckDB</li><li>NumPy</li><li>FastAPI</li><li>Kafka</li><li>Spark</li><li>LightGBM</li><li>Next.js</li><li>TypeScript</li><li>Playwright</li><li>GitHub Actions</li></ul>
   <div class="pm-actions">
-    <a class="pm-btn pm-btn-primary" href="/shrinkflation-detective/" target="_blank" rel="noopener">Live site</a>
+    <a class="pm-btn pm-btn-primary" href="/shrinkflation-detective/" target="_blank" rel="noopener">Open the Tale</a>
     <a class="pm-btn pm-btn-ghost" href="https://github.com/aansensei/shrinkflation-detective" target="_blank" rel="noopener">Source on GitHub</a>
-    <button type="button" class="pm-btn pm-btn-ghost" data-pm-tale>Open the Tale</button>
   </div>
 </template>
 
@@ -1804,6 +1803,13 @@ title: "Xin chào! I'm An"
     --pm-spine: linear-gradient(180deg, #21102f, #68408d 20%, #c3a1ed 50%, #7544a0 80%, #21102f);
   }
 
+  .pm.pm--aqua {
+    --pm-acc: #7fffd4;
+    --pm-g1: #137a66;
+    --pm-g2: #2fbf9c;
+    --pm-spine: linear-gradient(180deg, #04201a, #137a66 20%, #7fffd4 50%, #2fbf9c 80%, #04201a);
+  }
+
   body.an-day-mode .pm {
     --pm-bg: rgba(255, 255, 255, .985);
     --pm-text: #2c2c2c;
@@ -1826,6 +1832,10 @@ title: "Xin chào! I'm An"
 
   body.an-day-mode .pm.pm--violet {
     --pm-acc: #70419a;
+  }
+
+  body.an-day-mode .pm.pm--aqua {
+    --pm-acc: #0b7a62;
   }
 
   .pm.pm--violet .pm-body {
@@ -2269,6 +2279,7 @@ title: "Xin chào! I'm An"
       else if (card && card.classList.contains('card-crimson')) variant = ' pm--crimson';
       else if (card && card.classList.contains('card-azure')) variant = ' pm--azure';
       else if (card && card.classList.contains('card-violet')) variant = ' pm--violet';
+      else if (card && card.classList.contains('card-aqua')) variant = ' pm--aqua';
       layer.className = 'pm' + variant;
 
       var rune = card && card.querySelector('.grim-rune');
