@@ -330,6 +330,13 @@
     background-image: linear-gradient(180deg, #2c5e97, #4992b4 30%, #54c7cb 60%, #b3dfc5 75%, #ffe4aa 87%, #ffcc69) !important;
   }
 
+  /* phones scroll the backdrop with the page, so its foot is the colour of the meadow */
+  @media (hover: none), (pointer: coarse) {
+    body.an-day-mode {
+      background-image: linear-gradient(180deg, #2c5e97, #4992b4 30%, #54c7cb 60%, #b3dfc5 80%, #71944f 96%) !important;
+    }
+  }
+
   html,
   body {
     overflow-x: hidden !important;
@@ -778,6 +785,13 @@
     height: 100lvh;
     z-index: 0;
     pointer-events: none;
+  }
+
+  /* on touch screens the scene reaches past the screen edge, for phones that show the page
+     behind a toolbar below the large viewport */
+  #an-bg.an-bg-bleed {
+    height: calc(100vh + 160px);
+    height: calc(100lvh + 160px);
   }
 
   /* Every project page links back to the collection with the same gold pill so it is easy
@@ -2418,15 +2432,20 @@
        browser then skips blending it with the page behind and can drop whatever it hides. */
     var ctx = bg.getContext('2d', { alpha: false });
     var W = 0, H = 0;
+    /* W and H are the screen the scene is composed for. On touch screens the canvas carries
+       extra rows below H that reflect the foot of the scene. */
+    var BLEED = isTouch ? 160 : 0;
+    if (BLEED) bg.className = 'an-bg-bleed';
     /* Assigning canvas.width wipes the bitmap, so the buffer is resized only when the size
        really changed. The buffer takes its height from the element, which stays put while a
        phone's URL bar slides in or out. A small height change on touch keeps the current
        buffer instead of blanking the sky, and the next frame redraws after any real resize. */
     function resize() {
-      var nw = window.innerWidth, nh = bg.clientHeight || window.innerHeight;
-      if (bg.width === nw && bg.height === nh) return;
+      var nw = window.innerWidth, nh = bg.clientHeight ? bg.clientHeight - BLEED : window.innerHeight;
+      if (bg.width === nw && bg.height === nh + BLEED) return;
       if (W && isTouch && nw === W && Math.abs(nh - H) < 160) return;
-      W = bg.width = nw; H = bg.height = nh;
+      W = bg.width = nw; H = nh;
+      bg.height = nh + BLEED;
       lastRenderTick = 0;
     }
     resize(); window.addEventListener('resize', resize);
@@ -3817,6 +3836,14 @@
       ctx.fillStyle = fantasyGlow;
       ctx.fillRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'source-over';
+
+      if (BLEED) {
+        ctx.save();
+        ctx.translate(0, 2 * H);
+        ctx.scale(1, -1);
+        ctx.drawImage(bg, 0, H - BLEED, W, BLEED, 0, H - BLEED, W, BLEED);
+        ctx.restore();
+      }
 
       /* Promotion only counts while the castle is on screen, because that is where full adds
          work (mist, cherry trees). Judging at the top of the page would promote too eagerly.
