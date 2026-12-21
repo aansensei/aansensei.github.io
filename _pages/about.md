@@ -219,6 +219,8 @@ body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);bor
 
   <p>My biggest dream is to master the intersection of Data and Economics to solve real-world problems. I want to build models and dashboards that make complex economic shifts easy to understand for everyone, creating insights that can drive positive, impactful changes globally and back home in Vietnam.</p>
 
+  <p>Here is one small step toward that dream, and you are welcome to play with it.</p>
+
   <div class="lab-door-wrap" id="lab" data-toc-hold>
 {% include lab-door.html %}
   </div>
