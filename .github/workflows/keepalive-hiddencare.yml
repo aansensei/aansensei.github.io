@@ -2,7 +2,7 @@ name: Keepalive HiddenCare Space
 
 on:
   schedule:
-    # chay dinh ky moi 6 gio de giu space luon hoat dong
+    # every six hours, so the Space does not go to sleep
     - cron: '0 */6 * * *'
   workflow_dispatch:
 

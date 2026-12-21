@@ -2,7 +2,7 @@ name: GitHub activity
 
 on:
   schedule:
-    # moi ngay mot lan
+    # once a day, so the contribution wheel on the home page stays current
     - cron: '23 6 * * *'
   workflow_dispatch:
   push:
