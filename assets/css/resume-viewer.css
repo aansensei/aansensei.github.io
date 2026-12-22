@@ -30,8 +30,11 @@
 .rv-fish-b { width: 45px; left: 60px; top: 74%; animation: rv-swim 24s -9s steps(90) infinite; }
 .rv-bubbles-a { width: 32px; right: 56px; bottom: 150px; animation: rv-rise 9s steps(45) infinite; }
 .rv-bubbles-b { width: 24px; left: 150px; bottom: 120px; animation: rv-rise 11s -5s steps(45) infinite; }
-.rv-weed-a { width: 176px; right: 24px; bottom: 0; transform: scaleX(-1); }
-.rv-weed-b { width: 176px; left: 16px; bottom: 0; }
+
+/* Each reef is a strip of 12 frames: the coral stays still and the seaweed sways. */
+.rv-reef-a, .rv-reef-b { --w: 256px; position: absolute; bottom: 0; width: var(--w); aspect-ratio: 64 / 44; background: url("../images/resume/reef-a.png") 0 0 / 1200% 100% no-repeat; animation: rv-reef 3s steps(12) infinite; }
+.rv-reef-a { left: 0; }
+.rv-reef-b { right: 0; background-image: url("../images/resume/reef-b.png"); animation-duration: 3.6s; }
 
 .rv-bar {
   flex: 0 0 auto;
@@ -180,6 +183,7 @@
 @keyframes rv-write { from { transform: scaleY(1); } 80%, to { transform: scaleY(0); } }
 @keyframes rv-drift { from { transform: translateX(-12px); } to { transform: translateX(20px); } }
 @keyframes rv-swim { 0% { transform: translateX(-36px); } 49% { transform: translateX(48px); } 50% { transform: translateX(48px) scaleX(-1); } 99% { transform: translateX(-36px) scaleX(-1); } 100% { transform: translateX(-36px); } }
+@keyframes rv-reef { to { background-position: calc(var(--w) * -12) 0; } }
 @keyframes rv-rise { from { transform: translateY(30px); opacity: 0; } 20%, 70% { opacity: 1; } to { transform: translateY(-130px); opacity: 0; } }
 @keyframes rv-mark { 0%, 45% { background: rgba(80, 182, 185, .26); } 100% { background: transparent; } }
 
@@ -197,7 +201,7 @@
   .rv-tools .rv-primary { background: var(--deep); margin-left: 0; }
   .rv-cloud-a, .rv-cloud-b, .rv-fish-b, .rv-bubbles-b { display: none; }
   .rv-fish-a { top: auto; bottom: 110px; }
-  .rv-weed-a, .rv-weed-b { width: 132px; }
+  .rv-reef-a, .rv-reef-b { --w: 160px; }
 }
 
 @media (max-width: 480px) {
