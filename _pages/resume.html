@@ -1,0 +1,90 @@
+---
+layout: null
+title: "Resume"
+permalink: /resume/
+description: "One page resume of An Nguyen, Data Science and Economics at UW-Madison."
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume | An Nguyen</title>
+<meta name="description" content="{{ page.description }}">
+<meta name="theme-color" content="#a9ece3">
+<link rel="canonical" href="{{ '/resume/' | absolute_url }}">
+<link rel="icon" type="image/png" sizes="96x96" href="{{ '/assets/images/favicon/favicon-96x96.png' | relative_url }}">
+<link rel="icon" type="image/x-icon" href="{{ '/assets/images/favicon/favicon.ico' | relative_url }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/favicon/apple-touch-icon.png' | relative_url }}">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/resume-viewer.css' | relative_url }}?v=1">
+<noscript><style>.rv-loader { display: none !important; } .rv .rv-wrap { visibility: visible !important; }</style></noscript>
+</head>
+<body class="rv is-loading" data-pdf="{{ '/assets/files/An_Nguyen_Resume.pdf' | relative_url }}">
+<div class="rv-loader" role="status">
+<div class="rv-errand">
+<img src="{{ '/assets/images/resume/chibi-carry.svg' | relative_url }}" alt="" width="111" height="180" draggable="false">
+<span class="rv-print" aria-hidden="true"></span>
+</div>
+<p>Getting the resume ready</p>
+</div>
+<header class="rv-bar">
+<a class="rv-brand" href="{{ '/' | relative_url }}" title="Go to aansensei.dev">
+<img src="{{ '/assets/images/resume/chibi-head.svg' | relative_url }}" alt="" width="32" height="32" draggable="false">
+<span>An Nguyen</span>
+</a>
+<div class="rv-zoom" role="group" aria-label="Zoom">
+<button type="button" class="rv-btn rv-square" data-rv-zoom="-1" aria-label="Zoom out">&minus;</button>
+<button type="button" class="rv-btn rv-level" data-rv-zoom="0" aria-label="Reset zoom"><span id="rvLevel">100%</span></button>
+<button type="button" class="rv-btn rv-square" data-rv-zoom="1" aria-label="Zoom in">+</button>
+</div>
+<div class="rv-tools">
+<button type="button" class="rv-btn" id="rvCopy"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2h9v9h-3v3H2V5h3V2zm2 2v1h4v4h1V4H7zM4 7v5h5V7H4z"/></svg><span>Copy link</span></button>
+<button type="button" class="rv-btn" id="rvPrint"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h8v4h2v7h-2v3H4v-3H2V5h2V1zm2 2v2h4V3H6zm0 7v3h4v-3H6z"/></svg><span>Print</span></button>
+<a class="rv-btn" data-rv-file href="{{ '/assets/files/An_Nguyen_Resume.pdf' | relative_url }}" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h5v2H4v7h7V9h2v5H2V3zm7-1h5v5h-2V5.4L8.700 8.700 7.300 7.300 10.600 4H9V2z"/></svg><span>Open PDF</span></a>
+<a class="rv-btn rv-primary" data-rv-file href="{{ '/assets/files/An_Nguyen_Resume.pdf' | relative_url }}" download="An_Nguyen_Resume.pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v7l2-2 1.400 1.400L8 11.800 3.600 7.400 5 6l2 2V1zM2 13h12v2H2v-2z"/></svg><span>Download</span></a>
+</div>
+</header>
+<div class="rv-scene" aria-hidden="true">
+<img class="rv-cloud-a" src="{{ '/assets/images/resume/cloud-a.svg' | relative_url }}" alt="" draggable="false">
+<img class="rv-cloud-b" src="{{ '/assets/images/resume/cloud-b.svg' | relative_url }}" alt="" draggable="false">
+<img class="rv-fish-a" src="{{ '/assets/images/resume/fish.svg' | relative_url }}" alt="" draggable="false">
+<img class="rv-fish-b" src="{{ '/assets/images/resume/fish.svg' | relative_url }}" alt="" draggable="false">
+<img class="rv-bubbles-a" src="{{ '/assets/images/resume/bubbles.svg' | relative_url }}" alt="" draggable="false">
+<img class="rv-bubbles-b" src="{{ '/assets/images/resume/bubbles.svg' | relative_url }}" alt="" draggable="false">
+<img class="rv-weed-a" src="{{ '/assets/images/resume/weed.svg' | relative_url }}" alt="" draggable="false">
+<img class="rv-weed-b" src="{{ '/assets/images/resume/weed.svg' | relative_url }}" alt="" draggable="false">
+</div>
+<div class="rv-body">
+<aside class="rv-side" aria-label="Sections">
+<button type="button" class="rv-thumb" id="rvThumb" aria-label="Back to the top of the page">
+<img src="{{ '/assets/images/resume-page.svg' | relative_url }}" alt="" width="612" height="792" draggable="false">
+</button>
+<p class="rv-count">1 / 1</p>
+<nav class="rv-jump" id="rvJump" aria-label="Jump to a section"></nav>
+</aside>
+<main class="rv-stage" id="rvStage">
+<div class="rv-notice" id="rvNotice" role="alert" hidden></div>
+<div class="rv-wrap" id="rvWrap">
+<img class="rv-peek" src="{{ '/assets/images/resume/chibi-peek.svg' | relative_url }}" alt="" width="102" height="108" draggable="false">
+<div class="rv-sheet" id="rvSheet">
+{% include resume-sheet.html %}
+</div>
+</div>
+<section class="rv-broken" id="rvBroken" role="alert" hidden>
+<img src="{{ '/assets/images/resume/chibi-sorry.svg' | relative_url }}" alt="" width="102" height="180" draggable="false">
+<h1 id="rvBrokenTitle">The resume went missing</h1>
+<p id="rvBrokenText">The page could not load it. You can try again, or ask me for a copy.</p>
+<div>
+<button type="button" class="rv-btn rv-primary" id="rvRetry"><span>Try again</span></button>
+<a class="rv-btn" href="mailto:cnguyen49@wisc.edu"><span>Email me</span></a>
+</div>
+</section>
+</main>
+</div>
+<div class="rv-toast" id="rvToast" role="status" aria-live="polite"></div>
+<script src="{{ '/assets/js/resume-viewer.js' | relative_url }}?v=1"></script>
+{% include cursor.html %}
+</body>
+</html>
