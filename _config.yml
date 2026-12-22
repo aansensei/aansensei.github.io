@@ -17,7 +17,6 @@ include:
   - _pages
 
 exclude:
-  - old_custom.html
   - custom_test.html
   - cong-cu-do
   - backups

@@ -11,3 +11,9 @@ miscellaneous/
 
 custom_test.html
 _includes/head/custom_backup.html
+.sass-cache/
+debug.log
+tmp/
+skills-lock.json
+.agents/
+.claude/
