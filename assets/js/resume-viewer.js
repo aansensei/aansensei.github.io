@@ -1,4 +1,4 @@
-/* Resume viewer: loading, zoom, section jumps, copy, print, and messages when a file is missing. */
+// Resume viewer: loading, zoom, section jumps, copy, print, and messages when a file is missing.
 (function () {
   "use strict";
 
@@ -18,7 +18,7 @@
     toastTimer = setTimeout(function () { toast.classList.remove("is-shown"); }, 2000);
   }
 
-  /* The loader stays for at least 700 ms so it never flashes. */
+  // The loader stays for at least 700 ms so it never flashes.
   function settle(ok) {
     if (settled) return;
     settled = true;
@@ -41,7 +41,7 @@
     }, Math.max(0, 700 - (Date.now() - started)));
   }
 
-  /* When the PDF itself is gone, its buttons turn off and a message says how to get a copy. */
+  // When the PDF itself is gone, its buttons turn off and a message says how to get a copy.
   function checkFile() {
     if (!window.fetch) return;
     fetch(pdf, { method: "HEAD", cache: "no-store" }).then(function (res) {
@@ -56,7 +56,7 @@
     }, function () {});
   }
 
-  /* Zooming keeps the point at the middle of the view in place. */
+  // Zooming keeps the point at the middle of the view in place.
   function setZoom(next) {
     var box = sheet.getBoundingClientRect(), view = stage.getBoundingClientRect();
     var fx = (view.left + view.width / 2 - box.left) / box.width;

@@ -204,12 +204,12 @@ permalink: /under-construction.html
     document.addEventListener('selectstart', e => e.preventDefault());
     document.addEventListener('contextmenu', e => e.preventDefault());
 
-    /* ═══ SINGLE CANVAS: stars + rhythm ═══ */
+    // one canvas draws both the stars and the rhythm track
     (function () {
       const cv = document.getElementById('rhythm-canvas'), ctx = cv.getContext('2d');
       let W, H;
 
-      /* ── starfield ── */
+      // starfield
       let stars = [];
       function initStars() {
         stars = Array.from({ length: 140 }, () => ({
@@ -229,7 +229,7 @@ permalink: /under-construction.html
         ctx.globalAlpha = 1;
       }
 
-      /* ═══ RHYTHM ENGINE — 16-bar loop, 160 BPM ═══ */
+      // rhythm engine: a looping chart at 160 BPM
       const LANES = 6, NOTE_W = 58, LANE_GAP = 10, HIT_FRAC = .80;
       const LOOP_FRAMES = 1740;
       const TRAVEL_F = 112;
@@ -244,7 +244,7 @@ permalink: /under-construction.html
       ];
       const CRIT = { b: '#fffde0', g: 'rgba(255,253,224,' };
 
-      /* ── cached geometry + offscreen track canvas ── */
+      // cached geometry and an offscreen canvas for the track
       let laneXs = [], trackOC = null;
 
       function buildLaneXs() {
@@ -282,81 +282,78 @@ permalink: /under-construction.html
         return raw > LOOP_FRAMES * .65 ? raw - LOOP_FRAMES : raw;
       }
 
-      /* ══ NOTE SCHEDULE ══
-         Bars 1-8  (frames 0-719):   faithful to SVG chart 0708/append
-         Bars 9-16 (frames 720-1439): extended with holds, ladders, slides, freestyle
-      */
+      // note schedule: bars 1 to 8 follow the original chart, bars 9 to 16 add holds, ladders and slides
       const SCH = [
-        /* ── BARS 1-8: original chart pattern ── */
-        /* A: lanes 0,2,3 (y=18→-117) */
+        // bars 1 to 8
+        // A: lanes 0, 2, 3
         { f: 5, l: 0, t: 0, s: 1 }, { f: 5, l: 2, t: 0, s: 1 }, { f: 5, l: 3, t: 0, s: 1.5 },
         { f: 20, l: 0, t: 0, s: 1 }, { f: 20, l: 2, t: 0, s: 1 }, { f: 20, l: 3, t: 0, s: 1.5 },
         { f: 35, l: 0, t: 0, s: 1 }, { f: 35, l: 2, t: 0, s: 1 }, { f: 35, l: 3, t: 0, s: 1.5 },
         { f: 50, l: 0, t: 0, s: 1 }, { f: 50, l: 2, t: 0, s: 1 }, { f: 50, l: 3, t: 0, s: 1.5 },
-        /* B: flicks + cascade (y=-252→-477) */
+        // B: flicks and a cascade
         { f: 95, l: 0, t: 2, s: 1.5 }, { f: 95, l: 4, t: 2, s: 1.5 },
         { f: 110, l: 1, t: 0, s: 1 },
         { f: 125, l: 2, t: 0, s: 1 },
         { f: 140, l: 1, t: 0, s: 1 }, { f: 140, l: 3, t: 0, s: 1 },
         { f: 155, l: 2, t: 0, s: 1 },
         { f: 170, l: 3, t: 0, s: 1 },
-        /* C: 5+2+3,0-wide (y=1638→1503) */
+        // C: lanes 5, 2, 3 and a wide 0
         { f: 185, l: 5, t: 0, s: 1 }, { f: 185, l: 2, t: 0, s: 1 }, { f: 185, l: 3, t: 0, s: 1.5 }, { f: 185, l: 0, t: 0, s: 2 },
         { f: 200, l: 5, t: 0, s: 1 }, { f: 200, l: 2, t: 0, s: 1 }, { f: 200, l: 3, t: 0, s: 1.5 },
         { f: 215, l: 5, t: 0, s: 1 }, { f: 215, l: 2, t: 0, s: 1 }, { f: 215, l: 3, t: 0, s: 1.5 },
         { f: 230, l: 5, t: 0, s: 1 }, { f: 230, l: 2, t: 0, s: 1 }, { f: 230, l: 3, t: 0, s: 1.5 },
-        /* D: 4+1+2+ (y=1368→1233) */
+        // D: lanes 4, 1, 2
         { f: 275, l: 4, t: 0, s: 1 }, { f: 275, l: 1, t: 0, s: 1 }, { f: 275, l: 2, t: 0, s: 1.5 },
         { f: 290, l: 4, t: 0, s: 1 }, { f: 290, l: 1, t: 0, s: 1 }, { f: 290, l: 2, t: 0, s: 1.5 },
         { f: 305, l: 4, t: 0, s: 1 }, { f: 305, l: 1, t: 0, s: 1 }, { f: 305, l: 2, t: 0, s: 1.5 },
         { f: 320, l: 4, t: 0, s: 1 }, { f: 320, l: 1, t: 0, s: 1 }, { f: 320, l: 2, t: 0, s: 1.5 },
-        /* E: 3+0+1+ (y=1098→963) */
+        // E: lanes 3, 0, 1
         { f: 365, l: 3, t: 0, s: 1 }, { f: 365, l: 0, t: 0, s: 1 }, { f: 365, l: 1, t: 0, s: 1.5 },
         { f: 380, l: 3, t: 0, s: 1 }, { f: 380, l: 0, t: 0, s: 1 }, { f: 380, l: 1, t: 0, s: 1.5 },
         { f: 395, l: 3, t: 0, s: 1 }, { f: 395, l: 0, t: 0, s: 1 }, { f: 395, l: 1, t: 0, s: 1.5 },
         { f: 410, l: 3, t: 0, s: 1 }, { f: 410, l: 0, t: 0, s: 1 }, { f: 410, l: 1, t: 0, s: 1.5 },
-        /* F: wide specials (y=828,693) */
+        // F: wide specials
         { f: 455, l: 0, t: 2, s: 2 }, { f: 455, l: 4, t: 0, s: 2, cr: 1 },
         { f: 500, l: 4, t: 2, s: 2 }, { f: 500, l: 0, t: 0, s: 2, cr: 1 },
-        /* G: repeat C (y=558→423) */
+        // G: repeats C
         { f: 545, l: 5, t: 0, s: 1 }, { f: 545, l: 2, t: 0, s: 1 }, { f: 545, l: 3, t: 0, s: 1.5 }, { f: 545, l: 0, t: 0, s: 2 },
         { f: 560, l: 5, t: 0, s: 1 }, { f: 560, l: 2, t: 0, s: 1 }, { f: 560, l: 3, t: 0, s: 1.5 },
         { f: 575, l: 5, t: 0, s: 1 }, { f: 575, l: 2, t: 0, s: 1 }, { f: 575, l: 3, t: 0, s: 1.5 },
         { f: 590, l: 5, t: 0, s: 1 }, { f: 590, l: 2, t: 0, s: 1 }, { f: 590, l: 3, t: 0, s: 1.5 },
-        /* H: repeat D (y=288→153) */
+        // H: repeats D
         { f: 635, l: 4, t: 0, s: 1 }, { f: 635, l: 1, t: 0, s: 1 }, { f: 635, l: 2, t: 0, s: 1.5 },
         { f: 650, l: 4, t: 0, s: 1 }, { f: 650, l: 1, t: 0, s: 1 }, { f: 650, l: 2, t: 0, s: 1.5 },
         { f: 665, l: 4, t: 0, s: 1 }, { f: 665, l: 1, t: 0, s: 1 }, { f: 665, l: 2, t: 0, s: 1.5 },
         { f: 680, l: 4, t: 0, s: 1 }, { f: 680, l: 1, t: 0, s: 1 }, { f: 680, l: 2, t: 0, s: 1.5 },
 
-        /* ── BARS 9-16: extended freestyle ── */
-        /* I: bridge — mirror pairs outer→inner */
+        // bars 9 to 16
+        // I: mirrored pairs from the outside in
         { f: 725, l: 0, t: 0, s: 1 }, { f: 725, l: 5, t: 0, s: 1 },
         { f: 740, l: 1, t: 0, s: 1 }, { f: 740, l: 4, t: 0, s: 1 },
         { f: 755, l: 2, t: 0, s: 1 }, { f: 755, l: 3, t: 0, s: 1 },
         { f: 770, l: 1, t: 2, s: 1 }, { f: 770, l: 4, t: 2, s: 1 },
-        /* taps while holds are active (bar 10) */
+        // taps while holds are active (bar 10)
         { f: 808, l: 2, t: 0, s: 1 }, { f: 808, l: 3, t: 0, s: 1 },
         { f: 823, l: 2, t: 0, s: 1 }, { f: 823, l: 3, t: 0, s: 1 },
         { f: 838, l: 2, t: 2, s: 1 }, { f: 838, l: 3, t: 2, s: 1 },
         { f: 853, l: 1, t: 0, s: 1 }, { f: 853, l: 4, t: 0, s: 1 },
-        /* J: ladder ascending lanes 0→5 */
+        // J: ladder rising through lanes 0 to 5
         { f: 868, l: 0, t: 0, s: 1 }, { f: 875, l: 1, t: 0, s: 1 }, { f: 882, l: 2, t: 0, s: 1 },
         { f: 889, l: 3, t: 0, s: 1 }, { f: 896, l: 4, t: 0, s: 1 }, { f: 903, l: 5, t: 0, s: 1 },
-        /* descending 5→0 */
+        // falling from 5 to 0
         { f: 912, l: 5, t: 0, s: 1 }, { f: 919, l: 4, t: 0, s: 1 }, { f: 926, l: 3, t: 0, s: 1 },
         { f: 933, l: 2, t: 0, s: 1 }, { f: 940, l: 1, t: 0, s: 1 }, { f: 947, l: 0, t: 0, s: 1 },
-        /* faster ascending 0→5 */
+        // faster rise from 0 to 5
         { f: 953, l: 0, t: 0, s: 1 }, { f: 957, l: 1, t: 0, s: 1 }, { f: 961, l: 2, t: 0, s: 1 },
         { f: 965, l: 3, t: 0, s: 1 }, { f: 969, l: 4, t: 0, s: 1 }, { f: 973, l: 5, t: 0, s: 1 },
-        /* anchor flicks after ladder */
+        // anchor flicks after ladder
         { f: 980, l: 0, t: 2, s: 1 }, { f: 980, l: 5, t: 2, s: 1 },
-        /* K: slide endpoints */
+        // K: slide endpoints
         { f: 990, l: 0, t: 0, s: 1 }, { f: 1020, l: 5, t: 0, s: 1 },
         { f: 1030, l: 5, t: 0, s: 1 }, { f: 1060, l: 0, t: 0, s: 1 },
         { f: 1070, l: 1, t: 0, s: 1 }, { f: 1082, l: 4, t: 0, s: 1 },
         { f: 1085, l: 4, t: 0, s: 1 }, { f: 1097, l: 1, t: 0, s: 1 },
-        /* L: dense middle section */
+        // L: dense middle section
         { f: 1105, l: 2, t: 0, s: 1 }, { f: 1105, l: 3, t: 0, s: 1 },
         { f: 1113, l: 1, t: 0, s: 1 }, { f: 1113, l: 4, t: 0, s: 1 },
         { f: 1121, l: 2, t: 0, s: 1 }, { f: 1121, l: 3, t: 0, s: 1 },
@@ -364,34 +361,34 @@ permalink: /under-construction.html
         { f: 1137, l: 1, t: 2, s: 1 }, { f: 1137, l: 4, t: 2, s: 1 },
         { f: 1150, l: 2, t: 0, s: 1 }, { f: 1150, l: 3, t: 0, s: 1 },
         { f: 1158, l: 0, t: 2, s: 2 }, { f: 1158, l: 4, t: 0, s: 2, cr: 1 },
-        /* M: outer ladder while holds active */
+        // M: outer ladder while holds active
         { f: 1185, l: 0, t: 0, s: 1 }, { f: 1192, l: 5, t: 0, s: 1 },
         { f: 1199, l: 0, t: 0, s: 1 }, { f: 1206, l: 5, t: 0, s: 1 },
         { f: 1213, l: 1, t: 0, s: 1 }, { f: 1220, l: 4, t: 0, s: 1 },
         { f: 1227, l: 1, t: 2, s: 1 }, { f: 1234, l: 4, t: 2, s: 1 },
         { f: 1245, l: 0, t: 0, s: 1 }, { f: 1252, l: 5, t: 0, s: 1 },
-        /* N: finale zigzag */
+        // N: finale zigzag
         { f: 1283, l: 0, t: 0, s: 1 }, { f: 1290, l: 5, t: 0, s: 1 },
         { f: 1297, l: 1, t: 0, s: 1 }, { f: 1304, l: 4, t: 0, s: 1 },
         { f: 1311, l: 2, t: 0, s: 1 }, { f: 1318, l: 3, t: 0, s: 1 },
         { f: 1325, l: 2, t: 2, s: 1 }, { f: 1325, l: 3, t: 2, s: 1 },
         { f: 1335, l: 0, t: 2, s: 2 }, { f: 1335, l: 4, t: 0, s: 2, cr: 1 },
-        /* slide endpoints near finale */
+        // slide endpoints near the finale
         { f: 1360, l: 2, t: 0, s: 1 }, { f: 1380, l: 4, t: 0, s: 1 },
         { f: 1383, l: 3, t: 0, s: 1 }, { f: 1403, l: 1, t: 0, s: 1 },
-        /* final burst ladder */
+        // final burst ladder
         { f: 1395, l: 0, t: 0, s: 1 }, { f: 1399, l: 1, t: 0, s: 1 }, { f: 1403, l: 2, t: 0, s: 1 },
         { f: 1407, l: 3, t: 0, s: 1 }, { f: 1411, l: 4, t: 0, s: 1 }, { f: 1415, l: 5, t: 0, s: 1 },
-        /* final wide */
+        // final wide
         { f: 1425, l: 0, t: 0, s: 2, cr: 1 }, { f: 1425, l: 4, t: 2, s: 2 },
 
-        /* ── BARS 17-19: 5-second outro ── */
-        /* O: mirror symmetry burst — outer→inner→center */
+        // bars 17 to 19, a five second outro
+        // O: mirrored burst from the outer lanes to the centre
         { f: 1440, l: 0, t: 0, s: 1 }, { f: 1440, l: 5, t: 0, s: 1 },
         { f: 1463, l: 1, t: 0, s: 1 }, { f: 1463, l: 4, t: 0, s: 1 },
         { f: 1485, l: 2, t: 0, s: 1 }, { f: 1485, l: 3, t: 0, s: 1 },
         { f: 1508, l: 0, t: 2, s: 1.5 }, { f: 1508, l: 4, t: 2, s: 1.5 },
-        /* P: alternating dense cascade */
+        // P: dense alternating cascade
         { f: 1530, l: 0, t: 0, s: 1 }, { f: 1530, l: 5, t: 0, s: 1 },
         { f: 1541, l: 1, t: 0, s: 1 }, { f: 1541, l: 4, t: 0, s: 1 },
         { f: 1552, l: 2, t: 0, s: 1 }, { f: 1552, l: 3, t: 0, s: 1 },
@@ -399,7 +396,7 @@ permalink: /under-construction.html
         { f: 1575, l: 2, t: 2, s: 1 }, { f: 1575, l: 3, t: 2, s: 1 },
         { f: 1586, l: 1, t: 0, s: 1 }, { f: 1586, l: 4, t: 0, s: 1 },
         { f: 1598, l: 0, t: 0, s: 2 }, { f: 1598, l: 4, t: 2, s: 2 },
-        /* Q: grand finale — ladder + wide burst */
+        // Q: grand finale, a ladder and a wide burst
         { f: 1620, l: 0, t: 0, s: 1 }, { f: 1624, l: 1, t: 0, s: 1 }, { f: 1628, l: 2, t: 0, s: 1 },
         { f: 1632, l: 3, t: 0, s: 1 }, { f: 1636, l: 4, t: 0, s: 1 }, { f: 1640, l: 5, t: 0, s: 1 },
         { f: 1648, l: 5, t: 2, s: 1 }, { f: 1648, l: 0, t: 2, s: 1 },
@@ -412,7 +409,7 @@ permalink: /under-construction.html
       SCH.forEach(n => { if (n.t === 2) n.fd = (Math.random() > .5 ? 1 : -1); });
       const NS = SCH.map(() => ({ fired: false }));
 
-      /* ══ HOLD NOTES ══ */
+      // hold notes
       const HOLDS = [
         { f: 788, l: 0, s: 1, dur: 105 },
         { f: 788, l: 5, s: 1, dur: 105 },
@@ -423,7 +420,7 @@ permalink: /under-construction.html
       ];
       const NSH = HOLDS.map(() => ({ fired: false }));
 
-      /* ══ SLIDES ══ */
+      // slides
       const SLIDES = [
         { sf: 990, sl: 0, ef: 1020, el: 5 },
         { sf: 1030, sl: 5, ef: 1060, el: 0 },
@@ -437,7 +434,7 @@ permalink: /under-construction.html
         { sf: 1695, sl: 5, ef: 1710, el: 0 },
       ];
 
-      /* ── FX pools ── */
+      // effect pools
       const FX = { p: [], r: [], fl: [] };
       function spawnFX(l, s, isFlick) {
         const { cx } = geom(l, s || 1), y = hitY();
@@ -456,14 +453,14 @@ permalink: /under-construction.html
         FX.p = FX.p.filter(e => e.a > 0); FX.r = FX.r.filter(e => e.a > 0); FX.fl = FX.fl.filter(e => e.a > 0);
       }
       function drawFX() {
-        /* particles: batched, no save/restore, no shadowBlur */
+        // particles are drawn in batches, without save, restore or shadowBlur
         for (const p of FX.p) {
           ctx.globalAlpha = Math.max(0, p.a);
           ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fillStyle = p.col; ctx.fill();
         }
         ctx.globalAlpha = 1;
-        /* rings */
+        // rings
         for (const r of FX.r) {
           if (r.dl && r.dl > 0) continue;
           ctx.save(); ctx.globalAlpha = Math.max(0, r.a);
@@ -472,7 +469,7 @@ permalink: /under-construction.html
           ctx.shadowBlur = 6; ctx.shadowColor = r.col;
           ctx.stroke(); ctx.restore();
         }
-        /* flash columns */
+        // flash columns
         for (const f of FX.fl) {
           const { cx, w } = geom(f.l, f.s), hy = hitY();
           ctx.save(); ctx.globalAlpha = Math.max(0, f.a);
@@ -483,7 +480,7 @@ permalink: /under-construction.html
         }
       }
 
-      /* ── drawing helpers ── */
+      // drawing helpers
       const NOTE_H = 20;
 
       function rRect(cx, y, w, h, r) {
@@ -553,7 +550,7 @@ permalink: /under-construction.html
         ctx.restore();
       }
 
-      /* ── slide/trace rendering ── */
+      // slide and trace rendering
       function drawSlide(sl, gt) {
         const hy = hitY(), spd = noteSpd();
         const sd = computeDelta(sl.sf, gt), ed = computeDelta(sl.ef, gt);
@@ -585,7 +582,7 @@ permalink: /under-construction.html
         }
       }
 
-      /* ── main loop ── */
+      // main loop
       let gt = 0;
       function loop() {
         ctx.clearRect(0, 0, W, H);
@@ -595,10 +592,10 @@ permalink: /under-construction.html
 
         const hy = hitY(), spd = noteSpd();
 
-        /* slides (behind notes) */
+        // slides, behind the notes
         for (const sl of SLIDES) drawSlide(sl, gt);
 
-        /* hold notes */
+        // hold notes
         for (let i = 0; i < HOLDS.length; i++) {
           const n = HOLDS[i], ns = NSH[i];
           const hd = computeDelta(n.f, gt);
@@ -610,7 +607,7 @@ permalink: /under-construction.html
           const isHeld = hd <= 0 && td > 0;
           const { cx, w } = geom(n.l, n.s || 1);
           const col = C[n.l];
-          /* trail connects center-of-tail → center-of-head for clean seam */
+          // the trail joins the centre of the tail to the centre of the head for a clean seam
           const tailH = NOTE_H * .65, headH = NOTE_H;
           const trailTop = tailY + tailH * .5, trailBot = headY + headH * .5;
           ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, hy + 2); ctx.clip();
@@ -623,7 +620,7 @@ permalink: /under-construction.html
           if (hd > TRAVEL_F * .4) ns.fired = false;
         }
 
-        /* tap / flick notes */
+        // tap and flick notes
         for (let i = 0; i < SCH.length; i++) {
           const n = SCH[i], ns = NS[i];
           const delta = computeDelta(n.f, gt);

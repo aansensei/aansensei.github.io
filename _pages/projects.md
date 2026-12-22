@@ -37,13 +37,13 @@ body.an-day-mode .shelf-inscription{color:rgba(74,51,18,.8);text-shadow:0 1px 0 
 }
 @media(prefers-reduced-motion:reduce){.shelf-glow-sweep::before{animation:none;}}
 
-/* ── Flanking fluted pilasters on the outer frame, echoing the Celsus facade's column bays ── */
+/* fluted pilasters on the outer frame, echoing the column bays of the Celsus facade */
 .shelf-column{position:absolute;top:6px;bottom:6px;width:15px;z-index:1;pointer-events:none;opacity:.85;}
 .shelf-column-l{left:6px;}
 .shelf-column-r{right:6px;}
 .shelf-column svg{width:100%;height:100%;display:block;}
 
-/* ── Day mode: cosmic cabinet becomes a sunlit honey-oak bookshelf ── */
+/* by day the cabinet is a sunlit honey oak bookshelf */
 body.an-day-mode .bookshelf{background-color:#c9975a!important;background-image:url("{{ '/assets/images/dong-son-medallion-day.svg' | relative_url }}"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='14.5' cy='54.4' r='0.81' fill='rgba(90,60,20,0.13)'/%3E%3Ccircle cx='18.4' cy='62.2' r='0.95' fill='rgba(90,60,20,0.13)'/%3E%3Ccircle cx='40.4' cy='19.9' r='0.3' fill='rgba(90,60,20,0.11)'/%3E%3Ccircle cx='46.5' cy='7.3' r='0.94' fill='rgba(90,60,20,0.1)'/%3E%3Ccircle cx='19.7' cy='5.2' r='1.1' fill='rgba(90,60,20,0.16)'/%3E%3Ccircle cx='68.5' cy='48.8' r='0.33' fill='rgba(90,60,20,0.11)'/%3E%3Ccircle cx='39.8' cy='10.8' r='1.06' fill='rgba(90,60,20,0.11)'/%3E%3Ccircle cx='13.8' cy='64.1' r='0.4' fill='rgba(90,60,20,0.19)'/%3E%3Ccircle cx='36.4' cy='44.0' r='0.57' fill='rgba(90,60,20,0.13)'/%3E%3Ccircle cx='16.2' cy='4.8' r='0.99' fill='rgba(90,60,20,0.1)'/%3E%3Ccircle cx='61.3' cy='17.9' r='1.08' fill='rgba(90,60,20,0.19)'/%3E%3Ccircle cx='59.4' cy='60.0' r='0.76' fill='rgba(90,60,20,0.16)'/%3E%3Ccircle cx='11.3' cy='38.2' r='0.96' fill='rgba(90,60,20,0.1)'/%3E%3Ccircle cx='72.2' cy='69.5' r='0.63' fill='rgba(90,60,20,0.11)'/%3E%3Ccircle cx='36.3' cy='31.3' r='1.1' fill='rgba(90,60,20,0.11)'/%3E%3Ccircle cx='4.0' cy='9.1' r='0.87' fill='rgba(90,60,20,0.2)'/%3E%3Ccircle cx='39.7' cy='39.4' r='0.74' fill='rgba(90,60,20,0.16)'/%3E%3Ccircle cx='18.9' cy='48.3' r='0.75' fill='rgba(90,60,20,0.15)'/%3E%3Ccircle cx='15.7' cy='14.9' r='0.58' fill='rgba(90,60,20,0.19)'/%3E%3Ccircle cx='28.3' cy='47.4' r='0.55' fill='rgba(90,60,20,0.08)'/%3E%3Ccircle cx='7.0' cy='63.8' r='0.92' fill='rgba(90,60,20,0.11)'/%3E%3Ccircle cx='53.9' cy='53.4' r='1.02' fill='rgba(90,60,20,0.19)'/%3E%3Ccircle cx='32.9' cy='77.2' r='1.07' fill='rgba(90,60,20,0.14)'/%3E%3Ccircle cx='69.1' cy='39.3' r='0.6' fill='rgba(90,60,20,0.1)'/%3E%3Ccircle cx='68.6' cy='14.3' r='0.36' fill='rgba(90,60,20,0.17)'/%3E%3Ccircle cx='60.8' cy='38.7' r='0.97' fill='rgba(90,60,20,0.08)'/%3E%3Ccircle cx='21.6' cy='24.0' r='0.64' fill='rgba(90,60,20,0.09)'/%3E%3Ccircle cx='7.3' cy='27.7' r='1.02' fill='rgba(90,60,20,0.2)'/%3E%3Ccircle cx='58.7' cy='38.4' r='0.5' fill='rgba(90,60,20,0.19)'/%3E%3Ccircle cx='41.9' cy='57.4' r='0.32' fill='rgba(90,60,20,0.1)'/%3E%3Ccircle cx='65.7' cy='62.4' r='1.01' fill='rgba(90,60,20,0.14)'/%3E%3Ccircle cx='34.4' cy='46.2' r='0.98' fill='rgba(90,60,20,0.11)'/%3E%3Ccircle cx='42.6' cy='23.0' r='0.91' fill='rgba(90,60,20,0.07)'/%3E%3Ccircle cx='54.1' cy='74.5' r='0.32' fill='rgba(90,60,20,0.14)'/%3E%3Ccircle cx='50.9' cy='66.7' r='0.77' fill='rgba(90,60,20,0.11)'/%3E%3C/svg%3E"),radial-gradient(ellipse 70% 60% at 50% 46%,rgba(40,22,6,.35) 0%,transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0px,rgba(255,255,255,.05) 1px,transparent 1px,transparent 38px),radial-gradient(ellipse 90% 70% at 50% 8%,rgba(255,235,190,.4) 0%,transparent 70%),linear-gradient(160deg,#d9a866 0%,#a97640 55%,#8a5a2e 100%)!important;background-repeat:no-repeat,repeat,no-repeat,repeat,no-repeat,no-repeat!important;background-size:820px 820px,80px 80px,auto,auto,auto,auto!important;background-position:center center,0 0,0 0,0 0,0 0,0 0!important;border-image:linear-gradient(180deg,#f0d9a8 0%,#d4b06c 15%,#a98a4a 40%,#8a7a3a 60%,#6a5a28 80%,#4a3312 100%) 1!important;box-shadow:inset 0 0 170px rgba(60,35,10,.65),inset 0 65px 85px -20px rgba(60,35,10,.55),inset 0 -35px 50px -15px rgba(40,22,6,.5),inset 0 10px 14px -4px rgba(40,22,6,.65),inset 16px 0 26px -10px rgba(40,22,6,.55),inset -16px 0 26px -10px rgba(40,22,6,.55),0 18px 40px rgba(60,35,10,.35),0 0 0 1px rgba(184,134,11,.15)!important;}
 body.an-day-mode .bookshelf::before{background:radial-gradient(ellipse 46% 30% at 50% 0%,rgba(255,250,235,.6) 0%,transparent 58%),radial-gradient(ellipse 130% 65% at 50% 122%,rgba(60,35,10,.4) 0%,transparent 55%),linear-gradient(90deg,rgba(60,35,10,.22) 0%,rgba(60,35,10,.06) 12%,transparent 24%,transparent 76%,rgba(60,35,10,.06) 88%,rgba(60,35,10,.22) 100%),linear-gradient(180deg,rgba(40,22,6,.18) 0%,transparent 10%,transparent 90%,rgba(40,22,6,.1) 100%);}
 body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,#d4a35c 8%,#a97a3a 22%,#7a5424 55%,#4a3312 100%);box-shadow:inset 0 2px 0 rgba(255,250,235,.7),inset 0 -3px 8px rgba(60,35,10,.4),0 14px 20px rgba(60,35,10,.3);}
@@ -61,7 +61,7 @@ body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,
 .book-2 .front-cover{background:radial-gradient(ellipse 55% 45% at 56% 44%,rgba(114,9,183,.22) 0%,transparent 65%),radial-gradient(ellipse 95% 90% at 50% 50%,transparent 40%,rgba(0,0,0,.74) 100%),repeating-linear-gradient(172deg,rgba(255,255,255,.013) 0px,rgba(255,255,255,.013) 1px,transparent 1px,transparent 7px),linear-gradient(168deg,#13001e 0%,#270040 38%,#18004e 68%,#070018 100%);border:1.5px solid rgba(0,229,255,.18);box-shadow:4px 6px 18px rgba(0,0,0,.55),inset 6px 0 16px rgba(0,0,0,.50);}
 .book-3 .front-cover{background:radial-gradient(ellipse 55% 45% at 56% 44%,rgba(180,40,80,.16) 0%,transparent 65%),radial-gradient(ellipse 95% 90% at 50% 50%,transparent 40%,rgba(0,0,0,.74) 100%),repeating-linear-gradient(172deg,rgba(255,255,255,.013) 0px,rgba(255,255,255,.013) 1px,transparent 1px,transparent 7px),linear-gradient(168deg,#16000f 0%,#36071e 38%,#500c2c 68%,#23000e 100%);box-shadow:4px 6px 18px rgba(0,0,0,.55),inset 6px 0 16px rgba(0,0,0,.50);}
 
-/* ── BOOK-2: cover-back with paper preview + skills on hover ── */
+/* book 2: the back of the cover shows a paper preview and skills on hover */
 .book-2 .front-cover { position: relative; }
 .book-2 .cover-back {
   position: absolute; inset: 0;
@@ -78,7 +78,7 @@ body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,
   opacity: 0; transition: none;
 }
 
-/* ── BOOK-3: back of front cover shows dashboard + skills on hover ── */
+/* book 3: the back of the cover shows a dashboard and skills on hover */
 .book-3 .front-cover { position: relative; }
 
 .book-3 .cover-back {
@@ -110,7 +110,7 @@ body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,
 .book-8 .front-cover{background:radial-gradient(ellipse 55% 45% at 56% 44%,rgba(190,208,226,.15) 0%,transparent 65%),radial-gradient(ellipse 95% 90% at 50% 50%,transparent 40%,rgba(0,0,0,.74) 100%),repeating-linear-gradient(172deg,rgba(255,255,255,.013) 0px,rgba(255,255,255,.013) 1px,transparent 1px,transparent 7px),linear-gradient(168deg,#0a0e13 0%,#1c2531 38%,#364457 68%,#080b0f 100%);box-shadow:4px 6px 18px rgba(0,0,0,.55),inset 6px 0 16px rgba(0,0,0,.50);}
 .book-7 .front-cover{background:radial-gradient(ellipse 55% 45% at 56% 44%,rgba(255,122,69,.16) 0%,transparent 65%),radial-gradient(ellipse 95% 90% at 50% 50%,transparent 40%,rgba(0,0,0,.74) 100%),repeating-linear-gradient(172deg,rgba(255,255,255,.013) 0px,rgba(255,255,255,.013) 1px,transparent 1px,transparent 7px),linear-gradient(168deg,#180905 0%,#38150c 38%,#522214 68%,#140704 100%);box-shadow:4px 6px 18px rgba(0,0,0,.55),inset 6px 0 16px rgba(0,0,0,.50);}
 
-/* ── BOOK-4: cover-back with skills on hover ── */
+/* book 4: the back of the cover shows skills on hover */
 .book-4 .front-cover { position: relative; }
 
 .book-4 .cover-back {
@@ -135,7 +135,7 @@ body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,
   transition: none;
 }
 
-/* ── BOOK-5: cover-back with skills on hover ── */
+/* book 5: the back of the cover shows skills on hover */
 .book-5 .front-cover { position: relative; }
 
 .book-5 .cover-back {
@@ -160,7 +160,7 @@ body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,
   transition: none;
 }
 
-/* ── BOOK-6: cover-back with skills on hover ── */
+/* book 6: the back of the cover shows skills on hover */
 .book-6 .front-cover { position: relative; }
 
 .book-6 .cover-back {
@@ -305,10 +305,7 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
 .book-8.book-container::after{background:rgba(150,172,196,1);animation-duration:3.5s;animation-delay:-2.2s;}
 .book-container:hover::after{opacity:.30;filter:blur(20px);transform:scaleX(.70);}
 
-/* container query: fires whenever the CONTENT COLUMN (not the viewport) is
-   narrow — e.g. a wide desktop monitor with the sidebar author-profile box
-   still only leaves ~600-900px for the bookshelf. Viewport-width media
-   queries can't see this; container queries measure the actual column. */
+/* container query: the sidebar leaves only 600 to 900px for the shelf on a wide monitor, which a viewport query cannot see */
 @container (max-width: 900px) {
   .bookshelf{gap:28px;padding:46px 12px 50px;}
   .book-container{width:185px;height:317px;}
@@ -378,7 +375,7 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
 /* the two faces of a cover swap at the moment it stands edge on, so neither shows mirrored or blank */
 .book-container .cover-back,.book-container .cover-content{transition:opacity 0s linear .13s!important;}
 
-/* ── BOOK-1: back of front cover shows graph + skills on hover ── */
+/* book 1: the back of the cover shows a graph and skills on hover */
 .book-1 .front-cover { position: relative; }
 
 .book-1 .cover-back {
@@ -391,12 +388,12 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
   overflow: hidden;
   transform: scaleX(-1);
   opacity: 0;
-  transition: none; /* instant when closing */
+  transition: none; /* closes instantly */
   pointer-events: none;
 }
 .book-1.book-container:is(:hover,:has(:focus-visible)) .cover-back {
   opacity: 1;
-  transition: opacity 0.25s ease 0.35s; /* fade in after flip starts */
+  transition: opacity 0.25s ease 0.35s; /* fades in once the flip has started */
 }
 .book-1.book-container:is(:hover,:has(:focus-visible)) .cover-content {
   opacity: 0;
@@ -439,7 +436,7 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
   color: #c9a227 !important;
 }
 
-/* ── Per-book ornament charm — docked to each book's corner, gold-line SVG, Live2D-style idle motion ── */
+/* gold line ornament at the corner of each book, with an idle motion of its own */
 .shelf-ornament{position:absolute;bottom:-40px;right:10px;width:44px;z-index:6;pointer-events:none;}
 @keyframes ornFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
 .ornament-float{animation:ornFloat 3.6s ease-in-out infinite;}
@@ -652,8 +649,7 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 .book-6.book-container .cover-content,.book-6.book-container .cover-back{transition:opacity .01s linear .13s!important;will-change:opacity;}
 @media(max-width:640px){.book-6 .cv-sub{font-size:.48rem!important;}}
 @media(max-width:400px){.book-6 .cv-sub{font-size:.43rem!important;}}
-/* quiet motion for the page: motes rising over the shelf, a light running along the title hairline,
-   the plank inscription catching the lamp and a glint crossing each closed cover as it arrives */
+/* quiet motion for the page: rising motes, a light along the title hairline, a lit plank inscription and a glint on each closed cover */
 .shelf-motes{position:absolute;inset:12px;z-index:1;overflow:hidden;pointer-events:none;}
 .shelf-motes i{position:absolute;left:var(--x);bottom:-8px;width:var(--s);height:var(--s);border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px 2px #f0c84a99;opacity:0;animation:moteRise var(--d) linear var(--w) infinite;}
 body.an-day-mode .shelf-motes i{background:#fffdf2;box-shadow:0 0 8px 2px #fff3c4cc;}
@@ -1362,9 +1358,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
 
 <script>
 (function () {
-  // each tab shows the books of its category and the All tab shows the whole collection.
-  // leaving books fade out together, then the incoming books rise in one after another.
-  // only opacity and transform are animated so the work stays on the compositor.
+  // each tab shows one category: leaving books fade out together, then incoming ones rise one by one, using opacity and transform only
   var tabs = document.querySelectorAll('.shelf-tab');
   var bar = document.querySelector('.shelf-filter');
   var books = document.querySelectorAll('.bookshelf .book-container');
@@ -1423,17 +1417,17 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
 })();
 </script>
 
-<!-- Shared book overlay -->
+<!-- shared book overlay -->
 <script>
 function openBookCard(btn) {
   var c = btn.closest('.book-container');
   if (!c || !c.dataset.url) return;
-  // simulate event at book center
+  // uses the centre of the book as the click position
   var r = c.getBoundingClientRect();
   var fakeEvent = {clientX: r.left+r.width/2, clientY: r.top+r.height/2, preventDefault:function(){}};
   anBookOpen(c.dataset.url, c.dataset.bg, c.dataset.title, fakeEvent);
 }
-// phones centre the open spread; wider screens shift only as far as the back cover passes the left edge, using layout offsets that ignore the hover transform
+// phones centre the open spread, wider screens shift it only as far as the back cover passes the left edge
 document.querySelectorAll('.book-container').forEach(function (book) {
   function fit() {
     var shelf = book.offsetParent;

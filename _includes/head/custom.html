@@ -1,5 +1,5 @@
 <meta name="msvalidate.01" content="D27EB62AE198FE8806968236A7FEF477" />
-<!-- custom.html: inject vào <head> mọi trang — favicon, font, theme init, background canvas, cursor, style toàn cục -->
+<!-- loaded in the head of every page: meta tags, fonts, theme setup, background canvas, cursor and shared styles -->
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/favicon/web-app-manifest-512x512.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/images/favicon/favicon-96x96.png">
 <link rel="icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico">
@@ -7,14 +7,11 @@
 <link rel="manifest" href="/assets/images/favicon/site.webmanifest">
 <script>
 
-  /* site-wide: any <img> that 404s (missing asset) shows a visible
-     placeholder icon in its place instead of the browser's broken-image
-     glyph, so missing images are obvious at a glance while browsing */
+  // an image that fails to load shows a visible placeholder icon, so a missing file is easy to spot
   document.addEventListener('error', function (e) {
     var img = e.target;
     if (!img || img.tagName !== 'IMG' || img.dataset.anMissing || img.src.indexOf('icon-missing-image.png') !== -1) return;
-    /* Optimized images may arrive separately from the page. Try the tracked original
-       once before showing the missing-image indicator. */
+    // optimized images may be missing from a deploy, so the original file is tried once before the placeholder
     if (img.dataset.fallbackSrc && !img.dataset.anFallbackTried) {
       img.dataset.anFallbackTried = '1';
       img.src = img.dataset.fallbackSrc;
@@ -31,9 +28,7 @@
   }, true);
 </script>
 
-<!-- background-peek: tiny eye toggle, top-left. Click hides all UI chrome
-     (nav, sidebar, page content, footer, cursor) leaving only the ambient
-     background visible; click anywhere to bring it all back. -->
+<!-- eye button at the top left: hides the page content so only the animated background shows, any click brings it back -->
 <style>
   #an-bg-peek {
     position: fixed;
@@ -104,17 +99,14 @@
   (function () {
     var btn = document.getElementById('an-bg-peek');
     if (!btn) return;
-    /* .author__urls-wrapper elements get an inline visibility:visible!important
-       set by another script; inline !important beats any stylesheet rule
-       (even !important ones), so it must be overridden inline too. */
+    // another script sets an inline visibility:visible!important here, and only an inline !important can override it
     function forcedVisibleEls() {
       return document.querySelectorAll('.author__urls-wrapper, .author__urls-wrapper nav, .author__urls-wrapper .author__urls');
     }
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
       document.body.classList.add('an-bg-only');
-      /* delay to match the .45s fade-out on everything else, so this
-         doesn't pop hidden before the rest finishes fading */
+      // waits for the .45s fade of the other elements, so everything disappears together
       setTimeout(function () {
         forcedVisibleEls().forEach(function (el) { el.style.setProperty('visibility', 'hidden', 'important'); });
       }, 450);
@@ -210,11 +202,11 @@
 
 {%- comment -%} Keep the theme's page-specific SEO title as the only document title. {%- endcomment -%}
 
-<!-- Preload pages on hover for instant navigation -->
+<!-- loads a page when its link is hovered, so opening it feels instant -->
 <script src="https://instant.page/5.2.0" type="module"
   xintegrity="sha384-jnZyxPjiipYXnSU0ygqeac2q7CVYMbh84q0uHVRRxEtvFPiQYbXWUorga2aMdsg="></script>
 
-<!-- freeze animation trước khi load xong -->
+<!-- holds every transition until the page has loaded -->
 <style id="an-theme-blocker">
   *,
   *::before,
@@ -225,7 +217,7 @@
 </style>
 
 <script>
-  /* khởi tạo theme sớm, tránh flash */
+  // applies the saved theme before the first paint, so the page never flashes the other one
   (function () {
     try {
       var KTHEME = 'an_theme', KTS = 'an_ts', KACT = 'an_act', TTL = 300000;
@@ -282,7 +274,7 @@
 </script>
 
 <style>
-  /* palette mặc định (đêm) */
+  /* default palette, night */
   :root {
     --gold: #c9a227;
     --gold-l: #f0c84a;
@@ -297,7 +289,7 @@
     --gblur: blur(14px);
   }
 
-  /* override ban ngày */
+  /* day palette */
   body.an-day-mode {
     --gold: #b8860b;
     --gold-l: #006666;
@@ -351,13 +343,11 @@
     background: #03010a;
     font-family: 'EB Garamond', Georgia, serif;
     color: var(--parch);
-    /* color has no transition here: every element inherits it, so fading it on body restyles the whole
-       page on each frame. Text fades through its own element rules */
+    /* color has no transition here: every element inherits it, so fading it on body would restyle the whole page each frame */
     transition: background 1.5s ease;
   }
 
-  /* This class is present only while the JS custom cursor exists and is drawing. Any
-     visitor without it (touch device, blocked JS) keeps the native cursor. */
+  /* this class exists only while the JS cursor is drawing, so touch devices and blocked scripts keep the native cursor */
   body.an-cursor-on {
     cursor: none;
   }
@@ -461,8 +451,7 @@
     background: rgba(255, 255, 255, 0.65) !important;
   }
 
-  /* Project case study pages (ChatRAG, Semiconductor HR, Shadow Rent, Tech Layoffs) share the
-     glass-box layout. In day mode they use light glass with the site's teal and sky blue. */
+  /* project case study pages share the glass box layout, tinted light teal and sky blue by day */
   body.an-day-mode .glass-box {
     background: rgba(255, 255, 255, .74);
     border-color: rgba(0, 102, 102, .26);
@@ -603,7 +592,7 @@
     cursor: auto !important;
   }
 
-  /* Scrollbar: a jewelled pill riding a hairline, gold by night and teal by day */
+  /* scrollbar: a pill riding a hairline, gold by night and teal by day */
   ::-webkit-scrollbar {
     width: 12px;
     height: 8px;
@@ -774,8 +763,7 @@
     }
   }
 
-  /* the sky is as tall as the screen with the browser bars retracted, so it also fills the strip
-     behind a phone's floating toolbar */
+  /* the sky is as tall as the screen without browser bars, so it also fills the strip behind a floating phone toolbar */
   #an-bg {
     position: fixed;
     top: 0;
@@ -787,17 +775,13 @@
     pointer-events: none;
   }
 
-  /* on touch screens the scene reaches past the screen edge, for phones that show the page
-     behind a toolbar below the large viewport */
+  /* on touch screens the scene reaches past the screen edge, for phones that show the page behind a bottom toolbar */
   #an-bg.an-bg-bleed {
     height: calc(100vh + 160px);
     height: calc(100lvh + 160px);
   }
 
-  /* Every project page links back to the collection with the same gold pill so it is easy
-     to spot. Sizes are in px because the theme scales the root font up to 22px on wide
-     screens while the sidebar stays a fixed width. The extra body prefix outranks each page's own .back-btn / .pisces-back rules,
-     and a page can retint it through --back-a, --back-b and --back-glow (an r, g, b triple). */
+  /* back link on every project page: a gold pill sized in px because the theme scales the root font on wide screens; a page can retint it through --back-a, --back-b and --back-glow */
   body a.back-btn,
   body a.pisces-back {
     position: relative;
@@ -858,8 +842,7 @@
     transform: translateX(-3px);
   }
 
-  /* :where() keeps this default tint at zero specificity, so a page that sets its own --back-a, --back-b
-     and --back-glow (Shadow Rent) still wins. */
+  /* :where() keeps this default tint at zero specificity, so a page that sets its own --back-* colours wins */
   :where(body.an-day-mode a.back-btn, body.an-day-mode a.pisces-back) {
     --back-a: #8fe3d8;
     --back-b: #0f8a8a;
@@ -979,9 +962,7 @@
     background: rgba(8, 7, 26, .82) !important;
   }
 
-  /* A backdrop blur re-samples and blurs whatever is behind it on every frame, and the canvas behind
-     redraws constantly. The page wrapper is nearly opaque in lite, so the cards on top of it gain
-     nothing from blurring and only cost fill rate on machines without a strong GPU. */
+  /* lite drops the backdrop blur: the page wrapper is nearly opaque there, so blurring behind the cards only costs fill rate */
   body.an-scene-lite *,
   body.an-scene-lite *::before,
   body.an-scene-lite *::after {
@@ -1016,8 +997,7 @@
     pointer-events: none;
   }
 
-  /* GPU-layer hints only for the iOS Safari fast-scroll overscroll gap;
-     unnecessary on desktop and can interfere with wheel/trackpad hit-testing there */
+  /* layer hints for the iOS Safari fast scroll gap only, because on desktop they can disturb wheel and trackpad hit testing */
   @media (hover: none),
   (pointer: coarse) {
     .masthead {
@@ -1192,8 +1172,7 @@
     width: 16px !important;
   }
 
-  /* the theme reserves space for a table-of-contents sidebar on every page;
-     nothing on this site uses page TOC, so reclaim that width */
+  /* the theme reserves a table of contents column that no page here uses, so its width is reclaimed */
   .page {
     padding-right: 0 !important;
   }
@@ -1232,7 +1211,7 @@
     color: #fff !important;
   }
 
-  /* Day mode selects with a teal wash and dark text. Surfaces that stay dark in day mode keep white text. */
+  /* day mode selects with a teal wash and dark text, and surfaces that stay dark keep white text */
   body.an-day-mode ::selection {
     background: rgba(15, 138, 138, .3) !important;
     color: #06302f !important;
@@ -1256,8 +1235,7 @@
     display: none !important;
   }
 
-  /* The copyright line sits on a small frosted plate with solid text so it stays readable over the
-     meadow, the river, and the lotuses behind the page. */
+  /* the copyright line sits on a small frosted plate, so it stays readable over the scene behind the page */
   .page__footer::after {
     content: "✦  © 2026 Cao Thien An Nguyen  ✦";
     display: block;
@@ -1596,8 +1574,7 @@
     filter: drop-shadow(0 4px 12px rgba(201, 162, 39, .5));
   }
 
-  /* the label sits on a small solid pill, because the faint italic text it had was lost against the
-     meadow, the stars and the page text behind it */
+  /* the label sits on a small solid pill, so it stays readable over the meadow, the stars and the page text */
   #an-top span {
     font-family: 'Cormorant Garamond', serif;
     font-size: .8rem;
@@ -1670,9 +1647,7 @@
       cursor: auto !important;
     }
 
-    /* body keeps its own dark/day background here (unlike html and the wrappers below):
-       it is the last opaque layer under the fixed canvas, so a resize-triggered repaint
-       gap shows body's color instead of the browser's own white page background. */
+    /* body keeps an opaque background as the last layer under the canvas, so a resize gap shows its colour instead of white */
     html,
     #main,
     .wrapper,
@@ -1690,8 +1665,7 @@
       display: none !important;
     }
 
-    /* The custom cursor is hidden at this width, so the native cursor has to come back
-       for anyone browsing in a narrow window on a desktop. */
+    /* the custom cursor is hidden at this width, so a narrow desktop window gets the native cursor */
     body.an-cursor-on,
     body.an-cursor-on * {
       cursor: auto !important;
@@ -1843,7 +1817,7 @@
     opacity: 1 !important;
   }
 
-  /* disable click trên title + tên tác giả */
+  /* the page title and the author name do not react to clicks */
   .page__title,
   .page__title a,
   .author__name,
@@ -1852,7 +1826,7 @@
     cursor: default !important;
   }
 
-  /* mask cho Saturn body + Moon crescent: đổi màu theo nền */
+  /* masks for the Saturn body and the Moon crescent, tinted to match the background */
   .an-ring-mask {
     fill: #03010a;
   }
@@ -1912,10 +1886,7 @@
     color: #008080;
   }
 
-  /* Panels and navigation polish. The sidebar and the content card share one surface: a soft gradient
-     glass, a gold hairline all the way round, a lit top edge and a long low shadow. Every colour below
-     comes from the tokens in these two rules, so day and night are always the same design with
-     different values. */
+  /* the sidebar and the content card share one glass surface, and every colour comes from the tokens in these two rules */
   :root {
     --panel-r: 20px;
     --panel-bg: linear-gradient(180deg, rgba(14, 11, 40, .62), rgba(6, 4, 24, .46));
@@ -1949,9 +1920,7 @@
     box-shadow: var(--panel-lit), var(--panel-shadow) !important;
   }
 
-  /* the sidebar top lines up with the content card, and on a phone it no longer touches the menu bar;
-     the theme dims the whole sidebar to 75 percent until it is hovered, which left the avatar, the
-     text and the icons looking washed out, so it stays fully opaque */
+  /* the sidebar top lines up with the content card and stays fully opaque, because the theme dims it until hovered */
   body .sidebar,
   body.an-day-mode .sidebar {
     opacity: 1 !important;
@@ -1970,7 +1939,7 @@
     padding-top: 16px !important;
     width: 100% !important;
     position: relative !important;
-    /* the list is centred as a block; on a phone the wrapper would otherwise lay it out in a row */
+    /* the list is centred as a block, because the phone wrapper lays it out in a row */
     flex-direction: column !important;
     align-items: center !important;
   }
@@ -1992,8 +1961,7 @@
     min-width: 200px;
     align-items: stretch !important;
     gap: 6px !important;
-    /* the list also carries its own 1px top border inline, which would double the hairline above;
-       clipping the top pixel hides it without touching the rows */
+    /* the list has its own 1px inline top border, so the top pixel is clipped to avoid a double hairline */
     clip-path: inset(1px 0 0 0);
   }
 
@@ -2005,8 +1973,7 @@
     font-family: 'Cormorant Garamond', serif;
   }
 
-  /* the location is a quiet line, not a link, laid out exactly like the link rows so its icon sits in
-     the same column */
+  /* the location is plain text laid out like the link rows, so its icon sits in the same column */
   body .sidebar .author__urls li[itemprop="homeLocation"] {
     display: flex;
     align-items: center;
@@ -2070,7 +2037,7 @@
     outline-offset: 2px;
   }
 
-  /* the page you are on is marked in the menu: same pill, with a filled tone and a gold underline */
+  /* the current page is marked in the menu with a filled pill and a gold underline */
   body .masthead .masthead__menu-item a.is-current {
     background: rgba(201, 162, 39, .17) !important;
     border-color: rgba(201, 162, 39, .62) !important;
@@ -2114,9 +2081,7 @@
     var r1 = hex2rgb(c1), r2 = hex2rgb(c2);
     return Math.round(r1[0] + (r2[0] - r1[0]) * t) + ',' + Math.round(r1[1] + (r2[1] - r1[1]) * t) + ',' + Math.round(r1[2] + (r2[2] - r1[2]) * t);
   }
-  /* drawCastle() runs up to 3x per frame (1 real pass + 2 river-reflection passes) with
-     the same themeT, so its lerpC(...) calls recompute identical results 3 times. Cache
-     within a single frame, cleared at the top of render(). */
+  // drawCastle() can run three times per frame with the same themeT, so lerpC results are cached for that frame
   var _lerpCCache = {};
   function lerpCCached(c1, c2, t) {
     var k = c1 + '|' + c2 + '|' + t;
@@ -2139,9 +2104,7 @@
   var globalPropAngle = 0;
 
   document.addEventListener('DOMContentLoaded', function () {
-    /* The custom cursor requires a fine hovering pointer. Touchscreen laptops report
-       maxTouchPoints above zero while a mouse drives them, so touch support alone does
-       not decide this. */
+    // the custom cursor needs a fine hovering pointer; touch support alone does not rule it out, since touchscreen laptops use a mouse too
     var canHover = window.matchMedia
       ? (window.matchMedia('(pointer: fine)').matches && window.matchMedia('(hover: hover)').matches)
       : !(('ontouchstart' in window) || (navigator.maxTouchPoints > 0));
@@ -2153,8 +2116,7 @@
     var lastRafTick = lastTick;
     var lastRenderTick = 0;
     var slowFrameCount = 0;
-    /* a tier change builds its bitmaps in the first frames, which are slow by nature, so the frame monitor
-       waits a moment before it judges the new tier */
+    // a tier change builds its bitmaps in the first frames, so the frame monitor waits before judging the new tier
     var autoGraceUntil = 0;
     var frameScale = 1;
     var mainRafId = null;
@@ -2174,9 +2136,7 @@
     } catch (err) {
     }
 
-    /* Auto starts on balanced and then watches the real frame times. A machine with headroom is
-       promoted to full, one that stutters is dropped to balanced or lite. The tier it had to fall
-       back to is remembered for the tab session so the next page does not repeat the stutter. */
+    // Auto starts on balanced, moves to full with headroom or down when frames stutter, and remembers a drop for the tab session
     var autoCapKey = 'an_auto_cap';
     var autoCap = '';
     try { autoCap = sessionStorage.getItem(autoCapKey) || ''; } catch (err) { }
@@ -2206,17 +2166,13 @@
       if (autoCap === 'lite') return 'lite';
       var cores = autoCores;
       var memory = autoMemory;
-      /* Everything but a very small machine starts on balanced, because the core and memory counts say
-         little about how fast the scene really runs. The frame monitor in render() drops it to lite
-         within a few seconds if it stutters, and a machine with spare time is promoted to full. */
+      // all but very small machines start on balanced, because core and memory counts say little about real speed
       if (isTouch) return cores <= 2 || memory <= 4 ? 'lite' : 'balanced';
       return cores <= 2 || memory <= 2 ? 'lite' : 'balanced';
     }
 
     function applySceneQuality() {
-      /* Auto follows the system setting for reduced motion and picks lite. A tier the visitor chose with
-         the button is respected, because the setting is often on only because a school or remote
-         machine switched animations off, and it left the Full choice with the same bare scene as Lite. */
+      // Auto follows the reduced motion setting and picks lite, while a tier the visitor chose is always respected
       sceneQuality = sceneQualityPreference === 'auto' ? getAutoSceneQuality() : sceneQualityPreference;
       document.body.classList.toggle('an-scene-lite', sceneQuality === 'lite');
       document.body.setAttribute('data-scene-tier', sceneQuality);
@@ -2225,7 +2181,7 @@
       refreshQualityLabel();
     }
 
-    /* the button shows the choice the visitor made: Auto, Full or Lite */
+    // the button shows the choice the visitor made: Auto, Full or Lite
     function refreshQualityLabel() {
       var qualityButton = document.getElementById('an-scene-quality');
       if (!qualityButton) return;
@@ -2242,8 +2198,7 @@
       sceneQualityPreference = sceneQualityPreference === 'auto' ? 'full' : sceneQualityPreference === 'full' ? 'lite' : 'auto';
       try { localStorage.setItem(sceneQualityKey, sceneQualityPreference); } catch (err) { }
       if (sceneQualityPreference === 'auto') {
-        /* choosing Auto again gives it a fresh start: the tier it fell back to earlier in this tab is
-           forgotten, so it measures the machine again instead of staying stuck on lite */
+        // choosing Auto again forgets the tier it fell back to in this tab, so the machine is measured afresh
         autoCap = '';
         try { sessionStorage.removeItem(autoCapKey); } catch (err) { }
         refreshAutoCanFull();
@@ -2268,8 +2223,7 @@
       var rg = document.createElement('div'); rg.id = 'an-ring';
       var cursorLive = false, lastCursorT = performance.now();
 
-      /* The native cursor is hidden only while the custom one is verifiably drawing: after
-         the first real mouse movement, and never while a finger or stylus is the input. */
+      // the native cursor is hidden only after a real mouse movement, never while a finger or stylus is the input
       function setCursorLive(on) {
         if (cursorLive === on) return;
         cursorLive = on;
@@ -2327,17 +2281,13 @@
         mx.restore();
       }
 
-      /* Both cursor pieces are centred on the pointer with a transform, so moving them never
-         triggers layout. */
+      // both cursor pieces are centred on the pointer with a transform, so moving them never triggers layout
       function placeCursor() {
         mc.style.transform = 'translate(calc(' + cX + 'px - 50%), calc(' + cY + 'px - 50%))';
         rg.style.transform = 'translate(calc(' + rX + 'px - 50%), calc(' + rY + 'px - 50%))';
       }
 
-      /* The cursor artwork only changes with the theme and the hover state, except the sun's turning
-         rays, so it is painted again only then. The two pieces are moved only while the pointer or the
-         trailing ring is actually moving, which leaves a resting pointer with no work at all. The pointer
-         position itself is still read from the mouse events, never from this loop. */
+      // the cursor is repainted only when its look changes and moved only while the pointer or ring moves, so a resting pointer costs nothing
       var drawnCursorKey = '', placedX = NaN, placedY = NaN, placedRX = NaN, placedRY = NaN;
 
       function cursorLoop() {
@@ -2355,8 +2305,7 @@
           }
           drawnCursorKey = cursorKey;
         }
-        /* the ring eases toward the pointer by elapsed time, so it trails by the same amount of
-           real time whether the page runs at 144fps or 10fps */
+        // the ring eases toward the pointer by elapsed time, so it trails the same at 144fps and at 10fps
         var cNow = performance.now(), cDt = Math.min(250, cNow - lastCursorT);
         lastCursorT = cNow;
         var cEase = 1 - Math.pow(.88, cDt / 16.667);
@@ -2417,18 +2366,13 @@
     }
 
     var bg = document.createElement('canvas'); bg.id = 'an-bg'; document.body.prepend(bg);
-    /* The sky gradient covers every pixel each frame, so the canvas can be declared opaque. The
-       browser then skips blending it with the page behind and can drop whatever it hides. */
+    // the sky gradient covers every pixel, so the canvas is opaque and the browser skips blending it with the page
     var ctx = bg.getContext('2d', { alpha: false });
     var W = 0, H = 0;
-    /* W and H are the screen the scene is composed for. On touch screens the canvas carries
-       extra rows below H that reflect the foot of the scene. */
+    // W and H are the screen the scene is composed for; on touch screens the canvas has extra rows below H that mirror its foot
     var BLEED = isTouch ? 160 : 0;
     if (BLEED) bg.className = 'an-bg-bleed';
-    /* Assigning canvas.width wipes the bitmap, so the buffer is resized only when the size
-       really changed. The buffer takes its height from the element, which stays put while a
-       phone's URL bar slides in or out. A small height change on touch keeps the current
-       buffer instead of blanking the sky, and the next frame redraws after any real resize. */
+    // the buffer is resized only when the size really changed, because assigning canvas.width wipes it and would blank the sky
     function resize() {
       var nw = window.innerWidth, nh = bg.clientHeight ? bg.clientHeight - BLEED : window.innerHeight;
       if (bg.width === nw && bg.height === nh + BLEED) return;
@@ -2449,15 +2393,13 @@
 
       mtnA = Math.min(1, Math.max(0, (scrollPct - 0.40) / 0.20));
       shipA = Math.min(1, Math.max(0, (scrollPct - 0.30) / 0.20));
-      /* The castle fades in over a short stretch and eases in. While it is half transparent the bright
-         valley between the nearest ranges shows through its walls, so the less time it spends there the better. */
+      // the castle eases in over a short stretch, because the bright valley shows through its walls while it is half transparent
       var casT = Math.min(1, Math.max(0, (scrollPct - 0.74) / 0.07));
       casA = casT * casT * (3 - 2 * casT);
       skyA = Math.max(0, 1 - (scrollPct / 0.35));
 
       if (maxScroll < 300) { mtnA = 1; casA = 1; skyA = 1; shipA = 1; }
-      /* On a phone the fixed button would sit over the text for the last third of the page, so it
-         only appears once the reader is within a screen's tail of the very bottom. */
+      // on a phone the fixed button would cover the text, so it appears only near the very bottom of the page
       var narrow = isTouch || window.innerWidth <= 768;
       var showControls = casA > 0.05 && (!narrow || maxScroll - s < 220);
       document.body.classList.toggle('an-scene-controls-visible', showControls);
@@ -2665,8 +2607,8 @@
       ctx.restore();
     }
 
-    // núi bản mới: 4 lớp sin/cos + nhiễu, viền sáng đỉnh + sương mù + chùa trên đỉnh lớp 2
-    // toạ độ vẫn kiểu [xFrac,yFrac] như cũ nên xài chung pipeline scale mobile, khỏi đụng
+    // mountains: four ridge layers of sine waves plus noise, with lit crests, mist, and a pagoda on the second layer
+    // points are [xFrac, yFrac] fractions, so every ridge goes through the same mobile scaling
     var MTN_COLORS = [
       { nTop: '#161833', nBot: '#101224', dTop: '#8cbcd1', dBot: '#c6e8f5' },
       { nTop: '#101429', nBot: '#0c0d1c', dTop: '#68a1b5', dBot: '#8cbcd1' },
@@ -2680,7 +2622,7 @@
     function genMtnLayers(MVW) {
       var configs = [
         { baseY: 0.35, amp: 0.08, f1: 1.5, f2: 2.3, p: 0.0, detail: 0.15, lift: 0.07 },
-        { baseY: 0.48, amp: 0.11, f1: 2.1, f2: 3.7, p: 2.5, detail: 0.12, lift: 0.07 }, // lớp 2: chùa Thiên Mụ đứng ở đây
+        { baseY: 0.48, amp: 0.11, f1: 2.1, f2: 3.7, p: 2.5, detail: 0.12, lift: 0.07 }, // this ridge carries the Thien Mu pagoda
         { baseY: 0.62, amp: 0.14, f1: 1.8, f2: 3.1, p: 4.2, detail: 0.10, lift: 0.06 },
         { baseY: 0.78, amp: 0.16, f1: 1.2, f2: 2.5, p: 1.1, detail: 0.08, lift: 0.05 }
       ];
@@ -2696,7 +2638,7 @@
           var noise1 = Math.sin(nx * Math.PI * 2 * cfg.f1 * 5) * cfg.detail;
           var microNoise = Math.cos(nx * Math.PI * 2 * cfg.f1 * 18) * (cfg.detail * 0.3);
           var yFrac = cfg.baseY - wave1 * cfg.amp - wave2 * (cfg.amp * 0.5) - noise1 * cfg.amp - microNoise * cfg.amp;
-          /* the two sides climb toward the screen edges and the middle stays low, so the ranges frame the gate */
+          // the two sides climb toward the screen edges and the middle stays low, so the ranges frame the gate
           yFrac -= cfg.lift * Math.pow(Math.abs(nx * 2 - 1), 1.6);
           points.push([x / MVW, yFrac]);
         }
@@ -2714,8 +2656,7 @@
       return layers;
     }
 
-    /* Phuoc Duyen tower of Thien Mu: seven square tiers that narrow toward the top, each with a thin
-       overhanging eave, standing on a low plinth. It is a clear silhouette on the second range. */
+    // Phuoc Duyen tower of Thien Mu: seven square tiers that narrow toward the top, on a low plinth
     function drawMtnPagoda(cx, cy, color, t, MVW) {
       var ps = Math.max(MVW / 1280, 0.5) * 1.25;
       ctx.shadowBlur = 12 * ps;
@@ -2762,9 +2703,7 @@
       mistGrad.addColorStop(0.4, 'rgba(' + mistColorRGB + ',0.25)');
       mistGrad.addColorStop(1, 'rgba(' + mistColorRGB + ',0.65)');
       ctx.fillStyle = mistGrad;
-      /* 'screen' makes the GPU read back the pixels under the mist, so it is replaced by the two
-         cheap modes it resembles: additive glow over the dark night mountains and a plain alpha
-         blend over the bright day ones, cross faded while the theme changes. */
+      // 'screen' forces a GPU readback, so an additive glow at night cross fades into a plain alpha blend by day
       var baseAlpha = ctx.globalAlpha;
       if (t < 0.98) {
         ctx.globalAlpha = baseAlpha * (t > 0.02 ? 1 - t : 1);
@@ -2780,10 +2719,7 @@
       ctx.globalCompositeOperation = 'source-over';
     }
 
-    /* The four ridge layers never move, only the theme blend changes them. Each one is painted once
-       into its own bitmap and pasted every frame, while the mist drifting between the layers stays
-       live. The bitmaps are rebuilt only when the window size changes or the day and night blend is
-       moving, so a still page costs four drawImage calls instead of about 1200 curve segments. */
+    // each ridge layer is painted once into a bitmap and pasted every frame, rebuilt only on resize or during a theme fade
     var MTN_CACHE = [], MTN_CACHE_KEY = '';
     var MTN_CACHE_MARGIN = 80;
 
@@ -2811,14 +2747,14 @@
       ctx.closePath();
       ctx.fill();
 
-      // viền sáng đỉnh cho nét hơn
+      // lit rim that sharpens the crest
       ctx.strokeStyle = 'rgba(200,220,255,' + (0.1 + 0.15 * t) + ')';
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      // chùa Thiên Mụ trên đỉnh dãy thứ hai, nổi lên trước bóng dãy xa
+      // the pagoda stands on the second ridge, in front of the far range
       if (i === 1 && MTN_PAGODA.exists) {
-        /* darker than the pale far ridge by day, a little lighter than the dark one at night */
+        // darker than the pale far ridge by day, a little lighter than the dark one at night
         var pc = cTop.split(','), pk = t > 0.5 ? 0.72 : 3.0;
         var pagodaColor = 'rgb(' + Math.min(255, Math.round(pc[0] * pk)) + ',' + Math.min(255, Math.round(pc[1] * pk)) + ',' + Math.min(255, Math.round(pc[2] * pk)) + ')';
         drawMtnPagoda(MTN_PAGODA.xFrac * MVW, peakY([0, MTN_PAGODA.yFrac]), pagodaColor, t, MVW);
@@ -2832,7 +2768,7 @@
       var mScale = isMobilePortrait ? 0.65 : (W < 768 ? 0.45 : 0.85);
       var MVW = W < 768 ? 900 : W;
       var yOffset = isMobilePortrait ? H * 0.12 : (W < 768 ? H * 0.32 : 0);
-      var minPeakY = isMobilePortrait ? H * 0.20 : 0; // Kẹp cứng: đỉnh núi ko bao giờ vượt quá 20% chiều cao màn hình dọc, phòng công thức sóng/nhiễu mới lỡ tạo đỉnh cao bất thường
+      var minPeakY = isMobilePortrait ? H * 0.20 : 0; // hard limit: on a portrait phone no peak rises into the top 20% of the screen
       function peakY(p) { var y = p[1] * H * mScale + yOffset; return minPeakY ? Math.max(y, minPeakY) : y; }
 
       if (!MTN_LAYERS || MTN_MVW !== MVW) { MTN_LAYERS = genMtnLayers(MVW); MTN_MVW = MVW; }
@@ -2848,7 +2784,7 @@
           c = MTN_CACHE[i] = { cv: document.createElement('canvas'), t: -1, top: 0, w: 0, h: 0 };
           c.cx = c.cv.getContext('2d');
         }
-        /* mid switch a layer is repainted every 3% of the fade, and always at the final day or night */
+        // mid switch a layer is repainted every 3% of the fade, and always at the final day or night
         if (c.t !== t && (Math.abs(c.t - t) > 0.03 || t === 0 || t === 1)) {
           var layerTop = 1e9, pts = MTN_LAYERS[i];
           for (var k = 0; k < pts.length; k++) { var yy = peakY(pts[k]); if (yy < layerTop) layerTop = yy; }
@@ -2869,7 +2805,7 @@
         }
         ctx.drawImage(c.cv, 0, c.top);
 
-        // sương mù xen giữa các lớp
+        // mist drifting between the layers
         if (i < MTN_LAYERS.length - 1 && sceneQuality !== 'lite') { drawMtnMist(i, mScale, yOffset, MVW, t); }
       }
 
@@ -2888,9 +2824,9 @@
       ctx.restore();
     }
 
-    /* Hue Imperial City Architecture - Ngo Mon Gate and Extended Citadel */
+    // Hue Imperial City: Ngo Mon gate and the citadel walls
 {% include head/scene-castle.html %}
-    // đồng hoa — khởi tạo dữ liệu
+    // flower meadow data
     var FLOWERS = (function () {
       var types = ['poppy', 'lavender', 'cosmos', 'daisy', 'buttercup', 'bluebell'];
       return Array.from({ length: 220 }, function () {
@@ -2935,7 +2871,7 @@
       var bY = H * (H > W ? 0.65 : 0.82), mH = H - bY, nt = meadowStill ? 0 : activeTime * 0.001;
       var sc = Math.max(W / 1280, H > W ? 1.2 : 0.4);
 
-      // ── 3 lớp đồi nhấp nhô, xa → gần ──
+      // three rolling hill layers, far to near
       ctx.globalAlpha = a * t;
       var hills = [
         { yOff: 0.04, amp: 0.07, wv: 3.2, spd: 0.05, c0: '#8fc46e', c1: '#6aaa4e', op: 0.70 },
@@ -2958,7 +2894,7 @@
       });
       ctx.globalAlpha = a * t;
 
-      // ── Đường ngự đạo: lối đá dẫn từ cửa giữa ra phía trước ──
+      // royal path: paving stones leading out from the centre gate
       var pathMob = W < 768, pathS = Math.max((pathMob ? 900 : W) / 1280, pathMob ? 0.9 : .4) * 1.1 * (pathMob ? 1.25 : 1);
       var pathTop = bY + mH * 0.02, pathBot = bY + mH * 0.62, pw0 = 46 * pathS, pw1 = 150 * pathS;
       var pathG = ctx.createLinearGradient(0, pathTop, 0, pathBot);
@@ -2976,7 +2912,7 @@
       }
       ctx.globalAlpha = a * t;
 
-      // ── Cỏ mềm (xa → gần) ──
+      // soft grass, far to near
       ctx.lineCap = 'round';
       GRASS.forEach(function (g) {
         var px = g.x * W, py = bY + g.layer * mH * 0.96;
@@ -2990,7 +2926,7 @@
         ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo(px + sway * 0.5, py - gh * 0.55, px + sway, py - gh); ctx.stroke();
       });
 
-      // ── Hoa đồng nội — sắp xếp xa → gần ──
+      // wild flowers, sorted far to near
       FLOWERS_BY_DEPTH.forEach(function (fl) {
         var px = fl.x * W;
         var py = bY + fl.layer * mH * 0.88;
@@ -3001,13 +2937,12 @@
 
         ctx.save(); ctx.translate(px + sway * 0.4, py);
         var alp = t * (0.62 + fl.layer * 0.32);
-        // Cuống hoa
+        // flower stem
         ctx.strokeStyle = 'rgba(38,108,28,' + (alp * 0.88) + ')';
         ctx.lineWidth = 1.2 * fsc; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(-sway * 0.4, 28 * fsc); ctx.quadraticCurveTo(0, 13 * fsc, 0, 0); ctx.stroke();
 
-        /* the head never changes shape, so it is painted once per size in full day colour and then stamped.
-           The theme fade is applied while stamping, so a switch never repaints the 220 heads */
+        // each flower head is painted once per size in day colour and then stamped, so a theme fade never repaints the 220 heads
         var head = riverSprite(fl, '_head', String(fsc),
           Math.ceil(22 * fsc) + 2, Math.ceil(33 * fsc) + 2, function (ctx) {
         var alp = 0.62 + fl.layer * 0.32;
@@ -3070,7 +3005,7 @@
         ctx.restore();
       });
 
-      // ── Cánh hoa / hạt phấn bay ──
+      // drifting petals and pollen
       if (!meadowStill) MPETALS.forEach(function (p) {
         var px = (p.x + Math.sin(nt * p.sp + p.ph) * 0.055) * W;
         var rawY = (p.y - nt * p.sp * 0.038) % 1;
@@ -3087,9 +3022,7 @@
       ctx.restore();
     }
 
-    /* Lite keeps the meadow as a picture: the hills, the royal path, the grass and the flowers are painted
-       once for the window size, with no sway and no drifting petals, and one drawImage puts them on
-       screen each frame. Without it Lite showed a bare green slab below the castle. */
+    // lite paints the meadow once as a still picture for the window size and pastes it each frame
     function drawMeadowCached(a, t) {
       if (t < 0.01 || a <= 0.003) return;
       var bY = H * (H > W ? 0.65 : 0.82), mH = H - bY;
@@ -3184,10 +3117,7 @@
       ctx.restore();
     }
 
-    /* Balanced quality shows the same trees as full, drawn once per window size into a bitmap. Each frame
-       only pastes the two halves with a tiny rotation around the trunk, so the trees still sway and shake
-       when clicked, without redrawing thousands of blossoms. The theme fade is the paste opacity. Full
-       keeps the live version, which also reacts to the cursor. */
+    // balanced paints the full trees once per window size, then pastes the two halves with a tiny rotation so they still sway and shake
     function drawCherryTreesCached(a, t) {
       if (t < 0.01 || a <= 0.003) return;
       var y0 = Math.floor(H * 0.2), ch = H - y0, halfW = Math.ceil(W / 2);
@@ -3363,7 +3293,7 @@
       ctx.fillStyle = gWood; ctx.fill(SPATH.rudder1); ctx.fill(SPATH.rudder2);
       ctx.strokeStyle = 'rgb(' + lerpC('#06050d', '#311d0e', t) + ')'; ctx.lineWidth = 2; ctx.stroke(SPATH.rudder2);
 
-      // Cabins (drawn BEFORE hull)
+      // cabins, drawn before the hull that covers their foot
       ctx.lineWidth = 2; ctx.strokeStyle = 'rgb(' + lerpC('#050308', '#2a1a12', t) + ')';
       [SPATH.cb1, SPATH.cb2, SPATH.cb3].forEach(function (p) {
         ctx.fillStyle = gCabin; ctx.fill(p); ctx.stroke(p);
@@ -3372,7 +3302,7 @@
         ctx.fillStyle = gRoof; ctx.fill(p); ctx.stroke(p);
       });
 
-      // Vách gỗ (Wood panels) - add vertical lines to cabins
+      // vertical wood panel lines on the cabins
       ctx.save();
       ctx.strokeStyle = 'rgba(0,0,0,0.1)'; ctx.lineWidth = 1; ctx.setLineDash([6, 4]);
       for (var vx = 150; vx < 460; vx += 25) { ctx.beginPath(); ctx.moveTo(vx, 160); ctx.lineTo(vx, 250); ctx.stroke(); }
@@ -3380,7 +3310,7 @@
       for (var vx = 280; vx < 340; vx += 20) { ctx.beginPath(); ctx.moveTo(vx, 40); ctx.lineTo(vx, 80); ctx.stroke(); }
       ctx.restore();
 
-      // Cửa sổ: Căn chỉnh đều đặn, chia ô rõ ràng
+      // evenly spaced windows with clear panes
       var windows = [];
       for (var wx = 180; wx <= 420; wx += 40) windows.push([wx, 185]);
       for (var wx = 240; wx <= 360; wx += 40) windows.push([wx, 110]);
@@ -3393,13 +3323,13 @@
         ctx.beginPath(); roundRectSafe(ctx, w[0], w[1], wW, wH, 2); ctx.fill();
         ctx.shadowBlur = 0;
 
-        // Chia ô (window frame crossbar)
+        // window crossbar
         ctx.strokeStyle = isNight ? '#3e2723' : '#1a100e'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(w[0] + wW / 2, w[1]); ctx.lineTo(w[0] + wW / 2, w[1] + wH); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(w[0], w[1] + wH / 2); ctx.lineTo(w[0] + wW, w[1] + wH / 2); ctx.stroke();
       });
 
-      // Lồng đèn đỏ treo dưới mái hiên
+      // red lanterns under the eave
       var lf = isNight ? (0.8 + 0.2 * Math.sin(nt * 3)) : 1;
       [[135, 160], [455, 160], [195, 90], [385, 90], [275, 40], [340, 40]].forEach(function (pos) {
         var lx = pos[0], ly = pos[1];
@@ -3411,11 +3341,11 @@
         ctx.strokeStyle = '#222'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly - 5); ctx.stroke();
       });
 
-      // Hull (OVER bottom of cabins)
+      // hull, drawn over the foot of the cabins
       ctx.fillStyle = gWood; ctx.strokeStyle = 'rgb(' + lerpC('#050308', '#2a1a12', t) + ')'; ctx.lineWidth = 3;
       ctx.fill(SPATH.hull); ctx.stroke(SPATH.hull);
 
-      // Vách gỗ hull (Wood panels on hull)
+      // wood panels on the hull
       ctx.save(); ctx.globalAlpha = 0.5; ctx.strokeStyle = 'rgb(' + lerpC('#080510', '#3b2518', t) + ')'; ctx.lineWidth = 2;
       ctx.stroke(SPATH.wl1); ctx.stroke(SPATH.wl2); ctx.stroke(SPATH.wl3); ctx.stroke(SPATH.wl4);
       // Vertical panels
@@ -3442,7 +3372,7 @@
       ctx.beginPath(); ctx.moveTo(310, -30); ctx.lineTo(170, 50); ctx.stroke(); ctx.beginPath(); ctx.moveTo(310, -10); ctx.lineTo(450, 160); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(170, 0); ctx.lineTo(80, 230); ctx.stroke(); ctx.beginPath(); ctx.moveTo(170, 50); ctx.lineTo(220, 150); ctx.stroke();
 
-      // Flag (correct wind)
+      // flag, blown along the wind
       var fx = 310, fy = -45, fw = -55, fh = 35;
       var wave1 = Math.sin(nt * 8) * 8, wave2 = Math.sin(nt * 8 - 1) * 8;
       ctx.fillStyle = 'rgb(' + lerpC('#661111', '#da251d', t) + ')';
@@ -3602,9 +3532,7 @@
       ctx.restore();
     }
 
-    /* The three colour bands behind the stars drift only a few pixels a second, so they are drawn
-       at half resolution into a side canvas about six times a second and blitted each frame,
-       instead of rebuilding three full height gradient polygons every frame. */
+    // the three colour bands drift slowly, so they are drawn at half resolution about six times a second and pasted each frame
     var SKY_BANDS = [
       { y: 0.06, col1: 'rgba(0,255,160,', col2: 'rgba(0,180,255,', amp: 0.035, spd: 0.8, wv: 3.5 },
       { y: 0.12, col1: 'rgba(100,50,220,', col2: 'rgba(150,50,255,', amp: 0.028, spd: 0.6, wv: 2.8 },
@@ -3639,8 +3567,7 @@
           grad.addColorStop(0, b.col1 + '0)'); grad.addColorStop(0.35, b.col1 + (pulse * 0.8) + ')'); grad.addColorStop(0.5, b.col2 + (pulse * 1.1) + ')'); grad.addColorStop(0.65, b.col1 + (pulse * 0.8) + ')'); grad.addColorStop(1, b.col1 + '0)');
           c.fillStyle = grad; c.fill();
         });
-        /* below 70% of the screen the bands are already under 3% alpha, so the side canvas stops
-           there and a short fade removes the cut edge */
+        // the bands are nearly invisible below 70% of the screen, so the side canvas stops there and a short fade hides its edge
         var fadeTop = H * (SKY_BAND_REACH - 0.15), fade = c.createLinearGradient(0, fadeTop, 0, H * SKY_BAND_REACH);
         fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, 'rgba(0,0,0,1)');
         c.globalCompositeOperation = 'destination-out';
@@ -3657,23 +3584,21 @@
       var rafGap = now - lastRafTick;
       lastRafTick = now;
       var themeGoal = document.body.classList.contains('an-day-mode') ? 1 : 0;
-      /* a theme switch repaints the page and rebuilds the layers for a moment, which says nothing about
-         the machine, so Auto judges frames again only after the switch has settled */
+      // a theme switch rebuilds layers for a moment, so Auto judges frames again only after it has settled
       if (themeT !== themeGoal) { autoGraceUntil = Math.max(autoGraceUntil, now + 1500); slowFrameCount = 0; }
       if (sceneQualityPreference === 'auto') {
         if (sceneQuality === 'balanced') {
           if (activeTime > 2500 && now > autoGraceUntil) slowFrameCount = rafGap > 50 ? slowFrameCount + 1 : Math.max(0, slowFrameCount - 1);
           if (slowFrameCount >= 6) setAutoTier('lite', 'lite');
         } else if (sceneQuality === 'full') {
-          /* full asks for 60fps, so a gap past 40ms means the machine cannot keep up */
+          // full asks for 60fps, so a gap past 40ms means the machine cannot keep up
           if (now > autoGraceUntil) slowFrameCount = rafGap > 40 ? slowFrameCount + 1 : Math.max(0, slowFrameCount - 1);
           if (slowFrameCount >= 12) setAutoTier('balanced', 'balanced');
         }
       }
       var frameInterval = sceneQuality === 'full' ? 1000 / 60 : sceneQuality === 'balanced' ? 1000 / 30 : 1000 / 20;
       var elapsed = now - lastRenderTick;
-      /* a couple of ms of tolerance keeps a 30fps target on a 60Hz display from slipping to
-         every third refresh, which reads as judder */
+      // a small tolerance keeps a 30fps target on a 60Hz display from slipping to every third refresh, which reads as judder
       if (elapsed < frameInterval - 3) return;
       frameScale = lastRenderTick === 0 ? 1 : Math.min(4, Math.max(0.5, elapsed / 16.667));
       lastRenderTick = now;
@@ -3682,17 +3607,14 @@
       var drawStart = performance.now();
 
       ctx.clearRect(0, 0, W, H);
-      /* Once the castle has faded in completely, its bitmap is opaque from the horizon down and the
-         meadow and river are painted over that. Everything drawn before the castle (sky, mountains,
-         mist, forest, fireworks) is hidden there, so it is clipped to the area above the horizon. */
+      // once the castle is fully opaque it hides the sky, mountains and mist below the horizon, so they are clipped to the area above it
       var occludeY = casA >= 0.999 ? Math.min(H, Math.ceil(H * (H > W ? 0.65 : 0.82)) + 2) : H;
       var occluding = occludeY < H;
       if (occluding) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, occludeY); ctx.clip(); }
       var nt = activeTime * .001;
       _lerpCCache = {};
 
-      /* the sky follows elapsed time, so a switch lasts as long as the page fade on every tier and a slow
-         machine does not keep rebuilding layers for many seconds */
+      // the sky follows elapsed time, so a switch takes as long as the page fade on every tier
       themeT += (themeGoal - themeT) * (1 - Math.pow(0.96, frameScale));
       if (Math.abs(themeGoal - themeT) < 0.004) themeT = themeGoal;
 
@@ -3780,9 +3702,9 @@
       if (mtnA > 0) drawMtns(mtnA, themeT);
       if (shipA > 0) drawAirship(shipA, themeT);
 
-      // pháo hoa tách khỏi casA để click chỗ nào cũng bắn đc, khỏi cần cuộn tới thành
-      // đặt sau núi trước thành: có thành thì thành che chân pháo hoa (như bắn từ trong thành)
-      // try/catch phòng lỡ lỗi thì khỏi treo luôn cái rAF loop
+      // fireworks do not depend on the castle, so a click launches them anywhere on the page
+      // they are drawn after the mountains and before the castle, whose walls hide their foot
+      // an error here must not stop the main animation loop
       try {
         renderFireworksLayer();
       } catch (fwErr) {
@@ -3790,7 +3712,7 @@
       }
 
       if (casA <= 0) {
-        /* nothing below the castle is simulated off screen, so drop whatever a click left behind */
+        // nothing below the castle is simulated off screen, so drop whatever a click left behind
         treeLeftShock = 0; treeRightShock = 0;
         for (var fi = FF.length - 1; fi >= 0; fi--) { if (FF[fi].isTemp) FF.splice(fi, 1); }
       }
@@ -3834,10 +3756,7 @@
         ctx.restore();
       }
 
-      /* Promotion only counts while the castle is on screen, because that is where full adds
-         work (mist, cherry trees). Judging at the top of the page would promote too eagerly.
-         A tier that has just started builds its layers on the first frames, which are many times
-         slower than the rest, so the cost is measured after the grace period only. */
+      // promotion is judged only while the castle is on screen, where full adds its work, and only after the grace period of a new tier
       if (sceneQualityPreference === 'auto' && (sceneQuality === 'balanced' || sceneQuality === 'full') && now > autoGraceUntil) {
         drawSamples++;
         var drawCost = performance.now() - drawStart;
@@ -3863,9 +3782,7 @@
         lastTick = performance.now();
         lastRafTick = lastTick;
         lastRenderTick = 0;
-        // cancel/clear trước khi tạo lại: phòng 'visible' bắn 2 lần liên tiếp (alt-tab nhanh
-        // kiểu gì đó, ko có 'hidden' xen giữa) sẽ đẻ ra 2 vòng render() + 2 chuỗi hẹn giờ
-        // chạy song song mãi, gây bắn dồn + lag dài dài
+        // clears the running loop and timers first, because two 'visible' events in a row would start two loops side by side
         cancelAnimationFrame(mainRafId);
         clearTimeout(fwTimeoutId);
         clearTimeout(shootTimeoutId);
@@ -4040,7 +3957,7 @@
     })();
   });
 
-  /* Block click/redirect trên page title & author namee */
+  // the page title and the author name do not navigate when clicked
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.page__title, .author__name').forEach(function (el) {
       var anchor = el.closest('a');
@@ -4052,7 +3969,7 @@
     });
   });
 
-  /* Vignette, film grain, typewriter tagline */
+  // vignette, film grain and typewriter tagline
   document.addEventListener('DOMContentLoaded', function () {
     var vig = document.createElement('div'); vig.id = 'an-vignette'; document.body.appendChild(vig);
     var grain = document.createElement('div'); grain.id = 'an-grain'; document.body.appendChild(grain);

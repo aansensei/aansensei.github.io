@@ -75,7 +75,7 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
   .vinyl-wrap svg{display:none;}
   .vinyl-wrap img{width:28px!important;height:28px!important;border-radius:4px;border:1.5px solid rgba(255,255,255,0.15);}
 }
-/* The card follows its own width: under 340px the controls take a full row, under 210px the vinyl and title shrink, under 175px the chevron and play button shrink. */
+/* the card follows its own width: below 340px, 210px and 175px its controls stack and shrink step by step */
 @container (max-width:340px){
   .song-card{padding:16px 14px;}
   .song-head{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px!important;row-gap:0!important;align-items:center;}
@@ -362,7 +362,7 @@ body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);bor
 </div>
 
 <script>
-// from 1025px up the contents card moves under the author card and sticks while reading, below that it leads the page like on the project pages
+// from 1025px the contents card sticks under the author card, below that it leads the page like on the project pages
 (function(){
   var toc=document.getElementById('aboutToc'),main=document.getElementById('main');
   var side=main&&main.querySelector('.sidebar');

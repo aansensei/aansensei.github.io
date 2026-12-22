@@ -7,7 +7,7 @@
       var nt = activeTime * 0.001;
       var isNight = t <= 0.5;
 
-      // Aura
+      // aura
       if (!isReflection) {
         ctx.globalAlpha = a * (1 - t);
         var am = ctx.createRadialGradient(W / 2, H * .82, 0, W / 2, H * .82, W * .25);
@@ -29,7 +29,7 @@
         ctx.fillRect(-W, hazeTop, VW + 2 * W, hazeBot - hazeTop);
       }
 
-      // Hue Palette      
+      // colours taken from Hue architecture
       var cStoneBase = lerpCCached('#2f3338', '#b5b7b0', t);
       var cStoneDark = lerpCCached('#16181c', '#606461', t);
       var cRedBase = lerpCCached('#4d0c11', '#c91a1e', t);
@@ -92,7 +92,7 @@
         ctx.arc(cx, cy - h + w / 2, w / 2, Math.PI, 0);
         ctx.lineTo(cx + w / 2, cy); ctx.stroke();
         ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 1.5 * s;
-        /* the planks are laid out from the middle outwards, so both halves of the door match */
+        // the planks are laid out from the middle outwards, so both halves of the door match
         var plankReach = Math.floor((w / 2 - 1.5 * s) / (5 * s));
         for (var pk = -plankReach; pk <= plankReach; pk++) {
           var plankX = cx + pk * 5 * s;
@@ -100,15 +100,11 @@
           var dx = plankX - cx, r = w / 2, dy = Math.sqrt(Math.max(0, r * r - dx * dx));
           ctx.lineTo(plankX, cy - h + r - dy); ctx.stroke();
         }
-        /* Center split line for double doors */
+        // centre split line of the double doors
         ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.lineWidth = 1.2 * s;
         ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - h + w / 2); ctx.stroke();
 
-        /* Reflections are rippled and small on screen, so the per-rivet glow halo is
-           skipped there -- the rivet dots alone still read correctly as a paneled door
-           underwater. For the real (non-reflection) pass, rivet positions only change on
-           resize, so the ~8 halo gradients per door are built once and cached on
-           drawCastle itself, then just re-filled with globalAlpha driving the flicker. */
+        // rivet halos are built once per door and cached until a resize, and skipped in the reflection where they are too small to see
         if (!drawCastle._rivetCache || drawCastle._rivetCacheVW !== VW || drawCastle._rivetCacheH !== H) {
           drawCastle._rivetCache = {};
           drawCastle._rivetCacheVW = VW; drawCastle._rivetCacheH = H;
@@ -118,7 +114,7 @@
         if (!rivets) {
           rivets = [];
           for (var py = cy - 8 * s; py > cy - h + 15 * s; py -= 10 * s) {
-            /* columns of rivets sit at equal distances either side of the middle seam */
+            // columns of rivets sit at equal distances either side of the middle seam
             for (var off = 5 * s; off < w / 2 - 1 * s; off += 10 * s) {
               [cx - off, cx + off].forEach(function (px) {
                 var halo = ctx.createRadialGradient(px, py, 0, px, py, 7 * s);
@@ -132,7 +128,7 @@
         }
         rivets.forEach(function (r) {
           if (isNight && !isReflection) {
-            /* Glowing aura for door rivets */
+            // Glowing aura for door rivets
             var flicker = 0.85 + 0.15 * Math.sin(nt * 2 + r.px);
             var prevAlpha = ctx.globalAlpha;
             ctx.globalAlpha = prevAlpha * flicker;
@@ -163,7 +159,7 @@
         ctx.quadraticCurveTo(cx - w * 0.35, cy, cx - w / 2, cy - upturn);
         ctx.fill();
 
-        /* light from above: the crown catches it and the lower tiles fall into shade */
+        // light from above: the crown catches it and the lower tiles fall into shade
         var rv = ctx.createLinearGradient(0, cy - h, 0, cy + 2 * s);
         rv.addColorStop(0, isNight ? 'rgba(170,190,255,0.12)' : 'rgba(255,246,214,0.22)');
         rv.addColorStop(0.5, 'rgba(0,0,0,0)');
@@ -183,8 +179,7 @@
           ctx.stroke();
         }
 
-        /* a thin dark rim under the pale roof edge: the white edge alone vanishes against a pale sky and
-           shouts against a dark mountain, so one side of the roof looked drawn and the other unfinished */
+        // a thin dark rim under the pale roof edge keeps both sides of the roof readable against a pale sky and a dark mountain
         ctx.strokeStyle = isNight ? 'rgba(10,6,22,0.5)' : 'rgba(78,44,6,0.5)'; ctx.lineWidth = 4.6 * s;
         ctx.beginPath(); ctx.moveTo(cx - w * 0.34, cy - h); ctx.lineTo(cx + w * 0.34, cy - h); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(cx - w / 2, cy - upturn); ctx.quadraticCurveTo(cx - w * 0.42, cy - h * 0.4, cx - w * 0.32, cy - h); ctx.stroke();
@@ -201,7 +196,7 @@
         ctx.fillStyle = 'rgb(' + cGold + ')';
         ctx.beginPath(); ctx.arc(cx, cy - h - 4.5 * s, 4.5 * s, 0, Math.PI * 2); ctx.fill();
         if (w > 150 * s) {
-          /* the big roofs carry a stacked finial: a second bead and a thin spike above the first */
+          // the big roofs carry a stacked finial: a second bead and a thin spike above the first
           ctx.beginPath(); ctx.arc(cx, cy - h - 11.5 * s, 2.4 * s, 0, Math.PI * 2); ctx.fill();
           ctx.lineWidth = 1.4 * s; ctx.strokeStyle = 'rgb(' + cGold + ')';
           ctx.beginPath(); ctx.moveTo(cx, cy - h - 13.5 * s); ctx.lineTo(cx, cy - h - 20 * s); ctx.stroke();
@@ -230,7 +225,7 @@
         ctx.quadraticCurveTo(cx - w * 0.35, cy, cx - w / 2 + 2 * s, cy - upturn + 2 * s);
         ctx.fill();
 
-        /* round tile ends along the lower eave, the row of small discs seen on Hue roofs */
+        // round tile ends along the lower eave, the row of small discs seen on Hue roofs
         ctx.fillStyle = 'rgb(' + mixRGB(cGold, 255, 0.1) + ')';
         var ends = Math.max(4, Math.floor(w / (11 * s))), er = 1.15 * s;
         ctx.beginPath();
@@ -269,7 +264,7 @@
           if (i === cols - 1) { pWidth -= pW / 2; }
           ctx.fillRect(px1 + 2 * s, cy - h + 10 * s, pWidth - 4 * s, h - 20 * s);
           if (isNight && !isReflection) {
-            /* glow cửa sổ ban đêm — tắt lúc phản chiếu vì Safari iOS shadowBlur ko ăn globalAlpha, sáng loá */
+            // window glow at night, skipped in the reflection because iOS Safari ignores globalAlpha for shadowBlur
             var glow = 0.85 + 0.15 * Math.sin(nt * 1.2 + cx * 0.02 + i);
             ctx.shadowBlur = 15 * s;
             ctx.shadowColor = 'rgba(255, 190, 80, ' + (0.8 * glow) + ')';
@@ -332,10 +327,7 @@
           }
         }
 
-        /* Lantern position and colors are stable across frames (only change on resize),
-           so both gradients are built once per lantern and cached on drawCastle. The halo
-           is cached at its base alpha and the flicker is applied via globalAlpha instead
-           of rebuilding the gradient every frame. */
+        // both lantern gradients are built once and cached, and globalAlpha drives the flicker
         if (!drawCastle._lanternCache || drawCastle._lanternCacheVW !== VW || drawCastle._lanternCacheH !== H) {
           drawCastle._lanternCache = {};
           drawCastle._lanternCacheVW = VW; drawCastle._lanternCacheH = H;
@@ -353,7 +345,7 @@
         }
 
         if (isNight && !isReflection) {
-          /* tắt lúc phản chiếu, lý do như trên (bug shadowBlur Safari) */
+          // skipped in the reflection for the same iOS Safari shadowBlur reason
           ctx.shadowBlur = 25 * flicker * s;
           ctx.shadowColor = glowColor;
           var prevAlpha = ctx.globalAlpha;
@@ -365,7 +357,7 @@
 
         var lg = lanternGrads.body;
 
-        /* Lantern body (barrel shape) */
+        // Lantern body (barrel shape)
         ctx.fillStyle = lg;
         ctx.beginPath();
         ctx.moveTo(lx - lw * 0.35, ly - lh / 2);
@@ -375,19 +367,19 @@
         ctx.closePath();
         ctx.fill();
 
-        /* Lantern ribs */
+        // Lantern ribs
         ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 0.5 * s;
         ctx.beginPath(); ctx.moveTo(lx, ly - lh / 2); ctx.lineTo(lx, ly + lh / 2); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(lx - lw * 0.2, ly - lh / 2); ctx.quadraticCurveTo(lx - lw * 0.35, ly, lx - lw * 0.2, ly + lh / 2); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(lx + lw * 0.2, ly - lh / 2); ctx.quadraticCurveTo(lx + lw * 0.35, ly, lx + lw * 0.2, ly + lh / 2); ctx.stroke();
-        /* Gold bands */
+        // Gold bands
         ctx.strokeStyle = 'rgba(255, 215, 0, 0.7)'; ctx.lineWidth = 1 * s;
         ctx.beginPath(); ctx.moveTo(lx - lw * 0.48, ly - lh * 0.15); ctx.lineTo(lx + lw * 0.48, ly - lh * 0.15); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(lx - lw * 0.48, ly + lh * 0.15); ctx.lineTo(lx + lw * 0.48, ly + lh * 0.15); ctx.stroke();
 
         ctx.shadowBlur = 0;
 
-        /* Caps */
+        // Caps
         ctx.fillStyle = 'rgb(' + cWoodDark + ')';
         ctx.fillRect(lx - lw * 0.35, ly - lh / 2 - 1.5 * s, lw * 0.7, 2.5 * s);
         ctx.fillRect(lx - lw * 0.35, ly + lh / 2 - 0.5 * s, lw * 0.7, 2.5 * s);
@@ -395,7 +387,7 @@
         ctx.fillRect(lx - lw * 0.25, ly - lh / 2 - 1 * s, lw * 0.5, 1.5 * s);
         ctx.fillRect(lx - lw * 0.25, ly + lh / 2 + 0.5 * s, lw * 0.5, 1 * s);
 
-        /* Wavy Tassel */
+        // Wavy Tassel
         ctx.fillStyle = grad0;
         ctx.beginPath();
         ctx.moveTo(lx, ly + lh / 2 + 2 * s);
@@ -428,11 +420,11 @@
           }
           wtRow++;
         }
-        /* Top and side edge highlight for 3D effect */
+        // Top and side edge highlight for 3D effect
         ctx.fillStyle = 'rgba(255,255,255,' + (isNight ? 0.05 : 0.15) + ')';
         ctx.fillRect(cx - tw / 2 + 5 * scale, cy - th, tw - 10 * scale, 2 * scale);
         ctx.fillRect(cx - tw / 2 + 5 * scale, cy - th, 2 * scale, th);
-        /* Shadow on right edge */
+        // Shadow on right edge
         ctx.fillStyle = 'rgba(0,0,0,' + (isNight ? 0.4 : 0.2) + ')';
         ctx.fillRect(cx + tw / 2 - 7 * scale, cy - th, 2 * scale, th);
         drawRailing(cx, cy - th, tw);
@@ -452,8 +444,7 @@
       var gateStoneGrad = ctx.createLinearGradient(gcx - baseW / 2, 0, gcx + baseW / 2, 0);
       gateStoneGrad.addColorStop(0, 'rgb(' + cStoneDark + ')'); gateStoneGrad.addColorStop(0.1, 'rgb(' + cStoneBase + ')'); gateStoneGrad.addColorStop(0.5, 'rgb(' + lerpCCached('#484b52', '#d0cec4', t) + ')'); gateStoneGrad.addColorStop(0.9, 'rgb(' + cStoneBase + ')'); gateStoneGrad.addColorStop(1, 'rgb(' + cStoneDark + ')');
 
-      /* A few bricks take a different tone so the wall stops looking printed. The choice comes from a
-         seeded hash of the brick position, so the pattern is identical on every redraw. */
+      // a few bricks take another tone, chosen by a seeded hash of their position so every redraw matches
       function brickAccents(x0, wid, y0, rows, seedBase) {
         var tones = [
           { c: 'rgba(255,248,230,' + (isNight ? 0.05 : 0.14) + ')', b: [] },
@@ -468,7 +459,7 @@
             tones[h2 < 0.4 ? 0 : h2 < 0.75 ? 1 : 2].b.push(bx + 1, y0 + r * 10 * s + 1);
           }
         }
-        /* one path per tone, so a wall costs three fills instead of one per brick */
+        // one path per tone, so a wall costs three fills instead of one per brick
         for (var k = 0; k < 3; k++) {
           var bl = tones[k].b;
           if (!bl.length) continue;
@@ -498,7 +489,7 @@
       for (var bw = gcx - extW / 2 + 5 * s; bw < gcx + extW / 2; bw += 25 * s) {
         ctx.fillStyle = 'rgb(' + cStoneDark + ')';
         ctx.fillRect(bw, bY - extH - 10 * s, 15 * s, 10 * s);
-        /* Battlement 3D detail */
+        // battlement depth
         ctx.fillStyle = 'rgba(255,255,255,' + (isNight ? 0.05 : 0.15) + ')';
         ctx.fillRect(bw, bY - extH - 10 * s, 15 * s, 1.5 * s);
         ctx.fillRect(bw, bY - extH - 10 * s, 1.5 * s, 10 * s);
@@ -506,7 +497,7 @@
         ctx.fillRect(bw + 13.5 * s, bY - extH - 10 * s, 1.5 * s, 10 * s);
       }
 
-      // Watchtowers — bản mobile chỉ giữ cặp gần nhất, cắt bớt phần ngoài khung hình dọc
+      // watchtowers: a phone keeps only the nearest pair, since the rest falls outside the portrait frame
       drawWatchTower(gcx - 520 * s, bY - extH, s);
       drawWatchTower(gcx + 520 * s, bY - extH, s);
       if (!isMobile) {
@@ -538,9 +529,7 @@
       ctx.fillStyle = wallShade;
       ctx.fillRect(gcx - baseW / 2, bY - baseH, baseW, baseH);
 
-      /* The Ngo Mon platform is a U in plan: the three central doors sit in a bay set back between
-         two wings that step forward. Seen from the front that is a darker middle bay, a shadow cast
-         by each wing onto it, and a lit front edge on each wing. */
+      // the Ngo Mon platform is a U in plan: the middle bay is set back and shaded by the lit wings on both sides
       var bayW = 230 * s, bayL = gcx - bayW / 2, bayR = gcx + bayW / 2, cutW = 26 * s;
       var cutA = isNight ? 0.38 : 0.26;
       ctx.fillStyle = 'rgba(0,0,0,' + (isNight ? 0.18 : 0.10) + ')';
@@ -555,13 +544,13 @@
       ctx.fillRect(bayL - 3 * s, bY - baseH, 3 * s, baseH);
       ctx.fillRect(bayR, bY - baseH, 3 * s, baseH);
 
-      /* damp stone at the foot of the wall */
+      // damp stone at the foot of the wall
       var damp = ctx.createLinearGradient(0, bY - 16 * s, 0, bY);
       damp.addColorStop(0, 'rgba(40,70,44,0)'); damp.addColorStop(1, 'rgba(40,70,44,' + (isNight ? 0.22 : 0.2) + ')');
       ctx.fillStyle = damp;
       ctx.fillRect(gcx - baseW / 2, bY - 16 * s, baseW, 16 * s);
 
-      /* lantern light washes the lower wall at night, strongest around the three doors */
+      // lantern light washes the lower wall at night, strongest around the three doors
       if (isNight && !isReflection) {
         var prevOp = ctx.globalCompositeOperation;
         ctx.globalCompositeOperation = 'lighter';
@@ -594,7 +583,7 @@
         ctx.fillStyle = 'rgb(' + baseC + ')';
         ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
 
-        // 3D Bevel effect (carved) - Outer ring
+        // carved bevel, outer ring
         ctx.lineWidth = 1.5 * s;
         ctx.strokeStyle = shadowC;
         ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI * 0.75, Math.PI * 1.75); ctx.stroke();
@@ -617,7 +606,7 @@
         ctx.fillStyle = darkCenter;
         ctx.beginPath(); ctx.arc(cx, cy, r * 0.6, 0, Math.PI * 2); ctx.fill();
 
-        // Center Motif (stylized Thien An characters)
+        // centre motif: stylized Thien An characters
         ctx.lineWidth = 1.0 * s;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
@@ -637,17 +626,17 @@
             ctx.moveTo(cx + offsetX, cy + cr * 0.1 + offsetY);
             ctx.lineTo(cx + cr * 0.6 + offsetX, cy + cr * 0.7 + offsetY);
           } else if (text === '恩') {
-            // Outer box of 因
+            // outer box of 因
             ctx.moveTo(cx - cr * 0.6 + offsetX, cy - cr * 0.8 + offsetY); ctx.lineTo(cx + cr * 0.6 + offsetX, cy - cr * 0.8 + offsetY);
             ctx.moveTo(cx - cr * 0.6 + offsetX, cy - cr * 0.8 + offsetY); ctx.lineTo(cx - cr * 0.6 + offsetX, cy + offsetY);
             ctx.moveTo(cx + cr * 0.6 + offsetX, cy - cr * 0.8 + offsetY); ctx.lineTo(cx + cr * 0.6 + offsetX, cy + offsetY);
             ctx.moveTo(cx - cr * 0.6 + offsetX, cy + offsetY); ctx.lineTo(cx + cr * 0.6 + offsetX, cy + offsetY);
-            // Inside '大'
+            // inside: 大
             ctx.moveTo(cx - cr * 0.3 + offsetX, cy - cr * 0.4 + offsetY); ctx.lineTo(cx + cr * 0.3 + offsetX, cy - cr * 0.4 + offsetY);
             ctx.moveTo(cx + offsetX, cy - cr * 0.7 + offsetY); ctx.lineTo(cx + offsetX, cy - cr * 0.2 + offsetY);
             ctx.moveTo(cx + offsetX, cy - cr * 0.2 + offsetY); ctx.lineTo(cx - cr * 0.3 + offsetX, cy - cr * 0.1 + offsetY);
             ctx.moveTo(cx + offsetX, cy - cr * 0.2 + offsetY); ctx.lineTo(cx + cr * 0.3 + offsetX, cy - cr * 0.1 + offsetY);
-            // Bottom '心'
+            // bottom: 心
             ctx.moveTo(cx - cr * 0.6 + offsetX, cy + cr * 0.3 + offsetY); ctx.lineTo(cx - cr * 0.4 + offsetX, cy + cr * 0.6 + offsetY); // Left dot
             ctx.moveTo(cx - cr * 0.3 + offsetX, cy + cr * 0.4 + offsetY); ctx.lineTo(cx - cr * 0.1 + offsetX, cy + cr * 0.7 + offsetY); ctx.lineTo(cx + cr * 0.4 + offsetX, cy + cr * 0.7 + offsetY); ctx.lineTo(cx + cr * 0.6 + offsetX, cy + cr * 0.5 + offsetY); // Center swoop
             ctx.moveTo(cx + cr * 0.1 + offsetX, cy + cr * 0.2 + offsetY); ctx.lineTo(cx + cr * 0.2 + offsetX, cy + cr * 0.4 + offsetY); // Middle dot
@@ -697,8 +686,7 @@
       drawHueRoof(galCxL, pav1Y - galH, galW * 1.2, 30 * s, cRoofGreen, cRoofGreenDk, 5 * s);
       drawHueRoof(galCxR, pav1Y - galH, galW * 1.2, 30 * s, cRoofGreen, cRoofGreenDk, 5 * s);
 
-      /* The two yellow tiers stand on a raised stone plinth, which lifts the middle pavilion above the
-         wings and gives the whole gate a pyramid silhouette instead of a long flat bar. */
+      // the two yellow tiers stand on a raised stone plinth, which lifts the middle pavilion above the wings
       var cen1W = 160 * s, cen1H = 40 * s, plinthH = 14 * s, cenY = pav1Y - plinthH;
       var plinthW = cen1W + 36 * s;
       var plinthG = ctx.createLinearGradient(gcx - plinthW / 2, 0, gcx + plinthW / 2, 0);
@@ -737,8 +725,8 @@
 
       var kyDaiX = gcx + 172.5 * s;
       var kyDaiY = bY + 25 * s;
-      /* Ky Dai Base with natural stone colors at night */
-      var cGray = lerpCCached('#35363d', '#606065', t); // Brighter and cooler at night instead of pitch black
+      // Ky Dai base, in natural stone colours at night
+      var cGray = lerpCCached('#35363d', '#606065', t); // bright and cool enough at night to stand out from the sky
       var cGrayDark = lerpCCached('#1c1e22', '#303035', t);
       var kyDaiGrad = ctx.createLinearGradient(kyDaiX - 45 * s, 0, kyDaiX + 45 * s, 0);
       kyDaiGrad.addColorStop(0, 'rgb(' + cGrayDark + ')');
@@ -751,33 +739,33 @@
         { w: 50, h: 15, y: -45 }
       ];
       tiers.forEach(function (tr) {
-        /* đổ bóng cho có chiều sâu — tắt lúc phản chiếu, né bug Safari */
+        // drop shadow for depth, skipped in the reflection because of the iOS Safari shadowBlur bug
         if (!isReflection) {
           ctx.shadowColor = 'rgba(0,0,0,0.6)';
           ctx.shadowBlur = 8 * s;
         }
         ctx.fillStyle = kyDaiGrad;
         ctx.fillRect(kyDaiX - tr.w * s / 2, kyDaiY + tr.y * s, tr.w * s, tr.h * s);
-        ctx.shadowBlur = 0; /* Reset shadow */
+        ctx.shadowBlur = 0; // resets the shadow
 
         ctx.strokeStyle = 'rgba(0,0,0,' + (isNight ? 0.6 : 0.3) + ')';
         ctx.lineWidth = 1.5 * s;
         ctx.strokeRect(kyDaiX - tr.w * s / 2, kyDaiY + tr.y * s, tr.w * s, tr.h * s);
 
-        /* Brick details on Ky Dai base */
+        // brick details on the Ky Dai base
         for (var bx = kyDaiX - tr.w * s / 2 + 10 * s; bx < kyDaiX + tr.w * s / 2; bx += 10 * s) {
           ctx.beginPath(); ctx.moveTo(bx, kyDaiY + tr.y * s); ctx.lineTo(bx, kyDaiY + (tr.y + tr.h) * s); ctx.stroke();
         }
 
-        /* Top edge highlight for 3D effect */
+        // lit top edge
         ctx.fillStyle = 'rgba(255,255,255,' + (isNight ? 0.08 : 0.25) + ')';
         ctx.fillRect(kyDaiX - tr.w * s / 2, kyDaiY + tr.y * s, tr.w * s, 2 * s);
-        /* Bottom edge shadow for 3D effect */
+        // shaded bottom edge
         ctx.fillStyle = 'rgba(0,0,0,' + (isNight ? 0.4 : 0.2) + ')';
         ctx.fillRect(kyDaiX - tr.w * s / 2, kyDaiY + (tr.y + tr.h) * s - 2 * s, tr.w * s, 2 * s);
       });
 
-      /* Flagpole with details */
+      // flagpole
       var poleH = 195 * s;
       var poleY = kyDaiY - 240 * s;
       var poleW = 6 * s;
@@ -785,12 +773,12 @@
       poleG.addColorStop(0, 'rgb(' + cWoodDark + ')'); poleG.addColorStop(0.5, 'rgb(' + cWoodBase + ')'); poleG.addColorStop(1, 'rgb(' + cWoodDark + ')');
       ctx.fillStyle = poleG;
       ctx.fillRect(kyDaiX - poleW / 2, poleY, poleW, poleH);
-      /* Pole rings/segments */
+      // Pole rings/segments
       ctx.fillStyle = 'rgba(0,0,0,0.5)';
       for (var py = poleY + 20 * s; py < poleY + poleH; py += 30 * s) {
         ctx.fillRect(kyDaiX - poleW / 2, py, poleW, 1.5 * s);
       }
-      /* Finial (Cap on top) */
+      // finial on top of the pole
       ctx.fillStyle = 'rgb(' + cGold + ')';
       ctx.beginPath(); ctx.arc(kyDaiX, poleY, 4 * s, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.moveTo(kyDaiX - 2 * s, poleY); ctx.lineTo(kyDaiX + 2 * s, poleY); ctx.lineTo(kyDaiX, poleY - 8 * s); ctx.fill();
@@ -808,9 +796,7 @@
         ctx.fillRect(0, groundY, VW, H - groundY);
 
         ctx.globalAlpha = a * (1 - t);
-        /* Ground lights: hoisted onto the function itself (function-static cache) so the
-           array and its per-light gradients are only rebuilt when the canvas resizes,
-           not on every single frame. */
+        // ground lights and their gradients are cached on the function and rebuilt only on resize
         if (!drawCastle._groundLights || drawCastle._glVW !== VW || drawCastle._glH !== H) {
           drawCastle._groundLights = [[.5, bY + 15 * s, 7], [.41, bY + 12 * s, 5], [.59, bY + 12 * s, 5], [.33, bY + 8 * s, 4.5], [.67, bY + 8 * s, 4.5], [.25, bY + 5 * s, 4], [.75, bY + 5 * s, 4], [.19, bY + 3 * s, 3.5], [.81, bY + 3 * s, 3.5]].map(function (w) {
             var wx = w[0] * VW;
@@ -822,7 +808,7 @@
           drawCastle._glVW = VW; drawCastle._glH = H;
         }
         drawCastle._groundLights.forEach(function (w) {
-          /* Warmer and softer ground light reflection */
+          // soft warm light on the ground
           var fl = .85 + .15 * Math.sin(nt2 * 1.2 + w.wx * .003);
           var prevAlpha = ctx.globalAlpha;
           ctx.globalAlpha = prevAlpha * fl;
@@ -830,9 +816,7 @@
           ctx.globalAlpha = prevAlpha;
         });
 
-        /* Distant village lights: gradient shape is stable across frames (position only
-           changes on resize), so cache it per light and animate the flicker via
-           globalAlpha instead of re-allocating a gradient every frame. */
+        // distant village lights: each gradient is cached until a resize, and globalAlpha drives the flicker
         VL.forEach(function (vl) {
           var vx = vl.px * VW, vy = bY - 8 - Math.abs(vl.py);
           var br = .4 + .6 * Math.abs(Math.sin(nt2 * vl.sp + vl.ph));
@@ -852,11 +836,7 @@
       ctx.restore();
     }
 
-    /* drawCastle is the heaviest single call in the scene and Full mode runs it three times a
-       frame, once for the scene and twice more for the river reflection. The architecture never
-       moves, only the lantern and window glow flickers, so each variant is drawn into an
-       offscreen band and blitted every frame. It is redrawn when the size or theme changes and
-       after a short interval so the flicker keeps going. */
+    // drawCastle is the heaviest call, so each variant is drawn into an offscreen band and repainted only on resize, theme change or a short interval
     var CASTLE_CACHE = {};
     function drawCastleCached(a, t, isReflection) {
       if (a <= 0.003) return;
@@ -866,18 +846,14 @@
         c = CASTLE_CACHE[key] = { cv: document.createElement('canvas'), at: -1e9, t: -1, w: 0, h: 0 };
         c.cx = c.cv.getContext('2d');
       }
-      /* The band starts at 20% of the height, or higher when the finial of the top roof would stand above
-         that line, as it does on a short phone viewport while the browser toolbars are showing. */
+      // the band starts at 20% of the height, or higher when the top finial would stand above that line
       var castleS = Math.max((W < 768 ? 900 : W) / 1280, W < 768 ? 0.9 : 0.4) * 1.1 * (W < 768 ? 1.25 : 1);
       var castleBY = H * (H > W ? 0.65 : 0.82);
       var y0 = Math.max(0, Math.min(Math.floor(H * 0.2), Math.floor(castleBY - 290 * castleS)));
-      /* The bitmap is rebuilt now and then so the flag, the lanterns and the night lights keep moving. On
-         a fast machine a rebuild takes a couple of milliseconds, but on a slow one it takes 15 to 20, longer
-         than a whole frame, so the interval grows with the measured cost: the castle never spends more than
-         about a fifteenth of the time redrawing itself. Lite, the low power tier, always rebuilds less often. */
+      // the rebuild interval grows with its measured cost, so the castle never takes more than about a fifteenth of the time
       var baseAge = isReflection ? 160 : (sceneQuality === 'lite' ? 150 : 70);
       var maxAge = Math.min(isReflection ? 700 : 300, Math.max(baseAge, (c.cost || 0) * (isReflection ? 24 : 14)));
-      /* mid theme switch it repaints every 3% of the fade, and always at the final day or night */
+      // mid theme switch it repaints every 3% of the fade, and always at the final day or night
       if (c.w !== W || c.h !== H || (c.t !== t && (Math.abs(c.t - t) > 0.03 || t === 0 || t === 1)) || activeTime - c.at > maxAge) {
         if (c.w !== W || c.h !== H) { c.cv.width = W; c.cv.height = H - y0; c.w = W; c.h = H; }
         var screenCtx = ctx, buildStart = performance.now();

@@ -1,4 +1,4 @@
-/* A small navigation fallback, not an offline copy of the entire portfolio. */
+// A small navigation fallback, not an offline copy of the entire portfolio.
 'use strict';
 const RECOVERY_CACHE = 'an-recovery-v4';
 const RECOVERY_PREFIX = 'an-recovery-';

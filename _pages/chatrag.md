@@ -104,7 +104,6 @@ description: "ChatRAG x Ciel is an enterprise RAG chatbot built during a SADEC T
       <li><strong>Multi-turn that actually works:</strong> the query-rewriting step means a user can ask a vague follow-up and still get the right documents pulled in.</li>
       <li><strong>Works on real company documents:</strong> mixed PDFs, Word, Excel, CSV, and scanned images, in four languages, without a separate pipeline per format.</li>
     </ul>
-<!-- AanSensei: nếu có số liệu thật, vd số tài liệu index được, thời gian phản hồi trung bình, % câu hỏi trả lời đúng qua đánh giá nội bộ, chèn vào đây sẽ mạnh hơn nhiều so với mô tả định tính. -->
 
     <h2 id="reflection">Looking Back &amp; Ahead</h2>
     <p>This internship pushed me past the "cool demo" version of RAG that most tutorials stop at. The interesting engineering wasn't the LLM call. It was everything around it: making retrieval actually find the right passage, making multi-turn conversation not fall apart, and making the system honest about the limits of what it knows. Building <strong>Ciel</strong> taught me that in an enterprise setting, <strong>trustworthiness is a feature you have to engineer for</strong>, not a side effect of a good model.</p>
@@ -136,7 +135,7 @@ description: "ChatRAG x Ciel is an enterprise RAG chatbot built during a SADEC T
 </div>
 
 <style>
-/* Local overlay styles (fallback) */
+/* fallback styles for the book overlay */
 #an-book-overlay{position:fixed;inset: 0;width:100%;height:100%;background:rgba(2,1,10,.97);backdrop-filter:blur(18px);z-index:999999;display:block;opacity:0;pointer-events:none;transition:opacity .3s;perspective:1200px;overflow: hidden;}
 .an-book{width:220px;height:340px;position:absolute;top:50%;left:50%;transform-style:preserve-3d;}
 .an-book-back,.an-book-p1,.an-book-p2,.an-book-p3,.an-book-front{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:5px 14px 14px 5px;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.25,1,.5,1);}

@@ -1,11 +1,7 @@
 <style id="an-refine">
-  /* Refinement layer for day and night. It loads after every other head style and keeps the
-     site's own palette (sky, teal and cyan, gold). It only tidies structure: hairline borders,
-     corner marks, quiet shadows, underlined navigation and calmer spacing. */
+  /* refinement layer for both themes, loaded after every other head style: hairlines, corner marks, quiet shadows and spacing */
 
-  /* overflow-x: hidden on both html and body turns body into its own scroll container, which stops
-     position: sticky from following the window (the project page columns scrolled away).
-     overflow-x: clip hides sideways spill without creating a scroll container. */
+  /* overflow-x: clip hides sideways spill without making body a scroll container, which would break position: sticky */
   @supports (overflow-x: clip) {
     html,
     body {
@@ -13,8 +9,7 @@
     }
   }
 
-  /* One fluid scale for type and spacing: every size grows smoothly from a 344px foldable cover
-     screen to a wide laptop, so no page needs its own phone overrides */
+  /* one fluid scale for type and spacing, growing smoothly from a 344px foldable cover screen to a wide laptop */
   :root {
     --step-0: clamp(1rem, .96rem + .2vw, 1.1rem);
     --step-1: clamp(1.05rem, .98rem + .3vw, 1.2rem);
@@ -29,8 +24,7 @@
     --t-base: .35s;
   }
 
-  /* Hover and focus answer within 200ms. The slow cross-fade of the day and night switch
-     is applied only for the moment the theme button is pressed (class set by the script below). */
+  /* hover and focus answer within 200ms, and the slow day and night fade applies only while the theme button's class is set */
   body p,
   body span,
   body a,
@@ -49,8 +43,7 @@
     transition: color 1.5s ease, text-shadow 1.5s ease, background 1.5s ease, border-color 1.5s ease !important;
   }
 
-  /* Pages cross-fade into each other in browsers that support cross-document view transitions;
-     the scene and the navigation bar keep their own layer so only the content changes. */
+  /* pages cross fade in browsers with cross-document view transitions, while the scene and the top bar stay still */
   @view-transition {
     navigation: auto;
   }
@@ -77,8 +70,7 @@
     }
   }
 
-  /* Night keeps the site's own palette: gold headings, ornaments and navigation on the dark scene.
-     --r-nav colours the navigation and focus marks: gold at night, deep cyan by day. */
+  /* night: gold headings, ornaments and navigation; --r-nav colours the navigation and the focus marks */
   body {
     --r-nav: var(--gold-l);
     --r-orn: var(--gold);
@@ -95,8 +87,7 @@
     --panel-edge: rgba(10, 116, 144, .3);
   }
 
-  /* Only the page title is retuned. Headings inside components such as the book covers keep
-     their own weight and glow, which are set for the display font they use. */
+  /* only the page title is retuned, because headings inside components such as book covers are set for their display font */
   body h1.page__title,
   body.an-day-mode h1.page__title {
     font-weight: 600 !important;
@@ -131,8 +122,7 @@
     border-bottom: 1px solid var(--gbord);
   }
 
-  /* Skill groups on the home page sit over the castle, so they get a dense surface instead of
-     letting the scene show through the chips */
+  /* skill groups sit over the castle, so they get a dense surface that hides the scene behind the chips */
   body .tech-group {
     background: rgba(8, 6, 28, .84) !important;
     border: 1px solid var(--gbord) !important;
@@ -376,8 +366,7 @@
     }
   }
 
-  /* Keep the profile compact above the article on phones. Visibility is handled in JS;
-     layout stays in CSS so delayed sidebar refreshes cannot force a vertical link stack. */
+  /* keeps the profile compact above the article on phones; layout stays in CSS so a late sidebar refresh cannot stack the links */
   @media (max-width: 768px) {
     html body .sidebar {
       padding: 12px 18px 16px !important;
@@ -508,8 +497,7 @@
     }
   }
 
-  /* Tablets and unfolded foldables: the five links and the title do not fit in one row,
-     so the menu button is used up to 1024px as it is on phones */
+  /* tablets and unfolded foldables use the menu button up to 1024px, because the links and the title do not fit in one row */
   @media (min-width: 769px) and (max-width: 1024px) {
     body #an-ham-btn {
       display: flex;
@@ -575,8 +563,7 @@
     }
   }
 
-  /* Favourite song card on the About page. Its colours are written inline per element, so each
-     mode sets them again here: a dense ink card at night, a light card with dark text by day. */
+  /* favourite song card on the About page: its colours are inline, so each theme sets them here, dark by night and light by day */
   body .song-card {
     background: rgba(11, 14, 34, .94) !important;
   }
@@ -587,8 +574,7 @@
     box-shadow: 0 18px 38px -22px rgba(20, 50, 70, .5), 0 0 18px var(--song-glow) !important;
   }
 
-  /* The pixel tag keeps its dark ink and neon cyan at night. By day it is a pale tag with a deep cyan
-     outline and text, drawn with the same stepped pixel border. */
+  /* the pixel tag is dark ink with neon cyan at night, pale with a deep cyan outline by day */
   body.an-day-mode .pixel-tag {
     background: #f1fbfd !important;
     color: #0a6a7e !important;
@@ -667,8 +653,7 @@
     box-shadow: none;
   }
 
-  /* Day interface marks are cyan, not bronze: the profile icons, the menu button, the card corners and
-     hairlines. Night keeps the gold. */
+  /* day interface marks are cyan: profile icons, menu button, card corners and hairlines */
   body.an-day-mode .sidebar .author__urls i,
   body.an-day-mode .sidebar .author__urls .fab,
   body.an-day-mode .sidebar .author__urls .fas {
@@ -696,9 +681,7 @@
     border-color: rgba(10, 116, 144, .26) !important;
   }
 
-  /* Day panels stay translucent like glass, but they are tinted a pale cool blue. The sky behind them is
-     golden at the bottom of a long page, and a white panel over gold looks cream; a cool tint over gold
-     comes out neutral. */
+  /* day panels are translucent and tinted pale blue, because white over the golden foot of the sky would look cream */
   body.an-day-mode .sidebar,
   body.an-day-mode .page__inner-wrap,
   body.an-day-mode.an-scene-lite .sidebar,
@@ -740,9 +723,7 @@
     border-bottom-color: currentColor !important;
   }
 
-  /* Interface text is never highlighted by a stray double click, drag or select all: the top bar,
-     the profile sidebar, the contents, buttons, chips, card labels and the footer. Article text,
-     titles and descriptions stay selectable. */
+  /* interface text cannot be highlighted by a stray double click or drag, while article text stays selectable */
   body .masthead,
   body .masthead *,
   body .sidebar,
@@ -797,8 +778,7 @@
   }
 </style>
 <script>
-  // Marks the body for the length of the day and night cross-fade. It listens in the capture
-  // phase from the head, ahead of the theme button's own handler, and never blocks the click.
+  // marks the body for the length of the theme fade, listening in the capture phase so it runs before the theme button's handler
   (function () {
     var timer;
     document.addEventListener('click', function (e) {

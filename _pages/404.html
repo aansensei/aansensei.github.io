@@ -27,7 +27,7 @@ permalink: /404.html
       -webkit-user-select: none;
     }
 
-    /* ── Background photo ── */
+    /* background photo */
     .bg {
       position: fixed;
       inset: 0;
@@ -49,7 +49,7 @@ permalink: /404.html
       );
     }
 
-    /* ── Canvas: stars + aurora ── */
+    /* canvas for stars and aurora */
     #fx-canvas {
       position: fixed;
       inset: 0;
@@ -57,7 +57,7 @@ permalink: /404.html
       pointer-events: none;
     }
 
-    /* ── Glow orbs ── */
+    /* glow orbs */
     .orb {
       position: fixed;
       border-radius: 50%;
@@ -80,7 +80,7 @@ permalink: /404.html
       background: radial-gradient(circle, rgba(139,92,246,.10) 0%, transparent 70%);
     }
 
-    /* ── Content ── */
+    /* content */
     .content {
       position: fixed;
       top: 50%;
@@ -98,7 +98,7 @@ permalink: /404.html
       gap: 0;
     }
 
-    /* ── Image scene (float + rings) ── */
+    /* image scene with float and rings */
     .scene {
       position: relative;
       width: 17rem;
@@ -152,7 +152,7 @@ permalink: /404.html
       pointer-events: none;
     }
 
-    /* Orbit rings — positioned relative to .scene */
+    /* orbit rings, positioned relative to .scene */
     .ring {
       position: absolute;
       top: 50%; left: 50%;
@@ -192,7 +192,7 @@ permalink: /404.html
       box-shadow: 0 0 6px #c084fc, 0 0 14px #c084fc;
     }
 
-    /* ── Typography ── */
+    /* typography */
     .error-code {
       font-family: 'Cinzel Decorative', serif;
       font-weight: 900;
@@ -248,7 +248,7 @@ permalink: /404.html
       margin-top: 1.4rem;
     }
 
-    /* ── Button ── */
+    /* button */
     .btn-home {
       display: inline-block;
       font-family: 'Cinzel Decorative', serif;
@@ -277,7 +277,7 @@ permalink: /404.html
     }
 
 
-    /* ── Animations ── */
+    /* animations */
     @keyframes float {
       0%,100% { transform: translateY(0); }
       50%      { transform: translateY(-16px); }
@@ -342,7 +342,7 @@ permalink: /404.html
   const ctx = cv.getContext('2d');
   let W, H, stars = [], t = 0;
 
-  /* ── Stars ── */
+  // stars
   function buildStars() {
     stars = Array.from({ length: 240 }, () => {
       const big = Math.random() < 0.07;
@@ -368,7 +368,7 @@ permalink: /404.html
       ctx.strokeStyle = s.color;
 
       if (s.cross) {
-        /* 4-pointed sparkle for bright stars */
+        // four pointed sparkle for bright stars
         const len = s.r * 3.8;
         ctx.lineWidth = s.r * 0.7;
         ctx.beginPath(); ctx.moveTo(s.x - len, s.y); ctx.lineTo(s.x + len, s.y); ctx.stroke();
@@ -386,7 +386,7 @@ permalink: /404.html
     ctx.globalAlpha = 1;
   }
 
-  /* ── Aurora ── */
+  // aurora
   const AURORA = [
     { yF: .28, amp: .055, freq: .0038, spd: .006, ph: 0.0, r:   0, g: 255, b: 160, a: .065 },
     { yF: .18, amp: .045, freq: .0030, spd: .008, ph: 1.8, r:   0, g: 210, b: 255, a: .055 },
@@ -422,14 +422,14 @@ permalink: /404.html
     }
   }
 
-  /* ── Resize ── */
+  // resize
   function resize() {
     W = cv.width  = innerWidth;
     H = cv.height = innerHeight;
     buildStars();
   }
 
-  /* ── Loop ── */
+  // main loop
   function loop() {
     ctx.clearRect(0, 0, W, H);
     drawAurora();

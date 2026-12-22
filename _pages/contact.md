@@ -190,7 +190,7 @@ body.an-day-mode .cf-status.err{color:#b3261e;}
   var stateCard=document.getElementById('cfStateCard'),stateBadge=document.getElementById('cfStateBadge'),stateTitle=document.getElementById('cfStateTitle'),stateBody=document.getElementById('cfStateBody'),stateActions=document.getElementById('cfStateActions');
   var retryBtn=document.getElementById('cfRetryBtn'),mailtoBtn=document.getElementById('cfMailtoBtn'),copyBtn=document.getElementById('cfCopyBtn');
   var MAIL='cnguyen49@wisc.edu';
-  /* Web3Forms access key. It is public by design: it can only deliver mail to the address it was made for. */
+  // Web3Forms access key. It is public by design: it can only deliver mail to the address it was made for.
   var W3F_KEY='2b240aef-074c-4c4e-a046-a2b0b47efed1';
   var SLOW_MS=4500,TRY_MS=10000,SUCCESS_MS=2400,FADE_MS=350,IDLE='Send message';
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -237,8 +237,7 @@ body.an-day-mode .cf-status.err{color:#b3261e;}
     }
   }
 
-  /* each service takes the same fields and answers JSON; a missing or slow answer moves on to the next one.
-     Web3Forms goes first when it has a key, because it answers fast, and FormSubmit is the second chance. */
+  // every service takes the same fields and answers JSON, and a missing or slow answer moves on to the next: Web3Forms first, then FormSubmit
   var SERVICES=[
     {name:'Web3Forms',on:!!W3F_KEY,url:'https://api.web3forms.com/submit',
       body:function(d){return {access_key:W3F_KEY,name:d.name,email:d.email,subject:'Portfolio message: '+d.subject,message:d.message,replyto:d.email,botcheck:''};}},
@@ -275,7 +274,7 @@ body.an-day-mode .cf-status.err{color:#b3261e;}
     function legacy(){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0;';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done(ok);}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},legacy);}else{legacy();}
   }
-  /* nothing is lost: the form keeps the text, and action buttons allow retrying or sending another way */
+  // on failure the form keeps the text, and the buttons offer a retry or another way to send
   function fail(data){
     hadFailure=true;
     lastData=data;

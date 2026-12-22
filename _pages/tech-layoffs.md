@@ -164,7 +164,7 @@ description: "A data analysis of tech industry layoff trends, built with Python 
 </div>
 
 <style>
-/* Local overlay styles (fallback) */
+/* fallback styles for the book overlay */
 #an-book-overlay{position:fixed;inset: 0;width:100%;height:100%;background:rgba(2,1,10,.97);backdrop-filter:blur(18px);z-index:999999;display:block;opacity:0;pointer-events:none;transition:opacity .3s;perspective:1200px;overflow: hidden;}
 .an-book{width:220px;height:340px;position:absolute;top:50%;left:50%;transform-style:preserve-3d;}
 .an-book-back,.an-book-p1,.an-book-p2,.an-book-p3,.an-book-front{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:5px 14px 14px 5px;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.25,1,.5,1);}

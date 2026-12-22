@@ -350,7 +350,7 @@ var COURSE_INFO = {
   "COMP SCI 544": {title:"Introduction to Big Data Systems", desc:"Deploying and using distributed systems to store and analyze large datasets, covering structured and unstructured storage, query languages, streaming data, and training machine learning models, mostly in Python."}
 };
 
-/* Keywords shown under each description: the tools and skills the course teaches, taken from the course catalog and recent syllabi. */
+// Keywords shown under each description: the tools and skills the course teaches, taken from the course catalog and recent syllabi.
 var COURSE_KEYS = {
   "ECON 101": ["Microeconomic Analysis","Price Determination","Firm & Industry Behavior","Income Distribution"],
   "ECON 102": ["Macroeconomic Measurement","Aggregate Demand & Supply","Fiscal Policy","Monetary Policy","Unemployment & Inflation","Economic Growth"],
@@ -516,7 +516,7 @@ var COURSE_KEYS = {
     '</li>';
   }
 
-  /* Courses keep the order they are listed in, foundations first. */
+  // Courses keep the order they are listed in, foundations first.
   function courseList(items){
     return '<ul class="exp-course-list">' + items.map(courseRow).join("") + '</ul>';
   }
@@ -527,7 +527,7 @@ var COURSE_KEYS = {
       '</div>' + courseList(group.items) + '</div>';
   }
 
-  /* Each group is a column that wraps to fewer columns as the modal narrows. */
+  // Each group is a column that wraps to fewer columns as the modal narrows.
   function renderCourses(data){
     return '<div class="exp-courses">' +
       '<div class="exp-courses-title" role="heading" aria-level="4">Related coursework</div>' +
@@ -659,8 +659,7 @@ var COURSE_KEYS = {
 
   renderNetwork();
 
-  /* Other scripts toggle body classes while the page scrolls, so the network is rebuilt only when
-     day mode itself changes, which is the one change that swaps the logos. */
+  // the network is rebuilt only when day mode changes, because other scripts also toggle body classes while the page scrolls
   new MutationObserver(function(){
     var isDay = document.body.classList.contains("an-day-mode");
     if(isDay === lastDayMode) return;

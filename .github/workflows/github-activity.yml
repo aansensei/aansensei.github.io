@@ -31,7 +31,7 @@ jobs:
           GH_LOGIN: ${{ github.repository_owner }}
         run: python3 .github/scripts/github_activity.py "$RUNNER_TEMP/activity/contributions.json"
 
-      # nhanh du lieu chi giu mot commit, nhanh chinh khong co commit cua bot
+      # the data branch keeps a single commit, so the main branch carries no bot commits
       - name: Publish to the activity-data branch
         env:
           GH_TOKEN: ${{ github.token }}

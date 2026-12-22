@@ -3,11 +3,9 @@
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
 
-/* ================================
-   FORCE GOLD TITLE (FINAL FIX)
-================================ */
+/* gold site title */
 
-/* Navbar title */
+/* navbar title */
 .greedy-nav .site-title,
 .greedy-nav .site-title:link,
 .greedy-nav .site-title:visited,
@@ -24,25 +22,21 @@
     filter: none !important;
 }
 
-/* ================================
-   BỔ SUNG THEO GỢI Ý (ĐÁNH THẲNG VÀO MASTHEAD__TITLE)
-================================ */
+/* gold masthead title */
 .masthead__title,
 .masthead__title a {
     color: #f0c84a !important;
     -webkit-text-fill-color: #f0c84a !important;
 }
 
-/* Bản siêu mạnh (Ultimate Override): Ép mọi thành phần con bên trong tiêu đề */
+/* every element inside the title takes the same gold */
 .site-title *,
 .masthead__title * {
     color: #f0c84a !important;
     -webkit-text-fill-color: #f0c84a !important;
 }
 
-/* ================================
-   FORCE GOLD FOR PAGE TITLES
-================================ */
+/* gold page titles */
 .page__title {
     color: #f0c84a !important;
 }

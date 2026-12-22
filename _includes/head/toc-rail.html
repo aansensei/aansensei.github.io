@@ -1,9 +1,5 @@
 <style id="an-rail-style">
-  /* Left column of the project pages, redesigned as one quiet card:
-     a small back link, then the contents as a vertical timeline whose line
-     fills as the page is read. The column is sticky, so it follows the scroll.
-     At 1024px and below the columns stack, so the timeline is replaced by a round button at the
-     bottom left that opens the same list as a bottom sheet. */
+  /* left column of the project pages: a back link and a contents timeline that fills while reading; at 1024px and below, a round button opens it as a bottom sheet */
 
   body {
     --rail-acc: var(--teal-l, #52c9b9);
@@ -90,9 +86,7 @@
     transform: translateX(-4px);
   }
 
-  /* Header of the left card: the avatar in a gold ring, centred, with the back link on one line
-     under it and a hairline before the contents. Once the columns stack the card shrinks to the
-     back link alone, so the avatar and the hairline are dropped. */
+  /* header of the left card: avatar in a gold ring, back link and hairline; stacked columns keep only the back link */
   .an-toc__head {
     display: flex;
     flex-direction: column;
@@ -171,8 +165,7 @@
     }
   }
 
-  /* Contents timeline. On wide screens it is always open in the left card; on tablets and phones it
-     sits at the top of the page as a collapsed row that opens when pressed. */
+  /* contents timeline: always open in the left card on wide screens, a collapsed row at the top of the page on small ones */
   .an-toc__toggle {
     display: none;
   }
@@ -316,8 +309,7 @@
     opacity: 1;
   }
 
-  /* The label is the part that is pulled toward the pointer, so the dots stay on the line.
-     A soft plate fades in behind the entry under the pointer. */
+  /* only the label is pulled toward the pointer, so the dots stay on the line, and a soft plate fades in behind it */
   .an-toc__item {
     isolation: isolate;
   }
@@ -511,9 +503,7 @@
   }
 </style>
 <script>
-  // Builds the contents from the page's own hand-written list, so every project keeps its own
-  // section names, and shows them as a timeline in the left card plus a bottom sheet for small
-  // screens. Pages without such a list are left untouched.
+  // builds the contents from the page's own list, as a timeline in the left card and a bottom sheet for small screens
   (function () {
     function init() {
       var list = document.querySelector('ul.toc-list, ul.pisces-toc');
@@ -531,8 +521,7 @@
       if (items.length < 3) return;
 
       var heading = document.querySelector('.toc-title, .pisces-toc-title');
-      // The accent follows the colour of the page's own contents title, which differs per project
-      // and per day or night, so it is read again once a theme change has finished fading.
+      // the accent follows the colour of the contents title, so it is read again once a theme change has finished fading
       function readAccent() {
         if (!heading) return;
         var color = getComputedStyle(heading).color;
@@ -669,8 +658,7 @@
       tlinks.forEach(function (a, i) { a.addEventListener('click', function (e) { go(i, e); }); });
       slinks.forEach(function (a, i) { a.addEventListener('click', function (e) { go(i, e); }); });
 
-      // Magnetic pull: with a mouse, the label under the pointer follows it a few pixels and eases
-      // back when the pointer leaves. Touch screens and reduced motion get no movement.
+      // magnetic pull: the label follows the mouse a few pixels and eases back, with no movement on touch or reduced motion
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce.matches) {
         tlinks.forEach(function (a) {
           var span = a.querySelector('.an-toc__text');

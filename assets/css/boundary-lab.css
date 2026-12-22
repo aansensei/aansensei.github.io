@@ -10,8 +10,7 @@
   padding: 0;
 }
 
-/* Night colours come from the site: gold headings and hairlines, warm parchment text, navy glass.
-   Class A is the site's gold, class B is the pale moonlight of the constellations behind it. */
+/* night: gold headings and hairlines, warm parchment text, navy glass; class A is gold, class B is pale moonlight */
 .blab {
   --blab-panel: rgba(8, 6, 28, .84);
   --blab-line: var(--gbord, rgba(201, 162, 39, .22));
@@ -35,7 +34,7 @@
   box-sizing: border-box;
 }
 
-/* Day colours: deep cyan for headings and class A, bronze gold for ornaments and class B */
+/* day: deep cyan for headings and class A, bronze gold for ornaments and class B */
 body.an-day-mode .blab {
   --blab-panel: rgba(255, 255, 255, .74);
   --blab-text: #1f2a33;
@@ -895,8 +894,7 @@ body.an-day-mode .blab .blab-canvas-wrap {
   }
 }
 
-/* Upright phones and tablets: the buttons sit right under the large panel, so training stays in
-   view, and the two small panels move to the bottom */
+/* upright phones and tablets keep the buttons under the large panel, so training stays in view */
 @media (max-width: 899px) and (min-height: 501px), (pointer: coarse) and (min-height: 501px) {
   .blab .blab-workspace {
     display: grid;

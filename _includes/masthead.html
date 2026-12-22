@@ -1,4 +1,4 @@
-<!-- masthead.html: thanh nav cố định trên cùng — logo, tên web, nav links, hamburger mobile, nút đổi theme -->
+<!-- thanh nav cố định trên cùng: logo, tên web, các mục nav, menu mobile, nút đổi theme -->
 {% capture logo_path %}{{ site.logo }}{% endcapture %}
 
 <style>
@@ -13,7 +13,7 @@
     transition: background 1.5s ease, border-color 1.5s ease !important;
   }
 
-  /* day mode */
+  /* màu ban ngày */
   body.an-day-mode .masthead {
     background: rgba(255, 255, 255, 0.75) !important;
     border-bottom: 1px solid rgba(184, 134, 11, 0.25) !important;
@@ -46,7 +46,7 @@
     justify-content: center;
   }
 
-  /* day mode */
+  /* link nav ban ngày */
   body.an-day-mode .masthead__menu-item a {
     background: rgba(240, 240, 240, 0.8) !important;
     color: #2c2c2c !important;
@@ -67,7 +67,7 @@
     box-shadow: 0 4px 14px rgba(184, 134, 11, .2) !important;
   }
 
-  /* hamburger tự làm */
+  /* nút hamburger */
   #an-ham-btn {
     display: none;
     background: rgba(201, 162, 39, .14);
@@ -84,7 +84,7 @@
     border-color: rgba(184, 134, 11, .4);
   }
 
-  /* a tap leaves no focus ring, keyboard focus still shows one */
+  /* chạm thì không để lại viền focus, dùng bàn phím vẫn thấy viền */
   #an-ham-btn:focus:not(:focus-visible) {
     outline: none;
   }
@@ -123,7 +123,7 @@
     transform: rotate(-45deg) translate(5px, -5px);
   }
 
-  /* dropdown menu on phones and tablets: a grid of tiles that unfolds from the menu button */
+  /* menu xổ xuống trên điện thoại và máy tính bảng: lưới ô mở ra từ nút menu */
   #an-ham-menu {
     --ink: #f3ead2;
     --accent: #f0c84a;
@@ -249,7 +249,7 @@
     }
   }
 
-  /* line icons with a soft second tone */
+  /* icon nét mảnh có thêm một lớp màu nhạt */
   #an-ham-menu .an-ico,
   #an-ham-menu .an-go,
   #an-ham-menu .an-switch svg {
@@ -264,7 +264,7 @@
     stroke-linejoin: round;
   }
 
-  /* the negative margin lines the drawn edge of each icon up with the label under it */
+  /* margin âm kéo mép nét vẽ của icon thẳng hàng với nhãn bên dưới */
   #an-ham-menu .an-ico {
     margin-left: -2px;
     color: var(--accent);
@@ -288,7 +288,7 @@
     opacity: .55;
   }
 
-  /* the page being viewed is the filled tile */
+  /* ô của trang đang xem được tô nền */
   body .masthead #an-ham-menu li a.is-current {
     border-color: transparent !important;
     background: linear-gradient(150deg, #f9db6f, #dcab20 55%, #b98a17) !important;
@@ -306,7 +306,7 @@
     color: inherit;
   }
 
-  /* theme row: a sun and moon switch whose knob sits on the current time of day */
+  /* hàng đổi theme: công tắc mặt trời và mặt trăng, núm nằm ở chế độ đang dùng */
   #an-ham-menu .an-switch {
     position: relative;
     display: flex;
@@ -360,8 +360,7 @@
     color: #0a7490;
   }
 
-  /* dims the page behind the open menu and takes the tap that closes it. It is fixed and sits outside
-     the sticky masthead: a tall box inside a sticky bar lengthens the page as it scrolls in Safari */
+  /* lớp làm tối trang phía sau menu, chạm vào thì đóng; nằm ngoài masthead vì khối cao trong thanh sticky làm trang dài ra trên Safari */
   #an-ham-scrim {
     position: fixed;
     inset: 0;
@@ -383,7 +382,7 @@
     transition: opacity .25s ease, visibility 0s;
   }
 
-  /* the floating back to top figure steps aside while the menu is open */
+  /* nhân vật nút lên đầu trang tránh đi khi menu đang mở */
   body:has(#an-ham-btn.open) #an-top {
     visibility: hidden !important;
   }
@@ -395,7 +394,7 @@
     }
   }
 
-  /* short landscape phones keep every entry on screen */
+  /* điện thoại xoay ngang vẫn thấy đủ mọi mục */
   @media (max-height: 520px) {
     body .masthead #an-ham-menu li a {
       flex-direction: row;
@@ -419,7 +418,7 @@
     }
   }
 
-  /* tên web + subtitle */
+  /* tên web và subtitle */
   #an-nav-title,
   .site-title,
   .site-title:visited,
@@ -442,7 +441,7 @@
     transition: text-shadow 1.5s ease, color 1.5s ease, -webkit-text-fill-color 1.5s ease !important;
   }
 
-  /* day mode dùng vàng sậm hơn cho dễ đọc */
+  /* ban ngày dùng vàng sậm cho dễ đọc */
   body.an-day-mode #an-nav-title,
   body.an-day-mode .site-title,
   body.an-day-mode .site-title:visited,
@@ -470,20 +469,20 @@
     transition: color 1.5s ease, -webkit-text-fill-color 1.5s ease !important;
   }
 
-  /* subtitle day mode */
+  /* màu subtitle ban ngày */
   body.an-day-mode #an-nav-subtitle {
     color: #0b4f6c !important;
     -webkit-text-fill-color: #0b4f6c !important;
   }
 
-  /* on narrow phones the subtitle wraps instead of running under the menu button */
+  /* điện thoại hẹp thì subtitle xuống dòng, không chui dưới nút menu */
   @media(max-width:430px) {
     #an-nav-subtitle {
       white-space: normal !important;
     }
   }
 
-  /* narrow phones tighten the subtitle so it stays on one line */
+  /* điện thoại hẹp thì subtitle thu nhỏ để vừa một dòng */
   @media(max-width:400px) {
     #an-nav-subtitle {
       font-size: min(.7rem, 2.95vw) !important;
@@ -491,7 +490,7 @@
     }
   }
 
-  /* fix mobile */
+  /* cỡ chữ và khoảng cách trên mobile */
   @media(max-width:768px) {
     #an-ham-btn {
       display: flex;
@@ -507,7 +506,7 @@
       display: none !important;
     }
 
-    /* logo sát title hơn trên mobile */
+    /* logo nằm sát tên web trên mobile */
     #an-main-nav {
       gap: 4px !important;
     }
@@ -518,7 +517,7 @@
 
     #an-nav-logo {
       height: 52px !important;
-      /* bỏ shadow cho sắc nét hơn */
+      /* không đổ bóng để chữ sắc nét */
       filter: none !important;
     }
 
@@ -630,7 +629,7 @@
     text-shadow: 0 0 14px rgba(180, 140, 255, .9), 0 0 28px rgba(100, 180, 255, .5);
   }
 
-  /* click: nhún + flash */
+  /* khi bấm: nút nhún và loé sáng */
   #an-theme-toggle-desktop:active {
     transform: translateY(0) scale(.92) !important;
     box-shadow: 0 0 8px rgba(140, 100, 255, .4) !important;
@@ -771,7 +770,7 @@
       });
     }
 
-    /* đổi icon + class khi click */
+    // đổi class theme của body và icon trên nút khi bấm
     function toggleTheme(e) {
       e.preventDefault();
       document.body.classList.toggle('an-day-mode');
@@ -791,7 +790,7 @@
     if (deskBtn) deskBtn.addEventListener('click', toggleTheme);
     if (mobBtn) mobBtn.addEventListener('click', toggleTheme);
 
-    /* mark the menu link of the page being viewed, and of the section it belongs to */
+    // đánh dấu mục menu của trang đang xem và của nhóm chứa trang đó
     var here = location.pathname.replace(/index\.html$/, '').replace(/\/+$/, '') || '/';
     document.querySelectorAll('.masthead__menu-item a, #an-ham-menu a').forEach(function (a) {
       var href = a.getAttribute('href');

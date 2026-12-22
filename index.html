@@ -3,7 +3,7 @@ layout: single
 author_profile: true
 title: "Xin chào! I'm An"
 ---
-<!-- index.html: trang chủ — giới thiệu bản thân, featured projects, sách 3D + mini game, tech stack -->
+<!-- trang chủ: giới thiệu bản thân, dự án nổi bật, sách 3D kèm mini game, tech stack -->
 
 <style>
   .home-chapter {
@@ -118,8 +118,7 @@ title: "Xin chào! I'm An"
     transition: background .4s ease;
   }
 
-  /* The theme-wide transition rule in custom.html is !important and has no transform entry,
-     so the card is eased from script. The shadow keeps a short ease so hover feels immediate. */
+  /* luật transition chung trong custom.html dùng !important và không có transform, nên thẻ được script di chuyển còn bóng đổ có transition ngắn */
   .home-project-card {
     transition: background 1.5s ease, border-color 1.5s ease, box-shadow .5s ease !important;
   }
@@ -158,7 +157,7 @@ title: "Xin chào! I'm An"
     );
   }
 
-  /* HiddenCare keeps the shared card layout with its own amethyst spine and seal. */
+  /* thẻ HiddenCare có gáy và con dấu màu thạch anh tím */
   body .home-project-card.card-violet::before {
     background: linear-gradient(180deg, #21102f 0%, #68408d 18%, #c3a1ed 32%, #7544a0 52%, #ac82da 72%, #301744 100%);
   }
@@ -189,7 +188,7 @@ title: "Xin chào! I'm An"
     box-shadow: 0 0 22px rgba(172,130,218,.55), inset 0 0 6px rgba(0,0,0,.5);
   }
 
-  /* Shrinkflation Detective keeps the shared card layout with an aquamarine spine and seal. */
+  /* thẻ Shrinkflation Detective có gáy và con dấu màu ngọc lam */
   body .home-project-card.card-aqua::before {
     background: linear-gradient(180deg, #04201a 0%, #137a66 16%, #7fffd4 32%, #2fbf9c 52%, #54e4bb 72%, #06352b 100%);
   }
@@ -473,7 +472,7 @@ title: "Xin chào! I'm An"
     z-index: 99999; user-select: none;
   }
 
-  /* Disable hover effects on touch devices */
+  /* tắt hiệu ứng hover trên màn hình cảm ứng */
   @media (hover: none), (pointer: coarse) {
     .home-project-card.is-hovered {
       transform: none;
@@ -487,7 +486,7 @@ title: "Xin chào! I'm An"
     .home-project-card.is-hovered .grim-shimmer { left: -80%; transition: none; }
   }
 
-  /* Mobile grimoire card adjustments */
+  /* thẻ sách phép trên điện thoại */
   @media (max-width: 600px) {
     .home-project-card {
       padding: 18px 16px 18px 32px;
@@ -720,8 +719,7 @@ title: "Xin chào! I'm An"
   var RUNES = ['ᚠ','ᚢ','ᚦ','ᚨ','ᚱ','ᚲ','ᚷ','ᚹ','ᚺ','ᚾ','ᛁ','ᛃ','ᛇ','ᛈ','ᛉ','ᛊ','ᛏ','ᛒ','ᛖ','ᛗ','ᛚ','ᛜ','ᛞ','ᛟ'];
 
   document.querySelectorAll('.home-project-card').forEach(function (card) {
-    /* The wrapper never moves. Hover is read from it, so lifting and tilting the card cannot
-       slide the card out from under a pointer resting near its bottom edge. */
+    // khung bọc đứng yên và nhận hover, nên thẻ nhấc lên hay nghiêng đi vẫn không trượt khỏi con trỏ
     var hit = document.createElement('div');
     hit.className = 'hpc-hit';
     card.parentNode.insertBefore(hit, card);
@@ -792,7 +790,7 @@ title: "Xin chào! I'm An"
 })();
 </script>
 
-<!-- phần sách mở + mini game space shooter -->
+<!-- phần sách mở và mini game bắn phi thuyền -->
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
@@ -1118,7 +1116,7 @@ title: "Xin chào! I'm An"
   }
 </style>
 
-<!-- wrapper chính chứa vòng phép, sách, đám mây và nút chơi -->
+<!-- khung chính chứa vòng phép, sách, đám mây và nút chơi -->
 <div class="mb-scene" id="mb-intro-section">
   <div class="mb-stage">
 
@@ -1129,7 +1127,7 @@ title: "Xin chào! I'm An"
           <path id="mb-rune-ring" d="M 250 35 A 215 215 0 0 1 465 250 A 215 215 0 0 1 250 465 A 215 215 0 0 1 35 250 A 215 215 0 0 1 250 35" />
         </defs>
         <g stroke-linecap="round" stroke-linejoin="round">
-            <!-- vòng ngoài + rune chạy vòng -->
+            <!-- vòng ngoài và rune chạy quanh vòng -->
             <circle cx="250" cy="250" r="240" stroke="#ffcc00" stroke-width="3" fill="none" />
             <circle cx="250" cy="250" r="232" stroke="#ffaa00" stroke-width="1" fill="none" />
             <text font-size="11" fill="#ffcc00" opacity="0.82" font-family="serif">
@@ -1138,7 +1136,7 @@ title: "Xin chào! I'm An"
                 ᚺᛁᛞᛞᛖᚾ ᛏᚱᚢᛏᚺ ✦ ᛞᚨᛏᚨ ᚱᛖᚢᛖᚨᛚᛊ ᚺᛁᛞᛞᛖᚾ ᛏᚱᚢᛏᚺ ✦</textPath>
             </text>
             <circle cx="250" cy="250" r="198" stroke="#ffaa00" stroke-width="2" fill="none" />
-            <!-- hình thoi + vuông + bát giác -->
+            <!-- hình thoi, hình vuông và bát giác -->
             <polygon points="250,52 448,250 250,448 52,250" stroke="#ffcc00" stroke-width="2" fill="none" />
             <polygon points="110,110 390,110 390,390 110,390" stroke="#ffcc00" stroke-width="2" fill="none" />
             <polygon points="250,52 390,110 448,250 390,390 250,448 110,390 52,250 110,110" stroke="#ffaa00"
@@ -1221,7 +1219,7 @@ title: "Xin chào! I'm An"
             <!-- vòng trong cùng -->
             <circle cx="250" cy="250" r="50" stroke="#ffcc00" stroke-width="2" fill="none" />
             <circle cx="250" cy="250" r="30" stroke="#ffaa00" stroke-width="4" fill="none" stroke-dasharray="10 15" />
-            <!-- tâm: vòng + dấu + -->
+            <!-- tâm: vòng tròn và dấu cộng -->
             <circle cx="250" cy="250" r="12" stroke="#ffcc00" stroke-width="1" fill="none" opacity="0.8" />
             <line x1="238" y1="250" x2="262" y2="250" stroke="#ffcc00" stroke-width="0.8" opacity="0.65" />
             <line x1="250" y1="238" x2="250" y2="262" stroke="#ffcc00" stroke-width="0.8" opacity="0.65" />
@@ -1263,10 +1261,10 @@ title: "Xin chào! I'm An"
       <div class="mb-spill"></div>
     </div>
 
-    <!-- canvas vẽ đám mây không gian, ko chặn click -->
+    <!-- canvas vẽ đám mây không gian, không chặn click -->
     <canvas id="mb-dream-canvas" aria-hidden="true"></canvas>
 
-    <!-- nút + tên game, dùng ID để ép font qua theme -->
+    <!-- nút và tên game, dùng ID để font thắng theme -->
     <div id="mb-ui-force-layer">
       <h2 id="mb-title-force" class="no_toc">Pisces:<br>Space Journey</h2>
       <a href="https://aansensei.github.io/space-shooter/" target="_blank" rel="noopener" id="mb-btn-force" draggable="false">Play Now</a>
@@ -1518,8 +1516,7 @@ title: "Xin chào! I'm An"
       return Math.max(0, 180 - Math.acos(Math.max(-1, Math.min(1, cos))) * 360 / Math.PI);
     }
 
-    // trang giấy lật theo pha chung, tăng tốc khi rê chuột và bung nhanh lúc vừa mở
-    // trang chỉ lật trong góc hai bìa đang mở nên không xuyên qua bìa lúc sách còn mở dở
+    // trang giấy lật theo pha chung, nhanh hơn khi rê chuột, và chỉ trong góc hai bìa nên không xuyên qua bìa
     function flip(dt) {
       const range = spread();
       const target = isHovered ? 1.4 : .18;
@@ -1608,7 +1605,6 @@ title: "Xin chào! I'm An"
     }
   })();
 </script>
-<!-- hết phần sách -->
 
 <div class="lab-door-wrap home-lab reveal-item">
 {% include lab-door.html %}
@@ -1638,7 +1634,7 @@ title: "Xin chào! I'm An"
 
 {% include github-activity.html %}
 
-<!-- overlay sách, dùng chung với custom.html -->
+<!-- lớp phủ của sách, dùng chung với custom.html -->
 
 <style>
   #an-overlay {
@@ -1748,9 +1744,7 @@ title: "Xin chào! I'm An"
 </script>
 
 <style>
-  /* Project details layer, opened from a featured project card. It is an ordinary fixed layer, not a
-     modal dialog, so it stays under the custom cursor (z-index 9999999) and the cursor keeps drawing
-     over it. It takes the colours of the card it belongs to: spine, title, buttons and rune bullets. */
+  /* lớp chi tiết dự án: là lớp fixed thường, không phải modal dialog, nên con trỏ tuỳ chỉnh vẫn vẽ bên trên; màu lấy theo thẻ được mở */
   .pm {
     --pm-bg: rgba(10, 8, 28, .97);
     --pm-text: rgba(240, 230, 208, .94);
@@ -1878,7 +1872,7 @@ title: "Xin chào! I'm An"
     background: rgba(18, 50, 80, .42);
   }
 
-  /* the Lite scene tier turns blur off everywhere, so the dimming is made a little stronger instead */
+  /* mức Lite tắt mọi blur nên nền được làm tối hơn một chút */
   body.an-scene-lite .pm-scrim {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -2153,9 +2147,7 @@ title: "Xin chào! I'm An"
   }
 </style>
 <script>
-  // A featured project card opens a details layer with the project summary, its links and skills.
-  // The card comes alive from where it sits and returns there when closed. Without script the title
-  // stays a plain link to the project page.
+  // thẻ dự án nổi bật mở lớp chi tiết từ đúng vị trí của nó và trở về đó khi đóng; không có script thì tiêu đề là link thường
   (function () {
     var cards = document.querySelectorAll('.home-project-card');
     if (!document.querySelector('.home-project-title[data-pm]')) return;
@@ -2180,7 +2172,7 @@ title: "Xin chào! I'm An"
       document.documentElement.classList.remove('pm-lock');
     }
 
-    // The page behind the layer cannot be reached by keyboard or screen reader while it is open
+    // khi lớp chi tiết đang mở, bàn phím và trình đọc màn hình không vào được trang phía sau
     function setInert(on) {
       ['.masthead', '.initial-content', '.page__footer'].forEach(function (sel) {
         var el = document.querySelector(sel);
@@ -2236,7 +2228,7 @@ title: "Xin chào! I'm An"
 
       scrim.addEventListener('click', function () { close(); });
       layer.querySelector('.pm-close').addEventListener('click', function () { close(); });
-      // Open the Tale presses the card's own button, which plays the book animation
+      // Open the Tale bấm vào nút có sẵn của thẻ, nút đó chạy hiệu ứng mở sách
       body.addEventListener('click', function (e) {
         if (!e.target.closest('[data-pm-tale]')) return;
         var card = lastTrigger && lastTrigger.closest('.home-project-card');
@@ -2246,8 +2238,7 @@ title: "Xin chào! I'm An"
       });
     }
 
-    // Any animation left on the card, such as the filled end state of the closing one, is dropped so it
-    // cannot hide the card the next time the layer opens.
+    // bỏ hiệu ứng còn sót trên thẻ, để trạng thái cuối của lần đóng không ẩn thẻ ở lần mở sau
     function clearAnimations() {
       if (panel && panel.getAnimations) {
         panel.getAnimations().forEach(function (a) { a.cancel(); });
@@ -2335,14 +2326,14 @@ title: "Xin chào! I'm An"
       };
       var anim = panel.animate([{ transform: 'none', opacity: 1 }, { transform: off, opacity: 0 }], { duration: 280, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
       anim.onfinish = end;
-      // a hidden tab pauses animations, so the layer is still removed on a timer
+      // tab bị ẩn thì animation dừng, nên lớp chi tiết được gỡ bằng hẹn giờ
       setTimeout(end, 420);
     }
 
-    // The title is the keyboard and screen reader entry; the whole card opens it with a pointer
+    // tiêu đề là lối vào cho bàn phím và trình đọc màn hình, còn con trỏ bấm được cả thẻ
     document.querySelectorAll('.home-project-title[data-pm]').forEach(function (a) {
       a.addEventListener('click', function (e) {
-        // a modified click keeps the normal link behaviour and opens the project page
+        // bấm kèm phím bổ trợ thì link chạy như bình thường và mở trang dự án
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
         if (open(a)) e.preventDefault();
       });
@@ -2353,9 +2344,9 @@ title: "Xin chào! I'm An"
       if (!title) return;
       card.setAttribute('data-pm-card', '');
       card.addEventListener('click', function (e) {
-        // links and the Open the Tale button inside the card keep their own behaviour
+        // link và nút Open the Tale trong thẻ giữ hành vi riêng
         if (e.target.closest('a, button')) return;
-        // selecting text with the pointer must not open the layer
+        // bôi chọn chữ bằng chuột không mở lớp chi tiết
         var sel = window.getSelection();
         if (sel && String(sel).length > 0) return;
         open(title);

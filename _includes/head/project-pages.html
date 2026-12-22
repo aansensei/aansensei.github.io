@@ -1,8 +1,5 @@
 <style id="an-project-style">
-  /* Shared design for the five project pages (three columns: contents, article, project card).
-     It is scoped to .project-grid and .pisces-grid and written after the pages' own inline styles
-     are overridden by specificity, so each page keeps its markup and its accent colour, which
-     arrives as --rail-acc from the contents script. */
+  /* shared design of the five project pages, scoped to .project-grid and .pisces-grid so it outranks each page's inline styles; the accent arrives as --rail-acc */
 
   body {
     --pj-panel: rgba(8, 6, 28, .8);
@@ -47,7 +44,7 @@
     margin-top: var(--space-l) !important;
   }
 
-  /* The three columns share the site's panel: hairline, quiet shadow, four corner marks */
+  /* the three columns share the site's panel: hairline, quiet shadow, four corner marks */
   body .project-grid > .glass-box,
   body .pisces-grid > .pisces-box {
     background: var(--pj-panel) !important;
@@ -58,8 +55,7 @@
     backdrop-filter: blur(14px);
   }
 
-  /* The day-mode rules in each page and in custom.html paint a full-width gradient into this same
-     ::before, so the day selectors are repeated to keep it as four small corner marks */
+  /* other day rules paint a gradient into this ::before, so the day selectors are repeated to keep the four corner marks */
   body .project-grid > .glass-box::before,
   body .pisces-grid > .pisces-box::before,
   body.an-day-mode .project-grid > .glass-box::before,
@@ -311,8 +307,7 @@
     box-shadow: none !important;
   }
 
-  /* Reading surface: the article panel is denser than the side cards so the animated scene behind
-     it never shows through as streaks */
+  /* the article panel is denser than the side cards, so the moving scene never shows through as streaks */
   body .project-grid > .col-main,
   body .pisces-grid > .pisces-main {
     background: var(--pj-reading) !important;
@@ -326,8 +321,7 @@
     --pj-reading: rgba(255, 255, 255, .95);
   }
 
-  /* Left card: follows the scroll, never taller than the window, no visible scrollbar. The current
-     entry is kept in view by the contents script. */
+  /* the left card follows the scroll, never taller than the window, and the contents script keeps the current entry in view */
   body .col-left,
   body .pisces-sidebar:not(.pisces-meta) {
     max-height: calc(100vh - 124px) !important;
@@ -344,8 +338,7 @@
     width: 0;
   }
 
-  /* Project card (right): never scrolls inside itself, so its buttons are always reachable. It follows
-     the scroll only when the window is tall enough to show the whole card. */
+  /* the project card never scrolls inside itself, and follows the scroll only when the window can show all of it */
   body .col-right,
   body .pisces-meta {
     position: static !important;
