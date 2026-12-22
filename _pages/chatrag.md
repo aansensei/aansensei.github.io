@@ -2,7 +2,7 @@
 layout: splash
 title: "ChatRAG · Ciel"
 permalink: /projects/chatrag/
-description: "ChatRAG x Ciel is an enterprise RAG chatbot built during a SADEC Technology internship, with hybrid retrieval and multilingual inline citations."
+description: "ChatRAG x Ciel is an enterprise RAG chatbot built during a SADEC Technology internship, with hybrid retrieval, inline citations and answers in four languages."
 ---
 
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -38,6 +38,26 @@ description: "ChatRAG x Ciel is an enterprise RAG chatbot built during a SADEC T
 .intern-meta{font-family:'Cormorant Garamond',serif!important;font-style:italic;font-size:1rem!important;color:rgba(240,230,208,.55)!important;margin:-6px 0 18px 0!important;}
 .col-main code{background:rgba(77,159,255,.12)!important;color:#8ec2ff!important;padding:2px 7px!important;border-radius:5px!important;border:1px solid rgba(77,159,255,.25)!important;font-family:'Courier New',monospace!important;font-size:.88em!important;}
 
+.arch-frame{margin:18px 0;--box:rgba(77,159,255,.09);--edge:rgba(77,159,255,.5);--gold:rgba(201,162,39,.1);--gold-edge:rgba(201,162,39,.5);--ink:#f3e9cf;--soft:rgba(240,230,208,.74);--wire:rgba(240,230,208,.5);}
+body.an-day-mode .arch-frame{--box:rgba(19,92,158,.07);--edge:rgba(19,92,158,.45);--gold:rgba(0,128,128,.09);--gold-edge:rgba(0,102,102,.5);--ink:#123a56;--soft:rgba(31,42,51,.8);--wire:rgba(31,42,51,.5);}
+.arch{display:block;width:100%;height:auto;}
+.arch-narrow{display:none;max-width:400px;margin:0 auto;}
+.arch text{fill:var(--soft);font-family:system-ui,'Segoe UI',Roboto,sans-serif;font-size:12.5px;text-anchor:middle;}
+.arch .t{fill:var(--ink);font-size:14.5px;font-weight:600;}
+.arch .l{fill:var(--ink);font-size:14px;font-weight:600;text-anchor:start;}
+.arch .s2{text-anchor:start;}
+.arch rect{fill:var(--box);stroke:var(--edge);}
+.arch .store rect,.arch .db rect{fill:var(--gold);stroke:var(--gold-edge);}
+.arch .later rect{stroke-width:2.2;}
+.arch .half rect{fill:none;stroke-dasharray:5 4;}
+.arch .w{fill:none;stroke:var(--wire);stroke-width:1.4;}
+.arch .dash{stroke-dasharray:5 4;}
+.arch .tip{fill:var(--wire);}
+.shot-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:start;}
+.shot-pair figure,.shot-phone{margin:0;}
+.col-main .shot-phone img{width:260px!important;height:auto!important;margin-left:auto!important;margin-right:auto!important;}
+@media(max-width:700px){.arch-wide{display:none;}.arch-narrow{display:block;}.shot-pair{grid-template-columns:1fr;}}
+
 .col-right{position:sticky;top:100px;text-align:center;}
 .cover-img{width:100%;border-radius:12px;margin-bottom:8px;box-shadow:0 0 22px rgba(0,0,0,.6),0 0 0 1px rgba(201,162,39,.12);}
 .proj-title{font-family:'Cinzel Decorative',serif!important;font-size:1.05rem!important;color:#f0c84a!important;text-shadow:0 0 14px rgba(201,162,39,.4)!important;margin-bottom:18px;line-height:1.4;}
@@ -59,28 +79,29 @@ description: "ChatRAG x Ciel is an enterprise RAG chatbot built during a SADEC T
       <li><a href="#build-journey">Building It &amp; What Went Wrong</a></li>
       <li><a href="#mentor">The Person Who Guided Me</a></li>
       <li><a href="#results">Results</a></li>
+      <li><a href="#after-internship">After the Internship</a></li>
       <li><a href="#reflection">Looking Back &amp; Ahead</a></li>
     </ul>
   </div>
 
   <div class="glass-box col-main">
     <h1>ChatRAG · Ciel: An Enterprise RAG Assistant</h1>
-    <p class="intern-meta">Internship at SADEC Technology JSC, June 2026 to August 2026</p>
+    <p class="intern-meta">Internship at SADEC Technology JSC, June 2026 to August 2026. Anything I added later is under <a href="#after-internship">After the Internship</a>.</p>
 
     <blockquote>"We're building a RAG system. Kind of like an internal chatbot with some role-based permission thing." That's roughly how my director and coworkers explained the project to me on my first day.</blockquote>
 
     <h2 id="context-goal">Context &amp; Goal</h2>
-    <p>SADEC Technology JSC's problem was simple to state and expensive to live with: employees were spending real work hours digging through shared drives and asking coworkers the same recurring questions. Where's the policy, what does this report say, which version of this file is current. The company's goal was an internal assistant, later nicknamed <strong>"Ciel,"</strong> that could sit on top of its documents and answer in plain language, in <strong>Vietnamese, English, Japanese, or Chinese</strong>, without ever making an answer up.</p>
+    <p>SADEC Technology JSC's problem was simple to state and expensive to live with: employees were spending real work hours digging through shared drives and asking coworkers the same recurring questions. Where's the policy, what does this report say, which version of this file is current. The company's goal was an internal assistant, later nicknamed <strong>"Ciel,"</strong> that could sit on top of its documents and answer in plain language, in <strong>Vietnamese, English, Japanese, or Chinese</strong>, and that would say so when the documents did not hold the answer.</p>
     <p>The non-negotiable part of the brief: it had to work for <strong>non-technical staff</strong>, respect <strong>department-scoped permissions</strong>, and be trustworthy enough that people would actually rely on it instead of double-checking the source file every time.</p>
 
-    <img src="/assets/images/PLACEHOLDER-chatrag-dashboard-full.png" alt="Ciel full interface showing the sidebar, conversation, and a cited answer">
-    <p><em>Figure 1: The full Ciel interface, sidebar navigation, conversation, and a cited answer together.</em></p>
+    <img src="/assets/images/chatrag/chat-answer.png" width="1600" height="950" alt="The chatRAG interface: folders on the left, a question about hotel limits and an answer that cites Travel_Expense_Policy">
+    <p><em>Figure 1: The full Ciel interface as it looks today, with the sidebar, a conversation and a cited answer. Every screenshot on this page uses sample documents from a fictional company.</em></p>
 
-    <img src="/assets/images/PLACEHOLDER-chatrag-chat-ui.png" alt="Ciel chat interface with a cited answer, zoomed in">
-    <p><em>Figure 2: A closer look at a cited answer, with clickable <code>[N]</code> references pointing back to the exact source document.</em></p>
+    <img src="/assets/images/chatrag/source-panel.png" width="1600" height="950" loading="lazy" alt="The source panel open beside the answer, showing the retrieved excerpt and a short summary of the document">
+    <p><em>Figure 2: Clicking an <code>[N]</code> opens the excerpt behind it, with a button to open the full document.</em></p>
 
     <h2 id="ideation">The Ideation Phase</h2>
-    <p>Before any backend code, we weighed three ways to get an LLM to "know" the company's documents: fine-tune a model on internal data (expensive, and stale the moment a policy changes), give an LLM raw file access with no structure (fast to prototype, no way to guarantee it isn't making things up), or <strong>retrieval-augmented generation</strong>. RAG means indexing the documents, retrieving the relevant pieces at query time, and forcing the model to answer only from what it retrieved. RAG won because company documents change monthly, not yearly; an approach that needed retraining every time HR updated a policy was a non-starter.</p>
+    <p>Before any backend code, we weighed three ways to get an LLM to "know" the company's documents: fine-tune a model on internal data (expensive, and stale the moment a policy changes), give an LLM raw file access with no structure (fast to prototype, no way to check where an answer came from), or <strong>retrieval-augmented generation</strong>. RAG means indexing the documents, retrieving the relevant pieces at query time, and telling the model to answer only from what it retrieved. RAG won because company documents change monthly, not yearly; an approach that needed retraining every time HR updated a policy was a non-starter.</p>
     <p>Early on it was also clear that a single vector search wouldn't be enough. Early tests kept missing exact filename and table lookups that plain embedding similarity just isn't built for. That's what pushed the design toward a <strong>hybrid retriever</strong> (BM25 + vector + keyword fallback) from the start, instead of bolting it on later.</p>
 
     <h2 id="build-journey">Building It &amp; What Went Wrong</h2>
@@ -88,34 +109,62 @@ description: "ChatRAG x Ciel is an enterprise RAG chatbot built during a SADEC T
     <ul>
       <li><strong>Multi-turn conversations kept breaking retrieval.</strong> A vague follow-up question, taken on its own, doesn't carry enough meaning to search well. Fixing this meant adding a <strong>query-rewriting step</strong> that folds the conversation history into the question before it ever gets embedded.</li>
       <li><strong>Tables didn't survive being flattened into plain text.</strong> Spreadsheets and tables needed their own chunking and prompting strategy. Treating them like prose lost the exact thing that made them useful.</li>
-      <li><strong>Scanned paperwork was its own category of pain.</strong> A meaningful share of "documents" in a real company are photos and scans, not clean PDFs, which is why OCR (PaddleOCR) ended up load-bearing rather than a nice-to-have.</li>
-      <li><strong>A confident wrong answer is worse than no answer.</strong> In an internal-tools setting, that meant every response had to be context-strict with inline citations, so the model can only speak from what it actually retrieved. Reranking (BGE cross-encoder) made sure the passages that make it into the prompt are the actually relevant ones, not just the nearest by cosine distance.</li>
+      <li><strong>Scanned paperwork was its own category of pain.</strong> A meaningful share of "documents" in a real company are photos and scans, not clean PDFs, which is why OCR (EasyOCR) ended up load-bearing rather than a nice-to-have.</li>
+      <li><strong>A confident wrong answer is worse than no answer.</strong> In an internal-tools setting, that meant telling the model to stay inside the retrieved passages, and putting inline citations on the answer so a reader can check it. Reranking (<strong>FlashRank</strong>, a small TinyBERT cross-encoder that runs on the CPU) picks the passages that fit the question best, not just the nearest by cosine distance.</li>
     </ul>
 
-    <img src="/assets/images/PLACEHOLDER-chatrag-architecture.png" alt="ChatRAG system architecture diagram">
-    <p><em>Figure 3: High-level architecture, covering the ingestion pipeline, hybrid retrieval, and the streaming answer path.</em></p>
+    {% include chatrag-architecture.html %}
+    <p><em>Figure 3: How a file is stored and how a question is answered, as the system stands today. The source check, with the heavier outline, was added after the internship.</em></p>
 
     <h2 id="mentor">The Person Who Guided Me</h2>
-    <p><strong>Phi</strong>, a senior engineer at SADEC, was the person I turned to whenever an idea looked good on paper but fell apart against real documents. He reviewed the retrieval design, pushed back on shortcuts that would've looked fine in a demo and broken in production, and was a big part of why this ended up as a system I'd trust with real company data rather than just a working prototype.</p>
+    <p><strong>Phi</strong>, a senior engineer at SADEC, was the person I turned to whenever an idea looked good on paper but fell apart against real documents. He reviewed the retrieval design, pushed back on shortcuts that would've looked fine in a demo and broken on real files, and was a big part of why this ended up as a system I'd trust with real company data rather than just a working prototype.</p>
 
     <h2 id="results">Results</h2>
     <ul>
-      <li><strong>Grounded answers:</strong> every response carries clickable <code>[N]</code> citations back to the source document. A hallucinated claim has nowhere to point to, which makes wrong answers easy to catch.</li>
+      <li><strong>Answers you can check:</strong> an answer drawn from the documents comes with clickable <code>[N]</code> citations back to the source. The model can still get something wrong, but the passage it should have used is one click away.</li>
       <li><strong>Multi-turn that actually works:</strong> the query-rewriting step means a user can ask a vague follow-up and still get the right documents pulled in.</li>
       <li><strong>Works on real company documents:</strong> mixed PDFs, Word, Excel, CSV, and scanned images, in four languages, without a separate pipeline per format.</li>
+      <li><strong>A question log for admins:</strong> who asked what, when, with which model, and which documents came up.</li>
     </ul>
+
+    <h2 id="after-internship">After the Internship</h2>
+    <p>The internship ended in August 2026. I kept working on Ciel on my own, and everything in this section was finished in December 2026. None of it was part of my work at SADEC.</p>
+
+    <h3>Checking the answer, not just the search</h3>
+    <p>A model often forgets its <code>[N]</code> or points it at the wrong passage. Now each line of an answer is compared with the retrieved excerpts, by its figures, names and words. A wrong <code>[N]</code> is corrected, a document that was not used is dropped, and a badge shows how much of the answer was found in the sources. It does not make a wrong answer impossible. It makes the unsupported part visible.</p>
+
+    <h3>Asking about a picture</h3>
+    <p>You can pick, paste or drag a picture into the chat and ask about it. The picture is read for that question only and never goes into the knowledge base.</p>
+    <img src="/assets/images/chatrag/image-question.png" width="1440" height="900" loading="lazy" alt="A picture of a room booking attached to a question, and Ciel answering which room, team and time">
+    <p><em>Figure 4: A question about an attached picture of a room booking.</em></p>
+
+    <h3>Accounts that people can manage</h3>
+    <ul>
+      <li>Anyone can change their own password, or reset a forgotten one with a code from an admin.</li>
+      <li>Admins can import and export users as CSV. The file is checked row by row before any account is created, and an imported account has to replace its temporary password at the first login.</li>
+      <li>Everyone can see the devices signed in to their account and sign them out.</li>
+    </ul>
+    <div class="shot-pair">
+      <figure><img src="/assets/images/chatrag/import-users.png" width="518" height="332" loading="lazy" alt="A CSV import preview with one row ready and two rows with errors"><p><em>Figure 5: A CSV import, checked before anything is created.</em></p></figure>
+      <figure><img src="/assets/images/chatrag/signed-in-devices.png" width="488" height="372" loading="lazy" alt="Three signed in devices, each with a button to end its session"><p><em>Figure 6: The devices signed in to one account.</em></p></figure>
+    </div>
+
+    <h3>On a phone, and in Chinese</h3>
+    <p>The layout now works on a phone screen. I also fixed the reply language, so a question in Chinese gets its answer in Chinese, the way Vietnamese, English and Japanese already did.</p>
+    <div class="shot-phone"><img src="/assets/images/chatrag/phone.png" width="390" height="844" loading="lazy" alt="The chatRAG start screen on a phone"><p><em>Figure 7: The start screen on a phone.</em></p></div>
 
     <h2 id="reflection">Looking Back &amp; Ahead</h2>
     <p>This internship pushed me past the "cool demo" version of RAG that most tutorials stop at. The interesting engineering wasn't the LLM call. It was everything around it: making retrieval actually find the right passage, making multi-turn conversation not fall apart, and making the system honest about the limits of what it knows. Building <strong>Ciel</strong> taught me that in an enterprise setting, <strong>trustworthiness is a feature you have to engineer for</strong>, not a side effect of a good model.</p>
     <p>Directions I'd want to push this further:</p>
     <ul>
-      <li><strong>Feedback-driven reranking:</strong> use thumbs-up/down on answers to fine-tune the reranker on the company's own documents instead of relying purely on a general-purpose model.</li>
-      <li><strong>Usage analytics:</strong> a lightweight admin dashboard showing which documents get queried most and where retrieval confidence is consistently low, mapping out where the knowledge base has gaps.</li>
+      <li><strong>Feedback-driven reranking:</strong> the app already stores a thumbs-up or thumbs-down on an answer, but nothing learns from it yet. I'd use those votes to tune the reranker on the company's own documents instead of relying purely on a general-purpose model.</li>
+      <li><strong>Usage analytics:</strong> the question log is there, but an admin still has to read it row by row. The next step is to turn it into a view of which documents come up most and which questions keep finding nothing useful, which would show where the knowledge base has gaps.</li>
+      <li><strong>The unfinished parts:</strong> GraphRAG adds some extra context to an answer but does not affect the ranking yet, and serving several companies from one installation only exists as a design.</li>
     </ul>
   </div>
 
   <div class="glass-box col-right">
-    <img src="/assets/images/PLACEHOLDER-chatrag-preview.png" alt="ChatRAG Preview" class="cover-img">
+    <img src="/assets/images/chatrag/cover.png" alt="A cited answer in chatRAG" class="cover-img">
     <h2 class="proj-title">ChatRAG · Ciel</h2>
     <div class="proj-skills">
       <span class="proj-skill">FastAPI</span>
@@ -125,7 +174,9 @@ description: "ChatRAG x Ciel is an enterprise RAG chatbot built during a SADEC T
       <span class="proj-skill">pgvector</span>
       <span class="proj-skill">Redis</span>
       <span class="proj-skill">Ollama</span>
-      <span class="proj-skill">PaddleOCR</span>
+      <span class="proj-skill">EasyOCR</span>
+      <span class="proj-skill">BGE-M3</span>
+      <span class="proj-skill">FlashRank</span>
       <span class="proj-skill">sentence-transformers</span>
     </div>
     <hr class="proj-divider">

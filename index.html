@@ -538,10 +538,11 @@ title: "Xin chào! I'm An"
   <p class="pm-metric">4 languages · cited answers · department scoped permissions</p>
   <ul class="pm-points">
     <li>An internal assistant that reads a company's documents and answers in plain language, with clickable [N] citations pointing back to the exact source.</li>
-    <li>Hybrid retrieval (BM25, vector search and a keyword fallback) with BGE cross-encoder reranking, plus query rewriting so a vague follow-up question still finds the right documents.</li>
-    <li>Works on PDF, Word, Excel, CSV and scanned images (PaddleOCR) in Vietnamese, English, Japanese and Chinese, without a separate pipeline per format.</li>
+    <li>Hybrid retrieval (BM25, vector search and a keyword fallback) with FlashRank cross-encoder reranking, plus query rewriting so a vague follow-up question still finds the right documents.</li>
+    <li>Works on PDF, Word, Excel, CSV and scanned images (EasyOCR) in Vietnamese, English, Japanese and Chinese, without a separate pipeline per format.</li>
+    <li>Added after the internship: every line is checked against the retrieved excerpts, questions can include a picture, and the app works on a phone.</li>
   </ul>
-  <ul class="pm-chips"><li>FastAPI</li><li>React</li><li>TypeScript</li><li>Supabase</li><li>pgvector</li><li>Redis</li><li>Ollama</li><li>PaddleOCR</li><li>sentence-transformers</li></ul>
+  <ul class="pm-chips"><li>FastAPI</li><li>React</li><li>TypeScript</li><li>Supabase</li><li>pgvector</li><li>Redis</li><li>Ollama</li><li>EasyOCR</li><li>BGE-M3</li><li>FlashRank</li><li>sentence-transformers</li></ul>
   <div class="pm-actions">
     <a class="pm-btn pm-btn-primary" href="https://github.com/aansensei/chatRAG" target="_blank" rel="noopener">Source on GitHub</a>
     <button type="button" class="pm-btn pm-btn-ghost" data-pm-tale>Open the Tale</button>

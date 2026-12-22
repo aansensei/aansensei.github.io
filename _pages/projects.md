@@ -792,19 +792,19 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         </div>
         <div class="cover-back">
           <div class="cover-back-graph" style="display:flex;align-items:center;justify-content:center;background:#050b18;">
-            <img src="/assets/images/chatrag-preview.png" alt="ChatRAG Preview" style="width:100%;height:100%;object-fit:contain;">
+            <img src="/assets/images/chatrag/cover.png" alt="A cited answer in chatRAG" style="width:100%;height:100%;object-fit:contain;">
           </div>
           <div class="cover-back-tags">
             <span class="cover-back-tag">FastAPI</span>
             <span class="cover-back-tag">React</span>
             <span class="cover-back-tag">TypeScript</span>
-            <span class="cover-back-tag">Vite</span>
             <span class="cover-back-tag">Supabase</span>
             <span class="cover-back-tag">pgvector</span>
             <span class="cover-back-tag">Redis</span>
             <span class="cover-back-tag">Ollama</span>
-            <span class="cover-back-tag">PaddleOCR</span>
-            <span class="cover-back-tag">BGE Reranker</span>
+            <span class="cover-back-tag">EasyOCR</span>
+            <span class="cover-back-tag">BGE-M3</span>
+            <span class="cover-back-tag">FlashRank</span>
           </div>
         </div>
       </div>
