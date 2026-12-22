@@ -118,7 +118,7 @@
         bars[i].style.setProperty('--h', (Math.abs(voices[i]) / strongest).toFixed(3));
         bars[i].setAttribute('data-side', voices[i] >= 0 ? 'a' : 'b');
       }
-      set(one('[data-n-sum]'), 'z = ' + num(total) + ' + (' + num(d.network.bias) + ') = ' + num(total + d.network.bias));
+      set(one('[data-n-sum]'), num(total) + ' + (' + num(d.network.bias) + ') = ' + num(total + d.network.bias));
       set(one('[data-n-p]'), percent(d.network.prob));
       set(one('[data-n-train]'), 'loss ' + d.network.loss.toFixed(3) + ' after ' + d.network.epoch + ' epochs');
       drawLoss(d.history, d.accent);
@@ -143,7 +143,7 @@
     return el;
   }
 
-  // Streams of light that carry a result from the working up into a chart
+  // Lines of ink that carry a result from the working up into a chart
   function createEnergy(host) {
     if (!host || !host.animate) return null;
     var layer = shape('svg', { 'class': 'blab-energy', 'aria-hidden': 'true' }, host);
@@ -165,7 +165,7 @@
       var length = guide.getTotalLength();
       var tail = opts.small ? 34 : 90;
 
-      [[tail, opts.small ? 4 : 10, 0.3], [tail * 0.55, opts.small ? 1.6 : 3, 1]].forEach(function (s) {
+      [[tail, opts.small ? 1.4 : 2.2, 1]].forEach(function (s) {
         var stream = shape('path', { d: d, 'class': 'blab-energy-stream' }, layer);
         stream.style.stroke = opts.color;
         stream.style.strokeWidth = s[1];
@@ -179,24 +179,6 @@
 
       play(guide, [{ opacity: 0 }, { opacity: 0.35 }, { opacity: 0 }], { duration: duration * 1.2 });
       if (opts.small) return;
-
-      // sparks at night and petals by day ride along the stream
-      for (var n = 0; n < 4; n++) {
-        var rider = opts.isDay
-          ? shape('ellipse', { rx: 2.6, ry: 5.5 }, layer)
-          : shape('path', { d: 'M0 -6L1.6 -1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6 -1.6Z' }, layer);
-        rider.style.fill = opts.spark[n % opts.spark.length];
-        var frames = [];
-        for (var i = 0; i <= 10; i++) {
-          var p = guide.getPointAtLength((i / 10) * length);
-          var sway = Math.sin((i / 10) * Math.PI * 2 + n * 1.7) * (6 + n * 3) * Math.sin((i / 10) * Math.PI);
-          frames.push({
-            transform: 'translate(' + (p.x + sway) + 'px,' + p.y + 'px) rotate(' + (i * (opts.isDay ? 54 : 20) + n * 40) + 'deg)',
-            opacity: i === 0 || i === 10 ? 0 : 1
-          });
-        }
-        play(rider, frames, { duration: duration, delay: n * 45, fill: 'both' });
-      }
 
       var burst = shape('circle', { cx: to.x, cy: to.y, r: 14, 'class': 'blab-energy-burst' }, layer);
       burst.style.stroke = opts.color;

@@ -114,7 +114,7 @@ body.an-day-mode .pisces-tag{background:rgba(0,128,128,.08);border-color:rgba(0,
 body.an-day-mode .pisces-divider{border-top-color:rgba(0,102,102,.25);}
 body.an-day-mode .pisces-actions .btn-git{background:rgba(0,128,128,.08);border-color:rgba(0,102,102,.35);color:#1f2a33!important;}
 body.an-day-mode .pisces-actions .btn-git:hover{background:rgba(0,128,128,.16);border-color:#006666;box-shadow:0 8px 20px rgba(0,102,102,.25);}
-@media(max-width:1024px){.pisces-grid{grid-template-columns:1fr;}.pisces-sidebar{position:relative;top:0;max-height:none;overflow:visible;}.pisces-cards{grid-template-columns:1fr;}}
+@media(max-width:1024px){.pisces-grid{grid-template-columns:1fr;}.pisces-sidebar{position:relative;top:0;max-height:none;overflow:visible;}.pisces-meta{order:1;}.pisces-main{order:2;}.pisces-cards{grid-template-columns:1fr;}}
 @media(max-width:560px){.page__inner-wrap{padding:0 10px!important;}.pisces-box{padding:18px;}.pisces-sigils{grid-template-columns:1fr;}}
 /* the architecture diagram is drawn in blues, which night repaints in the gold family */
 body:not(.an-day-mode) .pisces-main svg [fill="#9dd6ff"]{fill:#f5d98a;}

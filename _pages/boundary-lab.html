@@ -1,0 +1,231 @@
+---
+layout: null
+title: "Boundary Lab"
+permalink: /lab/boundary/
+description: "Add points to a map and watch ridge regression, an RBF kernel and a small neural network each look for the border between two groups."
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundary Lab | An Nguyen</title>
+<meta name="description" content="{{ page.description }}">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Boundary Lab">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ '/lab/boundary/' | absolute_url }}">
+<link rel="canonical" href="{{ '/lab/boundary/' | absolute_url }}">
+<link rel="icon" type="image/png" sizes="96x96" href="{{ '/assets/images/favicon/favicon-96x96.png' | relative_url }}">
+<link rel="icon" type="image/x-icon" href="{{ '/assets/images/favicon/favicon.ico' | relative_url }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/favicon/apple-touch-icon.png' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/boundary-lab.css' | relative_url }}?v=3">
+</head>
+<body>
+<div class="blab" id="boundary-lab" data-mode="add">
+<div class="blab-workspace">
+<canvas class="blab-relief" data-relief aria-hidden="true"></canvas>
+
+<div class="blab-margin">
+<header class="blab-lead">
+<a class="blab-back" href="{{ '/' | relative_url }}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2.500 8H14"/></svg><span data-back-name>Back to Home</span></a>
+<h1>Boundary Lab</h1>
+<p>One point on its own says very little. Put a few dozen on the same map and a border starts to show.</p>
+<p>That is the wonder of data: nobody tells these three models what the shape is. Each one works it out from the points alone, in its own way.</p>
+<p class="blab-source">Inspired by E C E 532, Matrix Methods in Machine Learning.</p>
+<p class="blab-jump"><a href="#how">How to interact</a><a href="#glossary">Glossary</a></p>
+</header>
+
+<div class="blab-controls">
+<div class="blab-field-row blab-mode-bar" role="group" aria-label="What a finger does on the map">
+<button type="button" class="blab-btn" data-mode-btn="add" aria-pressed="true">Add</button>
+<button type="button" class="blab-btn" data-mode-btn="draw" aria-pressed="false">Draw</button>
+<button type="button" class="blab-btn" data-mode-btn="probe" aria-pressed="false">Probe</button>
+</div>
+<div class="blab-actions" role="group" aria-label="Actions">
+<button type="button" class="blab-btn blab-btn-primary" data-action="train" aria-pressed="false">Train network</button>
+<button type="button" class="blab-btn" data-action="outlier">Add outlier</button>
+<button type="button" class="blab-btn" data-action="shake">Shake data</button>
+<button type="button" class="blab-btn" data-action="reset">Reset network</button>
+<button type="button" class="blab-btn" data-action="clear">Clear points</button>
+</div>
+<div class="blab-set">
+<span class="blab-label" id="blab-data-label">Data set</span>
+<div class="blab-field-row" role="group" aria-labelledby="blab-data-label">
+<button type="button" class="blab-btn" data-dataset="circle" aria-pressed="true">Circle</button>
+<button type="button" class="blab-btn" data-dataset="xor" aria-pressed="false">XOR</button>
+<button type="button" class="blab-btn" data-dataset="spiral" aria-pressed="false">Spiral</button>
+</div>
+</div>
+<div class="blab-set">
+<span class="blab-label" id="blab-class-label">New points</span>
+<div class="blab-field-row blab-class" role="group" aria-labelledby="blab-class-label">
+<button type="button" class="blab-btn" data-class="1" aria-pressed="true"><svg class="blab-mark-a" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .5 11.500 6 6 11.500 .5 6z"/></svg>Class A</button>
+<button type="button" class="blab-btn" data-class="0" aria-pressed="false"><svg class="blab-mark-b" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.600"/></svg>Class B</button>
+</div>
+</div>
+<div class="blab-set">
+<label class="blab-label" for="blab-lambda">Regularization <i>&lambda;</i> <output class="blab-lambda-val" for="blab-lambda" data-lambda-val>0.010</output></label>
+<input class="blab-slider" id="blab-lambda" type="range" min="0" max="1" step="0.005" value="0.4">
+<div class="blab-slider-ends" aria-hidden="true"><span>follows every point</span><span>stays smooth</span></div>
+</div>
+</div>
+
+</div>
+
+<div class="blab-tabs" role="tablist" aria-label="Model">
+<button type="button" class="blab-tab" role="tab" id="blab-tab-ridge" aria-controls="blab-map-ridge" data-tab="ridge" aria-selected="true">Ridge <span data-tab-acc="ridge">0%</span></button>
+<button type="button" class="blab-tab" role="tab" id="blab-tab-kernel" aria-controls="blab-map-kernel" data-tab="kernel" aria-selected="false">Kernel <span data-tab-acc="kernel">0%</span></button>
+<button type="button" class="blab-tab" role="tab" id="blab-tab-network" aria-controls="blab-map-network" data-tab="network" aria-selected="false">Network <span data-tab-acc="network">0%</span></button>
+</div>
+
+<p class="blab-hint"><span aria-live="polite" data-hint>Click a map to add a point. Point at one to see how each model decides.</span> <span class="blab-count" data-count>0 / 200 points</span></p>
+
+<div class="blab-stage">
+<section class="blab-panel" id="blab-map-ridge" data-model="ridge" data-active="true" aria-label="Ridge map">
+<div class="blab-panel-head">
+<h2>Ridge</h2>
+<span class="blab-acc" data-acc="ridge">0%</span>
+</div>
+<div class="blab-canvas-wrap" data-canvas-wrap="ridge" tabindex="0" role="application" aria-label="Ridge map. Arrow keys move the probe, Enter adds a point.">
+<canvas data-field="ridge"></canvas>
+<canvas class="blab-fx" data-fx="ridge"></canvas>
+</div>
+<div class="blab-panel-foot">
+<div class="blab-verdict" data-verdict="ridge">Add points to hear its answer.</div>
+<div class="blab-math"><b>w</b> = (<b>X</b><sup>T</sup><b>X</b> + <i>&lambda;</i><b>I</b>)<sup>&minus;1</sup><b>X</b><sup>T</sup><b>y</b></div>
+</div>
+</section>
+<section class="blab-panel" id="blab-map-kernel" data-model="kernel" data-active="false" aria-label="Kernel map">
+<div class="blab-panel-head">
+<h2>Kernel</h2>
+<span class="blab-acc" data-acc="kernel">0%</span>
+</div>
+<div class="blab-canvas-wrap" data-canvas-wrap="kernel" tabindex="0" role="application" aria-label="Kernel map. Arrow keys move the probe, Enter adds a point.">
+<canvas data-field="kernel"></canvas>
+<canvas class="blab-fx" data-fx="kernel"></canvas>
+</div>
+<div class="blab-panel-foot">
+<div class="blab-verdict" data-verdict="kernel">Add points to hear its answer.</div>
+<div class="blab-math"><b>&alpha;</b> = (<b>K</b> + <i>&lambda;</i><b>I</b>)<sup>&minus;1</sup><b>y</b></div>
+</div>
+</section>
+<section class="blab-panel" id="blab-map-network" data-model="network" data-active="false" aria-label="Network map">
+<div class="blab-panel-head">
+<h2>Network</h2>
+<span class="blab-acc" data-acc="network">0%</span>
+</div>
+<div class="blab-canvas-wrap" data-canvas-wrap="network" tabindex="0" role="application" aria-label="Network map. Arrow keys move the probe, Enter adds a point.">
+<canvas data-field="network"></canvas>
+<canvas class="blab-fx" data-fx="network"></canvas>
+</div>
+<div class="blab-panel-foot">
+<div class="blab-verdict" data-verdict="network">Add points to hear its answer.</div>
+<div class="blab-math">gradient descent, <span data-net-stats>epoch 0, loss 0.000</span></div>
+</div>
+</section>
+</div>
+
+<details class="blab-work" open>
+<summary>How each answer is worked out <span class="blab-work-at" data-work-at></span></summary>
+<div class="blab-work-empty" data-work-empty hidden>Add points to see the numbers.</div>
+<div class="blab-work-grid" data-work-grid>
+<div class="blab-work-col" data-work="ridge">
+<div class="blab-work-title">Ridge: one weighted sum</div>
+<div><i>s</i> = <i>w</i><sub>1</sub><i>x</i> + <i>w</i><sub>2</sub><i>y</i> + <i>b</i></div>
+<div class="blab-work-nums" data-r-sub></div>
+<div class="blab-work-nums"><i>s</i> = <b data-r-sum></b></div>
+<div class="blab-work-result"><i>P</i>(A) = 1 / (1 + <i>e</i><sup>&minus;3<i>s</i></sup>) = <b data-r-p></b></div>
+</div>
+<div class="blab-work-col" data-work="kernel">
+<div class="blab-work-title">Kernel: nearby points vote</div>
+<div><i>s</i> = &Sigma; <i>&alpha;<sub>i</sub> k<sub>i</sub></i>, &ensp;<i>k<sub>i</sub></i> = <i>e</i><sup>&minus;<i>d</i>&sup2; / 2<i>&sigma;</i>&sup2;</sup></div>
+<div class="blab-work-row blab-work-head"><i>&alpha;</i><i>k</i><i>&alpha; k</i></div>
+<div class="blab-work-row" data-k-row><span></span><span></span><span></span></div>
+<div class="blab-work-row" data-k-row><span></span><span></span><span></span></div>
+<div class="blab-work-row" data-k-row><span></span><span></span><span></span></div>
+<div class="blab-work-row" data-k-row><span></span><span></span><span></span></div>
+<div class="blab-work-nums" data-k-rest></div>
+<div class="blab-work-nums"><i>s</i> = <b data-k-sum></b></div>
+<div class="blab-work-result"><i>P</i>(A) = 1 / (1 + <i>e</i><sup>&minus;3<i>s</i></sup>) = <b data-k-p></b></div>
+</div>
+<div class="blab-work-col" data-work="network">
+<div class="blab-work-title">Network: 16 neurons add up</div>
+<div><i>z</i> = &Sigma; <i>v<sub>k</sub> h<sub>k</sub></i> + <i>c</i></div>
+<div class="blab-work-bars" data-n-bars aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="blab-work-nums"><i>z</i> = <span data-n-sum></span></div>
+<canvas class="blab-work-loss" data-n-loss aria-hidden="true"></canvas>
+<div class="blab-work-nums" data-n-train></div>
+<div class="blab-work-result"><i>P</i>(A) = 1 / (1 + <i>e</i><sup>&minus;<i>z</i></sup>) = <b data-n-p></b></div>
+</div>
+</div>
+</details>
+
+<section class="blab-guide" id="how">
+<h2>How to interact with this place</h2>
+<ol class="blab-steps">
+<li><h3>Start with some points</h3><p>Pick a data set, or clear the map and place your own.</p></li>
+<li><h3>Ask about one place</h3><p>Point at any spot. Each map tells you how sure its model is and shows what it used to decide.</p></li>
+<li><h3>Train the network</h3><p>Ridge and Kernel answer at once. The network has to practice, so press Train and watch its border move.</p></li>
+<li><h3>Send in an outlier</h3><p>One point gets the wrong label. Raise <i>&lambda;</i> and see which model stops chasing it.</p></li>
+<li><h3>Shake the data</h3><p>Every point moves a little. The dashed line keeps the old border, so you can see who changed their mind.</p></li>
+</ol>
+<p class="blab-touch">On a touch screen, choose Add, Draw or Probe first. That decides what your finger does on the map.</p>
+<dl class="blab-keys">
+<div><dt>Click, drag</dt><dd>add or draw points</dd></div>
+<div><dt>Right click</dt><dd>add the other class</dd></div>
+<div><dt><kbd>Space</kbd></dt><dd>train or pause</dd></div>
+<div><dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>circle, XOR, spiral</dd></div>
+<div><dt><kbd>O</kbd></dt><dd>add outlier</dd></div>
+<div><dt><kbd>S</kbd></dt><dd>shake data</dd></div>
+<div><dt><kbd>R</kbd></dt><dd>reset network</dd></div>
+<div><dt><kbd>C</kbd></dt><dd>clear points</dd></div>
+<div><dt><kbd>Arrows</kbd>, <kbd>Enter</kbd></dt><dd>move the probe, add a point</dd></div>
+</dl>
+</section>
+
+<section class="blab-guide" id="glossary">
+<h2>Glossary</h2>
+<div class="blab-terms">
+<div>
+<h3>On the map</h3>
+<dl>
+<dt><svg class="blab-mark-a" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .5 11.500 6 6 11.500 .5 6z"/></svg><svg class="blab-mark-b" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.600"/></svg>Point and class</dt><dd>One example. Its class is the group it belongs to, A or B.</dd>
+<dt><svg class="blab-key" viewBox="0 0 26 12" aria-hidden="true"><path stroke-width="2" d="M0 9C9 9 14 3 26 3"/></svg>Decision boundary</dt><dd>The border where a model is exactly undecided, half A and half B.</dd>
+<dt><svg class="blab-key" viewBox="0 0 26 12" aria-hidden="true"><path stroke="#d03a22" d="M0 5C9 5 14 1 26 1"/><path stroke="#1b5e9e" d="M0 11C9 11 14 7 26 7"/></svg>Confidence lines</dt><dd>Beyond the first thin line a model is 75% sure of its answer, beyond the second 90%.</dd>
+<dt><svg class="blab-key" viewBox="0 0 26 12" aria-hidden="true"><circle cx="13" cy="6" r="5.300"/><circle cx="13" cy="6" r="2.400" fill="#1b5e9e" stroke="none"/></svg>Ringed point</dt><dd>The model puts this point in the wrong class.</dd>
+<dt>Outlier</dt><dd>A point that does not fit with its neighbors, here because its label is wrong.</dd>
+</dl>
+</div>
+<div>
+<h3>The three models</h3>
+<dl>
+<dt>Ridge regression</dt><dd>Finds the one straight line that fits best while keeping its weights small.</dd>
+<dt>Kernel (RBF)</dt><dd>Lets every point vote. Near points count more than far ones, so the border can bend.</dd>
+<dt>Neural network</dt><dd>Two layers of 16 small units whose weights are adjusted a little at a time.</dd>
+<dt>Regularization <i>&lambda;</i></dt><dd>The price a model pays for large weights. A low price lets it follow every point, a high one keeps it smooth.</dd>
+</dl>
+</div>
+<div>
+<h3>Reading the numbers</h3>
+<dl>
+<dt>Accuracy</dt><dd>The share of points a model gets right. These are the points it learned from, so 100% is no promise about new ones.</dd>
+<dt>Overfitting</dt><dd>Learning the noise along with the pattern. Lower <i>&lambda;</i> after adding an outlier and Kernel will show you.</dd>
+<dt>Epoch</dt><dd>One pass of the network over all the points.</dd>
+<dt>Loss</dt><dd>How wrong the network is, with extra cost for being sure and wrong. Training pushes it down.</dd>
+</dl>
+</div>
+</div>
+</section>
+</div>
+</div>
+
+<script defer src="{{ '/assets/js/boundary-lab/lab-math.js' | relative_url }}?v=4"></script>
+<script defer src="{{ '/assets/js/boundary-lab/lab-fx.js' | relative_url }}?v=4"></script>
+<script defer src="{{ '/assets/js/boundary-lab/lab-work.js' | relative_url }}?v=4"></script>
+<script defer src="{{ '/assets/js/boundary-lab/lab-ui.js' | relative_url }}?v=4"></script>
+</body>
+</html>

@@ -49,7 +49,7 @@ description: "The Shadow Rent Index is a Python and PostgreSQL pipeline estimati
 .proj-skill{font-family:'Cormorant Garamond',serif;font-size:.8rem;padding:3px 10px;background:rgba(201,71,122,.1);border:1px solid rgba(201,71,122,.3);border-radius:14px;color:#f07aa0!important;}
 .proj-divider{border:none;border-top:1px solid rgba(201,71,122,.2);margin:0 0 14px;}
 
-@media(max-width:1024px){.project-grid{grid-template-columns:1fr;}.col-left,.col-right{position:relative;top:0;max-height:none;overflow:visible;}}
+@media(max-width:1024px){.project-grid{grid-template-columns:1fr;}.col-left,.col-right{position:relative;top:0;max-height:none;overflow:visible;}.col-right{order:1;}.col-main{order:2;}}
 </style>
 
 <div class="project-grid">

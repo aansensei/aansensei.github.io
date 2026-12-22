@@ -45,7 +45,7 @@ description: "A data analysis of tech industry layoff trends, built with Python 
 .btn-git{background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.3);}
 .btn-git:hover{background:rgba(201,162,39,.2);border-color:#c9a227;transform:translateY(-3px);box-shadow:0 4px 14px rgba(201,162,39,.3);}
 
-@media(max-width:1024px){.project-grid{grid-template-columns:1fr;}.col-left,.col-right{position:relative;top:0;max-height:none;overflow:visible;}}
+@media(max-width:1024px){.project-grid{grid-template-columns:1fr;}.col-left,.col-right{position:relative;top:0;max-height:none;overflow:visible;}.col-right{order:1;}.col-main{order:2;}}
 </style>
 
 <div class="project-grid">

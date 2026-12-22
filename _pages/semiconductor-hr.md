@@ -32,7 +32,7 @@ description: "Analyzing Vietnam's semiconductor talent shortage against Taiwan's
 .btn-action{display:block;width:100%;padding:11px;border-radius:28px;margin-bottom:11px;text-decoration:none!important;font-weight:700;font-family:'Cormorant Garamond',serif;font-size:.97rem;letter-spacing:.05em;transition:all .3s;color:#fff!important;}
 .btn-neon-link{background:linear-gradient(45deg,#c94f7c,#7209b7);box-shadow:0 4px 14px rgba(114,9,183,.4);}
 .btn-neon-link:hover{transform:translateY(-3px);box-shadow:0 0 20px rgba(201,79,124,.6);}
-@media(max-width:1024px){.project-grid{grid-template-columns:1fr;}.col-left,.col-right{position:relative;top:0;max-height:none;overflow:visible;}}
+@media(max-width:1024px){.project-grid{grid-template-columns:1fr;}.col-left,.col-right{position:relative;top:0;max-height:none;overflow:visible;}.col-right{order:1;}.col-main{order:2;}}
 </style>
 
 <div class="project-grid">
