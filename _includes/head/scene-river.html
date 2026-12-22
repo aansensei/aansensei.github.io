@@ -10,6 +10,25 @@
     // true while lite paints its still picture of the river: time stands at zero and there are more lanterns and lotuses
     var riverStill = false;
     var RIVER_CACHE = null;
+    var RIVER_WATER = { cv: document.createElement('canvas'), w: 0, h: 0, s: 0, y0: 0 };
+
+    // the water tone does not change between frames, so it is painted once and pasted
+    function ensureRiverWater() {
+      var bY = H * (H > W ? 0.65 : 0.82);
+      var y0 = Math.max(0, Math.floor(bY));
+      if (RIVER_WATER.w === W && RIVER_WATER.h === H && RIVER_WATER.s === S && RIVER_WATER.y0 === y0) return;
+      fitBuffer(RIVER_WATER.cv, W, Math.max(1, Math.ceil(H - y0)));
+      RIVER_WATER.w = W; RIVER_WATER.h = H; RIVER_WATER.s = S; RIVER_WATER.y0 = y0;
+      var c = RIVER_WATER.cv.getContext('2d');
+      paintOn(c);
+      c.clearRect(0, 0, W, Math.max(1, Math.ceil(H - y0)));
+      var rGrad = c.createLinearGradient(0, bY - y0, 0, H - y0);
+      rGrad.addColorStop(0, 'rgba(6, 14, 30, 1)');
+      rGrad.addColorStop(0.5, 'rgba(8, 22, 46, 1)');
+      rGrad.addColorStop(1, 'rgba(12, 32, 62, 1)');
+      c.fillStyle = rGrad;
+      c.fillRect(0, bY - y0, W, H - bY);
+    }
 
     function drawRiver(a, t) {
       var riverA = a * (1 - t);
@@ -29,6 +48,15 @@
         var lanternCount = riverStill ? (isMobile ? 8 : 20) : isLiteScene ? 3 : isMobile ? 6 : isFullScene ? 18 : 6;
         if (!window._RIVER_INIT_V8 || !window._river_lanterns || window._river_lanterns.length !== lanternCount) {
           window._RIVER_INIT_V8 = true;
+          // unused lantern sprites keep their buffers unless the canvases are emptied
+          [window._river_lotuses, window._river_lanterns].forEach(function (list) {
+            if (!list) return;
+            list.forEach(function (o) {
+              Object.keys(o).forEach(function (k) {
+                if (o[k] && o[k].cv) { o[k].cv.width = o[k].cv.height = 0; }
+              });
+            });
+          });
 
           var allPos = [];
           function getValidPos(minD) {
@@ -90,12 +118,17 @@
         }
 
         // water base
-        var rGrad = ctx.createLinearGradient(0, bY, 0, H);
-        rGrad.addColorStop(0, 'rgba(4, 12, 28, 1)'); // water surface
-        rGrad.addColorStop(0.5, 'rgba(6, 20, 45, 1)'); // blue teal midpoint
-        rGrad.addColorStop(1, 'rgba(10, 30, 60, 1)'); // deep blue at the bottom
-        ctx.fillStyle = rGrad;
-        ctx.fillRect(0, bY, W, H - bY);
+        if (riverStill) {
+          var rGrad = ctx.createLinearGradient(0, bY, 0, H);
+          rGrad.addColorStop(0, 'rgba(6, 14, 30, 1)'); // water surface
+          rGrad.addColorStop(0.5, 'rgba(8, 22, 46, 1)'); // blue teal midpoint
+          rGrad.addColorStop(1, 'rgba(12, 32, 62, 1)'); // deep blue at the bottom
+          ctx.fillStyle = rGrad;
+          ctx.fillRect(0, bY, W, H - bY);
+        } else {
+          ensureRiverWater();
+          ctx.drawImage(RIVER_WATER.cv, 0, RIVER_WATER.y0, W, Math.ceil(H - RIVER_WATER.y0));
+        }
 
         // the castle's reflection is part of the still picture too, with the sway at zero
         if (isFullScene || riverStill) {
@@ -140,6 +173,24 @@
           }
         }
         ctx.globalAlpha = riverA;
+
+        // light from the four gate lanterns breaks into short streaks that fade with distance
+        if (!riverStill) {
+          var gs = Math.max((W < 768 ? 900 : W) / 1280, W < 768 ? 0.9 : 0.4) * 1.1 * (W < 768 ? 1.25 : 1);
+          ctx.fillStyle = 'rgb(255, 150, 80)';
+          for (var si = 0; si < 4; si++) {
+            var sx = W / 2 + [-180, -40, 40, 180][si] * gs;
+            for (var sk = 0; sk < 9; sk++) {
+              var seedS = si * 13 + sk * 3.7;
+              ctx.globalAlpha = riverA * 0.2 * (1 - sk / 9) * (0.7 + 0.3 * Math.sin(nt * 1.6 + seedS));
+              ctx.beginPath();
+              ctx.ellipse(sx + (prand(seedS) - 0.5) * 7 * gs + Math.sin(nt * 0.9 + sk) * gs, bY + (4 + sk * 5.5 + prand(seedS + 1) * 3) * gs,
+                (2.5 + prand(seedS + 2) * 6) * gs, 0.7 * gs, 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.globalAlpha = riverA;
+        }
 
         // bubbles popping on the surface
         if (!isLiteScene && !riverStill && Math.random() < 0.05 && window._river_bubbles.length < (isFullScene ? 25 : 8)) {
@@ -387,7 +438,7 @@
           var yBob = 0; // no bobbing
           var rot = 0; // no rotation
 
-          var spr = riverSprite(lo, isRefl ? '_sprR' : '_sprN', ls.toFixed(2) + '|' + sc.toFixed(2),
+          var spr = riverSprite(lo, isRefl ? '_sprR' : '_sprN', ls.toFixed(2) + '|' + sc.toFixed(2) + '|' + S,
             Math.ceil(17 * ls) + 2, Math.ceil(15 * ls) + 2, function (c) { paintLotus(c, ls, isRefl, sc); });
 
           try {
@@ -403,7 +454,7 @@
               ctx.rotate(rot);
               ctx.globalAlpha = riverA * 0.9;
             }
-            ctx.drawImage(spr.cv, -spr.ox, -spr.oy);
+            ctx.drawImage(spr.cv, -spr.ox, -spr.oy, spr.ox * 2, spr.oy * 2);
           } finally {
             ctx.restore();
           }
@@ -420,7 +471,7 @@
           var rot = Math.sin(nt * 0.4 + la.phase) * 0.1;
 
           var colorType = la.colorType || 0; // 0 default flame orange, 1 red, 2 pink, 3 orange, 4 yellow, 5 white
-          var key = colorType + '|' + ls.toFixed(2) + '|' + sc.toFixed(2);
+          var key = colorType + '|' + ls.toFixed(2) + '|' + sc.toFixed(2) + '|' + S;
           var tag = isRefl ? 'R' : 'N';
           var glowSpr = riverSprite(la, '_glow' + tag, key, Math.ceil((isRefl ? 110 : 42) * ls) + 2, Math.ceil((isRefl ? 34 : 42) * ls) + 2,
             function (c) { paintLanternGlow(c, ls, colorType, isRefl); });
@@ -443,19 +494,26 @@
 
             // Ambient glow adds light on top of the water, the body is drawn over it
             ctx.globalCompositeOperation = 'lighter';
-            ctx.drawImage(glowSpr.cv, -glowSpr.ox, -glowSpr.oy);
+            ctx.drawImage(glowSpr.cv, -glowSpr.ox, -glowSpr.oy, glowSpr.ox * 2, glowSpr.oy * 2);
             ctx.globalCompositeOperation = 'source-over';
-            ctx.drawImage(bodySpr.cv, -bodySpr.ox, -bodySpr.oy);
+            ctx.drawImage(bodySpr.cv, -bodySpr.ox, -bodySpr.oy, bodySpr.ox * 2, bodySpr.oy * 2);
+
+            if (!isRefl && !riverStill) {
+              ctx.strokeStyle = 'rgba(255, 190, 110, 0.22)';
+              ctx.lineWidth = 1 * ls;
+              ctx.beginPath(); ctx.moveTo(-4 * ls, 10 * ls); ctx.lineTo(4 * ls, 12 * ls); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(-3 * ls, 16 * ls); ctx.lineTo(3.5 * ls, 17.5 * ls); ctx.stroke();
+            }
 
             if (!isRefl) {
               // candle core: several glow layers that flicker like the castle lanterns
-              var coreSpr = riverSprite(la, '_core', ls.toFixed(2), Math.ceil(23 * ls) + 2, Math.ceil(23 * ls) + 2,
+              var coreSpr = riverSprite(la, '_core', ls.toFixed(2) + '|' + S, Math.ceil(23 * ls) + 2, Math.ceil(23 * ls) + 2,
                 function (c) { paintLanternCore(c, ls); });
               var coreFlicker = 0.72 + 0.28 * Math.sin(nt * 1.8 + la.phase * 4);
               var baseAlpha = ctx.globalAlpha;
               ctx.globalCompositeOperation = 'lighter';
               ctx.globalAlpha = baseAlpha * coreFlicker;
-              ctx.drawImage(coreSpr.cv, -coreSpr.ox, -coreSpr.oy - 2.2 * ls);
+              ctx.drawImage(coreSpr.cv, -coreSpr.ox, -coreSpr.oy - 2.2 * ls, coreSpr.ox * 2, coreSpr.oy * 2);
               ctx.globalCompositeOperation = 'source-over';
               ctx.globalAlpha = baseAlpha;
 
@@ -516,20 +574,20 @@
         c = RIVER_CACHE = { cv: document.createElement('canvas'), w: 0, h: 0 };
         c.cx = c.cv.getContext('2d');
       }
-      if (c.w !== W || c.h !== H) {
-        c.cv.width = W; c.cv.height = Math.max(1, Math.ceil(H - y0)); c.w = W; c.h = H;
+      if (c.w !== W || c.h !== H || c.s !== S) {
+        fitBuffer(c.cv, W, Math.max(1, Math.ceil(H - y0))); c.w = W; c.h = H; c.s = S;
         var screenCtx = ctx;
         ctx = c.cx; riverStill = true;
         try {
-          ctx.setTransform(1, 0, 0, 1, 0, 0);
-          ctx.clearRect(0, 0, c.cv.width, c.cv.height);
+          paintOn(ctx);
+          ctx.clearRect(0, 0, W, Math.max(1, Math.ceil(H - y0)));
           ctx.translate(0, -y0);
           drawRiver(1, 0);
         } finally {
           ctx = screenCtx; riverStill = false;
         }
       }
-      ctx.save(); ctx.globalAlpha = alpha; ctx.drawImage(c.cv, 0, y0); ctx.restore();
+      ctx.save(); ctx.globalAlpha = alpha; ctx.drawImage(c.cv, 0, y0, W, Math.max(1, Math.ceil(H - y0))); ctx.restore();
     }
 
     // each lantern and lotus is painted once into a sprite and only placed each frame, repainted when its size changes
@@ -537,9 +595,11 @@
       var spr = owner[slot];
       if (spr && spr.key === key) return spr;
       var cv = spr ? spr.cv : document.createElement('canvas');
-      cv.width = hw * 2; cv.height = hh * 2;
+      var bw = Math.max(1, Math.round(hw * 2 * S)), bh = Math.max(1, Math.round(hh * 2 * S));
+      cv.width = bw; cv.height = bh;
       var c = cv.getContext('2d');
-      c.translate(hw, hh);
+      // the sprite is stored at screen density, then stamped back at its CSS size
+      c.setTransform(S, 0, 0, S, bw / 2, bh / 2);
       paint(c);
       return (owner[slot] = { key: key, cv: cv, ox: hw, oy: hh });
     }
@@ -598,8 +658,8 @@
         ctx.bezierCurveTo(-w * 0.8, -h * 0.6, -w, -h * 0.08, 0, 0);
         ctx.fill();
         if (!isRefl) {
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-          ctx.lineWidth = 0.5 * sc;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+          ctx.lineWidth = 0.7 * sc;
           ctx.stroke();
         }
         ctx.restore();
@@ -646,6 +706,10 @@
       if (!isRefl) {
         ctx.fillStyle = '#255a2d';
         ctx.beginPath(); ctx.ellipse(0, -1 * ls, Math.max(0.1, 13 * ls), Math.max(0.1, 3 * ls), 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(90, 140, 70, 0.55)';
+        ctx.lineWidth = 0.45 * sc;
+        ctx.beginPath(); ctx.moveTo(-10 * ls, 0); ctx.quadraticCurveTo(0, -2.2 * ls, 10 * ls, 0); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-7 * ls, 1.2 * ls); ctx.quadraticCurveTo(-1 * ls, -0.4 * ls, 6 * ls, 1.4 * ls); ctx.stroke();
       }
 
       // lotus petals
@@ -661,27 +725,27 @@
         ctx.bezierCurveTo(-w * 0.9, -h * 0.8, -w, -h * 0.4, 0, 0);
         ctx.fill();
         if (!isRefl) {
-          ctx.strokeStyle = 'rgba(255, 200, 230, 0.4)';
-          ctx.lineWidth = 0.5 * sc;
+          ctx.strokeStyle = 'rgba(255, 220, 236, 0.55)';
+          ctx.lineWidth = 0.65 * sc;
           ctx.stroke();
         }
         ctx.restore();
       }
 
       // base petals: dark pink, fully spread
-      drawRealPetal(-1.3, 1.4 * ls, 0.5 * ls, 0.5 * ls, '#c93264', '#ff80af');
-      drawRealPetal(1.3, 1.4 * ls, 0.5 * ls, 0.5 * ls, '#c93264', '#ff80af');
-      drawRealPetal(-0.9, 1.3 * ls, 0.7 * ls, 0, '#d94179', '#ff99c2');
-      drawRealPetal(0.9, 1.3 * ls, 0.7 * ls, 0, '#d94179', '#ff99c2');
+      drawRealPetal(-1.3, 1.4 * ls, 0.5 * ls, 0.5 * ls, '#c93264', '#f078a4');
+      drawRealPetal(1.3, 1.4 * ls, 0.5 * ls, 0.5 * ls, '#c93264', '#f078a4');
+      drawRealPetal(-0.9, 1.3 * ls, 0.7 * ls, 0, '#d94179', '#f08eb6');
+      drawRealPetal(0.9, 1.3 * ls, 0.7 * ls, 0, '#d94179', '#f08eb6');
 
       // middle petals: bright pink
-      drawRealPetal(-0.5, 1.1 * ls, 0.9 * ls, -0.5 * ls, '#e8528f', '#ffb3d1');
-      drawRealPetal(0.5, 1.1 * ls, 0.9 * ls, -0.5 * ls, '#e8528f', '#ffb3d1');
+      drawRealPetal(-0.5, 1.1 * ls, 0.9 * ls, -0.5 * ls, '#e8528f', '#f0a8c6');
+      drawRealPetal(0.5, 1.1 * ls, 0.9 * ls, -0.5 * ls, '#e8528f', '#f0a8c6');
 
       // inner petals: pale pink and white, standing up
-      drawRealPetal(-0.25, 0.9 * ls, 1.0 * ls, -1 * ls, '#f76a9a', '#ffffff');
-      drawRealPetal(0.25, 0.9 * ls, 1.0 * ls, -1 * ls, '#f76a9a', '#ffffff');
-      drawRealPetal(0, 1.0 * ls, 1.2 * ls, -1.5 * ls, '#ff80af', '#ffffff'); // centre petal
+      drawRealPetal(-0.25, 0.9 * ls, 1.0 * ls, -1 * ls, '#e86494', '#f7eef2');
+      drawRealPetal(0.25, 0.9 * ls, 1.0 * ls, -1 * ls, '#e86494', '#f7eef2');
+      drawRealPetal(0, 1.0 * ls, 1.2 * ls, -1.5 * ls, '#f078a4', '#f7eef2'); // centre petal
 
       // yellow stamens
       if (!isRefl) {
