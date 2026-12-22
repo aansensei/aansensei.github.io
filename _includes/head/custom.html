@@ -168,8 +168,7 @@
       '<path fill="rgba(212,175,55,0.88)" d="M38,33.5 L39.27,36.73 L42.5,38 L39.27,39.27 L38,42.5 L36.73,39.27 L33.5,38 L36.73,36.73 Z"/>',
       '<path fill="rgba(212,175,55,0.88)" d="M162,157.5 L163.27,160.73 L166.5,162 L163.27,163.27 L162,166.5 L160.73,163.27 L157.5,162 L160.73,160.73 Z"/>',
       '<path fill="rgba(212,175,55,0.88)" d="M38,157.5 L39.27,160.73 L42.5,162 L39.27,163.27 L38,166.5 L36.73,163.27 L33.5,162 L36.73,160.73 Z"/>',
-      '<g>',
-      '<animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="60s" repeatCount="indefinite"/>',
+      '<g class="an-ring-orbit">',
       '<circle cx="100" cy="100" r="70" fill="none" stroke="rgba(212,175,55,0.52)" stroke-width="0.8" stroke-dasharray="2.5 4"/>',
       '<circle cx="129.9" cy="27.9"  r="1.8" fill="rgba(212,175,55,0.60)"/>',
       '<circle cx="172.1" cy="70.2"  r="1.8" fill="rgba(212,175,55,0.60)"/>',
@@ -751,6 +750,12 @@
     opacity: 1;
   }
 
+  /* a hidden ring cannot turn on the compositor, so it holds still until the custom cursor shows */
+  body:not(.an-cursor-on) #an-ring::before,
+  body:not(.an-cursor-on) #an-ring::after {
+    animation-play-state: paused;
+  }
+
   @keyframes anRingSpin {
     100% {
       transform: rotate(360deg);
@@ -859,15 +864,16 @@
     color: #06302f !important;
   }
 
+  /* 475% of the sheen's own width is the 190% of the button it crosses */
   @keyframes anBackSheen {
 
     0%,
     55% {
-      left: -60%;
+      transform: translateX(0) skewX(-20deg);
     }
 
     100% {
-      left: 130%;
+      transform: translateX(475%) skewX(-20deg);
     }
   }
 
@@ -1831,6 +1837,25 @@
     fill: #03010a;
   }
 
+  /* the outer orbit turns on the compositor, so it costs no style, layout or paint work */
+  .an-ring-orbit {
+    transform-origin: 100px 100px;
+    will-change: transform;
+    animation: anRingOrbit 60s linear infinite;
+  }
+
+  @keyframes anRingOrbit { to { transform: rotate(360deg); } }
+
+  /* decorative loops far outside the screen hold still until they come near it */
+  .an-rest,
+  .an-rest::before,
+  .an-rest::after,
+  .an-rest *,
+  .an-rest *::before,
+  .an-rest *::after {
+    animation-play-state: paused !important;
+  }
+
   body.an-day-mode .an-ring-mask {
     fill: transparent;
   }
@@ -2120,6 +2145,9 @@
     var autoGraceUntil = 0;
     var frameScale = 1;
     var mainRafId = null;
+    var mainWaitId = null;
+    var idleWait = 0;
+    var displayFrame = 1000 / 60;
     var cursorRafId = null;
     var fwTimeoutId = null;
     var shootTimeoutId = null;
@@ -2290,9 +2318,14 @@
       // the cursor is repainted only when its look changes and moved only while the pointer or ring moves, so a resting pointer costs nothing
       var drawnCursorKey = '', placedX = NaN, placedY = NaN, placedRX = NaN, placedRY = NaN;
 
+      // the loop ends once the ring has caught up, and any pointer or theme change starts it again
+      function wakeCursor() {
+        if (cursorRafId === null && isTabActive) { lastCursorT = performance.now(); cursorRafId = requestAnimationFrame(cursorLoop); }
+      }
+
       function cursorLoop() {
+        cursorRafId = null;
         if (!isTabActive) return;
-        cursorRafId = requestAnimationFrame(cursorLoop);
         if (!cursorLive) { drawnCursorKey = ''; placedX = NaN; return; }
         var isDayCursor = document.body.classList.contains('an-day-mode');
         var cursorKey = (isHovering ? 'h' : 'n') + (isDayCursor ? 'd' : 'n');
@@ -2315,11 +2348,13 @@
           placeCursor();
           placedX = cX; placedY = cY; placedRX = rX; placedRY = rY;
         }
+        if (rX !== cX || rY !== cY || (isDayCursor && isHovering)) cursorRafId = requestAnimationFrame(cursorLoop);
       }
 
       if (mx) {
         document.body.append(mc, rg);
-        cursorLoop();
+        document.addEventListener('mousemove', wakeCursor, { passive: true });
+        new MutationObserver(wakeCursor).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
         document.addEventListener('pointermove', function (ev) {
           if (ev.pointerType === 'touch' || ev.pointerType === 'pen' ||
@@ -2353,13 +2388,13 @@
 
         document.addEventListener('mouseover', function (ev) {
           if (ev.target.closest && ev.target.closest('a,button,.tech-tag,.home-project-card,.hpc-hit')) {
-            isHovering = true; rg.classList.add('noble-hover');
+            isHovering = true; rg.classList.add('noble-hover'); wakeCursor();
           }
         });
         document.addEventListener('mouseout', function (ev) {
           var el = ev.target.closest && ev.target.closest('a,button,.tech-tag,.home-project-card,.hpc-hit');
           if (el && !(ev.relatedTarget && el.contains(ev.relatedTarget))) {
-            isHovering = false; rg.classList.remove('noble-hover');
+            isHovering = false; rg.classList.remove('noble-hover'); wakeCursor();
           }
         });
       }
@@ -2386,9 +2421,13 @@
     var mtnA = 0, casA = 0, skyA = 1, shipA = 0;
     var themeT = document.body.classList.contains('an-day-mode') ? 1 : 0;
 
+    // the page height is read only when the page changes size, because reading it on every scroll event forces a layout
+    var pageHeight = 0;
+    function measurePage() { pageHeight = document.documentElement.scrollHeight; }
+
     function updateAlpha() {
       var s = window.scrollY;
-      var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var maxScroll = Math.max(1, pageHeight - window.innerHeight);
       var scrollPct = s / maxScroll;
 
       mtnA = Math.min(1, Math.max(0, (scrollPct - 0.40) / 0.20));
@@ -2404,9 +2443,28 @@
       var showControls = casA > 0.05 && (!narrow || maxScroll - s < 220);
       document.body.classList.toggle('an-scene-controls-visible', showControls);
     }
-    window.addEventListener('scroll', updateAlpha, { passive: true });
-    window.addEventListener('resize', updateAlpha);
-    updateAlpha();
+    function remeasure() { measurePage(); updateAlpha(); }
+    // scroll work runs once per frame, however many scroll events arrive
+    var scrollQueued = false;
+    function flushScroll() {
+      if (!scrollQueued) return;
+      scrollQueued = false;
+      updateAlpha();
+      if (topBtn) topBtn.classList.toggle('show', window.scrollY > 300);
+    }
+    window.addEventListener('scroll', function () {
+      if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(flushScroll); }
+    }, { passive: true });
+    window.addEventListener('resize', remeasure);
+    window.addEventListener('load', remeasure);
+    if (window.ResizeObserver) {
+      var pageSize = new ResizeObserver(remeasure);
+      pageSize.observe(document.documentElement);
+      pageSize.observe(document.body);
+    } else {
+      window.addEventListener('scroll', measurePage, { passive: true });
+    }
+    remeasure();
 
     var STARS = Array.from({ length: 320 }, function () { return { x: Math.random(), y: Math.random() * .92, r: Math.random() * 1.5 + .2, a: Math.random(), da: (Math.random() * .009 + .003) * (Math.random() > .5 ? 1 : -1), sp: Math.random() > .82, ph: Math.random() * Math.PI * 2 }; });
     var PIS = [{ x: .60, y: .07 }, { x: .57, y: .11 }, { x: .53, y: .145 }, { x: .50, y: .115 }, { x: .545, y: .07 }, { x: .565, y: .175 }, { x: .538, y: .218 }, { x: .510, y: .258 }, { x: .470, y: .238 }, { x: .430, y: .208 }, { x: .398, y: .238 }, { x: .430, y: .272 }, { x: .468, y: .295 }];
@@ -3577,11 +3635,22 @@
       ctx.save(); ctx.globalAlpha = starAlpha; ctx.drawImage(skyBandCv, 0, 0, W, H * SKY_BAND_REACH); ctx.restore();
     }
 
+    var slowLoops = [];
+    function stepSlowLoops() {
+      slowLoops = slowLoops.filter(function (s) { return s.anim.playState !== 'idle'; });
+      slowLoops.forEach(function (s) {
+        if (!s.host.classList.contains('an-rest')) s.anim.currentTime = activeTime + s.offset;
+      });
+    }
+
     function render(frameTime) {
       if (!isTabActive) return;
-      mainRafId = requestAnimationFrame(render);
       var now = frameTime || performance.now();
-      var rafGap = now - lastRafTick;
+      // the planned wait between two pictures is not a stutter, so it is left out of the measured gap
+      var rafGap = now - lastRafTick - idleWait;
+      // two frames in a row without a wait show how long one refresh of this display takes
+      if (!idleWait && rafGap > 3 && rafGap < displayFrame) displayFrame = rafGap;
+      idleWait = 0;
       lastRafTick = now;
       var themeGoal = document.body.classList.contains('an-day-mode') ? 1 : 0;
       // a theme switch rebuilds layers for a moment, so Auto judges frames again only after it has settled
@@ -3599,11 +3668,21 @@
       var frameInterval = sceneQuality === 'full' ? 1000 / 60 : sceneQuality === 'balanced' ? 1000 / 30 : 1000 / 20;
       var elapsed = now - lastRenderTick;
       // a small tolerance keeps a 30fps target on a 60Hz display from slipping to every third refresh, which reads as judder
-      if (elapsed < frameInterval - 3) return;
+      if (elapsed < frameInterval - 3) { mainRafId = requestAnimationFrame(render); return; }
+      flushScroll();
+      stepSlowLoops();
       frameScale = lastRenderTick === 0 ? 1 : Math.min(4, Math.max(0.5, elapsed / 16.667));
       lastRenderTick = now;
       activeTime += Math.min(now - lastTick, 100);
       lastTick = now;
+      // sleeps until just before the refresh that shows the next picture, so the page makes no frames in between only to skip them
+      var wait = Math.floor((Math.ceil((frameInterval - 3) / displayFrame - 0.05) - 0.6) * displayFrame);
+      if (wait >= 10) {
+        idleWait = wait;
+        mainWaitId = setTimeout(function () { mainRafId = requestAnimationFrame(render); }, wait);
+      } else {
+        mainRafId = requestAnimationFrame(render);
+      }
       var drawStart = performance.now();
 
       ctx.clearRect(0, 0, W, H);
@@ -3770,13 +3849,44 @@
     }
     render();
 
+    // paints the layers near the foot of the page onto a spare canvas while idle, so the first scroll finds them ready
+    function warmScene() {
+      var spare = document.createElement('canvas'), page = ctx;
+      spare.width = W; spare.height = H;
+      var spareCtx = spare.getContext('2d', { alpha: false });
+      var lite = sceneQuality === 'lite';
+      var steps = [
+        function () { drawMtns(1, themeT); },
+        function () { drawForest(1, themeT); },
+        function () { drawCastleCached(1, themeT, false); },
+        function () { if (lite) drawMeadowCached(1, themeT); else drawMeadow(1, themeT); },
+        function () { if (lite) drawRiverCached(1, themeT); else drawRiver(1, themeT); },
+        function () { if (!lite) { drawMist(1, true, themeT); drawFireflies(1, themeT); } },
+        function () { if (sceneQuality === 'balanced') drawCherryTreesCached(1, themeT); }
+      ];
+      function next() {
+        var step = steps.shift();
+        if (!step || casA > 0 || document.hidden) { spare.width = spare.height = 0; return; }
+        ctx = spareCtx;
+        try { step(); } catch (err) { } finally { ctx = page; }
+        // asking for one pixel as a bitmap makes the browser run the queued drawing
+        createImageBitmap(spare, 0, 0, 1, 1).then(function (bit) { bit.close(); whenIdle(next); }, function () { });
+      }
+      whenIdle(next);
+    }
+    function whenIdle(fn) {
+      if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 1500 }); else setTimeout(fn, 200);
+    }
+    window.addEventListener('load', function () { setTimeout(warmScene, 1200); });
+
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) {
         isTabActive = false;
         clearTimeout(fwTimeoutId);
         clearTimeout(shootTimeoutId);
         cancelAnimationFrame(mainRafId);
-        if (cursorRafId) cancelAnimationFrame(cursorRafId);
+        clearTimeout(mainWaitId);
+        if (cursorRafId) { cancelAnimationFrame(cursorRafId); cursorRafId = null; }
       } else {
         isTabActive = true;
         lastTick = performance.now();
@@ -3784,10 +3894,11 @@
         lastRenderTick = 0;
         // clears the running loop and timers first, because two 'visible' events in a row would start two loops side by side
         cancelAnimationFrame(mainRafId);
+        clearTimeout(mainWaitId);
         clearTimeout(fwTimeoutId);
         clearTimeout(shootTimeoutId);
+        idleWait = 0;
         render();
-        if (!isTouch && typeof cursorLoop === 'function') cursorLoop();
         scheduleFW(); scheduleShoot();
         if (themeT < 0.5) { makeFW(W * 0.5, H * 0.4); } else { spawnPetalBurst(W * 0.5, H * 0.5); }
       }
@@ -3869,6 +3980,34 @@
       storm.appendChild(el);
     }
 
+    // slow loops the compositor cannot run step with the scene, so they do not repaint the page at the full display rate
+    var SLOW_LOOPS = ['titleGleam', 'contactPulse', 'ornFloat', 'ornGlint', 'ornScaleTilt', 'ornScaleLevel', 'ornInkShimmer', 'ornQuillSway', 'ornGlobeSpin'];
+    function adoptSlowLoops(list) {
+      list.forEach(function (a) {
+        if (SLOW_LOOPS.indexOf(a.animationName) < 0 || !a.effect || slowLoops.some(function (s) { return s.anim === a; })) return;
+        var el = a.effect.target;
+        slowLoops.push({ anim: a, host: el.closest('.book-container') || el, offset: (a.currentTime || 0) - activeTime });
+        a.pause();
+      });
+    }
+    if (document.getAnimations) {
+      adoptSlowLoops(document.getAnimations());
+      document.addEventListener('animationstart', function (ev) {
+        if (SLOW_LOOPS.indexOf(ev.animationName) > -1) adoptSlowLoops(ev.target.getAnimations({ subtree: true }));
+      });
+    }
+
+    // decorative loops rest while their part of the page is far outside the screen
+    var restObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        e.target.classList.toggle('an-rest', !e.isIntersecting);
+        e.target.querySelectorAll('svg').forEach(function (svg) {
+          if (e.isIntersecting) svg.unpauseAnimations(); else svg.pauseAnimations();
+        });
+      });
+    }, { rootMargin: '200px' });
+    document.querySelectorAll('.lab-door,.book-container,.shelf-motes,.shelf-inscription,.shelf-glow-sweep,.page__title,.exp-network,.contact-open-dot,.song-card,#mb-btn-force').forEach(function (el) { restObs.observe(el); });
+
     var obs = new IntersectionObserver(function (entries, o) { entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('reveal-visible'); o.unobserve(e.target); } }); }, { threshold: .1 });
     document.querySelectorAll('.reveal-item').forEach(function (el) { obs.observe(el); });
 
@@ -3891,14 +4030,13 @@
     topBtn.innerHTML = '<img src="/assets/images/kanade-chibi.png" alt="Top"><span>Back to top</span>';
     topBtn.onclick = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); };
     document.body.appendChild(topBtn);
-    window.addEventListener('scroll', function () { topBtn.classList.toggle('show', window.scrollY > 300); }, { passive: true });
 
     window.addEventListener('pageshow', function () {
       document.body.style.overflow = '';
       var ov = document.getElementById('an-overlay'), bk = document.getElementById('an-book');
       if (ov) { ov.style.opacity = '0'; ov.style.pointerEvents = 'none'; }
       if (bk) anBookReset(bk);
-      updateAlpha(); fixSidebar();
+      remeasure(); fixSidebar();
     });
 
     (function () {

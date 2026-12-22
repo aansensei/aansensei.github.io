@@ -625,12 +625,24 @@
 
     function ensureLoop() {
       if (state.rafId === null && needsAnimationLoop()) {
-        state.lastFrameTime = performance.now();
+        if (state.waitId) clearTimeout(state.waitId);
+        else state.lastFrameTime = performance.now();
+        state.waitId = 0;
         state.rafId = window.requestAnimationFrame(frame);
       }
     }
 
+    // Between two ambient frames the loop sleeps until shortly before the next one is due
+    function waitForAmbientFrame(ms) {
+      state.waitId = setTimeout(function () {
+        state.waitId = 0;
+        state.rafId = window.requestAnimationFrame(frame);
+      }, ms);
+    }
+
     function stopLoop() {
+      if (state.waitId) clearTimeout(state.waitId);
+      state.waitId = 0;
       if (state.rafId !== null) {
         window.cancelAnimationFrame(state.rafId);
         state.rafId = null;
@@ -644,7 +656,9 @@
       // Twinkling and swaying alone need far fewer frames than training or effects
       var busy = state.training || moving() || state.fxState.ghostUntil > now;
       if (!busy && now - state.lastFrameTime < AMBIENT_MS) {
-        state.rafId = window.requestAnimationFrame(frame);
+        var rest = AMBIENT_MS - 8 - (now - state.lastFrameTime);
+        if (rest > 4) waitForAmbientFrame(rest);
+        else state.rafId = window.requestAnimationFrame(frame);
         return;
       }
 

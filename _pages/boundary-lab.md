@@ -147,4 +147,4 @@ description: "One set of points, three listeners: ridge regression, kernel ridge
 <script defer src="{{ '/assets/js/boundary-lab/lab-math.js' | relative_url }}?v=2"></script>
 <script defer src="{{ '/assets/js/boundary-lab/lab-fx.js' | relative_url }}?v=2"></script>
 <script defer src="{{ '/assets/js/boundary-lab/lab-work.js' | relative_url }}?v=1"></script>
-<script defer src="{{ '/assets/js/boundary-lab/lab-ui.js' | relative_url }}?v=2"></script>
+<script defer src="{{ '/assets/js/boundary-lab/lab-ui.js' | relative_url }}?v=3"></script>

@@ -4,7 +4,7 @@ body .lab-door-wrap a.lab-door{--door-a:#f0c84a;--door-b:#a9c1ea;--door-face:rgb
 body.an-day-mode .lab-door-wrap a.lab-door{--door-a:#0a7490;--door-b:#b8860b;--door-face:rgba(255,255,255,.8);--door-ink:#1f2a33;box-shadow:0 18px 36px -30px rgba(10,48,66,.45);}
 body .lab-door-wrap a.lab-door:hover,body .lab-door-wrap a.lab-door:focus-visible{transform:translateY(-3px);border-color:var(--door-a)!important;box-shadow:0 22px 40px -24px var(--door-a);}
 .lab-door::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:30%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,var(--door-a),transparent);opacity:.16;animation:lab-door-sweep 6s ease-in-out infinite;pointer-events:none;}
-@keyframes lab-door-sweep{0%,55%{left:-40%;}80%,100%{left:130%;}}
+@keyframes lab-door-sweep{0%,55%{transform:translateX(0) skewX(-20deg);}80%,100%{transform:translateX(566.667%) skewX(-20deg);}}
 .lab-door-wrap .lab-door svg{flex-shrink:0;}
 .lab-door-scene{width:84px;height:84px;}
 .lab-door-a{fill:var(--door-a);}
