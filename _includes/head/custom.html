@@ -1418,9 +1418,9 @@
 
   #an-dust {
     position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
+    top: 0;
+    left: 0;
+    image-rendering: pixelated;
     pointer-events: none;
     z-index: 9999997;
   }
@@ -3876,105 +3876,45 @@
       }
     });
 
-    // the pointer sheds stardust by night and petals by day, all drawn on one canvas that only exists while something is falling
+    // the pointer sheds pixel glitter, gold by night and cyan by day, on one small canvas that only exists while something is falling
     if (!isTouch) (function () {
       var dust = document.createElement('canvas'); dust.id = 'an-dust';
       var dx = dust.getContext('2d');
       if (!dx) return;
       var narrow = window.matchMedia('(max-width: 768px)');
-      var grains = [], raf = 0, last = 0, scale = 1, lastX = null, lastY = null, owed = 0;
-      var CELL = 48;
+      // one canvas pixel covers PX screen pixels, so every grain sits on the same square grid
+      var PX = 3, grains = [], raf = 0, last = 0, lastX = null, lastY = null, owed = 0;
+      var NIGHT = ['#f0c84a', '#faeab1', '#ffffff'], DAY = ['#0a7490', '#17a6c8', '#3cc4de'];
 
-      // each shape is painted once at double size, glow included, and then only stamped
-      function sprite(glow, blur, paint) {
-        var s = document.createElement('canvas'); s.width = s.height = CELL * 2;
-        var g = s.getContext('2d');
-        g.translate(CELL, CELL); g.scale(2, 2);
-        g.shadowColor = glow; g.shadowBlur = blur;
-        paint(g);
-        return s;
-      }
-      function mote(core, glow) {
-        return sprite(glow, 16, function (g) { g.fillStyle = core; g.beginPath(); g.arc(0, 0, 4.5, 0, Math.PI * 2); g.fill(); g.fill(); });
-      }
-      function glint(core, edge) {
-        return sprite(edge, 14, function (g) {
-          var f = g.createRadialGradient(0, 0, 0, 0, 0, 15); f.addColorStop(0, core); f.addColorStop(1, edge);
-          g.fillStyle = f; g.beginPath(); g.moveTo(0, -16);
-          g.quadraticCurveTo(1.6, -1.6, 11, 0); g.quadraticCurveTo(1.6, 1.6, 0, 16);
-          g.quadraticCurveTo(-1.6, 1.6, -11, 0); g.quadraticCurveTo(-1.6, -1.6, 0, -16); g.fill(); g.fill();
+      function shed(x, y) {
+        var colors = document.body.classList.contains('an-day-mode') ? DAY : NIGHT;
+        grains.push({
+          x: x + (Math.random() - .5) * 14, y: y + (Math.random() - .5) * 14,
+          vx: (Math.random() - .5) * 24, vy: 14 + Math.random() * 26,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          star: Math.random() < .45, age: 0, life: 700 + Math.random() * 600
         });
-      }
-      function crescent() {
-        return sprite('#f0c84a', 8, function (g) {
-          g.fillStyle = '#ffe9a8'; g.beginPath(); g.arc(0, 0, 11, .5, Math.PI * 2 - .5);
-          g.arc(5.5, 0, 6.8, -.89, .89, true); g.fill();
-        });
-      }
-      function petal(tip, base) {
-        return sprite('rgba(190, 70, 110, .35)', 3, function (g) {
-          var f = g.createLinearGradient(0, -14, 0, 14); f.addColorStop(0, tip); f.addColorStop(1, base);
-          g.fillStyle = f; g.beginPath(); g.moveTo(0, 14);
-          g.bezierCurveTo(-13, 5, -11, -11, -3.5, -14); g.lineTo(0, -10.5); g.lineTo(3.5, -14);
-          g.bezierCurveTo(11, -11, 13, 5, 0, 14); g.fill();
-          g.shadowBlur = 0; g.strokeStyle = 'rgba(255, 255, 255, .55)'; g.lineWidth = 1;
-          g.beginPath(); g.moveTo(0, 10); g.quadraticCurveTo(-1.5, 0, 0, -7); g.stroke();
-        });
-      }
-      var art = null;
-      function shapes() {
-        return art || (art = {
-          motes: [mote('#fff3c8', '#f0c84a'), mote('#f0c84a', '#c9a227'), mote('#ffffff', '#e8d9ff')],
-          glints: [glint('#ffffff', '#f0c84a'), glint('#fff6d6', '#e6bd4a')],
-          moon: crescent(),
-          petals: [petal('#ffd3e0', '#f07fa6'), petal('#ffe3ea', '#f59bb8'), petal('#ffc4d6', '#e8709c')],
-          ripples: [glint('#7fe6f5', '#0a8fae'), glint('#4fd0e6', '#0a7490')]
-        });
-      }
-      function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
-
-      function shed(x, y, vx, vy) {
-        var day = document.body.classList.contains('an-day-mode'), a = shapes(), r = Math.random(), g;
-        if (day) {
-          g = r < .52 ? { img: pick(a.petals), size: .3 + Math.random() * .22, life: 1500 + Math.random() * 900, flutter: 1, fall: 46 }
-            : { img: pick(a.ripples), size: .3 + Math.random() * .28, life: 800 + Math.random() * 500, twinkle: 1, fall: 14 };
-        } else {
-          g = r < .58 ? { img: pick(a.motes), size: .24 + Math.random() * .32, life: 900 + Math.random() * 800, fall: 34 }
-            : r < .96 ? { img: pick(a.glints), size: .3 + Math.random() * .4, life: 900 + Math.random() * 700, twinkle: 1, fall: 22 }
-              : { img: a.moon, size: .55, life: 1600, fall: 26, sway: 1 };
-        }
-        g.x = x + (Math.random() - .5) * 12; g.y = y + (Math.random() - .5) * 12;
-        g.vx = vx * .06 + (Math.random() - .5) * 34; g.vy = vy * .06 + (Math.random() - .5) * 26;
-        g.turn = g.twinkle ? (Math.random() - .5) * .5 : Math.random() * Math.PI * 2;
-        g.spin = g.twinkle ? 0 : g.sway ? .6 : (Math.random() - .5) * 3.2;
-        g.phase = Math.random() * Math.PI * 2; g.age = 0;
-        grains.push(g);
       }
 
       function fit() {
-        scale = Math.min(window.devicePixelRatio || 1, 1.5);
-        dust.width = Math.round(window.innerWidth * scale); dust.height = Math.round(window.innerHeight * scale);
+        dust.width = Math.ceil(window.innerWidth / PX); dust.height = Math.ceil(window.innerHeight / PX);
+        dust.style.width = dust.width * PX + 'px'; dust.style.height = dust.height * PX + 'px';
       }
 
       function fall(now) {
         var dt = Math.min(50, now - last); last = now;
-        dx.setTransform(1, 0, 0, 1, 0, 0); dx.clearRect(0, 0, dust.width, dust.height);
+        dx.clearRect(0, 0, dust.width, dust.height);
         grains = grains.filter(function (g) { return (g.age += dt) < g.life; });
         if (!grains.length) { raf = 0; dust.remove(); return; }
-        var s = dt / 1000, drag = Math.pow(.12, s);
         grains.forEach(function (g) {
-          var k = g.age / g.life, wave = Math.sin(g.age * .0042 + g.phase);
-          g.vx *= drag; g.vy = g.vy * drag + g.fall * (1 - drag);
-          g.x += (g.vx + (g.flutter ? wave * 26 : wave * 7)) * s; g.y += g.vy * s * (g.flutter ? 1.25 : 1);
-          g.turn += g.spin * s;
-          var size = g.size * Math.min(1, g.age / 110) * (g.flutter ? 1 : 1 - k * .55);
-          var shine = g.twinkle ? .55 + .45 * Math.sin(g.age * .014 + g.phase) : 1;
-          var c = Math.cos(g.turn) * scale * size, n = Math.sin(g.turn) * scale * size;
-          // a petal narrows and widens as it tumbles
-          var tilt = g.flutter ? .35 + .65 * Math.abs(Math.cos(g.age * .0036 + g.phase)) : g.twinkle ? .7 + .3 * shine : 1;
-          dx.globalAlpha = (k < .6 ? 1 : (1 - k) / .4) * shine * .95;
-          dx.setTransform(c * tilt, n * tilt, -n, c, g.x * scale, g.y * scale);
-          dx.drawImage(g.img, -CELL / 2, -CELL / 2, CELL, CELL);
+          g.x += g.vx * dt / 1000; g.y += g.vy * dt / 1000;
+          var k = g.age / g.life, x = Math.floor(g.x / PX), y = Math.floor(g.y / PX);
+          dx.fillStyle = g.color;
+          dx.globalAlpha = k < .7 ? 1 : .5;
+          // a star opens from a dot into a plus and closes again, the other grains stay a single pixel
+          var arm = g.star && k > .15 && k < .7 ? 1 : 0;
+          dx.fillRect(x - arm, y, 1 + arm * 2, 1);
+          if (arm) { dx.fillRect(x, y - 1, 1, 1); dx.fillRect(x, y + 1, 1, 1); }
         });
         raf = requestAnimationFrame(fall);
       }
@@ -3984,12 +3924,12 @@
         var x = ev.clientX, y = ev.clientY, px = lastX, py = lastY;
         lastX = x; lastY = y;
         if (px === null || narrow.matches || (reduceMotionQuery && reduceMotionQuery.matches)) return;
-        var vx = x - px, vy = y - py, way = Math.hypot(vx, vy), lite = sceneQuality === 'lite';
+        var way = Math.hypot(x - px, y - py), lite = sceneQuality === 'lite';
         if (way > 400) return;
-        var gap = lite ? 40 : document.body.classList.contains('an-day-mode') ? 22 : 16, most = lite ? 30 : 80;
+        var gap = lite ? 26 : 13, most = lite ? 40 : 90;
         owed += way;
         for (var at = way - owed + gap; owed >= gap; owed -= gap, at += gap) {
-          if (grains.length < most) shed(px + vx * at / way, py + vy * at / way, vx * 10, vy * 10);
+          if (grains.length < most) shed(px + (x - px) * at / way, py + (y - py) * at / way);
         }
         if (grains.length && !raf) { fit(); document.body.appendChild(dust); last = performance.now(); raf = requestAnimationFrame(fall); }
       }, { passive: true });
