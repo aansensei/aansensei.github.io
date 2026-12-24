@@ -672,3 +672,5 @@ var COURSE_KEYS = {
     .observe(document.body, { attributes: true, attributeFilter: ["class"] });
 })();
 </script>
+
+{% include write-door.html %}

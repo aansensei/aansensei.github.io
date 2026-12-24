@@ -43,6 +43,9 @@ author:
   location: "Madison, WI, USA"
   email: "cnguyen49@wisc.edu"
   links:
+    - label: "Blog"
+      icon: "fas fa-fw fa-feather-alt"
+      url: "/blog/"
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/aansensei"
@@ -91,9 +94,10 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: single
-      author_profile: true
-      read_time: true
+      layout: letter
+      permalink: /blog/:title/
+      author_profile: false
+      read_time: false
       comments: false
       share: false
       related: false

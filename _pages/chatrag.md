@@ -183,6 +183,8 @@ body.an-day-mode .arch-frame{--box:rgba(19,92,158,.07);--edge:rgba(19,92,158,.45
     <a href="https://github.com/aansensei/chatRAG" target="_blank" class="btn-action btn-git"><i class="fab fa-github"></i> Source Code</a>
   </div>
 
+
+  {% include write-door.html grid=true %}
 </div>
 
 <style>

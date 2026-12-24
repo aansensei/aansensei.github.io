@@ -1,0 +1,6 @@
+<div class="play" data-wallet>
+  <label for="wallet-{{ include.id | default: 'main' | escape }}"><span>New ads take this much of the wallet</span><output data-share>55%</output></label>
+  <div class="bar" aria-hidden="true"><i class="n" style="width:55%">New</i><i class="o">Old</i></div>
+  <input id="wallet-{{ include.id | default: 'main' | escape }}" aria-label="New ads take this much of the wallet" type="range" min="0" max="100" step="0.5" value="55">
+  <div class="nums"><div><strong data-lift>+22%</strong>what the test reports</div><div class="t"><strong>+2%</strong>the truth in this fixed example, when everyone switches</div></div>
+</div>

@@ -1611,6 +1611,8 @@ title: "Xin chào! I'm An"
 {% include lab-door.html %}
 </div>
 
+{% if site.posts.size > 0 %}{% include letters/teaser.html uid="home" %}{% endif %}
+
 <div class="home-divider reveal-item" style="margin-top: 3rem;"><span class="home-divider-text">Tech Stack</span>
 </div>
 
@@ -2415,3 +2417,5 @@ title: "Xin chào! I'm An"
 
 <meta name="keywords"
   content="Nguyễn Cao Thiên Ân, Thiên Ân, Data Scientist, Data Engineer, Quantitative Analyst, Python Developer, Automation & Web Scraping Engineer, Full-stack AI/ML Developer, Economic Data Analyst, Interactive AI/ML Designer">
+
+{% include write-door.html %}

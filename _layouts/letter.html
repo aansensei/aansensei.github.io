@@ -1,0 +1,18 @@
+---
+layout: letters-world
+---
+<div class="letters letters-post" data-letter-post style="--wax-day:{{ page.wax | default: '#0f7d8c' | escape }};--wax-night:{{ page.wax_night | default: '#1b8797' | escape }}">
+  <div class="wrap reading paper settled"><article class="read">
+    <a class="back all-letters-sheet" href="{{ '/blog/' | relative_url }}">All letters</a>
+    <header class="head">
+      {% include letters/seal.html %}
+      <h1>{{ page.title | escape }}</h1><p class="meta">{% if page.project %}<b>{{ page.project | escape }}</b>, {% endif %}{% include letters/reading-time.html post=page %}</p>
+      <svg class="fig{% if page.drawing == 'split' or page.drawing == 'hello' %} fig-split{% endif %}" viewBox="{% if page.drawing == 'split' or page.drawing == 'hello' %}40 32 240 28{% else %}35 25 250 65{% endif %}" aria-hidden="true">{% include letters/drawing.html drawing=page.drawing %}</svg>
+    </header>
+    <div class="body">
+      {% if page.gist %}<p class="short">{{ page.gist | escape }}</p>{% endif %}
+      {{ content }}
+      {% if page.project_url and page.project_url != '' or page.code_url and page.code_url != '' or page.previous %}<nav class="ends" aria-label="Letter links">{% if page.project_url and page.project_url != '' %}<a href="{{ page.project_url | escape }}">See the project</a>{% endif %}{% if page.code_url and page.code_url != '' %}<a href="{{ page.code_url | escape }}">Read the code</a>{% endif %}{% if page.previous %}<a href="{{ page.previous.url | relative_url }}">Next letter</a>{% endif %}</nav>{% endif %}
+    </div>
+  </article></div>
+</div>

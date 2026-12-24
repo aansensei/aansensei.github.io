@@ -87,6 +87,7 @@ description: "Get in touch with Cao Thien An Nguyen via email, LinkedIn, or GitH
   .contact-open{gap:6px;font-size:.66rem;padding:4px 8px;letter-spacing:.03em;}
 }
 .contact-card .contact-icons{margin-bottom:18px;}
+@media(max-width:480px){.contact-icons.has-blog{gap:clamp(6px,3vw,12px)}.contact-icons.has-blog .contact-icon-btn{flex:0 1 52px;min-width:0;height:auto;aspect-ratio:1;font-size:clamp(1.05rem,5.4vw,1.35rem)}}
 @media(max-width:480px){.contact-card p.contact-open{font-size:clamp(11.5px,3.45vw,14px)!important;}}
 body.an-day-mode .contact-chapter{color:#006666;opacity:.8;}
 body.an-day-mode .contact-card{background:rgba(255,255,255,.72);border-color:rgba(0,102,102,.26);box-shadow:0 12px 40px rgba(19,60,90,.2),inset 0 1px 0 rgba(255,255,255,.7);}
@@ -135,7 +136,8 @@ body.an-day-mode .cf-status.err{color:#b3261e;}
       </div>
       <a href="mailto:cnguyen49@wisc.edu" class="contact-email"><i class="fas fa-envelope"></i> cnguyen49@wisc.edu</a>
     </div>
-    <div class="contact-icons">
+    <div class="contact-icons{% if site.posts.size > 0 %} has-blog{% endif %}">
+      {% if site.posts.size > 0 %}<a href="{{ '/blog/' | relative_url }}" class="contact-icon-btn" title="Blog" aria-label="Blog"><i class="fas fa-feather-alt"></i></a>{% endif %}
       <a href="https://github.com/aansensei" target="_blank" class="contact-icon-btn" title="GitHub"><i class="fab fa-github"></i></a>
       <a href="https://www.linkedin.com/in/cao-thien-an-nguyen" target="_blank" class="contact-icon-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       <a href="mailto:cnguyen49@wisc.edu" class="contact-icon-btn" title="Email"><i class="fas fa-paper-plane"></i></a>

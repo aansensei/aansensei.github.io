@@ -555,6 +555,8 @@ body:not(.an-day-mode) .pisces-main svg [stop-color="#0e173c"]{stop-color:#1c150
     </div>
   </aside>
 
+
+  {% include write-door.html grid=true %}
 </div>
 
 <script type="application/ld+json">

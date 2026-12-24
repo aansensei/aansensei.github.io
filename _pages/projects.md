@@ -844,6 +844,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
             <span class="cover-back-tag">BGE-M3</span>
             <span class="cover-back-tag">FlashRank</span>
           </div>
+          {% include letters/project-link.html project='ChatRAG · Ciel' %}
         </div>
       </div>
       <div class="inside-pages">
@@ -906,6 +907,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
             <span class="cover-back-tag">Vitest</span>
             <span class="cover-back-tag">GitHub Actions</span>
           </div>
+          {% include letters/project-link.html project='Macro Event Lab' %}
         </div>
       </div>
       <div class="inside-pages">
@@ -973,6 +975,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
             <span class="cover-back-tag">LightGBM</span>
             <span class="cover-back-tag">Next.js</span>
           </div>
+          {% include letters/project-link.html project='Shrinkflation Detective' %}
         </div>
       </div>
       <div class="inside-pages">
@@ -1042,6 +1045,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
             <span class="cover-back-tag">TypeScript</span>
             <span class="cover-back-tag">Pytest</span>
           </div>
+          {% include letters/project-link.html project='Same Wallet' %}
         </div>
       </div>
       <div class="inside-pages">
@@ -1112,6 +1116,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
             <span class="cover-back-tag">Pytest</span>
             <span class="cover-back-tag">CDC NHANES</span>
           </div>
+          {% include letters/project-link.html project='HiddenCare' %}
         </div>
       </div>
       <div class="inside-pages">
@@ -1189,6 +1194,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
             <span class="cover-back-tag">Plotly</span>
             <span class="cover-back-tag">Mapbox</span>
           </div>
+          {% include letters/project-link.html project='Shadow Rent Index' %}
         </div>
       </div>
       <div class="inside-pages">
@@ -1255,6 +1261,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
             <span class="cover-back-tag">Cross-Country Benchmarking</span>
             <span class="cover-back-tag">Academic Publishing</span>
           </div>
+          {% include letters/project-link.html project='Semiconductor HR' %}
         </div>
       </div>
       <div class="inside-pages">
@@ -1328,6 +1335,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
             <span class="cover-back-tag">Matplotlib</span>
             <span class="cover-back-tag">Seaborn</span>
           </div>
+          {% include letters/project-link.html project='Tech Layoffs Analysis' %}
         </div>
       </div>
       <div class="inside-pages">
@@ -1381,6 +1389,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
             <span class="cover-back-tag">JavaScript</span><span class="cover-back-tag">PixiJS</span>
             <span class="cover-back-tag">GitHub Pages</span><span class="cover-back-tag">PWA</span>
           </div>
+          {% include letters/project-link.html project='Pisces: Space Journey' %}
         </div>
       </div>
       <div class="inside-pages">
@@ -1452,6 +1461,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
             <span class="cover-back-tag">Map editor</span>
             <span class="cover-back-tag">VI / EN</span>
           </div>
+          {% include letters/project-link.html project='Sand Stratagem' %}
         </div>
       </div>
       <div class="inside-pages">
@@ -1594,3 +1604,5 @@ window.addEventListener('pageshow',function(){
   if(bk&&typeof anBookReset==='function')anBookReset(bk);
 });
 </script>
+
+{% include write-door.html %}

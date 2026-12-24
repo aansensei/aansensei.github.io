@@ -1,0 +1,39 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en" class="art-day an-day-mode">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>
+(function(){var day=true;try{var now=Date.now(),act=+sessionStorage.getItem('an_act')||0,ts=+sessionStorage.getItem('an_ts')||0;if(act&&now-act>300000){sessionStorage.removeItem('an_theme');sessionStorage.removeItem('an_ts')}day=!(sessionStorage.getItem('an_theme')==='night'&&now-ts<300000);sessionStorage.setItem('an_act',now)}catch(e){}var h=document.documentElement;h.classList.toggle('an-day-mode',day);h.classList.toggle('art-day',day);h.classList.toggle('art-night',!day)})();
+</script>
+<title>{{ page.title | escape }} | An Nguyen</title>
+{% assign summary = page.description | default: page.gist | default: 'What I learned while building things with data' %}
+<meta name="description" content="{{ summary | escape }}">
+<meta name="theme-color" content="#5dc5db">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ summary | escape }}">
+<meta property="og:type" content="{% if page.layout == 'letter' %}article{% else %}website{% endif %}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+{% assign share = page.image | default: site.og_image %}{% if share %}<meta property="og:image" content="{{ share | absolute_url }}">{% endif %}
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="icon" type="image/png" sizes="96x96" href="{{ '/assets/images/favicon/favicon-96x96.png' | relative_url }}">
+<link rel="icon" type="image/x-icon" href="{{ '/assets/images/favicon/favicon.ico' | relative_url }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/favicon/apple-touch-icon.png' | relative_url }}">
+<link rel="alternate" type="application/atom+xml" title="Letters RSS" href="{{ '/feed.xml' | relative_url }}">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=IM+Fell+English+SC&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/letters-sky.css' | relative_url }}?v=1">
+<script src="{{ '/assets/js/letters-sky.js' | relative_url }}?v=1" defer blocking="render"></script>
+<noscript><style>.mode{display:none}.veil{display:none!important}.scene *{animation:none!important}</style></noscript>
+</head>
+<body class="an-day-mode{% if page.layout == 'letter' %} reading-world{% elsif site.posts.size > 1 %} many{% endif %}" data-sky-world="{% if page.layout == 'letter' %}post{% else %}index{% endif %}">
+<script>document.body.classList.toggle('an-day-mode',document.documentElement.classList.contains('an-day-mode'))</script>
+{% if page.layout == 'letter' %}{% include letters/sky-scene.html reading=true %}{% else %}{% include letters/sky-scene.html %}{% endif %}
+{% include letters/sky-nav.html %}
+<main>{{ content }}</main>
+</body>
+</html>

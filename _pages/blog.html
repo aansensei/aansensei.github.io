@@ -1,0 +1,27 @@
+---
+title: Letters
+permalink: /blog/
+layout: letters-world
+description: What I learned while building things with data
+author_profile: false
+---
+<div class="letters letters-index" data-letters-index{% if site.posts.size > 1 %} data-many{% endif %}>
+  <div class="wrap"><section class="list">
+    <div class="top"><h1>Letters</h1><p>What I learned while building things with data</p></div>
+    {% if site.posts.size > 0 %}{% assign latest = site.posts.first %}
+    <a class="letter big" href="{{ latest.url | relative_url }}" data-letter style="--wax-day:{{ latest.wax | default: '#0f7d8c' | escape }};--wax-night:{{ latest.wax_night | default: '#1b8797' | escape }}">
+      {% include letters/sky-envelope.html post=latest uid='latest' delay=0 %}
+      <span class="copy"><span class="meta">Latest letter{% if latest.project %}, <b>{{ latest.project | escape }}</b>{% endif %}</span><h2>{{ latest.title | escape }}</h2>{% if latest.gist %}<p class="gist">{{ latest.gist | escape }}</p>{% endif %}<span class="go">Open the letter</span></span>
+    </a>
+    {% if site.posts.size > 1 %}<div class="rest">
+      {% for letter in site.posts offset:1 %}
+      {% assign delay = forloop.index | times: 0.12 %}{% assign uid = forloop.index | prepend: 'older' %}
+      <a class="letter small" href="{{ letter.url | relative_url }}" data-letter style="--wax-day:{{ letter.wax | default: '#0f7d8c' | escape }};--wax-night:{{ letter.wax_night | default: '#1b8797' | escape }}">
+        {% include letters/sky-envelope.html post=letter uid=uid delay=delay %}<span class="copy">{% if letter.project %}<span class="meta"><b>{{ letter.project | escape }}</b></span>{% endif %}<h3>{{ letter.title | escape }}</h3></span>
+      </a>
+      {% endfor %}
+    </div>{% endif %}
+    <svg class="route" aria-hidden="true"><path class="air-line"/><path class="star-line" pathLength="1"/></svg><span class="flyer" aria-hidden="true"><img class="plane" src="{{ '/assets/images/letters-sky/plane.png' | relative_url }}?v=1" alt="" draggable="false"><i class="spark"></i></span>
+    {% else %}<p>The first letter is on its way.</p>{% endif %}
+  </section></div>
+</div>

@@ -1,0 +1,9 @@
+{% if site.posts.size > 0 %}
+{% assign newest = site.posts.first %}
+<div class="letters letters-teaser">
+  <div class="wrap"><a class="letter big" href="{{ newest.url | relative_url }}" style="--wax-day:{{ newest.wax | default: '#c9571a' | escape }};--wax-night:{{ newest.wax_night | default: '#ffa56b' | escape }}">
+    {% include letters/envelope.html post=newest uid=include.uid delay=0 %}
+    <span class="letter-copy"><span class="meta">Latest letter</span><h2>{{ newest.title | escape }}</h2>{% if newest.gist %}<p class="gist">{{ newest.gist | escape }}</p>{% endif %}<span class="go">Open the letter</span></span>
+  </a><a class="all-letters" href="{{ '/blog/' | relative_url }}">Read my blog</a></div>
+</div>
+{% endif %}

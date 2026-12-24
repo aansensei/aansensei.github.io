@@ -161,6 +161,8 @@ description: "A data analysis of tech industry layoff trends, built with Python 
     <a href="https://github.com/aansensei/Tech_Layoff_Project" target="_blank" class="btn-action btn-git"><i class="fab fa-github"></i> Source Code</a>
   </div>
 
+
+  {% include write-door.html grid=true %}
 </div>
 
 <style>

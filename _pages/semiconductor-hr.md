@@ -90,6 +90,8 @@ description: "Analyzing Vietnam's semiconductor talent shortage against Taiwan's
     <a href="https://irjems.org/irjems-v3i8p112.html" target="_blank" class="btn-action btn-neon-link"><i class="fas fa-book-open"></i> View Full Paper</a>
   </div>
 
+
+  {% include write-door.html grid=true %}
 </div>
 
 <!-- Book overlay -->

@@ -359,6 +359,10 @@ body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);bor
       <a href="https://open.spotify.com/artist/2mcj8ajoE1eFlNkAihw5Cg" target="_blank" class="btn-spotify"><i class="fab fa-spotify"></i> Spotify</a>
     </div>
   </div>
+{% if site.posts.size > 0 %}
+  <div class="blog-end"><p>I often write about what I learn while building things with data.</p>
+  {% include letters/teaser.html uid="about" %}</div>
+{% endif %}
 </div>
 
 <script>
@@ -452,3 +456,5 @@ window.addEventListener('pageshow',function(){
   if(bk&&typeof anBookReset==='function')anBookReset(bk);
 });
 </script>
+
+{% include write-door.html %}

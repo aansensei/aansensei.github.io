@@ -1,0 +1,1 @@
+{% if site.posts.size > 0 %}{% assign project_letter = site.posts | where: 'project', include.project | first %}{% if project_letter %}<a class="book-letter-link" href="{{ project_letter.url | relative_url }}">Read the letter</a>{% endif %}{% endif %}

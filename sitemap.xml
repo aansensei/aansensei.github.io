@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -30,4 +33,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-</urlset>
+{% if site.posts.size > 0 %}  <url>
+    <loc>{{ '/blog/' | absolute_url }}</loc>
+  </url>
+{% for letter in site.posts %}  <url>
+    <loc>{{ letter.url | absolute_url }}</loc>
+    <lastmod>{{ letter.date | date: '%Y-%m-%d' }}</lastmod>
+  </url>
+{% endfor %}{% endif %}</urlset>
