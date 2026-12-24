@@ -56,6 +56,9 @@ body.an-day-mode .arch-frame{--box:rgba(19,92,158,.07);--edge:rgba(19,92,158,.45
 .shot-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:start;}
 .shot-pair figure,.shot-phone{margin:0;}
 .col-main .shot-phone img{width:260px!important;height:auto!important;margin-left:auto!important;margin-right:auto!important;}
+/* The demo is a wide film on computers and a tall one on phones */
+.chatrag-demo{display:block;width:100%;aspect-ratio:16/9;margin:var(--space-m) auto 10px;background:#0c0f10;border:1px solid var(--rail-line);border-radius:10px;box-shadow:0 18px 38px -22px rgba(0,0,20,.65);}
+@media(max-width:767px){.chatrag-demo{aspect-ratio:9/16;max-width:360px;}}
 @media(max-width:700px){.arch-wide{display:none;}.arch-narrow{display:block;}.shot-pair{grid-template-columns:1fr;}}
 
 .col-right{position:sticky;top:100px;text-align:center;}
@@ -93,6 +96,16 @@ body.an-day-mode .arch-frame{--box:rgba(19,92,158,.07);--edge:rgba(19,92,158,.45
     <h2 id="context-goal">Context &amp; Goal</h2>
     <p>SADEC Technology JSC's problem was simple to state and expensive to live with: employees were spending real work hours digging through shared drives and asking coworkers the same recurring questions. Where's the policy, what does this report say, which version of this file is current. The company's goal was an internal assistant, later nicknamed <strong>"Ciel,"</strong> that could sit on top of its documents and answer in plain language, in <strong>Vietnamese, English, Japanese, or Chinese</strong>, and that would say so when the documents did not hold the answer.</p>
     <p>The non-negotiable part of the brief: it had to work for <strong>non-technical staff</strong>, respect <strong>department-scoped permissions</strong>, and be trustworthy enough that people would actually rely on it instead of double-checking the source file every time.</p>
+
+    <video class="chatrag-demo" controls playsinline preload="metadata" aria-label="A 38 second demo of Ciel: a question about annual leave, the excerpt behind the answer, a question in Vietnamese, and a question about a picture">
+      <source src="/assets/videos/chatrag-demo-vertical.mp4" type="video/mp4" media="(max-width: 767px)">
+      <source src="/assets/videos/chatrag-demo-horizontal.mp4" type="video/mp4">
+    </video>
+    <p><em>Demo: Ciel in 38 seconds, as it works today. The "found in sources" badge and the question about a picture came <a href="#after-internship">after the internship</a>. The documents are samples from a fictional company. Music made with Suno.</em></p>
+    <script>
+      // The still picture shown before playing has the same shape as the film the screen gets
+      document.querySelector('.chatrag-demo').poster = '/assets/images/chatrag/demo-' + (matchMedia('(max-width: 767px)').matches ? 'vertical' : 'horizontal') + '.webp';
+    </script>
 
     <img src="/assets/images/chatrag/chat-answer-1200.webp" width="1200" height="712" alt="The chatRAG interface: folders on the left, a question about hotel limits and an answer that cites Travel_Expense_Policy">
     <p><em>Figure 1: The full Ciel interface as it looks today, with the sidebar, a conversation and a cited answer. Every screenshot on this page uses sample documents from a fictional company.</em></p>
