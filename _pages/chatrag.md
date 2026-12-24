@@ -101,7 +101,7 @@ body.an-day-mode .arch-frame{--box:rgba(19,92,158,.07);--edge:rgba(19,92,158,.45
       <source src="/assets/videos/chatrag-demo-vertical.mp4" type="video/mp4" media="(max-width: 767px)">
       <source src="/assets/videos/chatrag-demo-horizontal.mp4" type="video/mp4">
     </video>
-    <p><em>Demo: Ciel in 38 seconds, as it works today. The "found in sources" badge and the question about a picture came <a href="#after-internship">after the internship</a>. The documents are samples from a fictional company. Music made with Suno.</em></p>
+    <p><em>Demo: Ciel in 38 seconds, as it works today. The "found in sources" badge and the question about a picture came <a href="#after-internship">after the internship</a>. The documents are samples from a fictional company.</em></p>
     <script>
       // The still picture shown before playing has the same shape as the film the screen gets
       document.querySelector('.chatrag-demo').poster = '/assets/images/chatrag/demo-' + (matchMedia('(max-width: 767px)').matches ? 'vertical' : 'horizontal') + '.webp';
