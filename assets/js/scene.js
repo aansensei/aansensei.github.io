@@ -143,8 +143,8 @@
     }
 
     // flowers, grass and vines lean away from the pointer, so the scene keeps its position
-    var cX = -1000, cY = -1000;
-    document.addEventListener('mousemove', function (ev) { cX = ev.clientX; cY = ev.clientY; });
+    var cX = -1000, cY = -1000, cMovedAt = -1000;
+    document.addEventListener('mousemove', function (ev) { cX = ev.clientX; cY = ev.clientY; cMovedAt = activeTime; });
 
     var bg = document.createElement('canvas'); bg.id = 'an-bg'; document.body.prepend(bg);
     // the sky gradient covers every pixel, so the canvas is opaque and the browser skips blending it with the page
@@ -1146,15 +1146,15 @@
     var CHERRY_COLS = 14;
 
     function paintBlossoms(c, s, depth, seed) {
-      var blossoms = Math.floor(prand(seed) * 25) + 18;
+      var blossoms = Math.floor(prand(seed) * 32) + 27;
       // the lower blossoms come first in a deeper pink, so the lit ones rest on top of them
       for (var pass = 0; pass < 2; pass++) {
         for (var k = 0; k < blossoms; k++) {
           var bSeed = seed + k * 0.1;
           var oy = (prand(bSeed + 2) * 0.9 - 0.2) * 55 * s, low = oy > 10 * s;
           if (low !== (pass === 0)) continue;
-          var ox = (prand(bSeed + 1) - 0.5) * 45 * s, size = prand(bSeed + 8), tone = prand(bSeed + 3);
-          var r = (prand(bSeed) * (4 - depth) * 4 + 3) * s * (size < 0.33 ? 0.7 : size < 0.75 ? 1 : 1.25);
+          var ox = (prand(bSeed + 1) - 0.5) * 51 * s, size = prand(bSeed + 8), tone = prand(bSeed + 3);
+          var r = (prand(bSeed) * (4 - depth) * 4 + 3) * 1.12 * s * (size < 0.33 ? 0.7 : size < 0.75 ? 1 : 1.25);
           c.fillStyle = low
             ? (tone > 0.6 ? 'rgba(250,164,184,0.92)' : tone > 0.3 ? 'rgba(252,176,193,0.9)' : 'rgba(255,208,213,0.95)')
             : (tone > 0.6 ? 'rgba(255,183,197,0.9)' : tone > 0.3 ? 'rgba(255,192,203,0.85)' : 'rgba(255,228,225,0.95)');
@@ -1186,8 +1186,8 @@
         if (depth === 6 && seed === 100) walk(6, 200);
       })(6, 100);
       CHERRY.key = key;
-      CHERRY.ox = 43 * s + 2; CHERRY.oy = 31 * s + 2;
-      CHERRY.w = 86 * s + 4; CHERRY.h = 90 * s + 4;
+      CHERRY.ox = 47 * s + 2; CHERRY.oy = 32 * s + 2;
+      CHERRY.w = 94 * s + 4; CHERRY.h = 92 * s + 4;
       CHERRY_SW = CHERRY.w * S; CHERRY_SH = CHERRY.h * S;
       CHERRY_CELLS = [];
       fitBuffer(CHERRY.cv, CHERRY.w * CHERRY_COLS, CHERRY.h * Math.ceil(clusters.length / CHERRY_COLS));
@@ -1201,6 +1201,7 @@
       });
     }
 
+    var bendX = 0, bendY = 0, bend = 0;
     function drawCherryBlossomTrees(a, t) {
       if (t < 0.01) return;
       ensureCherryBlossoms();
@@ -1209,11 +1210,30 @@
       var narrow = W < 768 && H > W;
       var s = cherryScale();
       var baseA = a * t, blosA = baseA * t;
-      var checkPtr = cY > H * 0.4;
+      // the branches follow the pointer with a short delay, so they lean away and swing back without a jolt
+      var nearTrees = cY > H * 0.4, follow = 1 - Math.pow(0.86, frameScale);
+      if (nearTrees) {
+        if (bend < 0.02) { bendX = cX; bendY = cY; }
+        bendX += (cX - bendX) * follow; bendY += (cY - bendY) * follow;
+      }
+      bend += ((nearTrees ? 1 : 0) - bend) * follow;
+      var checkPtr = bend > 0.01;
 
       var shockDecay = Math.pow(0.92, frameScale);
       treeLeftShock *= shockDecay; treeRightShock *= shockDecay;
       ctx.lineCap = 'round';
+
+      // each tree is drawn from its own root, so the pointer is turned into that tree's coordinates
+      var ptrX = 0, ptrY = 0, rootX = 0, rootCos = 1, rootSin = 0, canShed = false;
+      function drawTree(x, turn, angle, seed, shockValue) {
+        rootX = x; rootCos = Math.cos(turn); rootSin = Math.sin(turn);
+        var rx = bendX - x, ry = bendY - H;
+        ptrX = rx * rootCos + ry * rootSin; ptrY = ry * rootCos - rx * rootSin;
+        canShed = activeTime - cMovedAt < 250;
+        ctx.save(); ctx.translate(x, H); ctx.rotate(turn);
+        drawBranch(0, 0, scale, angle, 6, seed, shockValue);
+        ctx.restore();
+      }
 
       function drawBranch(startX, startY, len, angle, depth, seed, shockValue) {
         if (depth === 0) return;
@@ -1227,15 +1247,18 @@
         endX += swayX; endY += swayY;
 
         if (checkPtr) {
-          var dx = endX - cX, dy = endY - cY, d2 = dx * dx + dy * dy;
+          var dx = endX - ptrX, dy = endY - ptrY, d2 = dx * dx + dy * dy;
           if (d2 < 19600 && d2 > 0) {
             var dist = Math.sqrt(d2);
-            var force = (140 - dist) / 140;
+            // the push fades to nothing at the pointer itself, where its direction turns around
+            var force = (140 - dist) / 140 * Math.min(1, dist / 60) * bend;
             endX += (dx / dist) * force * 35 * s; endY += (dy / dist) * force * 35 * s;
 
-            if (depth <= 3 && prand(nt * 0.1) < 0.15 * force) {
+            // a moving pointer shakes loose at most one petal per tree in a frame
+            if (canShed && depth <= 3 && Math.random() < 0.03 * force * frameScale) {
+              canShed = false;
               FF.push({
-                x: endX / W, y: endY / H, vx: (Math.random() - 0.5) * 0.003, vy: Math.random() * 0.002 + 0.001,
+                x: (rootX + endX * rootCos - endY * rootSin) / W, y: (H + endX * rootSin + endY * rootCos) / H, vx: (Math.random() - 0.5) * 0.003, vy: Math.random() * 0.002 + 0.001,
                 r: Math.random() * 1.5 + 1.2, hue: 330, ph: Math.random() * Math.PI * 2, sp: Math.random() * 2 + 1, isTemp: true,
                 type: 'petal', rotX: Math.random() * Math.PI * 2, rotSpd: (Math.random() - 0.5) * 0.2, swayPhase: Math.random() * Math.PI * 2, swaySpd: Math.random() * 2 + 1
               });
@@ -1261,8 +1284,8 @@
 
       var scale = Math.min(W, H) * (narrow ? 0.15 : 0.22);
       var lean = narrow ? -0.18 : 0.3;
-      ctx.save(); ctx.translate(W * 0.05, H); ctx.rotate(-0.1); drawBranch(0, 0, scale, -Math.PI / 2 + lean, 6, 100, treeLeftShock); ctx.restore();
-      ctx.save(); ctx.translate(W * 0.95, H); ctx.rotate(0.1); drawBranch(0, 0, scale, -Math.PI / 2 - lean, 6, 200, treeRightShock); ctx.restore();
+      drawTree(W * 0.05, -0.1, -Math.PI / 2 + lean, 100, treeLeftShock);
+      drawTree(W * 0.95, 0.1, -Math.PI / 2 - lean, 200, treeRightShock);
       ctx.restore();
     }
 
