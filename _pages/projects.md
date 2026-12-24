@@ -1161,19 +1161,17 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
           <p class="cv-sub">The Oracle of Hidden Rents</p>
         </div>
         <div class="cover-back">
-          <div class="cover-back-graph">
-            <img src="/assets/images/shadow-dashboard-360.webp" alt="Dashboard" width="360" height="142" loading="lazy" decoding="async">
+          <div class="cover-back-graph" style="background:#fff;">
+            <img src="/assets/images/shadow-rent/book.webp" alt="Asking rent rises and falls about a year before CPI rent" width="512" height="350" loading="lazy" decoding="async">
           </div>
           <div class="cover-back-tags">
             <span class="cover-back-tag">Python</span>
-            <span class="cover-back-tag">SQL</span>
-            <span class="cover-back-tag">Selenium</span>
-            <span class="cover-back-tag">PostgreSQL</span>
-            <span class="cover-back-tag">Pandas</span>
-            <span class="cover-back-tag">Regex</span>
-            <span class="cover-back-tag">Streamlit</span>
-            <span class="cover-back-tag">Plotly</span>
-            <span class="cover-back-tag">Mapbox</span>
+            <span class="cover-back-tag">TypeScript</span>
+            <span class="cover-back-tag">React</span>
+            <span class="cover-back-tag">SVG</span>
+            <span class="cover-back-tag">GitHub Actions</span>
+            <span class="cover-back-tag">Time Series</span>
+            <span class="cover-back-tag">Economics</span>
           </div>
           {% include letters/project-link.html project='Shadow Rent Index' %}
         </div>
@@ -1181,7 +1179,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
       <div class="inside-pages">
         <i class="fas fa-home" style="color:#c9477a;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-home"></use></svg></i>
         <h4>Data Story &amp; Dashboard</h4>
-        <p>Automated ETL pipeline scraping live Madison rental listings to track housing inflation 6–9 months ahead of CPI</p>
+        <p>Asking rent moves first, and official CPI rent follows about 13 months later. Drag one line onto the other and see it</p>
         <a class="btn-view-story btn-story-rose" href="/projects/shadow-rent/">✦ Read the Tale</a>
       </div>
     </div>

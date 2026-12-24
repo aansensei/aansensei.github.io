@@ -2,7 +2,7 @@
 layout: splash
 title: "Shadow Rent Index"
 permalink: /projects/shadow-rent/
-description: "The Shadow Rent Index is a Python and PostgreSQL pipeline estimating hidden rental market pressure as a leading macroeconomic indicator."
+description: "Asking rent moves first and official CPI rent follows about 13 months later. A daily updated site that lets you drag one line onto the other, with a rent map of Madison, WI."
 ---
 
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -60,104 +60,109 @@ description: "The Shadow Rent Index is a Python and PostgreSQL pipeline estimati
     <ul class="toc-list">
       <li><a href="#executive-summary">Executive Summary</a></li>
       <li><a href="#1-motivation">1. The Motivation</a></li>
-      <li><a href="#2-pipeline">2. ETL Pipeline Design</a></li>
-      <li><a href="#3-challenges">3. Scraping Challenges</a></li>
-      <li><a href="#4-solutions">4. Engineering Solutions</a></li>
-      <li><a href="#5-result">5. The End Result</a></li>
-      <li><a href="#6-future">6. Future Directions</a></li>
+      <li><a href="#2-delay">2. Measuring the Delay</a></li>
+      <li><a href="#3-madison">3. Madison, Post by Post</a></li>
+      <li><a href="#4-pipeline">4. How It Runs</a></li>
+      <li><a href="#5-version-one">5. What Version One Got Wrong</a></li>
+      <li><a href="#6-limits">6. Limits</a></li>
+      <li><a href="#7-future">7. Future Directions</a></li>
     </ul>
   </div>
 
   <div class="glass-box col-main">
-    <h1>Shadow Rent Index: Real-Time Housing Inflation Oracle</h1>
+    <h1>Shadow Rent Index: Rent Moves First</h1>
 
-    <img src="/assets/images/shadow-dashboard-1200.webp" alt="Shadow Rent Index Dashboard" width="1200" height="472">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="/assets/images/shadow-rent/lined-up.webp">
+      <img src="/assets/images/shadow-rent/drag.webp" alt="The official CPI rent line slides back 13 months until it sits on the asking rent line" width="960" height="524">
+    </picture>
+    <p><em>Figure 1: The official line, dragged back 13 months until it fits the market. The shaded part is where the official number is not out yet.</em></p>
 
     <h2 id="executive-summary">Executive Summary</h2>
     <blockquote>"Official inflation data looks in the rearview mirror. I wanted to build something that looks out the windshield."</blockquote>
-    <p>The Shadow Rent Index is a fully automated, end-to-end data engineering project that tracks real-time rental spot prices in Madison, WI. It cuts through the 6 to 9 month lag baked into the government's official CPI shelter component. Every Sunday morning, a stealth ETL bot wakes up, scrapes hundreds of active listings, cleans the data, and loads everything into a PostgreSQL database. A Streamlit dashboard then shows interactive maps, neighborhood price averages, and supply levels, all pulled from current market prices and not year-old leases.</p>
+    <p>The Shadow Rent Index shows how far official rent inflation trails the rental market. With data through November 2026, the yearly change in US asking rent (Zillow) leads the yearly change in CPI rent (Bureau of Labor Statistics) by about <strong>13 months</strong>. The correlation is <strong>0.90</strong> at that delay and only 0.14 with no delay. The site lets you drag one line onto the other, walk through a rent map of Madison, WI, and see where your own rent sits among the homes listed today.</p>
+    <p>That asking rents lead CPI rent is well documented, so this project does not claim a new finding. It makes the delay something you can see and move, and it keeps the numbers fresh.</p>
 
     <h2 id="1-motivation">1. The Motivation: A Macroeconomic Blindspot</h2>
-    <p>In my macroeconomics class, I learned that <strong>Shelter Cost makes up roughly one-third of the U.S. Consumer Price Index (CPI)</strong>. But here is the catch: the Bureau of Labor Statistics calculates this number using <strong>existing lease agreements</strong>. That means rent prices that were locked in a year ago are still shaping what the government calls "today's inflation." The result is a structural lag of <strong>6 to 9 months</strong>.</p>
-    <p>Living in <strong>Madison, WI</strong>, a fast-growing college town, I kept noticing a gap between what the news was saying and what my friends and I were actually experiencing. Official reports said inflation was cooling down, but landlords around campus were raising rents. Traditional economic indicators felt completely disconnected from real life. As a student studying <strong>Data Science and Economics</strong>, I wanted to try building something that could close that gap.</p>
-    <ul>
-      <li><strong>The Problem:</strong> CPI shelter data lags the real rental market by 6 to 9 months because it relies on existing leases instead of current asking prices.</li>
-      <li><strong>The Hypothesis:</strong> Spot prices from active rental listings are a more sensitive and up-to-date signal of housing inflation.</li>
-      <li><strong>The Goal:</strong> Build an automated pipeline that collects those spot prices every week and visualizes them in a live dashboard.</li>
-    </ul>
+    <p>In my macroeconomics class, I learned that <strong>Shelter Cost makes up roughly one-third of the U.S. Consumer Price Index (CPI)</strong>. But here is the catch: CPI rent measures what <strong>all tenants</strong> are paying, including people on leases signed long ago. Rents that were locked in a year ago are still shaping what the government calls "today's inflation."</p>
+    <p>Living in <strong>Madison, WI</strong>, a fast-growing college town, I kept noticing a gap between what the news was saying and what my friends and I were actually experiencing. Official reports said inflation was cooling down, but landlords around campus were raising rents. As a student studying <strong>Data Science and Economics</strong>, I wanted to try building something that could show that gap.</p>
+    <p>The clearest example is <strong>January 2022</strong>. Asking rent was up 15.3% from a year earlier, while CPI rent was up only 3.8%.</p>
 
-    <h2 id="2-pipeline">2. ETL Pipeline Design</h2>
-    <p>I designed the project around a classic <strong>Extract, Transform, Load (ETL)</strong> architecture. Each stage has a clear job to do:</p>
+    <h2 id="2-delay">2. Measuring the Delay</h2>
+    <p>The method is simple on purpose:</p>
     <ol>
-      <li><strong>Extract:</strong> A Python scraper goes out every Sunday and pulls active rental listings from major real estate websites.</li>
-      <li><strong>Transform:</strong> A Pandas pipeline cleans the raw text, normalizes fields, and validates everything using Regular Expressions.</li>
-      <li><strong>Load:</strong> The clean records get appended to a <strong>PostgreSQL</strong> database via SQLAlchemy, slowly building up a historical timeline.</li>
-      <li><strong>Visualize:</strong> A <strong>Streamlit</strong> web app reads from the database and renders interactive Plotly Mapbox maps and price charts.</li>
+      <li>Take the change from the same month a year earlier, for both asking rent and CPI rent.</li>
+      <li>Shift the CPI line back by 0 to 24 months, one month at a time.</li>
+      <li>Compute the correlation at every shift. The shift with the highest correlation wins.</li>
     </ol>
-    <p>On paper, the plan looked straightforward. In practice, just the Extract step alone forced me to completely rethink my approach three separate times.</p>
+    <p>The best fit is a shift of 13 months, which is where the line in Figure 1 comes to rest.</p>
 
-    <h2 id="3-challenges">3. Challenges: Web Scraping Reality</h2>
-    <p>Major real estate platforms are built to block scrapers, and I found that out the hard way. Here is what went wrong at the start:</p>
+    <h2 id="3-madison">3. Madison, Post by Post</h2>
+    <p>Each ZIP code gets a post as tall as its typical asking rent, standing on ground shaded by the change over a year. In November 2026 the metro was up 1.2% from a year earlier, and the downtown ZIP code (53703) had a typical asking rent of $2,083.</p>
+    <img src="/assets/images/shadow-rent/madison.webp" alt="A map of Madison ZIP codes with a rent post on each" width="1200" height="1017" loading="lazy">
+    <p><em>Figure 2: The Madison map. Tall posts mean high rent, dark ground means a faster rise.</em></p>
+    <p>There is also a tool for a simple question: is my rent normal? Type in a rent, and it shows where that rent falls among the homes one local landlord lists today, one dot for each home.</p>
+    <img src="/assets/images/shadow-rent/rent-check.webp" alt="A row of dots, one for each listed home, with a line marking a rent of 1,400 dollars" width="1200" height="660" loading="lazy">
+    <p><em>Figure 3: A rent of $1,400 against the one bedroom homes listed on December 24, 2026.</em></p>
+
+    <h2 id="4-pipeline">4. How It Runs</h2>
+    <p>The whole project runs without a server, a database or my laptop. <strong>GitHub Actions</strong> is scheduled to do this every day:</p>
+    <ol>
+      <li><strong>Collect:</strong> A Python script reads the public sources and saves a dated copy in the repository.</li>
+      <li><strong>Build:</strong> A second script computes the yearly changes and the best delay, then writes one JSON file.</li>
+      <li><strong>Publish:</strong> A <strong>React and TypeScript</strong> page, with every chart drawn by hand in SVG, goes out on <strong>GitHub Pages</strong>.</li>
+    </ol>
+    <p>The Python side uses only the standard library. If a source fails, the last good copy stays on the site and is marked as old.</p>
     <ul>
-      <li><strong>Dynamic DOM Manipulation:</strong> I built my first scraper with <strong>BeautifulSoup4</strong>, targeting specific HTML class names to grab prices and bedroom counts. It broke almost immediately. The site renders content through JavaScript and constantly shuffles its CSS class names, so any selectors I wrote became outdated within days.</li>
-      <li><strong>Anti-Bot Security:</strong> Cloudflare and similar systems kept detecting my requests, blocking my IP, and throwing CAPTCHAs at me. The standard Python <code>requests</code> library was getting fingerprinted and rejected before I could pull a single listing.</li>
-      <li><strong>Data Quality Failures:</strong> Even on the rare occasions I got through the security layer, the shifting page layout would cause my parser to grab the wrong field. Instead of a bedroom count, I would sometimes get the square footage, which gave me hilarious results like a "2,850 bedroom" apartment.</li>
-    </ul>
-    <blockquote>"Every time I thought I had a stable scraper, the website would change something and break it all over again."</blockquote>
-
-    <h2 id="4-solutions">4. Engineering Solutions</h2>
-    <p>Each problem needed its own fix. Here is how I worked through them:</p>
-
-    <p><strong>Getting Past the Anti-Bot Wall: Stealth Browser Automation</strong></p>
-    <p>I switched from the basic Python <code>requests</code> library to <strong>undetected-chromedriver</strong>, which spins up a headless Chrome browser that behaves much more like a real human user. It handles JavaScript rendering, sends realistic browser headers, and does not trip the same detection systems. I also added sleep intervals between page loads so the bot paces itself and does not overwhelm the server.</p>
-
-    <p><strong>Fixing Fragile Selectors: Regex-Based Parsing</strong></p>
-    <p>Instead of relying on HTML class names that keep changing, I switched to pulling the raw text content out of each listing block and using <strong>Regular Expressions</strong> to search for patterns. Prices almost always have a dollar sign followed by digits. Bedroom counts almost always end with the word "Bed." These text patterns are much more stable than CSS class names, so even when the website developers update their front-end code, the scraper keeps working.</p>
-
-    <p><strong>Cleaning Up the Messy Data: Multi-Layer Validation</strong></p>
-    <p>To prevent bad data from sneaking through, I added validation at two separate points:</p>
-    <ul>
-      <li><strong>Transform phase:</strong> The Pandas pipeline converts raw strings to proper numeric types, drops any rows with null or out-of-range values, and enforces schema rules before anything touches the database.</li>
-      <li><strong>Query phase:</strong> The Streamlit app runs an additional SQL filter (<code>WHERE bedrooms &lt; 20</code>) as a final safety check, so even if a weird record somehow made it into the database, it will not show up on the dashboard.</li>
+      <li><strong>Zillow Research:</strong> typical asking rent for the United States, the Madison metro and its ZIP codes.</li>
+      <li><strong>FRED:</strong> CPI rent of primary residence, from the Bureau of Labor Statistics.</li>
+      <li><strong>Madison Property Management:</strong> the asking rent of each home it lists. The collector asks for one page a day under its own name and stops if <code>robots.txt</code> says no.</li>
+      <li><strong>Census TIGERweb:</strong> the outlines of ZIP codes and lakes.</li>
     </ul>
 
-    <h2 id="5-result">5. The End Result: My Weekend Bot</h2>
-    <p>In the end, I managed to build a fully automated system using <strong>Windows Task Scheduler</strong>. Now, every Sunday morning while I am still asleep, my stealth bot wakes up, quietly navigates the rental market, collects hundreds of active Madison listings, cleans the data, and safely tucks it into my <strong>PostgreSQL</strong> database.</p>
-    <p>My <strong>Streamlit</strong> dashboard then reads this fresh data to show an interactive map, average neighborhood prices, and supply levels. By tracking real-time spot prices instead of old leases, the <strong>Shadow Rent Oracle</strong> serves as a sensitive, up-to-date tracker for housing affordability. It was a fantastic learning experience that proved to me how powerful live data can be, and honestly, it is pretty cool to have a robot doing the heavy lifting while I enjoy my weekend!</p>
-
-    <h2 id="6-future">6. Future Directions</h2>
-    <p>Right now the system only covers Madison and pulls from a single platform. There are a few directions I would like to take it next:</p>
+    <h2 id="5-version-one">5. What Version One Got Wrong</h2>
+    <p>The first version scraped apartment listings from my laptop into <strong>PostgreSQL</strong> and showed them in <strong>Streamlit</strong>. It ran, but its data had three problems:</p>
     <ul>
-      <li><strong>Multi-City Expansion:</strong> Run the same pipeline for other university towns like Ann Arbor, Austin, and Boulder to build a comparative national index.</li>
-      <li><strong>Multi-Platform Aggregation:</strong> Pull data from additional listing sources to reduce any bias from relying on just one website.</li>
-      <li><strong>CPI Comparison Layer:</strong> Add an overlay in the dashboard that shows the Shadow Rent Index against official BLS CPI shelter data side by side, so users can see the lag with their own eyes.</li>
-      <li><strong>Predictive Modeling:</strong> Use the growing historical dataset to train a forecasting model that tries to predict next month's average rent based on current supply and pricing trends.</li>
-      <li><strong>Cloud Deployment:</strong> Move the scheduler off my local machine and onto something like AWS Lambda so the pipeline does not depend on my computer being on.</li>
+      <li><strong>No dates:</strong> The rows did not say when they were collected, so the project could not show change over time, which was the whole point.</li>
+      <li><strong>Repeats:</strong> Every run added the same homes again. The table had 14,963 rows for only 591 addresses, so the listing count was inflated.</li>
+      <li><strong>Wrong labels:</strong> Price ranges were recorded as studio rents.</li>
+    </ul>
+    <p>So I rebuilt it. Version two uses sources that publish their own history, keeps one dated snapshot of the local listings per day, and drops the database.</p>
+
+    <h2 id="6-limits">6. Limits</h2>
+    <ul>
+      <li>Asking rents are not signed rents, and they are not what current tenants pay.</li>
+      <li>There is no CPI for Madison, so the delay is measured for the whole country.</li>
+      <li>One large swing, from 2021 to 2023, drives most of the fit. It is not a forecast.</li>
+      <li>The daily listings come from one landlord, mostly near campus and downtown, so they are a sample and not the whole city. That record starts on December 24, 2026.</li>
+    </ul>
+
+    <h2 id="7-future">7. Future Directions</h2>
+    <p>Two items from my old list are done: the CPI comparison is now the heart of the site, and nothing depends on my computer being on. These are still open:</p>
+    <ul>
+      <li><strong>Multi-City Expansion:</strong> Run the same pipeline for other university towns like Ann Arbor, Austin, and Boulder.</li>
+      <li><strong>More Local Sources:</strong> Add listings beyond one landlord to reduce the bias of a single company.</li>
+      <li><strong>Predictive Modeling:</strong> Test whether the delay can say anything useful about the months ahead, once there is more than one large swing to learn from.</li>
     </ul>
   </div>
 
   <div class="glass-box col-right">
-    <img src="/assets/images/shadow-dashboard-1200.webp" alt="Shadow Rent Dashboard" class="cover-img" width="1200" height="472" decoding="async">
+    <img src="/assets/images/shadow-rent/cover-600.webp" alt="The Shadow Rent Index site, with asking rent and CPI rent on one chart" class="cover-img" width="600" height="375" decoding="async">
     <h2 class="proj-title">Shadow Rent Index</h2>
     <div class="proj-skills">
       <span class="proj-skill">Python</span>
-      <span class="proj-skill">SQL</span>
-      <span class="proj-skill">Selenium</span>
-      <span class="proj-skill">undetected-chromedriver</span>
-      <span class="proj-skill">BeautifulSoup4</span>
-      <span class="proj-skill">Pandas</span>
-      <span class="proj-skill">Regex</span>
-      <span class="proj-skill">PostgreSQL</span>
-      <span class="proj-skill">SQLAlchemy</span>
-      <span class="proj-skill">psycopg2</span>
-      <span class="proj-skill">Streamlit</span>
-      <span class="proj-skill">Plotly Express</span>
-      <span class="proj-skill">Mapbox</span>
-      <span class="proj-skill">Batch Scripting</span>
-      <span class="proj-skill">Windows Task Scheduler</span>
+      <span class="proj-skill">TypeScript</span>
+      <span class="proj-skill">React</span>
+      <span class="proj-skill">SVG</span>
+      <span class="proj-skill">Vite</span>
+      <span class="proj-skill">GitHub Actions</span>
+      <span class="proj-skill">GitHub Pages</span>
+      <span class="proj-skill">Time Series</span>
+      <span class="proj-skill">Correlation</span>
+      <span class="proj-skill">Economics</span>
     </div>
     <hr class="proj-divider">
-    <a href="https://aansensei-shadow-rent-index.hf.space" target="_blank" class="btn-action btn-live"><i class="fas fa-chart-line"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-chart-line"></use></svg></i> Live Dashboard</a>
+    <a href="https://aansensei.dev/shadow-rent-index/" target="_blank" class="btn-action btn-live"><i class="fas fa-chart-line"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-chart-line"></use></svg></i> Live Site</a>
     <a href="https://github.com/aansensei/shadow-rent-index" target="_blank" class="btn-action btn-git"><i class="fab fa-github"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-github"></use></svg></i> View Source Code</a>
   </div>
 

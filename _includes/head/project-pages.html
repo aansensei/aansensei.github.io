@@ -207,7 +207,7 @@
   }
 
   body .col-main :where(.arch-frame) + p,
-  body .col-main img + p {
+  body .col-main :is(img, picture) + p {
     margin: 0 0 var(--space-m);
     padding-left: 12px;
     border-left: 1px solid var(--rail-line);
@@ -217,7 +217,7 @@
   }
 
   body .col-main :where(.arch-frame) + p em,
-  body .col-main img + p em {
+  body .col-main :is(img, picture) + p em {
     color: inherit !important;
   }
 
