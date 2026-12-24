@@ -9,61 +9,53 @@ description: "Data storytelling projects by Cao Thien An Nguyen, from tech layof
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&text=%E5%85%B5%E4%BB%99%E6%B2%99%E7%9B%A4%E5%9C%96%E5%B8%A5&display=swap');
-.page__title{font-family:'Cinzel Decorative',serif!important;color:#f0c84a!important;}
+@import url("https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&text=%E5%85%B5%E4%BB%99%E6%B2%99%E7%9B%A4%E5%9C%96%E5%B8%A5&display=swap");
+.page__title{font-family:"Cinzel Decorative",serif!important;color:#f0c84a!important;}
 
-.bookshelf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:60px;justify-content:center;padding:100px 16px 68px;perspective:2500px;position:relative;z-index:1;background-color:#0e0b26!important;background-image:url("{{ '/assets/images/dong-son-drum.svg' | relative_url }}"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Ccircle cx='98.6' cy='48.0' r='1.22' fill='rgba(240,225,255,0.28)'/%3E%3Ccircle cx='160.5' cy='110.8' r='0.56' fill='rgba(240,225,255,0.48)'/%3E%3Ccircle cx='14.9' cy='130.6' r='0.58' fill='rgba(240,225,255,0.29)'/%3E%3Ccircle cx='128.0' cy='245.4' r='0.64' fill='rgba(240,225,255,0.35)'/%3E%3Ccircle cx='187.2' cy='280.7' r='1.13' fill='rgba(240,225,255,0.43)'/%3E%3Ccircle cx='289.1' cy='17.6' r='1.44' fill='rgba(240,225,255,0.38)'/%3E%3Ccircle cx='46.1' cy='38.4' r='0.84' fill='rgba(240,225,255,0.62)'/%3E%3Ccircle cx='56.8' cy='173.8' r='1.2' fill='rgba(240,225,255,0.42)'/%3E%3Ccircle cx='163.9' cy='22.3' r='0.57' fill='rgba(240,225,255,0.34)'/%3E%3Ccircle cx='202.7' cy='128.9' r='0.85' fill='rgba(240,225,255,0.51)'/%3E%3Ccircle cx='136.3' cy='91.5' r='1.37' fill='rgba(240,225,255,0.56)'/%3E%3Ccircle cx='75.3' cy='171.7' r='1.08' fill='rgba(240,225,255,0.64)'/%3E%3Ccircle cx='217.0' cy='88.1' r='1.58' fill='rgba(240,225,255,0.3)'/%3E%3Ccircle cx='126.1' cy='225.1' r='0.67' fill='rgba(240,225,255,0.47)'/%3E%3Ccircle cx='15.4' cy='199.1' r='1.34' fill='rgba(240,225,255,0.51)'/%3E%3Ccircle cx='259.6' cy='95.6' r='1.26' fill='rgba(240,225,255,0.52)'/%3E%3Ccircle cx='173.3' cy='137.2' r='1.42' fill='rgba(240,225,255,0.68)'/%3E%3Ccircle cx='142.4' cy='197.9' r='0.57' fill='rgba(240,225,255,0.57)'/%3E%3Ccircle cx='193.0' cy='294.0' r='1.4' fill='rgba(240,225,255,0.38)'/%3E%3Ccircle cx='116.7' cy='199.2' r='0.52' fill='rgba(240,225,255,0.46)'/%3E%3Ccircle cx='53.1' cy='38.2' r='0.56' fill='rgba(240,225,255,0.6)'/%3E%3Ccircle cx='41.8' cy='76.3' r='0.93' fill='rgba(240,225,255,0.64)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='14.5' cy='54.4' r='0.81' fill='rgba(60,40,15,0.15)'/%3E%3Ccircle cx='18.4' cy='62.2' r='0.95' fill='rgba(60,40,15,0.15)'/%3E%3Ccircle cx='40.4' cy='19.9' r='0.3' fill='rgba(60,40,15,0.13)'/%3E%3Ccircle cx='46.5' cy='7.3' r='0.94' fill='rgba(60,40,15,0.11)'/%3E%3Ccircle cx='19.7' cy='5.2' r='1.1' fill='rgba(60,40,15,0.18)'/%3E%3Ccircle cx='68.5' cy='48.8' r='0.33' fill='rgba(60,40,15,0.13)'/%3E%3Ccircle cx='39.8' cy='10.8' r='1.06' fill='rgba(60,40,15,0.13)'/%3E%3Ccircle cx='13.8' cy='64.1' r='0.4' fill='rgba(60,40,15,0.21)'/%3E%3Ccircle cx='36.4' cy='44.0' r='0.57' fill='rgba(60,40,15,0.15)'/%3E%3Ccircle cx='16.2' cy='4.8' r='0.99' fill='rgba(60,40,15,0.11)'/%3E%3Ccircle cx='61.3' cy='17.9' r='1.08' fill='rgba(60,40,15,0.21)'/%3E%3Ccircle cx='59.4' cy='60.0' r='0.76' fill='rgba(60,40,15,0.18)'/%3E%3Ccircle cx='11.3' cy='38.2' r='0.96' fill='rgba(60,40,15,0.11)'/%3E%3Ccircle cx='72.2' cy='69.5' r='0.63' fill='rgba(60,40,15,0.13)'/%3E%3Ccircle cx='36.3' cy='31.3' r='1.1' fill='rgba(60,40,15,0.13)'/%3E%3Ccircle cx='4.0' cy='9.1' r='0.87' fill='rgba(60,40,15,0.22)'/%3E%3Ccircle cx='39.7' cy='39.4' r='0.74' fill='rgba(60,40,15,0.18)'/%3E%3Ccircle cx='18.9' cy='48.3' r='0.75' fill='rgba(60,40,15,0.17)'/%3E%3Ccircle cx='15.7' cy='14.9' r='0.58' fill='rgba(60,40,15,0.21)'/%3E%3Ccircle cx='28.3' cy='47.4' r='0.55' fill='rgba(60,40,15,0.09)'/%3E%3Ccircle cx='7.0' cy='63.8' r='0.92' fill='rgba(60,40,15,0.13)'/%3E%3Ccircle cx='53.9' cy='53.4' r='1.02' fill='rgba(60,40,15,0.21)'/%3E%3Ccircle cx='32.9' cy='77.2' r='1.07' fill='rgba(60,40,15,0.16)'/%3E%3Ccircle cx='69.1' cy='39.3' r='0.6' fill='rgba(60,40,15,0.11)'/%3E%3Ccircle cx='68.6' cy='14.3' r='0.36' fill='rgba(60,40,15,0.19)'/%3E%3Ccircle cx='60.8' cy='38.7' r='0.97' fill='rgba(60,40,15,0.09)'/%3E%3Ccircle cx='21.6' cy='24.0' r='0.64' fill='rgba(60,40,15,0.1)'/%3E%3Ccircle cx='7.3' cy='27.7' r='1.02' fill='rgba(60,40,15,0.22)'/%3E%3Ccircle cx='58.7' cy='38.4' r='0.5' fill='rgba(60,40,15,0.21)'/%3E%3Ccircle cx='41.9' cy='57.4' r='0.32' fill='rgba(60,40,15,0.11)'/%3E%3Ccircle cx='65.7' cy='62.4' r='1.01' fill='rgba(60,40,15,0.16)'/%3E%3Ccircle cx='34.4' cy='46.2' r='0.98' fill='rgba(60,40,15,0.12)'/%3E%3Ccircle cx='42.6' cy='23.0' r='0.91' fill='rgba(60,40,15,0.08)'/%3E%3Ccircle cx='54.1' cy='74.5' r='0.32' fill='rgba(60,40,15,0.16)'/%3E%3Ccircle cx='50.9' cy='66.7' r='0.77' fill='rgba(60,40,15,0.12)'/%3E%3C/svg%3E"),radial-gradient(ellipse 70% 60% at 50% 46%,rgba(0,0,0,.5) 0%,transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0px,rgba(255,255,255,.02) 1px,transparent 1px,transparent 48px),radial-gradient(ellipse 90% 70% at 50% 8%,rgba(60,44,110,.4) 0%,transparent 70%),linear-gradient(160deg,#1c1440 0%,#0a0718 55%,#170f36 100%)!important;background-repeat:no-repeat,repeat,repeat,no-repeat,repeat,no-repeat,no-repeat!important;background-size:820px 820px,300px 300px,80px 80px,auto,auto,auto,auto!important;background-position:center center,0 0,0 0,0 0,0 0,0 0,0 0!important;border-style:solid!important;border-width:12px 12px 0 12px!important;border-image:linear-gradient(180deg,#f0c84a 0%,#c9a655 15%,#8a7228 40%,#5a5a1c 60%,#3a3308 80%,#1a1602 100%) 1!important;border-radius:8px 8px 0 0;box-shadow:inset 0 0 170px rgba(0,0,0,.85),inset 0 60px 80px -20px rgba(0,0,0,.65),inset 0 -30px 45px -15px rgba(0,0,0,.5),inset 0 10px 14px -4px rgba(0,0,0,.75),inset 16px 0 26px -10px rgba(0,0,0,.65),inset -16px 0 26px -10px rgba(0,0,0,.65),0 18px 48px rgba(0,0,0,.6),0 0 0 1px rgba(201,162,39,.07)!important;}
-.bookshelf::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 46% 30% at 50% 0%,rgba(255,240,195,.30) 0%,transparent 58%),radial-gradient(ellipse 130% 65% at 50% 122%,rgba(0,0,0,.68) 0%,transparent 55%),linear-gradient(90deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.1) 12%,transparent 24%,transparent 76%,rgba(0,0,0,.1) 88%,rgba(0,0,0,.4) 100%),linear-gradient(180deg,rgba(0,0,0,.28) 0%,transparent 10%,transparent 90%,rgba(0,0,0,.16) 100%);}
-.bookshelf::after{content:'';position:absolute;left:-12px;right:-12px;bottom:-26px;height:26px;z-index:3;background:linear-gradient(180deg,#caa24a 0%,#8a6216 8%,#4a3308 22%,#2a1c05 55%,#170f02 100%);border-radius:0 0 6px 6px;box-shadow:inset 0 2px 0 rgba(255,240,190,.55),inset 0 -3px 8px rgba(0,0,0,.6),0 14px 22px rgba(0,0,0,.55);}
-.shelf-inscription{position:absolute;left:0;right:0;bottom:-21px;z-index:4;text-align:center;font-family:'Cinzel Decorative',serif;font-size:.5rem;letter-spacing:.42em;color:rgba(58,38,4,.75);text-shadow:0 1px 0 rgba(255,240,190,.4);pointer-events:none;}
-body.an-day-mode .shelf-inscription{color:rgba(74,51,18,.8);text-shadow:0 1px 0 rgba(255,250,235,.55);}
-.shelf-corner{position:absolute;width:58px;height:58px;pointer-events:none;z-index:5;}
-.shelf-corner-tl{top:-7px;left:-7px;}
-.shelf-corner-tr{top:-7px;right:-7px;}
-.shelf-corner-bl{bottom:-7px;left:-7px;}
-.shelf-corner-br{bottom:-7px;right:-7px;}
-.shelf-corner svg{width:100%;height:100%;display:block;}
-.shelf-glow-sweep{position:absolute;inset:12px 12px 0 12px;z-index:1;pointer-events:none;border-radius:6px 6px 0 0;overflow:hidden;}
-.shelf-glow-sweep::before{content:'';position:absolute;width:60%;height:60%;border-radius:50%;background:radial-gradient(circle,rgba(255,240,190,.85) 0%,rgba(240,200,74,.4) 45%,transparent 72%);filter:blur(6px);opacity:0;mix-blend-mode:screen;animation:shelfGlowSweep 15s ease-in-out infinite;}
-@keyframes shelfGlowSweep{
-  0%{opacity:0;transform:translate(-30%,-10%) scale(.75);}
-  12%{opacity:1;}
-  22%{opacity:0;transform:translate(55%,25%) scale(1.05);}
-  50%{opacity:0;transform:translate(90%,-20%) scale(.85);}
-  60%{opacity:.9;}
-  72%{opacity:0;transform:translate(15%,35%) scale(1);}
-  100%{opacity:0;transform:translate(-30%,-10%) scale(.75);}
-}
-@media(prefers-reduced-motion:reduce){.shelf-glow-sweep::before{animation:none;}}
 
-/* fluted pilasters on the outer frame, echoing the column bays of the Celsus facade */
-.shelf-column{position:absolute;top:6px;bottom:6px;width:15px;z-index:1;pointer-events:none;opacity:.85;}
-.shelf-column-l{left:6px;}
-.shelf-column-r{right:6px;}
-.shelf-column svg{width:100%;height:100%;display:block;}
 
-/* by day the cabinet is a sunlit honey oak bookshelf */
-body.an-day-mode .bookshelf{background-color:#c9975a!important;background-image:url("{{ '/assets/images/dong-son-medallion-day.svg' | relative_url }}"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='14.5' cy='54.4' r='0.81' fill='rgba(90,60,20,0.13)'/%3E%3Ccircle cx='18.4' cy='62.2' r='0.95' fill='rgba(90,60,20,0.13)'/%3E%3Ccircle cx='40.4' cy='19.9' r='0.3' fill='rgba(90,60,20,0.11)'/%3E%3Ccircle cx='46.5' cy='7.3' r='0.94' fill='rgba(90,60,20,0.1)'/%3E%3Ccircle cx='19.7' cy='5.2' r='1.1' fill='rgba(90,60,20,0.16)'/%3E%3Ccircle cx='68.5' cy='48.8' r='0.33' fill='rgba(90,60,20,0.11)'/%3E%3Ccircle cx='39.8' cy='10.8' r='1.06' fill='rgba(90,60,20,0.11)'/%3E%3Ccircle cx='13.8' cy='64.1' r='0.4' fill='rgba(90,60,20,0.19)'/%3E%3Ccircle cx='36.4' cy='44.0' r='0.57' fill='rgba(90,60,20,0.13)'/%3E%3Ccircle cx='16.2' cy='4.8' r='0.99' fill='rgba(90,60,20,0.1)'/%3E%3Ccircle cx='61.3' cy='17.9' r='1.08' fill='rgba(90,60,20,0.19)'/%3E%3Ccircle cx='59.4' cy='60.0' r='0.76' fill='rgba(90,60,20,0.16)'/%3E%3Ccircle cx='11.3' cy='38.2' r='0.96' fill='rgba(90,60,20,0.1)'/%3E%3Ccircle cx='72.2' cy='69.5' r='0.63' fill='rgba(90,60,20,0.11)'/%3E%3Ccircle cx='36.3' cy='31.3' r='1.1' fill='rgba(90,60,20,0.11)'/%3E%3Ccircle cx='4.0' cy='9.1' r='0.87' fill='rgba(90,60,20,0.2)'/%3E%3Ccircle cx='39.7' cy='39.4' r='0.74' fill='rgba(90,60,20,0.16)'/%3E%3Ccircle cx='18.9' cy='48.3' r='0.75' fill='rgba(90,60,20,0.15)'/%3E%3Ccircle cx='15.7' cy='14.9' r='0.58' fill='rgba(90,60,20,0.19)'/%3E%3Ccircle cx='28.3' cy='47.4' r='0.55' fill='rgba(90,60,20,0.08)'/%3E%3Ccircle cx='7.0' cy='63.8' r='0.92' fill='rgba(90,60,20,0.11)'/%3E%3Ccircle cx='53.9' cy='53.4' r='1.02' fill='rgba(90,60,20,0.19)'/%3E%3Ccircle cx='32.9' cy='77.2' r='1.07' fill='rgba(90,60,20,0.14)'/%3E%3Ccircle cx='69.1' cy='39.3' r='0.6' fill='rgba(90,60,20,0.1)'/%3E%3Ccircle cx='68.6' cy='14.3' r='0.36' fill='rgba(90,60,20,0.17)'/%3E%3Ccircle cx='60.8' cy='38.7' r='0.97' fill='rgba(90,60,20,0.08)'/%3E%3Ccircle cx='21.6' cy='24.0' r='0.64' fill='rgba(90,60,20,0.09)'/%3E%3Ccircle cx='7.3' cy='27.7' r='1.02' fill='rgba(90,60,20,0.2)'/%3E%3Ccircle cx='58.7' cy='38.4' r='0.5' fill='rgba(90,60,20,0.19)'/%3E%3Ccircle cx='41.9' cy='57.4' r='0.32' fill='rgba(90,60,20,0.1)'/%3E%3Ccircle cx='65.7' cy='62.4' r='1.01' fill='rgba(90,60,20,0.14)'/%3E%3Ccircle cx='34.4' cy='46.2' r='0.98' fill='rgba(90,60,20,0.11)'/%3E%3Ccircle cx='42.6' cy='23.0' r='0.91' fill='rgba(90,60,20,0.07)'/%3E%3Ccircle cx='54.1' cy='74.5' r='0.32' fill='rgba(90,60,20,0.14)'/%3E%3Ccircle cx='50.9' cy='66.7' r='0.77' fill='rgba(90,60,20,0.11)'/%3E%3C/svg%3E"),radial-gradient(ellipse 70% 60% at 50% 46%,rgba(40,22,6,.35) 0%,transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0px,rgba(255,255,255,.05) 1px,transparent 1px,transparent 38px),radial-gradient(ellipse 90% 70% at 50% 8%,rgba(255,235,190,.4) 0%,transparent 70%),linear-gradient(160deg,#d9a866 0%,#a97640 55%,#8a5a2e 100%)!important;background-repeat:no-repeat,repeat,no-repeat,repeat,no-repeat,no-repeat!important;background-size:820px 820px,80px 80px,auto,auto,auto,auto!important;background-position:center center,0 0,0 0,0 0,0 0,0 0!important;border-image:linear-gradient(180deg,#f0d9a8 0%,#d4b06c 15%,#a98a4a 40%,#8a7a3a 60%,#6a5a28 80%,#4a3312 100%) 1!important;box-shadow:inset 0 0 170px rgba(60,35,10,.65),inset 0 65px 85px -20px rgba(60,35,10,.55),inset 0 -35px 50px -15px rgba(40,22,6,.5),inset 0 10px 14px -4px rgba(40,22,6,.65),inset 16px 0 26px -10px rgba(40,22,6,.55),inset -16px 0 26px -10px rgba(40,22,6,.55),0 18px 40px rgba(60,35,10,.35),0 0 0 1px rgba(184,134,11,.15)!important;}
-body.an-day-mode .bookshelf::before{background:radial-gradient(ellipse 46% 30% at 50% 0%,rgba(255,250,235,.6) 0%,transparent 58%),radial-gradient(ellipse 130% 65% at 50% 122%,rgba(60,35,10,.4) 0%,transparent 55%),linear-gradient(90deg,rgba(60,35,10,.22) 0%,rgba(60,35,10,.06) 12%,transparent 24%,transparent 76%,rgba(60,35,10,.06) 88%,rgba(60,35,10,.22) 100%),linear-gradient(180deg,rgba(40,22,6,.18) 0%,transparent 10%,transparent 90%,rgba(40,22,6,.1) 100%);}
-body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,#d4a35c 8%,#a97a3a 22%,#7a5424 55%,#4a3312 100%);box-shadow:inset 0 2px 0 rgba(255,250,235,.7),inset 0 -3px 8px rgba(60,35,10,.4),0 14px 20px rgba(60,35,10,.3);}
 
-.book-container{width:210px;height:360px;position:relative;z-index:1;cursor:pointer;transform:translateY(-4px);filter:drop-shadow(0 16px 14px rgba(0,0,0,.5));transition:transform .6s cubic-bezier(.25,1,.5,1),filter .4s ease;}
 
-.book-container:is(:hover,:has(:focus-visible)){z-index:50;transform:translateY(-16px) scale(1.03);filter:drop-shadow(0 24px 26px rgba(0,0,0,.7));}
-.book{position:relative;width:100%;height:100%;transform-style:preserve-3d;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 .front-cover{position:absolute;top:0;left:0;width:100%;height:100%;transform-origin:left center;transition:transform .85s cubic-bezier(.25,1,.5,1);z-index:20;border-radius:6px 16px 16px 6px;transform-style:preserve-3d;backface-visibility:visible;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px 16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:inset 6px 0 16px rgba(0,0,0,.45),4px 6px 18px rgba(0,0,0,.5);}
-.front-cover::before{content:'';position:absolute;left:0;top:0;bottom:0;width:16px;background:linear-gradient(180deg,#3a2203 0%,#b8860b 10%,#f0c84a 20%,#d4a820 28%,#7a4e08 38%,#8a5e10 46%,#c9a227 54%,#f0c84a 62%,#c9a227 70%,#7a4e08 78%,#b8860b 88%,#3a2203 100%);border-radius:6px 0 0 6px;box-shadow:inset -3px 0 6px rgba(0,0,0,.50);z-index:21;}
-.book-container:is(:hover,:has(:focus-visible)) .front-cover{transform:rotateY(-178deg);pointer-events:none;}
+.front-cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;background:linear-gradient(180deg,#3a2203 0%,#b8860b 10%,#f0c84a 20%,#d4a820 28%,#7a4e08 38%,#8a5e10 46%,#c9a227 54%,#f0c84a 62%,#c9a227 70%,#7a4e08 78%,#b8860b 88%,#3a2203 100%);border-radius:6px 0 0 6px;box-shadow:inset -3px 0 6px rgba(0,0,0,.50);z-index:21;}
+
 
 .book-1 .front-cover{background:radial-gradient(ellipse 55% 45% at 56% 44%,rgba(42,157,143,.15) 0%,transparent 65%),radial-gradient(ellipse 95% 90% at 50% 50%,transparent 40%,rgba(0,0,0,.74) 100%),repeating-linear-gradient(172deg,rgba(255,255,255,.013) 0px,rgba(255,255,255,.013) 1px,transparent 1px,transparent 7px),linear-gradient(168deg,#040d17 0%,#081b2c 38%,#0c2238 68%,#030e1c 100%);box-shadow:4px 6px 18px rgba(0,0,0,.55),inset 6px 0 16px rgba(0,0,0,.50);}
 .book-2 .front-cover{background:radial-gradient(ellipse 55% 45% at 56% 44%,rgba(114,9,183,.22) 0%,transparent 65%),radial-gradient(ellipse 95% 90% at 50% 50%,transparent 40%,rgba(0,0,0,.74) 100%),repeating-linear-gradient(172deg,rgba(255,255,255,.013) 0px,rgba(255,255,255,.013) 1px,transparent 1px,transparent 7px),linear-gradient(168deg,#13001e 0%,#270040 38%,#18004e 68%,#070018 100%);border:1.5px solid rgba(0,229,255,.18);box-shadow:4px 6px 18px rgba(0,0,0,.55),inset 6px 0 16px rgba(0,0,0,.50);}
 .book-3 .front-cover{background:radial-gradient(ellipse 55% 45% at 56% 44%,rgba(180,40,80,.16) 0%,transparent 65%),radial-gradient(ellipse 95% 90% at 50% 50%,transparent 40%,rgba(0,0,0,.74) 100%),repeating-linear-gradient(172deg,rgba(255,255,255,.013) 0px,rgba(255,255,255,.013) 1px,transparent 1px,transparent 7px),linear-gradient(168deg,#16000f 0%,#36071e 38%,#500c2c 68%,#23000e 100%);box-shadow:4px 6px 18px rgba(0,0,0,.55),inset 6px 0 16px rgba(0,0,0,.50);}
 
-/* book 2: the back of the cover shows a paper preview and skills on hover */
-.book-2 .front-cover { position: relative; }
-.book-2 .cover-back {
+
+.book-2 .front-cover{ position: relative; }
+.book-2 .cover-back{
   position: absolute; inset: 0;
   display: flex; flex-direction: column;
   background: #0a0014;
@@ -71,17 +63,17 @@ body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,
   overflow: hidden; transform: scaleX(-1);
   opacity: 0; transition: none; pointer-events: none;
 }
-.book-2.book-container:is(:hover,:has(:focus-visible)) .cover-back {
+.book-2.book-container.is-open .cover-back{
   opacity: 1; transition: opacity 0.25s ease 0.35s;
 }
-.book-2.book-container:is(:hover,:has(:focus-visible)) .cover-content {
+.book-2.book-container.is-open .cover-content{
   opacity: 0; transition: none;
 }
 
-/* book 3: the back of the cover shows a dashboard and skills on hover */
-.book-3 .front-cover { position: relative; }
 
-.book-3 .cover-back {
+.book-3 .front-cover{ position: relative; }
+
+.book-3 .cover-back{
   position: absolute;
   inset: 0;
   display: flex;
@@ -94,11 +86,11 @@ body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,
   transition: none;
   pointer-events: none;
 }
-.book-3.book-container:is(:hover,:has(:focus-visible)) .cover-back {
+.book-3.book-container.is-open .cover-back{
   opacity: 1;
   transition: opacity 0.25s ease 0.35s;
 }
-.book-3.book-container:is(:hover,:has(:focus-visible)) .cover-content {
+.book-3.book-container.is-open .cover-content{
   opacity: 0;
   transition: none;
 }
@@ -110,10 +102,10 @@ body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,
 .book-8 .front-cover{background:radial-gradient(ellipse 55% 45% at 56% 44%,rgba(190,208,226,.15) 0%,transparent 65%),radial-gradient(ellipse 95% 90% at 50% 50%,transparent 40%,rgba(0,0,0,.74) 100%),repeating-linear-gradient(172deg,rgba(255,255,255,.013) 0px,rgba(255,255,255,.013) 1px,transparent 1px,transparent 7px),linear-gradient(168deg,#0a0e13 0%,#1c2531 38%,#364457 68%,#080b0f 100%);box-shadow:4px 6px 18px rgba(0,0,0,.55),inset 6px 0 16px rgba(0,0,0,.50);}
 .book-7 .front-cover{background:radial-gradient(ellipse 55% 45% at 56% 44%,rgba(255,122,69,.16) 0%,transparent 65%),radial-gradient(ellipse 95% 90% at 50% 50%,transparent 40%,rgba(0,0,0,.74) 100%),repeating-linear-gradient(172deg,rgba(255,255,255,.013) 0px,rgba(255,255,255,.013) 1px,transparent 1px,transparent 7px),linear-gradient(168deg,#180905 0%,#38150c 38%,#522214 68%,#140704 100%);box-shadow:4px 6px 18px rgba(0,0,0,.55),inset 6px 0 16px rgba(0,0,0,.50);}
 
-/* book 4: the back of the cover shows skills on hover */
-.book-4 .front-cover { position: relative; }
 
-.book-4 .cover-back {
+.book-4 .front-cover{ position: relative; }
+
+.book-4 .cover-back{
   position: absolute;
   inset: 0;
   display: flex;
@@ -126,19 +118,19 @@ body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,
   transition: none;
   pointer-events: none;
 }
-.book-4.book-container:is(:hover,:has(:focus-visible)) .cover-back {
+.book-4.book-container.is-open .cover-back{
   opacity: 1;
   transition: opacity 0.25s ease 0.35s;
 }
-.book-4.book-container:is(:hover,:has(:focus-visible)) .cover-content {
+.book-4.book-container.is-open .cover-content{
   opacity: 0;
   transition: none;
 }
 
-/* book 5: the back of the cover shows skills on hover */
-.book-5 .front-cover { position: relative; }
 
-.book-5 .cover-back {
+.book-5 .front-cover{ position: relative; }
+
+.book-5 .cover-back{
   position: absolute;
   inset: 0;
   display: flex;
@@ -151,19 +143,19 @@ body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,
   transition: none;
   pointer-events: none;
 }
-.book-5.book-container:is(:hover,:has(:focus-visible)) .cover-back {
+.book-5.book-container.is-open .cover-back{
   opacity: 1;
   transition: opacity 0.25s ease 0.35s;
 }
-.book-5.book-container:is(:hover,:has(:focus-visible)) .cover-content {
+.book-5.book-container.is-open .cover-content{
   opacity: 0;
   transition: none;
 }
 
-/* book 6: the back of the cover shows skills on hover */
-.book-6 .front-cover { position: relative; }
 
-.book-6 .cover-back {
+.book-6 .front-cover{ position: relative; }
+
+.book-6 .cover-back{
   position: absolute;
   inset: 0;
   display: flex;
@@ -176,18 +168,18 @@ body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,
   transition: none;
   pointer-events: none;
 }
-.book-6.book-container:is(:hover,:has(:focus-visible)) .cover-back {
+.book-6.book-container.is-open .cover-back{
   opacity: 1;
   transition: opacity 0.25s ease 0.35s;
 }
-.book-6.book-container:is(:hover,:has(:focus-visible)) .cover-content {
+.book-6.book-container.is-open .cover-content{
   opacity: 0;
   transition: none;
 }
 
-.book-7 .front-cover { position: relative; }
+.book-7 .front-cover{ position: relative; }
 
-.book-7 .cover-back {
+.book-7 .cover-back{
   position: absolute;
   inset: 0;
   display: flex;
@@ -200,18 +192,18 @@ body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,
   transition: none;
   pointer-events: none;
 }
-.book-7.book-container:is(:hover,:has(:focus-visible)) .cover-back {
+.book-7.book-container.is-open .cover-back{
   opacity: 1;
   transition: opacity 0.25s ease 0.35s;
 }
-.book-7.book-container:is(:hover,:has(:focus-visible)) .cover-content {
+.book-7.book-container.is-open .cover-content{
   opacity: 0;
   transition: none;
 }
 
-.book-8 .front-cover { position: relative; }
+.book-8 .front-cover{ position: relative; }
 
-.book-8 .cover-back {
+.book-8 .cover-back{
   position: absolute;
   inset: 0;
   display: flex;
@@ -224,11 +216,11 @@ body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,
   transition: none;
   pointer-events: none;
 }
-.book-8.book-container:is(:hover,:has(:focus-visible)) .cover-back {
+.book-8.book-container.is-open .cover-back{
   opacity: 1;
   transition: opacity 0.25s ease 0.35s;
 }
-.book-8.book-container:is(:hover,:has(:focus-visible)) .cover-content {
+.book-8.book-container.is-open .cover-content{
   opacity: 0;
   transition: none;
 }
@@ -243,7 +235,7 @@ body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,
 .book-8 .cv-sub-rule{border-top-color:rgba(190,208,226,.34);}
 .book-8 .cover-back-tag{color:#c3d1df!important;}
 
-/* book 10: ivory leather, champagne gold, one orange inlay */
+
 .book-10{--sw-ink:#33241a;--sw-soft:#7d5a2c;--sw-gold:148,102,36;}
 .book-10 .front-cover{position:relative;border-color:rgba(158,116,52,.45);background:radial-gradient(ellipse 60% 46% at 56% 42%,rgba(255,255,255,.75) 0%,transparent 70%),radial-gradient(ellipse 98% 94% at 50% 50%,transparent 52%,rgba(120,84,36,.36) 100%),repeating-linear-gradient(172deg,rgba(120,84,36,.05) 0px,rgba(120,84,36,.05) 1px,transparent 1px,transparent 5px),linear-gradient(168deg,#e2d5bd 0%,#f8f1e4 36%,#f1e7d5 68%,#d3c3a6 100%);box-shadow:4px 6px 18px rgba(0,0,0,.5),inset 6px 0 14px rgba(120,84,36,.28);}
 .book-10 .front-cover::before{background:linear-gradient(180deg,#7d5524 0%,#d9b26a 10%,#fff0c9 20%,#e3c17c 28%,#96692b 38%,#a97a38 46%,#dcb870 54%,#fff0c9 62%,#dcb870 70%,#96692b 78%,#d9b26a 88%,#7d5524 100%);}
@@ -251,31 +243,31 @@ body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,
 .book-10 .cvf-b{border-image:repeating-linear-gradient(45deg,rgba(var(--sw-gold),.4) 0,rgba(var(--sw-gold),.4) 1px,transparent 1px,transparent 5px) 5 stretch;}
 .book-10 .cvf-c{border-color:rgba(var(--sw-gold),.7);}
 .book-10 .cvf-tp,.book-10 .cvf-bp{background:linear-gradient(to right,transparent,rgba(var(--sw-gold),.26) 25%,rgba(var(--sw-gold),.26) 75%,transparent);border-color:rgba(var(--sw-gold),.26);}
-.book-10 .cv-vol,.book-10.book-container:hover .cv-vol{color:var(--sw-soft)!important;}
+.book-10 .cv-vol,.book-10.book-container.is-open .cv-vol{color:var(--sw-soft)!important;}
 .book-10 .cv-rule::before,.book-10 .cv-rule::after{border-top-color:rgba(var(--sw-gold),.55);border-bottom-color:rgba(var(--sw-gold),.3);}
 .book-10 .cv-rule span{font-size:0;width:5px;height:5px;margin:0 2px;transform:rotate(45deg);background:#d95f14;box-shadow:0 0 0 1px #f8f1e4,0 0 0 2px rgb(var(--sw-gold));}
 .book-10 .cv-sub-rule{border-top-color:rgba(var(--sw-gold),.6);}
-.book-10 .cv-title,.book-10.book-container:hover .cv-title,body.an-day-mode .book-10 .cv-title{color:var(--sw-ink)!important;-webkit-text-fill-color:var(--sw-ink)!important;-webkit-text-stroke:.3px var(--sw-ink);text-shadow:0 1px 0 rgba(255,255,255,.85)!important;}
-.book-10 .cv-sub,.book-10.book-container:hover .cv-sub{color:#5a3d1a!important;font-weight:600!important;}
+.book-10 .cv-title,.book-10.book-container.is-open .cv-title,body.an-day-mode .book-10 .cv-title{color:var(--sw-ink)!important;-webkit-text-fill-color:var(--sw-ink)!important;-webkit-text-stroke:.3px var(--sw-ink);text-shadow:0 1px 0 rgba(255,255,255,.85)!important;}
+.book-10 .cv-sub,.book-10.book-container.is-open .cv-sub{color:#5a3d1a!important;font-weight:600!important;}
 .book-10 .sw-card{width:100%;height:100%;filter:drop-shadow(0 2px 3px rgba(90,56,14,.35));}
-/* the two halves drift apart and meet again, the coin between them never moves */
+
 .book-10 .sw-half{animation:sw-part 5s ease-in-out infinite;}
 .book-10 .sw-a{--sw-x:-2.6px;}
 .book-10 .sw-b{--sw-x:2.6px;}
 @keyframes sw-part{0%,30%,100%{transform:none;}55%,75%{transform:translateX(var(--sw-x));}}
 .book-10 .cover-back{position:absolute;inset:0;display:flex;flex-direction:column;background:linear-gradient(165deg,#2b2019,#17110d);border-radius:6px 14px 14px 6px;overflow:hidden;transform:scaleX(-1);opacity:0;pointer-events:none;}
-.book-10.book-container:is(:hover,:has(:focus-visible)) .cover-back{opacity:1;}
-.book-10.book-container:is(:hover,:has(:focus-visible)) .cover-content{opacity:0;}
+.book-10.book-container.is-open .cover-back{opacity:1;}
+.book-10.book-container.is-open .cover-content{opacity:0;}
 .book-10 .cover-back-graph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(242,106,27,.2) 0%,transparent 72%),#17110d;}
 .book-10 .sw-logo{width:46%;max-height:68%;}
 .book-10 .cover-back-graph{border-color:rgba(227,193,124,.45);}
-.book-10 .sw-name{font:600 .95rem 'Cormorant Garamond',serif;letter-spacing:.06em;color:#f8f1e4;}
+.book-10 .sw-name{font:600 .95rem "Cormorant Garamond",serif;letter-spacing:.06em;color:#f8f1e4;}
 .book-10 .cover-back-tag{color:#ecd9b4!important;}
 .book-10 .inside-pages h4,body.an-day-mode .book-10 .inside-pages h4{color:var(--sw-ink)!important;-webkit-text-fill-color:var(--sw-ink)!important;}
 .book-10 .inside-pages p{text-wrap:balance;}
 .book-10 .sw-emblem{width:70px;height:auto;flex-shrink:0;margin-bottom:4px;filter:drop-shadow(0 2px 2px rgba(90,56,14,.3));}
 .book-10 .inside-pages small{font-size:.78rem!important;margin-top:5px!important;}
-.book-10.book-container::after{background:rgba(226,178,96,1);animation-duration:3.6s;animation-delay:-1.9s;}
+
 .book-10 .ornament-float{animation-duration:4.2s;animation-delay:-1.1s;}
 @media(max-width:640px){.book-10 .inside-pages small{font-size:.66rem!important;margin-top:2px!important;}.book-10 .sw-name{font-size:.72rem;}.book-10 .sw-emblem{width:56px;margin-bottom:2px;}}
 @media(prefers-reduced-motion:reduce){.book-10 .sw-half{animation:none;}}
@@ -288,37 +280,37 @@ body.an-day-mode .bookshelf::after{background:linear-gradient(180deg,#f0d9a8 0%,
 .cvf-tp{top:31px;}.cvf-bp{bottom:28px;}
 .cv-c{position:absolute;pointer-events:none;z-index:26;overflow:visible;}
 .cv-c-tl{top:8px;left:19px;}.cv-c-tr{top:8px;right:3px;}.cv-c-bl{bottom:5px;left:19px;}.cv-c-br{bottom:5px;right:3px;}
-@keyframes cvCornerPulse{0%,100%{filter:drop-shadow(0 0 3px rgba(240,200,74,.48));}50%{filter:drop-shadow(0 0 9px rgba(255,250,150,.80));}}
-.book-container:hover .cv-c{animation:cvCornerPulse 1.6s ease-in-out infinite;}
-.book-container:hover .cvf-a{border-color:rgba(240,200,74,.80);transition:border-color .35s;}
-.book-container:hover .cvf-c{border-color:rgba(240,200,74,.55);transition:border-color .35s;}
-.cv-spine{position:absolute;left:8px;top:50%;transform:translateX(-50%) translateY(-50%) rotate(-90deg);font-family:'Cormorant Garamond',serif;font-size:.38rem;font-weight:600;letter-spacing:.20em;color:rgba(6,3,14,.70);white-space:nowrap;pointer-events:none;z-index:22;}
-.cv-vol{font-family:'IM Fell English SC',serif!important;font-size:.55rem!important;font-weight:400!important;letter-spacing:.32em!important;color:rgba(201,162,39,.55)!important;text-transform:uppercase!important;margin:0 0 6px 0!important;padding:0!important;border:none!important;transition:color .35s;}
-.book-container:hover .cv-vol{color:rgba(240,200,74,.82);}
+
+
+
+
+.cv-spine{position:absolute;left:8px;top:50%;transform:translateX(-50%) translateY(-50%) rotate(-90deg);font-family:"Cormorant Garamond",serif;font-size:.38rem;font-weight:600;letter-spacing:.20em;color:rgba(6,3,14,.70);white-space:nowrap;pointer-events:none;z-index:22;}
+.cv-vol{font-family:"IM Fell English SC",serif!important;font-size:.55rem!important;font-weight:400!important;letter-spacing:.32em!important;color:rgba(201,162,39,.55)!important;text-transform:uppercase!important;margin:0 0 6px 0!important;padding:0!important;border:none!important;transition:color .35s;}
+
 .cv-rule{display:flex;align-items:center;gap:5px;width:82%;margin:7px auto;}
-.cv-rule::before,.cv-rule::after{content:'';flex:1;height:6px;border-top:1px solid rgba(201,162,39,.32);border-bottom:1px solid rgba(201,162,39,.18);}
+.cv-rule::before,.cv-rule::after{content:"";flex:1;height:6px;border-top:1px solid rgba(201,162,39,.32);border-bottom:1px solid rgba(201,162,39,.18);}
 .cv-rule span{font-size:.52rem;color:rgba(201,162,39,.62);flex-shrink:0;}
 .cv-med{position:relative;width:80px;height:80px;flex-shrink:0;margin:0 auto;}
 .cv-med svg.cv-rings{position:absolute;inset:0;width:100%;height:100%;}
 .cv-symbol{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .45s cubic-bezier(.25,1,.5,1);}
-.book-container:hover .cv-symbol{transform:scale(1.12);}
-.cv-title{font-family:'IM Fell English SC','Cinzel Decorative',serif!important;font-size:.90rem!important;font-weight:400!important;line-height:1.30!important;letter-spacing:.06em!important;text-align:center!important;color:#f5ece0!important;text-shadow:0 1px 0 rgba(255,255,255,.06),0 -1px 0 rgba(0,0,0,.45),0 0 18px rgba(255,255,255,.28)!important;margin:0 0 6px 0!important;padding:0!important;border:none!important;transition:text-shadow .35s;}
+
+.cv-title{font-family:"IM Fell English SC","Cinzel Decorative",serif!important;font-size:.90rem!important;font-weight:400!important;line-height:1.30!important;letter-spacing:.06em!important;text-align:center!important;color:#f5ece0!important;text-shadow:0 1px 0 rgba(255,255,255,.06),0 -1px 0 rgba(0,0,0,.45),0 0 18px rgba(255,255,255,.28)!important;margin:0 0 6px 0!important;padding:0!important;border:none!important;transition:text-shadow .35s;}
 body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ece0!important;}
-.book-container:hover .cv-title{text-shadow:0 1px 0 rgba(255,255,255,.10),0 -1px 0 rgba(0,0,0,.45),0 0 26px rgba(255,255,255,.52)!important;}
+
 .cv-title-sm{font-size:.78rem!important;}
 .cv-sub-rule{width:52%;height:1px;border-top:1px dashed rgba(201,162,39,.30);margin:4px auto 7px!important;}
-.cv-sub{font-family:'Cormorant Garamond',serif!important;font-style:italic!important;font-size:.70rem!important;color:rgba(240,228,205,.40)!important;letter-spacing:.05em!important;line-height:1.38!important;padding:0 4px!important;margin:0!important;transition:color .35s;}
-.book-container:hover .cv-sub{color:rgba(240,228,205,.62)!important;}
+.cv-sub{font-family:"Cormorant Garamond",serif!important;font-style:italic!important;font-size:.70rem!important;color:rgba(240,228,205,.40)!important;letter-spacing:.05em!important;line-height:1.38!important;padding:0 4px!important;margin:0!important;transition:color .35s;}
+
 
 .inside-pages{position:absolute;top:0;left:0;width:98%;height:98%;background:linear-gradient(to right,#ddd5c0,#f7f2ea)!important;z-index:10;border-radius:4px 14px 14px 4px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;text-align:center;border:1px solid #c8bfa8;box-shadow:inset 10px 0 22px rgba(0,0,0,.12);}
 .inside-pages i{font-size:2rem!important;margin-bottom:10px;}
-.inside-pages h4{font-family:'Cormorant Garamond',serif!important;font-size:1.1rem!important;color:#1a1008!important;font-weight:700!important;text-shadow:none!important;pointer-events:none!important;margin:5px 0!important;}
-.inside-pages p,.inside-pages small{color:#4a3a28!important;font-family:'Cormorant Garamond',serif!important;font-size:.88rem!important;font-style:italic!important;margin:0!important;text-shadow:none!important;}
-.pub-badge{font-family:'Cinzel Decorative',serif!important;font-size:.95rem!important;color:#1a0080!important;font-weight:900!important;font-style:normal!important;pointer-events:none!important;}
+.inside-pages h4{font-family:"Cormorant Garamond",serif!important;font-size:1.1rem!important;color:#1a1008!important;font-weight:700!important;text-shadow:none!important;pointer-events:none!important;margin:5px 0!important;}
+.inside-pages p,.inside-pages small{color:#4a3a28!important;font-family:"Cormorant Garamond",serif!important;font-size:.88rem!important;font-style:italic!important;margin:0!important;text-shadow:none!important;}
+.pub-badge{font-family:"Cinzel Decorative",serif!important;font-size:.95rem!important;color:#1a0080!important;font-weight:900!important;font-style:normal!important;pointer-events:none!important;}
 
-.btn-view-story{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;margin-top:12px;white-space:nowrap;color:#fff!important;text-decoration:none!important;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:min(.9rem,15px);letter-spacing:.05em;border-radius:22px;cursor:pointer!important;position:relative;z-index:9999!important;pointer-events:auto!important;border:none;outline:none;transition:filter .3s,transform .3s;}
-.btn-view-story:hover{filter:brightness(1.2);transform:scale(1.05);}
-.btn-view-story::after{content:'';position:absolute;inset:-9px -6px;}
+.btn-view-story{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;margin-top:12px;white-space:nowrap;color:#fff!important;text-decoration:none!important;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:min(.9rem,15px);letter-spacing:.05em;border-radius:22px;cursor:pointer!important;position:relative;z-index:9999!important;pointer-events:auto!important;border:none;outline:none;transition:transform .25s;}
+.btn-view-story:hover{transform:scale(1.05);}
+.btn-view-story::after{content:"";position:absolute;inset:-9px -6px;}
 .btn-story-blue{background:linear-gradient(135deg,#2a9d8f,#0e4f8f);box-shadow:0 0 12px rgba(42,157,143,.55);}
 .btn-story-neon{background:linear-gradient(135deg,#c94f7c,#6a00c0);box-shadow:0 0 12px rgba(201,79,124,.55);}
 .btn-story-dark{background:linear-gradient(135deg,#2a2a2a,#111);box-shadow:0 0 10px rgba(201,162,39,.3);border:1px solid rgba(201,162,39,.25);}
@@ -326,28 +318,28 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
 .btn-story-coral{background:linear-gradient(135deg,#ff7a45,#b83814);box-shadow:0 0 12px rgba(255,122,69,.55);}
 .btn-story-cyan{background:linear-gradient(135deg,#0891b2,#0b4a6a);box-shadow:0 0 12px rgba(0,210,238,.5);}
 .btn-story-wallet{background:linear-gradient(180deg,#d9641c,#a63f08);border:1px solid #e3c17c;box-shadow:0 0 0 2px #f3ead9,0 0 0 3px #b98a45;}
-.coming-badge{display:inline-block;padding:5px 13px;margin-top:11px;background:rgba(201,162,39,.15);border:1px dashed rgba(201,162,39,.4);border-radius:18px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.82rem;color:#c9a227!important;pointer-events:none;}
+.coming-badge{display:inline-block;padding:5px 13px;margin-top:11px;background:rgba(201,162,39,.15);border:1px dashed rgba(201,162,39,.4);border-radius:18px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.82rem;color:#c9a227!important;pointer-events:none;}
 
-@keyframes bottomBreath{0%,100%{opacity:.35;transform:scaleX(.78);}50%{opacity:.62;transform:scaleX(1);}}
-.book-container::before{content:'';position:absolute;left:0;right:0;top:100%;height:12px;}
-/* while a book is open its hit area covers both pages, so the pointer can rest on the gutter or the left page */
-.book-container:is(:hover,:has(:focus-visible))::before{left:calc(var(--open-shift,0px) - 100%);right:calc(-1 * var(--open-shift,0px));top:0;height:calc(100% + 16px);}
-.book-container::after{content:'';position:absolute;bottom:-5px;left:14%;right:14%;height:16px;border-radius:50%;filter:blur(14px);animation:bottomBreath 3.5s ease-in-out infinite;pointer-events:none;z-index:0;}
-.book-1.book-container::after{background:rgba(42,157,143,1);animation-duration:3.2s;animation-delay:0s;}
-.book-2.book-container::after{background:rgba(90,20,180,1);animation-duration:3.8s;animation-delay:-1.4s;}
-.book-3.book-container::after{background:rgba(180,40,80,1);animation-duration:4.1s;animation-delay:-0.7s;}
-.book-4.book-container::after{background:rgba(180,145,20,1);animation-duration:3.5s;animation-delay:-2.1s;}
-.book-5.book-container::after{background:rgba(30,160,110,1);animation-duration:3.9s;animation-delay:-1.8s;}
-.book-6.book-container::after{background:rgba(37,160,190,1);animation-duration:3.6s;animation-delay:-0.4s;}
-.book-7.book-container::after{background:rgba(235,94,40,1);animation-duration:3.7s;animation-delay:-1.1s;}
-.book-8.book-container::after{background:rgba(150,172,196,1);animation-duration:3.5s;animation-delay:-2.2s;}
-.book-container:hover::after{opacity:.30;filter:blur(20px);transform:scaleX(.70);}
 
-/* container query: the sidebar leaves only 600 to 900px for the shelf on a wide monitor, which a viewport query cannot see */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 @container (max-width: 900px) {
-  .bookshelf{gap:28px;padding:46px 12px 50px;}
-  .book-container{width:185px;height:317px;}
-  .shelf-column{display:none;}
+
+
+
   .inside-pages{padding:14px 10px;overflow:hidden;}
   .inside-pages i{font-size:1.6rem!important;margin-bottom:6px;}
   .inside-pages h4{font-size:.94rem!important;margin:4px 0!important;}
@@ -372,9 +364,9 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
   .cv-sub-rule{margin:3px auto 5px!important;}
 }
 @media(max-width:640px){
-  .bookshelf{gap:20px;padding:28px 8px 36px;border-width:6px!important;}
-  .book-container{width:155px;height:260px;}
-  .book-container:is(:hover,:has(:focus-visible)){transform:translateY(-12px) scale(1.03);}
+
+
+
   .inside-pages{padding:10px 8px;overflow:hidden;}
   .inside-pages i{font-size:1.3rem!important;margin-bottom:4px;}
   .inside-pages h4{font-size:.82rem!important;margin:3px 0!important;}
@@ -399,24 +391,24 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
   .cv-sub-rule{margin:2px auto 4px!important;}
 }
 @media(max-width:400px){
-  .bookshelf{gap:12px;border-width:4px!important;}
-  .book-container{width:140px;height:228px;}
+
+
   .cover-content{padding:24px 5px 12px 18px!important;}
   .cv-title{font-size:.60rem;}
   .cv-title-sm{font-size:.52rem!important;}
   .cv-med{width:46px;height:46px;}
   .cv-vol{font-size:.34rem;}
 }
-/* an opened book slides right by --open-shift so its back cover stays on screen, while its hit area stays put */
-.book,.book-container::after,.book-container .shelf-ornament{transition:translate .6s cubic-bezier(.25,1,.5,1);}
-.book-container:is(:hover,:has(:focus-visible)) .book,.book-container:is(:hover,:has(:focus-visible))::after,.book-container:is(:hover,:has(:focus-visible)) .shelf-ornament{translate:var(--open-shift,0px) 0;}
-/* the two faces of a cover swap at the moment it stands edge on, so neither shows mirrored or blank */
-.book-container .cover-back,.book-container .cover-content{transition:opacity 0s linear .13s!important;}
 
-/* book 1: the back of the cover shows a graph and skills on hover */
-.book-1 .front-cover { position: relative; }
 
-.book-1 .cover-back {
+
+
+
+
+
+.book-1 .front-cover{ position: relative; }
+
+.book-1 .cover-back{
   position: absolute;
   inset: 0;
   display: flex;
@@ -429,15 +421,15 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
   transition: none; /* closes instantly */
   pointer-events: none;
 }
-.book-1.book-container:is(:hover,:has(:focus-visible)) .cover-back {
+.book-1.book-container.is-open .cover-back{
   opacity: 1;
   transition: opacity 0.25s ease 0.35s; /* fades in once the flip has started */
 }
-.book-1.book-container:is(:hover,:has(:focus-visible)) .cover-content {
+.book-1.book-container.is-open .cover-content{
   opacity: 0;
   transition: none;
 }
-.cover-back-graph {
+.cover-back-graph{
   margin: 8px 8px 5px;
   border-radius: 5px;
   border: 1px solid rgba(255,255,255,.18);
@@ -446,13 +438,13 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
   height: 50%;
   flex-shrink: 0;
 }
-.cover-back-graph img {
+.cover-back-graph img{
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
 }
-.cover-back-tags {
+.cover-back-tags{
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
@@ -462,8 +454,8 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
   min-height: 0;
   overflow: hidden;
 }
-.cover-back-tag {
-  font-family: 'Cormorant Garamond', serif;
+.cover-back-tag{
+  font-family: "Cormorant Garamond", serif;
   font-size: .5rem;
   line-height: 1.5;
   white-space: nowrap;
@@ -474,7 +466,7 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
   color: #c9a227 !important;
 }
 
-/* gold line ornament at the corner of each book, with an idle motion of its own */
+
 .shelf-ornament{position:absolute;bottom:-40px;right:10px;width:44px;z-index:6;pointer-events:none;}
 @keyframes ornFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
 .ornament-float{animation:ornFloat 3.6s ease-in-out infinite;}
@@ -509,7 +501,7 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
   .shelf-ornament{width:26px;right:5px;bottom:-16px;}
 }
 .shelf-filter{--pad:4px;--gap:2px;--i:0;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);box-sizing:border-box;width:min(100%,460px);margin:4px auto 26px;padding:var(--pad);border-radius:999px;background:linear-gradient(180deg,rgba(255,236,170,.07),rgba(255,236,170,0) 70%),rgba(12,10,32,.62);border:1px solid rgba(201,162,39,.55);box-shadow:inset 0 1px 0 rgba(255,236,170,.16),inset 0 -1px 0 rgba(0,0,0,.35),0 6px 20px rgba(0,0,0,.32);}
-.shelf-tab{position:relative;z-index:1;-webkit-appearance:none;appearance:none;min-height:38px;padding:0 4px 0 calc(4px + .2em);border:0;border-radius:999px;cursor:pointer;white-space:nowrap;font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#e8d9a8;background:transparent;transition:color .6s ease,background-color .3s ease;-webkit-tap-highlight-color:transparent;}
+.shelf-tab{position:relative;z-index:1;-webkit-appearance:none;appearance:none;min-height:38px;padding:0 4px 0 calc(4px + .2em);border:0;border-radius:999px;cursor:pointer;white-space:nowrap;font-family:"Cormorant Garamond",serif;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#e8d9a8;background:transparent;transition:color .6s ease,background-color .3s ease;-webkit-tap-highlight-color:transparent;}
 .shelf-tab:hover{background-color:rgba(240,200,74,.12);}
 .shelf-thumb{position:absolute;z-index:0;top:var(--pad);bottom:var(--pad);left:var(--pad);width:calc((100% - 2 * var(--pad) - 2 * var(--gap)) / 3);border-radius:999px;pointer-events:none;background:linear-gradient(180deg,#f9db6f 0%,#dcab20 52%,#b98a17 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(120,80,0,.35),0 2px 12px rgba(240,200,74,.38);transform:translateX(calc(var(--i) * (100% + var(--gap))));transition:transform .85s cubic-bezier(.22,1,.36,1);}
 .shelf-tab[aria-pressed="true"]:hover{background-color:transparent;}
@@ -527,11 +519,11 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 @media(prefers-reduced-motion:reduce){.shelf-tab,.shelf-thumb{transition:none;}}
 .book-container[hidden]{display:none!important;}
 
-/* Sand Stratagem is a thread bound war manual: aged paper, ink wash and one cinnabar accent */
-.book-9{--ss-ink:#241f19;--ss-soft:#3f3225;--ss-paper:#e0c99a;--ss-red:#9e3024;--ss-edge:#7a6038;--ss-han:'LXGW WenKai TC','Noto Serif TC',PMingLiU,serif;user-select:none;-webkit-user-select:none;}
+
+.book-9{--ss-ink:#241f19;--ss-soft:#3f3225;--ss-paper:#e0c99a;--ss-red:#9e3024;--ss-edge:#7a6038;--ss-han:"LXGW WenKai TC","Noto Serif TC",PMingLiU,serif;user-select:none;-webkit-user-select:none;}
 .book-9 svg{pointer-events:none;}
 .book-9 .front-cover{position:relative;background:var(--ss-paper) url("{{ '/assets/images/sand-stratagem-inkwash.webp' | relative_url }}?v=2") center bottom/cover no-repeat;border:1px solid var(--ss-edge);border-radius:2px 4px 4px 2px;box-shadow:4px 6px 18px #0007;}
-/* four hole thread binding down the spine */
+
 .book-9 .front-cover::before{width:17px;border-radius:2px 0 0 2px;box-shadow:inset -1px 0 0 #8f7c5899;background:linear-gradient(var(--ss-ink),var(--ss-ink)) 0 9%/13px 2px no-repeat,linear-gradient(var(--ss-ink),var(--ss-ink)) 0 36%/13px 2px no-repeat,linear-gradient(var(--ss-ink),var(--ss-ink)) 0 64%/13px 2px no-repeat,linear-gradient(var(--ss-ink),var(--ss-ink)) 0 91%/13px 2px no-repeat,linear-gradient(var(--ss-ink),var(--ss-ink)) 12px 0/1.5px 100% no-repeat,radial-gradient(ellipse 14px 26px at 30% 20%,#6e4a2288,#6e4a2200),radial-gradient(ellipse 10px 34px at 70% 74%,#3c28148c,#3c281400),linear-gradient(90deg,#a98c58,#cbb27c);}
 .book-9 .cover-content{padding:16px 10px 10px 24px;}
 .book-9 .cv-spine{color:var(--ss-ink)!important;}
@@ -544,14 +536,14 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 .book-9 .cv-sub{color:var(--ss-soft)!important;font-style:normal!important;letter-spacing:.02em!important;text-shadow:0 0 6px var(--ss-paper),0 0 3px var(--ss-paper)!important;margin:0!important;}
 
 .book-9 .cover-back{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;padding-right:17px;background:var(--ss-paper) url("{{ '/assets/images/sand-stratagem-paper.webp' | relative_url }}?v=1") center/cover no-repeat;border-radius:2px 4px 4px 2px;overflow:hidden;transform:scaleX(-1);opacity:0;pointer-events:none;}
-.book-9:is(:hover,:has(:focus-visible)) .cover-back{opacity:1;}
-.book-9:is(:hover,:has(:focus-visible)) .cover-content{opacity:0;}
+.book-9.is-open .cover-back{opacity:1;}
+.book-9.is-open .cover-content{opacity:0;}
 .book-9 .cover-back-graph{height:38%;margin:11px 8px 6px;background:#f0e0b84d;border:1px solid var(--ss-ink);border-radius:0;box-shadow:0 0 0 2px var(--ss-paper),0 0 0 3px #241f1966;}
 .book-9 .ss-war-table{display:block;width:100%;height:100%;}
-.book-9 .ss-route{stroke-dasharray:4 5;animation:ss-route-march 8s linear infinite paused;}
-.book-9:is(:hover,:has(:focus-visible)) .ss-route{animation-play-state:running;}
-@keyframes ss-route-march{to{stroke-dashoffset:-54;}}
-.book-9 .ss-muster{display:flex;justify-content:space-around;margin:2px 8px 3px;padding-bottom:4px;border-bottom:1px solid #241f1944;color:var(--ss-soft);font:.5rem 'Cormorant Garamond',serif;text-align:center;}
+.book-9 .ss-route{stroke-dasharray:4 5;}
+.book-9.is-open .ss-route{animation-play-state:running;}
+
+.book-9 .ss-muster{display:flex;justify-content:space-around;margin:2px 8px 3px;padding-bottom:4px;border-bottom:1px solid #241f1944;color:var(--ss-soft);font:.5rem "Cormorant Garamond",serif;text-align:center;}
 .book-9 .ss-muster b{display:block;color:var(--ss-red);font-size:.88rem;line-height:1.2;font-weight:700;}
 .book-9 .cover-back-tags{gap:3px;justify-content:center;}
 .book-9 .cover-back-tag{color:var(--ss-ink)!important;background:transparent;border-color:#241f1955;border-radius:2px;}
@@ -562,7 +554,7 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 .book-9 .ss-page-seal{width:32px;height:32px;margin-bottom:6px;}
 .book-9 .btn-story-seal{background:var(--ss-red)!important;color:#f1e7cc!important;border-radius:2px;box-shadow:0 0 0 2px #efe4c8,0 0 0 3px #9e302488;}
 .book-9 .btn-view-story:focus-visible{outline:2px solid var(--ss-ink);outline-offset:5px;}
-.book-9.book-container::after{background:#7d4a38;animation-duration:4.3s;animation-delay:-1.5s;}
+
 .book-9 .ornament-float{animation-duration:4.7s;animation-delay:-.8s;}
 @container (max-width:900px){
   .book-9 .ss-face{gap:20px;margin-bottom:10px;}
@@ -595,7 +587,7 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
   .book-9 .ss-route{animation:none;}
 }
 
-/* Pisces uses painted cover art and an engraved atlas on the reverse. */
+
 .book-6{--ps-silver:#dae6f6;--ps-gold:#d3bb8c;--ps-art:url("{{ '/assets/images/pisces-celestial-codex.webp' | relative_url }}?v=2");}
 .book-6 svg{pointer-events:none;}
 .book-6 .front-cover{background:#0a0c25;border:1px solid #9a9bb5;border-radius:4px 11px 11px 4px;box-shadow:inset 0 0 0 3px #17182f,4px 6px 18px #0008;}
@@ -610,10 +602,10 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 .book-6 .cv-sub-rule{width:55%;border-color:#d3bb8c80;margin:7px auto!important;}
 .book-6 .cv-sub{font-size:.65rem!important;color:#c6cde0!important;letter-spacing:.01em!important;margin:0!important;}
 .book-6 .cover-back{padding:18px 23px 12px 10px;background:linear-gradient(#0b1025df,#151831f5),var(--ps-art) center/cover;border:1px solid #8291ad;outline:1px solid #b6a27b66;outline-offset:-6px;align-items:center;}
-.book-6 .ps-atlas-label,.book-6 .ps-page-label{font: .58rem/1.3 'IM Fell English SC',serif;letter-spacing:.14em;color:#dac9a8;text-align:center;}
+.book-6 .ps-atlas-label,.book-6 .ps-page-label{font: .58rem/1.3 "IM Fell English SC",serif;letter-spacing:.14em;color:#dac9a8;text-align:center;}
 .book-6 .ps-medallion{position:relative;flex-shrink:0;width:122px;height:122px;margin:12px 0 9px;border-radius:50%;background:var(--ps-art) 50% 11.6%/145% auto;border:1px solid #d3bb8c;box-shadow:0 0 0 3px #0b1025,0 0 0 4px #b9c7e066,0 0 16px #6fc8d455;}
-.book-6 .ps-medallion::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px dashed #d3bb8c99;animation:ps-orbit 40s linear infinite paused;}
-.book-6 .ps-atlas-caption{font:italic .62rem/1.4 'Cormorant Garamond',serif;color:#c8d3e9;text-align:center;margin:0 0 12px;}
+.book-6 .ps-medallion::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px dashed #d3bb8c99;animation:ps-orbit 40s linear infinite paused;}
+.book-6 .ps-atlas-caption{font:italic .62rem/1.4 "Cormorant Garamond",serif;color:#c8d3e9;text-align:center;margin:0 0 12px;}
 .book-6 .cover-back-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:0;margin:0;}
 .book-6 .cover-back-tag{font-size:.49rem;color:#d6e5f3!important;background:#5a82951a;border:1px solid #99bdcc55;border-radius:3px;padding:3px 6px;}
 .book-6 .ps-logo{flex-shrink:0;border-radius:50%;background:url("{{ '/assets/images/pisces-game-logo.webp' | relative_url }}?v=1") center/cover;border:1px solid #d3bb8c;box-shadow:0 0 0 2px #0b1025,0 0 10px #23d3d855;}
@@ -625,8 +617,8 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 .book-6 .inside-pages h4{color:#eef0ff!important;-webkit-text-fill-color:#eef0ff!important;line-height:1.2!important;}
 .book-6 .inside-pages p{color:#cdd8e9!important;font-size:.76rem!important;line-height:1.5!important;margin:9px 0!important;}
 .book-6 .btn-story-blue{background:linear-gradient(130deg,#305b70,#3e355f);border:1px solid #a7c3d4;color:#f5f3ec!important;box-shadow:0 0 0 3px #a7c3d414;font-size:.7rem;padding:8px 12px;}
-/* the codex moves only while it is open */
-.book-6:is(:hover,:has(:focus-visible)) .ps-stardust,.book-6:is(:hover,:has(:focus-visible)) .ps-medallion::after{animation-play-state:running;}
+
+.book-6.is-open .ps-stardust,.book-6.is-open .ps-medallion::after{animation-play-state:running;}
 @keyframes ps-twinkle{from{opacity:.3;}to{opacity:1;}}
 @keyframes ps-orbit{to{transform:rotate(360deg);}}
 @media(max-width:900px){.book-6 .ps-lettering{bottom:13px;}.book-6 .cv-sub{font-size:.59rem!important;}}
@@ -639,7 +631,7 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 @media(max-width:400px){.book-6 .cv-title{font-size:.6rem!important;}.book-6 .cv-sub{font-size:.48rem!important;}.book-6 .ps-lettering{bottom:10px;}.book-6 .inside-pages h4{font-size:.74rem!important;}.book-6 .inside-pages p{font-size:.6rem!important;}.book-6 .cover-back-tag{font-size:.39rem;}}
 @media(prefers-reduced-motion:reduce){.book-6 .ps-stardust,.book-6 .ps-medallion::after{animation:none;}}
 
-/* Fixed type sizes keep the atlas legible within its physical page dimensions. */
+
 
 .book-6 .cover-back-tags{height:auto!important;max-height:none!important;overflow:visible!important;flex:0 0 auto;}
 .book-6 .cover-back-tag{font-size:10px!important;line-height:1.25!important;padding:3px 5px!important;}
@@ -666,7 +658,7 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 @media(max-width:640px){.book-6 .ps-logo-cover{width:26px;height:26px;margin-bottom:4px;}.book-6 .ps-logo-page{width:40px;height:40px;margin-bottom:8px;}}
 @media(max-width:400px){.book-6 .ps-medallion{width:76px;height:76px;margin:8px 0 6px;}.book-6 .ps-logo-cover{width:22px;height:22px;margin-bottom:3px;}.book-6 .ps-logo-page{width:30px;height:30px;margin-bottom:6px;}}
 
-/* one nebula spread runs across both open pages, behind violet bindings and matching heights */
+
 .book-6{--ps-spread:url("{{ '/assets/images/pisces-nebula-spread.webp' | relative_url }}?v=1");--ps-edge:#9c85e6;}
 .book-6 .front-cover{border-color:var(--ps-edge);box-shadow:inset 0 0 0 1px #e9cf9a55,4px 6px 18px #0008,0 0 18px #7b4fd644;}
 .book-6 .front-cover::before{background:repeating-linear-gradient(180deg,transparent 0 33px,#f0d9a8cc 33px 34px,transparent 34px 37px,#f0d9a866 37px 38px,transparent 38px 66px),linear-gradient(90deg,#0009,#ffffff33 45%,#0000 70%,#0008),linear-gradient(180deg,#4a2a86,#2a2a7c 34%,#155a78 68%,#5a2a7c);box-shadow:none;}
@@ -682,26 +674,27 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 .book-6 .btn-story-blue{background:linear-gradient(120deg,#7b4fd6,#2b86ac);border-color:#d8c8ff;box-shadow:0 0 0 3px #a98cff2e,0 0 16px #7b4fd6aa;}
 .book-6 .cv-title,body.an-day-mode .book-6 .cv-title{text-shadow:0 0 12px #a06cffaa,0 1px 3px #05031a!important;}
 .book-6 .cv-sub{color:#e6e0fb!important;font-size:.57rem!important;text-shadow:0 1px 4px #05031a!important;}
-.book-6.book-container::after{background:#8a5ae6;}
-/* both faces swap on the compositor, in step with the turning cover */
-.book-6.book-container .cover-content,.book-6.book-container .cover-back{transition:opacity .01s linear .13s!important;will-change:opacity;}
+
+
+
 @media(max-width:640px){.book-6 .cv-sub{font-size:.48rem!important;}}
 @media(max-width:400px){.book-6 .cv-sub{font-size:.43rem!important;}}
-/* quiet motion for the page: rising motes, a light along the title hairline, a lit plank inscription and a glint on each closed cover */
-.shelf-motes{position:absolute;inset:12px;z-index:1;overflow:hidden;pointer-events:none;}
-.shelf-motes i{position:absolute;left:var(--x);bottom:-8px;width:var(--s);height:var(--s);border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px 2px #f0c84a99;opacity:0;animation:moteRise var(--d) linear var(--w) infinite;}
-body.an-day-mode .shelf-motes i{background:#fffdf2;box-shadow:0 0 8px 2px #fff3c4cc;}
-@keyframes moteRise{0%{opacity:0;transform:translate(0,0);}12%{opacity:.75;}70%{opacity:.4;}100%{opacity:0;transform:translate(var(--dx),-520px);}}
+
+
+
+
+
 body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
-@keyframes titleGleam{0%,100%{filter:drop-shadow(0 0 0 transparent);}50%{filter:drop-shadow(0 0 6px var(--r-orn));}}
-.shelf-inscription{animation:inscriptionLamp 6s ease-in-out infinite;}
-@keyframes inscriptionLamp{0%,100%{opacity:.75;}50%{opacity:1;}}
-.book-container .front-cover::after{content:'';position:absolute;top:-10%;bottom:-10%;left:0;width:45%;z-index:25;pointer-events:none;background:linear-gradient(100deg,#0000 20%,#ffffff40 50%,#0000 80%);opacity:0;transform:translateX(-130%) skewX(-14deg);}
-.book-container.reveal-visible .front-cover::after{animation:coverGlint 1.1s cubic-bezier(.4,0,.2,1) var(--glint,0s) 1;}
-@keyframes coverGlint{0%{opacity:0;transform:translateX(-130%) skewX(-14deg);}15%,85%{opacity:1;}100%{opacity:0;transform:translateX(330%) skewX(-14deg);}}
+
+
+
+
+
+
 .book-1{--glint:0.25s;}.book-2{--glint:0.37s;}.book-3{--glint:0.49s;}.book-4{--glint:0.61s;}.book-5{--glint:0.73s;}.book-6{--glint:0.85s;}.book-7{--glint:0.97s;}.book-8{--glint:1.09s;}.book-9{--glint:1.21s;}
-@media(prefers-reduced-motion:reduce){.shelf-motes{display:none;}body h1.page__title::after,.shelf-inscription,.book-container.reveal-visible .front-cover::after{animation:none!important;}}
 </style>
+<link rel="stylesheet" href="{{ '/assets/css/bookcase.css' | relative_url }}?v=1">
+
 
 <div class="shelf-filter" role="group" aria-label="Filter the collection">
   <span class="shelf-thumb" aria-hidden="true"></span>
@@ -710,76 +703,33 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
   <button type="button" class="shelf-tab" data-filter="recreational" aria-pressed="false">Recreational</button>
 </div>
 
-<div class="bookshelf">
-
-<div class="shelf-glow-sweep"></div>
-<div class="shelf-motes" aria-hidden="true"><i style="--x:6%;--s:3px;--d:13s;--w:0s;--dx:24px"></i><i style="--x:17%;--s:2px;--d:17s;--w:6s;--dx:-18px"></i><i style="--x:29%;--s:4px;--d:15s;--w:2s;--dx:30px"></i><i style="--x:41%;--s:2px;--d:19s;--w:9s;--dx:-26px"></i><i style="--x:54%;--s:3px;--d:14s;--w:4s;--dx:20px"></i><i style="--x:66%;--s:2px;--d:18s;--w:11s;--dx:-22px"></i><i style="--x:77%;--s:4px;--d:16s;--w:1s;--dx:26px"></i><i style="--x:88%;--s:3px;--d:20s;--w:7s;--dx:-30px"></i><i style="--x:95%;--s:2px;--d:15s;--w:12s;--dx:-16px"></i></div>
-<div class="shelf-inscription">✦ Bibliotheca Arcana ✦</div>
-
-<div class="shelf-corner shelf-corner-tl">
-  <svg viewBox="0 0 46 46" fill="none">
-    <path d="M4 43 V4 H43" stroke="rgba(240,200,74,.75)" stroke-width="2" stroke-linecap="round"/>
-    <path d="M10 37 V10 H37" stroke="rgba(201,162,39,.35)" stroke-width="1.1"/>
-    <path d="M30 10 L10 10 L10 30 L24 30 L24 16 L16 16 L16 24" stroke="rgba(240,200,74,.9)" stroke-width="2.2" stroke-linejoin="miter" stroke-linecap="square"/>
-    <circle cx="4" cy="4" r="5" stroke="rgba(240,200,74,.7)" stroke-width="1.5"/>
-    <circle cx="4" cy="4" r="2" fill="rgba(240,200,74,.8)"/>
-  </svg>
-</div>
-<div class="shelf-corner shelf-corner-tr">
-  <svg viewBox="0 0 46 46" fill="none">
-    <path d="M42 43 V4 H3" stroke="rgba(240,200,74,.75)" stroke-width="2" stroke-linecap="round"/>
-    <path d="M36 37 V10 H9" stroke="rgba(201,162,39,.35)" stroke-width="1.1"/>
-    <path d="M16 10 L36 10 L36 30 L22 30 L22 16 L30 16 L30 24" stroke="rgba(240,200,74,.9)" stroke-width="2.2" stroke-linejoin="miter" stroke-linecap="square"/>
-    <circle cx="42" cy="4" r="5" stroke="rgba(240,200,74,.7)" stroke-width="1.5"/>
-    <circle cx="42" cy="4" r="2" fill="rgba(240,200,74,.8)"/>
-  </svg>
-</div>
-<div class="shelf-corner shelf-corner-bl">
-  <svg viewBox="0 0 46 46" fill="none">
-    <path d="M4 3 V42 H43" stroke="rgba(240,200,74,.75)" stroke-width="2" stroke-linecap="round"/>
-    <path d="M10 9 V36 H37" stroke="rgba(201,162,39,.35)" stroke-width="1.1"/>
-    <path d="M30 36 L10 36 L10 16 L24 16 L24 30 L16 30 L16 22" stroke="rgba(240,200,74,.9)" stroke-width="2.2" stroke-linejoin="miter" stroke-linecap="square"/>
-    <circle cx="4" cy="42" r="5" stroke="rgba(240,200,74,.7)" stroke-width="1.5"/>
-    <circle cx="4" cy="42" r="2" fill="rgba(240,200,74,.8)"/>
-  </svg>
-</div>
-<div class="shelf-corner shelf-corner-br">
-  <svg viewBox="0 0 46 46" fill="none">
-    <path d="M42 3 V42 H3" stroke="rgba(240,200,74,.75)" stroke-width="2" stroke-linecap="round"/>
-    <path d="M36 9 V36 H9" stroke="rgba(201,162,39,.35)" stroke-width="1.1"/>
-    <path d="M16 36 L36 36 L36 16 L22 16 L22 30 L30 30 L30 22" stroke="rgba(240,200,74,.9)" stroke-width="2.2" stroke-linejoin="miter" stroke-linecap="square"/>
-    <circle cx="42" cy="42" r="5" stroke="rgba(240,200,74,.7)" stroke-width="1.5"/>
-    <circle cx="42" cy="42" r="2" fill="rgba(240,200,74,.8)"/>
-  </svg>
-</div>
-
-<div class="shelf-column shelf-column-l">
-  <svg viewBox="0 0 24 300" preserveAspectRatio="none" fill="none">
-    <rect x="2" y="0" width="20" height="10" rx="2" stroke="rgba(201,162,39,.5)" stroke-width="1.5"/>
-    <circle cx="6" cy="5" r="2" fill="rgba(201,162,39,.4)"/>
-    <circle cx="18" cy="5" r="2" fill="rgba(201,162,39,.4)"/>
-    <rect x="1" y="12" width="22" height="276" stroke="rgba(201,162,39,.42)" stroke-width="1.5"/>
-    <line x1="4" y1="14" x2="4" y2="286" stroke="rgba(201,162,39,.30)" stroke-width="1"/>
-    <line x1="9" y1="14" x2="9" y2="286" stroke="rgba(201,162,39,.30)" stroke-width="1"/>
-    <line x1="15" y1="14" x2="15" y2="286" stroke="rgba(201,162,39,.30)" stroke-width="1"/>
-    <line x1="20" y1="14" x2="20" y2="286" stroke="rgba(201,162,39,.30)" stroke-width="1"/>
-    <rect x="0" y="288" width="24" height="12" rx="2" stroke="rgba(201,162,39,.5)" stroke-width="1.5"/>
-  </svg>
-</div>
-<div class="shelf-column shelf-column-r">
-  <svg viewBox="0 0 24 300" preserveAspectRatio="none" fill="none">
-    <rect x="2" y="0" width="20" height="10" rx="2" stroke="rgba(201,162,39,.5)" stroke-width="1.5"/>
-    <circle cx="6" cy="5" r="2" fill="rgba(201,162,39,.4)"/>
-    <circle cx="18" cy="5" r="2" fill="rgba(201,162,39,.4)"/>
-    <rect x="1" y="12" width="22" height="276" stroke="rgba(201,162,39,.42)" stroke-width="1.5"/>
-    <line x1="4" y1="14" x2="4" y2="286" stroke="rgba(201,162,39,.30)" stroke-width="1"/>
-    <line x1="9" y1="14" x2="9" y2="286" stroke="rgba(201,162,39,.30)" stroke-width="1"/>
-    <line x1="15" y1="14" x2="15" y2="286" stroke="rgba(201,162,39,.30)" stroke-width="1"/>
-    <line x1="20" y1="14" x2="20" y2="286" stroke="rgba(201,162,39,.30)" stroke-width="1"/>
-    <rect x="0" y="288" width="24" height="12" rx="2" stroke="rgba(201,162,39,.5)" stroke-width="1.5"/>
-  </svg>
-</div>
-
+<div class="bookshelf bookcase" aria-label="Project books">
+<div class="case-crown" aria-hidden="true">
+<svg viewBox="0 0 900 145" preserveAspectRatio="none" class="case-crown-art">
+  <defs>
+    <linearGradient id="case-lacquer" x1="0" y1="0" x2=".1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="var(--case-bright)"/><stop offset=".42" stop-color="var(--case-rail)"/><stop offset="1" stop-color="var(--case-deep)"/></linearGradient>
+    <linearGradient id="case-pearl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--pearl-a)"/><stop offset=".38" stop-color="var(--pearl-b)"/><stop offset=".7" stop-color="var(--pearl-c)"/><stop offset="1" stop-color="var(--pearl-a)"/></linearGradient>
+    <g id="case-tendril" fill="none" stroke="url(#case-pearl)" stroke-linecap="round">
+      <path d="M34 106 C103 106 105 56 161 56 S225 109 278 76 C312 56 320 28 370 34" stroke-width="2.6"/>
+      <path d="M60 109 C138 99 127 72 166 70 C211 68 226 119 288 86 S316 39 371 42" stroke-width="1"/>
+      <path d="M120 72 C100 76 78 53 88 37 C108 48 116 57 120 72Z M152 57 C145 42 150 32 169 22 C174 42 167 51 152 57Z M243 88 C229 70 237 58 253 52 C260 71 253 83 243 88Z M299 65 C294 44 307 31 325 28 C323 47 312 61 299 65Z" fill="url(#case-pearl)" stroke-width="1"/>
+      <path d="M53 105 C74 80 81 98 68 111 M202 79 C206 53 227 53 232 66 M343 43 C350 66 369 62 379 50" stroke-width="1.4"/>
+      <circle cx="88" cy="37" r="2.5" fill="url(#case-pearl)"/><circle cx="169" cy="22" r="2.5" fill="url(#case-pearl)"/><circle cx="252" cy="52" r="2.5" fill="url(#case-pearl)"/>
+    </g>
+  </defs>
+  <path d="M0 145V105C46 105 60 54 116 54H240C335 47 356 11 450 4C544 11 565 47 660 54H784C840 54 854 105 900 105V145Z" fill="url(#case-lacquer)" stroke="var(--case-edge)" stroke-width="2"/>
+  <path d="M9 138V113C60 113 77 63 120 63H241C338 54 362 19 450 13C538 19 562 54 659 63H780C823 63 840 113 891 113V138Z" fill="none" stroke="url(#case-pearl)" stroke-width="2"/>
+  <path d="M19 131V116C68 114 83 70 125 70H244C338 64 365 28 450 22C535 28 562 64 656 70H775C817 70 832 114 881 116V131" fill="none" stroke="var(--case-line)" stroke-width=".9"/>
+  <use href="#case-tendril"/><use href="#case-tendril" transform="translate(900 0) scale(-1 1)"/>
+  <g transform="translate(450 80)" stroke="url(#case-pearl)" stroke-width="1.5" stroke-linejoin="round">
+    <circle r="37" fill="var(--case-deep)" stroke-width="1.8"/><circle r="31" fill="none" stroke-dasharray="1 4"/>
+    <path d="M0 19C-28 20-32 1-28-10C-13-8-4 2 0 19Z M0 19C28 20 32 1 28-10C13-8 4 2 0 19Z" fill="var(--pearl-c)"/>
+    <path d="M0 19C-20 11-21-8-13-18C-3-13 0 0 0 19Z M0 19C20 11 21-8 13-18C3-13 0 0 0 19Z" fill="var(--pearl-b)"/>
+    <path d="M0 19C-14 5-11-12 0-25C11-12 14 5 0 19Z" fill="url(#case-pearl)"/>
+    <path d="M-25 24Q0 33 25 24" fill="none"/>
+  </g>
+  <path d="M15 138H885" stroke="url(#case-pearl)" stroke-width="3"/>
+</svg></div>
 <svg width="0" height="0" style="position:absolute">
   <defs>
     <radialGradient id="orn-brass" cx="38%" cy="32%" r="75%">
@@ -805,8 +755,9 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
     </linearGradient>
   </defs>
 </svg>
-
-  <div class="book-container book-5 reveal-item" data-category="academic" data-url="/projects/chatrag/" data-bg="linear-gradient(160deg,#050b18,#0e3157,#1f6fa8)" data-title="ChatRAG · Ciel">
+<div class="case-bays">
+<div class="case-tier" data-tier>
+<div class="book-container book-5" data-category="academic" data-url="/projects/chatrag/" data-bg="linear-gradient(160deg,#050b18,#0e3157,#1f6fa8)" data-title="ChatRAG · Ciel">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
@@ -851,7 +802,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         <i class="fas fa-robot" style="color:#4d9fff;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-robot"></use></svg></i>
         <h4>SADEC Technology</h4>
         <p>Enterprise RAG chatbot answering from company documents with real citations</p>
-        <button class="btn-view-story btn-story-green" onclick="openBookCard(this)">✦ Read the Tale</button>
+        <a class="btn-view-story btn-story-green" href="/projects/chatrag/">✦ Read the Tale</a>
       </div>
     </div>
     <div class="shelf-ornament">
@@ -867,8 +818,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
       <span class="ornament-label">Scrying Orb</span>
     </div>
   </div>
-
-  <div class="book-container book-8 reveal-item" data-category="academic" data-url="/macro-event-lab/" data-bg="linear-gradient(160deg,#0a0e13,#243040,#46566a)" data-title="Macro Event Lab">
+<div class="book-container book-8" data-category="academic" data-url="/macro-event-lab/" data-bg="linear-gradient(160deg,#0a0e13,#243040,#46566a)" data-title="Macro Event Lab">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
@@ -914,7 +864,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         <i class="fa-solid fa-chart-line" style="color:#0e7490;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-chart-line"></use></svg></i>
         <h4>Macroeconomic Forecasting Lab</h4>
         <p>Scoring forecasts of US jobs, inflation and GDP against the first published number, using only data known at the time</p>
-        <button class="btn-view-story btn-story-cyan" onclick="openBookCard(this)">✦ Read the Tale</button>
+        <a class="btn-view-story btn-story-cyan" href="/macro-event-lab/">✦ Read the Tale</a>
       </div>
     </div>
     <div class="shelf-ornament">
@@ -936,8 +886,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
       <span class="ornament-label">Hourglass</span>
     </div>
   </div>
-
-  <div class="book-container book-4 reveal-item" data-category="academic" data-url="/shrinkflation-detective/" data-bg="linear-gradient(160deg,#0d0b07,#19150a,#3a2f10)" data-title="Shrinkflation Detective">
+<div class="book-container book-4" data-category="academic" data-url="/shrinkflation-detective/" data-bg="linear-gradient(160deg,#0d0b07,#19150a,#3a2f10)" data-title="Shrinkflation Detective">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
@@ -982,7 +931,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         <i class="fas fa-search" style="color:#888;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-search"></use></svg></i>
         <h4>Shrinkflation Detective</h4>
         <p>A retail price integrity engine that compares package sizes and price per unit over time</p>
-        <button class="btn-view-story btn-story-dark" onclick="openBookCard(this)">✦ Read the Tale</button>
+        <a class="btn-view-story btn-story-dark" href="/shrinkflation-detective/">✦ Read the Tale</a>
       </div>
     </div>
     <div class="shelf-ornament">
@@ -998,9 +947,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
       <span class="ornament-label">Loupe</span>
     </div>
   </div>
-
-  <!-- Same Wallet opens its own page once data-url points there -->
-  <div class="book-container book-10 reveal-item" data-category="academic" data-url="/under-construction.html" data-bg="linear-gradient(160deg,#1c130d,#5a2c10,#c4540f)" data-title="Same Wallet">
+<div class="book-container book-10" data-category="academic" data-url="/under-construction.html" data-bg="linear-gradient(160deg,#1c130d,#5a2c10,#c4540f)" data-title="Same Wallet">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
@@ -1057,7 +1004,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         <h4>Ad Auction Experiment Lab</h4>
         <p>When both halves of an A/B test spend one ad budget, the result can fool you</p>
         <small>with Toan Nguyen</small>
-        <button type="button" class="btn-view-story btn-story-wallet" onclick="openBookCard(this)">✦ Read the Tale</button>
+        <a class="btn-view-story btn-story-wallet" href="/under-construction.html">✦ Read the Tale</a>
       </div>
     </div>
     <div class="shelf-ornament">
@@ -1077,8 +1024,9 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
       <span class="ornament-label">Split coin</span>
     </div>
   </div>
-
-  <div class="book-container book-7 reveal-item" data-category="academic" data-url="/hiddencare/" data-bg="linear-gradient(160deg,#140704,#38150c,#522214)" data-title="HiddenCare">
+</div>
+<div class="case-tier" data-tier>
+<div class="book-container book-7" data-category="academic" data-url="/hiddencare/" data-bg="linear-gradient(160deg,#140704,#38150c,#522214)" data-title="HiddenCare">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
@@ -1123,7 +1071,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         <i class="fa-solid fa-heart-pulse" style="color:#ff7a45;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-heart-pulse"></use></svg></i>
         <h4>Algorithmic Epidemiology Lab</h4>
         <p>Evaluating proxy outcome bias in algorithmic diabetes screening across 12,459 CDC NHANES adults</p>
-        <button class="btn-view-story btn-story-coral" onclick="openBookCard(this)">✦ Read the Tale</button>
+        <a class="btn-view-story btn-story-coral" href="/hiddencare/">✦ Read the Tale</a>
       </div>
     </div>
     <div class="shelf-ornament">
@@ -1156,8 +1104,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
       <span class="ornament-label">Scales</span>
     </div>
   </div>
-
-  <div class="book-container book-3 reveal-item" data-category="academic" data-url="/projects/shadow-rent/" data-bg="linear-gradient(160deg,#1a0010,#7b1040,#c9477a)" data-title="Shadow Rent Index">
+<div class="book-container book-3" data-category="academic" data-url="/projects/shadow-rent/" data-bg="linear-gradient(160deg,#1a0010,#7b1040,#c9477a)" data-title="Shadow Rent Index">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
@@ -1201,7 +1148,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         <i class="fas fa-home" style="color:#c9477a;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-home"></use></svg></i>
         <h4>Data Story &amp; Dashboard</h4>
         <p>Automated ETL pipeline scraping live Madison rental listings to track housing inflation 6–9 months ahead of CPI</p>
-        <button class="btn-view-story btn-story-rose" onclick="openBookCard(this)">✦ Read the Tale</button>
+        <a class="btn-view-story btn-story-rose" href="/projects/shadow-rent/">✦ Read the Tale</a>
       </div>
     </div>
     <div class="shelf-ornament">
@@ -1227,8 +1174,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
       <span class="ornament-label">Scriptorium</span>
     </div>
   </div>
-
-  <div class="book-container book-2 reveal-item" data-category="academic" data-url="/projects/semiconductor-hr/" data-bg="linear-gradient(145deg,#2d0035,#6a0080,#00b4cc)" data-title="Semiconductor HR">
+<div class="book-container book-2" data-category="academic" data-url="/projects/semiconductor-hr/" data-bg="linear-gradient(145deg,#2d0035,#6a0080,#00b4cc)" data-title="Semiconductor HR">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
@@ -1269,7 +1215,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         <i class="fas fa-microchip" style="color:#7209b7;margin-bottom:8px;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-microchip"></use></svg></i>
         <h4>Vol 3, Issue 8 (2024)</h4>
         <p>Peer-reviewed publication</p>
-        <button class="btn-view-story btn-story-neon" onclick="openBookCard(this)">✦ Read the Tale</button>
+        <a class="btn-view-story btn-story-neon" href="/projects/semiconductor-hr/">✦ Read the Tale</a>
       </div>
     </div>
     <div class="shelf-ornament">
@@ -1296,8 +1242,9 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
       <span class="ornament-label">Sphaera</span>
     </div>
   </div>
-
-  <div class="book-container book-1 reveal-item" data-category="academic" data-url="/projects/tech-layoffs/" data-bg="linear-gradient(160deg,#0a1520,#1a3a55)" data-title="Tech Layoffs Analysis">
+</div>
+<div class="case-tier" data-tier>
+<div class="book-container book-1" data-category="academic" data-url="/projects/tech-layoffs/" data-bg="linear-gradient(160deg,#0a1520,#1a3a55)" data-title="Tech Layoffs Analysis">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
@@ -1341,7 +1288,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
       <div class="inside-pages">
         <h4>Data Story &amp; Dashboard</h4>
         <p>End-to-end analysis predicting tech layoff trends using Random Forest &amp; macro indicators (GDP, CPI, rates)</p>
-        <button class="btn-view-story btn-story-blue" onclick="openBookCard(this)">✦ Read the Tale</button>
+        <a class="btn-view-story btn-story-blue" href="/projects/tech-layoffs/">✦ Read the Tale</a>
       </div>
     </div>
     <div class="shelf-ornament">
@@ -1364,8 +1311,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
       <span class="ornament-label">Spyglass</span>
     </div>
   </div>
-
-  <div class="book-container book-6 reveal-item" data-category="recreational" data-url="/projects/pisces-space-journey/" data-bg="linear-gradient(160deg,#141040,#4a1f7a,#146a86)" data-title="Pisces: Space Journey">
+<div class="book-container book-6" data-category="recreational" data-url="/projects/pisces-space-journey/" data-bg="linear-gradient(160deg,#141040,#4a1f7a,#146a86)" data-title="Pisces: Space Journey">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
@@ -1397,7 +1343,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         <span class="ps-page-label">Chart your destiny</span>
         <h4>Pisces:<br>Space Journey</h4>
         <p>Pilot a starship through hostile constellations and forge a combat build with zodiac sigils.</p>
-        <button class="btn-view-story btn-story-blue" onclick="openBookCard(this)">✦ Read the Tale</button>
+        <a class="btn-view-story btn-story-blue" href="/projects/pisces-space-journey/">✦ Read the Tale</a>
       </div>
     </div>
     <div class="shelf-ornament">
@@ -1419,8 +1365,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
       <span class="ornament-label">Starship</span>
     </div>
   </div>
-
-  <div class="book-container book-9 reveal-item" data-category="recreational" data-url="/under-construction.html" data-bg="linear-gradient(160deg,#1c1813,#4a3a2a,#8a3326)" data-title="Sand Stratagem">
+<div class="book-container book-9" data-category="recreational" data-url="/under-construction.html" data-bg="linear-gradient(160deg,#1c1813,#4a3a2a,#8a3326)" data-title="Sand Stratagem">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
@@ -1472,7 +1417,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         </svg>
         <h4>Sand Stratagem</h4>
         <p>Become the War Immortal. Raise your army and command your generals.</p>
-        <button type="button" class="btn-view-story btn-story-seal" onclick="openBookCard(this)">✦ Read the Tale</button>
+        <a class="btn-view-story btn-story-seal" href="/under-construction.html">✦ Read the Tale</a>
       </div>
     </div>
     <div class="shelf-ornament" aria-hidden="true">
@@ -1481,134 +1426,10 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
     </div>
   </div>
 </div>
-
-<script>
-(function () {
-  // each tab shows one category: leaving books fade out together, then incoming ones rise one by one, using opacity and transform only
-  var tabs = document.querySelectorAll('.shelf-tab');
-  var bar = document.querySelector('.shelf-filter');
-  var books = document.querySelectorAll('.bookshelf .book-container');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var current = 'all';
-  var run = 0;
-  function apply(filter) {
-    var id = ++run;
-    current = filter;
-    tabs.forEach(function (t, i) {
-      var on = t.dataset.filter === filter;
-      t.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (on) bar.style.setProperty('--i', i);
-    });
-    books.forEach(function (b) { b.getAnimations().forEach(function (a) { a.cancel(); }); });
-    var leaving = [];
-    var entering = [];
-    books.forEach(function (b) {
-      var show = filter === 'all' || b.dataset.category === filter;
-      if (show && b.hidden) entering.push(b);
-      else if (!show && !b.hidden) leaving.push(b);
-    });
-    function enter() {
-      if (id !== run) return;
-      entering.forEach(function (b, i) {
-        b.classList.add('reveal-visible');
-        b.hidden = false;
-        if (reduce) return;
-        b.animate(
-          [{ opacity: 0, transform: 'translateY(22px) scale(.94)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }],
-          { duration: 380, delay: i * 55, easing: 'cubic-bezier(.25,1,.5,1)', fill: 'backwards' }
-        );
-      });
-    }
-    if (reduce || !leaving.length) {
-      leaving.forEach(function (b) { b.hidden = true; });
-      enter();
-      return;
-    }
-    var anims = leaving.map(function (b) {
-      return b.animate(
-        [{ opacity: 1, transform: 'translateY(0) scale(1)' }, { opacity: 0, transform: 'translateY(10px) scale(.96)' }],
-        { duration: 180, easing: 'ease-in', fill: 'forwards' }
-      );
-    });
-    Promise.all(anims.map(function (a) { return a.finished; })).then(function () {
-      if (id !== run) return;
-      leaving.forEach(function (b) { b.hidden = true; });
-      anims.forEach(function (a) { a.cancel(); });
-      enter();
-    }).catch(function () {});
-  }
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () { if (t.dataset.filter !== current) apply(t.dataset.filter); });
-  });
-})();
-</script>
-
-<!-- shared book overlay -->
-<script>
-function openBookCard(btn) {
-  var c = btn.closest('.book-container');
-  if (!c || !c.dataset.url) return;
-  // uses the centre of the book as the click position
-  var r = c.getBoundingClientRect();
-  var fakeEvent = {clientX: r.left+r.width/2, clientY: r.top+r.height/2, preventDefault:function(){}};
-  anBookOpen(c.dataset.url, c.dataset.bg, c.dataset.title, fakeEvent);
-}
-// phones centre the open spread, wider screens shift it only as far as the back cover passes the left edge
-document.querySelectorAll('.book-container').forEach(function (book) {
-  function fit() {
-    var shelf = book.offsetParent;
-    if (!shelf) return;
-    var half = book.offsetWidth / 2;
-    var center = shelf.getBoundingClientRect().left + shelf.clientLeft + book.offsetLeft + half;
-    var openLeft = center - 1.03 * (half + book.querySelector('.front-cover').offsetWidth);
-    var shift = window.matchMedia('(max-width: 640px)').matches ? Math.round(half) : Math.max(0, Math.ceil(8 - openLeft));
-    book.style.setProperty('--open-shift', shift + 'px');
-  }
-  book.addEventListener('pointerenter', fit);
-  book.addEventListener('focusin', fit);
-  // the button lies under the cover, so a press counts only when the cover was almost fully open as the press began
-  var cover = book.querySelector('.front-cover'), turned = false;
-  book.addEventListener('pointerdown', function () { turned = new DOMMatrix(getComputedStyle(cover).transform).m11 < -0.97; }, true);
-  book.addEventListener('click', function (e) {
-    if (e.detail && !turned && e.target.closest('a,button')) { e.preventDefault(); e.stopPropagation(); }
-  }, true);
-});
-window.addEventListener('pageshow',function(){
-  document.body.style.overflow='';
-  var ov=document.getElementById('an-overlay');
-  var bk=document.getElementById('an-book');
-  if(ov){ov.style.opacity='0';ov.style.pointerEvents='none';}
-  if(bk)anBookReset(bk);
-});
-</script>
-
-<style>
-#an-overlay{position:fixed;inset: 0;width:100%;height:100%;background:rgba(2,1,10,.97);backdrop-filter:blur(20px);z-index:999999;display:block;opacity:0;pointer-events:none;transition:opacity .25s;perspective:1400px;overflow: hidden;}
-#an-book{width:220px;height:340px;position:absolute;top:50%;left:50%;transform-style:preserve-3d;transform:translate(-50%,-50%) scale(0);}
-.ab-layer{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:5px 14px 14px 5px;transform-origin:left center;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,0,.2,1);}
-#ab-back{background:#06031a;transform:translateZ(-6px);z-index:1;}
-#ab-p1{background:linear-gradient(to left,#cec6ae,#eae4d4);border:1px solid #c5bcaa;transform:translateZ(-4px);z-index:2;}
-#ab-p2{background:linear-gradient(to right,#d5cdb8,#ede8dc);border:1px solid #c5bcaa;transform:translateZ(-2px);z-index:3;}
-#ab-p3{background:linear-gradient(to left,#d2cabc,#e8e4d8);border:1px solid #c5bcaa;transform:translateZ(0);z-index:4;}
-#ab-front{border:1px solid rgba(201,162,39,.4);box-shadow:0 0 32px rgba(0,0,0,.7),0 0 22px rgba(201,162,39,.4);display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;transform:translateZ(2px);z-index:5;}
-#ab-front h3{color:#fff!important;font-family:'Cinzel Decorative',serif!important;font-size:1.25rem!important;text-shadow:0 0 16px rgba(255,255,255,.8)!important;margin:0!important;pointer-events:none!important;line-height:1.4!important;}
-</style>
-<div id="an-overlay">
-  <div id="an-book">
-    <div id="ab-back" class="ab-layer"></div>
-    <div id="ab-p1"   class="ab-layer"></div>
-    <div id="ab-p2"   class="ab-layer"></div>
-    <div id="ab-p3"   class="ab-layer"></div>
-    <div id="ab-front" class="ab-layer"><h3 id="ab-title"></h3></div>
-  </div>
 </div>
-<script>
-window.addEventListener('pageshow',function(){
-  document.body.style.overflow='';
-  var ov=document.getElementById('an-overlay'),bk=document.getElementById('an-book');
-  if(ov){ov.style.opacity='0';ov.style.pointerEvents='none';}
-  if(bk&&typeof anBookReset==='function')anBookReset(bk);
-});
-</script>
+<div class="case-base" aria-hidden="true"><svg viewBox="0 0 900 55" preserveAspectRatio="none"><path d="M6 1H894V12L881 18V38H815L798 52H102L85 38H19V18L6 12Z" fill="url(#case-lacquer)" stroke="var(--case-edge)" stroke-width="2"/><path d="M20 12H880M31 20H869M98 39H802" stroke="url(#case-pearl)" fill="none" stroke-width="1.8"/><path d="M270 30H410L450 42L490 30H630M292 35H405L450 47L495 35H608" stroke="url(#case-pearl)" stroke-width="1" fill="none"/><path d="M450 25L460 34L450 43L440 34Z" fill="url(#case-pearl)"/></svg></div>
+</div>
+
+<script src="{{ '/assets/js/bookcase.js' | relative_url }}?v=1" defer></script>
 
 {% include write-door.html %}
