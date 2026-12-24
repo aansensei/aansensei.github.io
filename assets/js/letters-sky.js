@@ -7,6 +7,7 @@
   const post = document.querySelector('[data-letter-post]');
   const cards = root ? [...root.querySelectorAll('[data-letter]')] : [];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const lift = document.querySelector('.lift');
   const support = 'PageSwapEvent' in window && 'PageRevealEvent' in window;
   const TTL = 300000;
   const key = 'letters-sky-return';
@@ -24,9 +25,9 @@
   const release = a => { if (a) a.finished.then(() => a.cancel(), () => {}); };
   const plainClick = e => !e.defaultPrevented && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey;
   const SAY = {
-    en: { back: n => 'Back to ' + n, '/': 'Home', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': 'all letters', last: 'the last page', night: 'Switch to night', day: 'Switch to day', pick: 'Language' },
-    vi: { back: n => 'Về ' + n, '/': 'trang chủ', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': 'tất cả thư', last: 'trang trước', night: 'Chuyển sang đêm', day: 'Chuyển sang ngày', pick: 'Ngôn ngữ' },
-    ja: { back: n => n + 'へ｛戻｜もど｝る', '/': 'ホーム', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': '｛手紙｜てがみ｝の｛一覧｜いちらん｝', last: '｛前｜まえ｝のページ', night: '夜にする', day: '昼にする', pick: '言語' }
+    en: { top: 'Back to top', back: n => 'Back to ' + n, '/': 'Home', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': 'all letters', last: 'the last page', night: 'Switch to night', day: 'Switch to day', pick: 'Language' },
+    vi: { top: 'Về đầu thư', back: n => 'Về ' + n, '/': 'trang chủ', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': 'tất cả thư', last: 'trang trước', night: 'Chuyển sang đêm', day: 'Chuyển sang ngày', pick: 'Ngôn ngữ' },
+    ja: { top: '一番上に戻る', back: n => n + 'へ｛戻｜もど｝る', '/': 'ホーム', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': '｛手紙｜てがみ｝の｛一覧｜いちらん｝', last: '｛前｜まえ｝のページ', night: '夜にする', day: '昼にする', pick: '言語' }
   };
   const say = () => SAY[html.lang] || SAY.en;
   function readTheme() {
@@ -174,6 +175,7 @@
     tongues.forEach(t => { t.hidden = t.lang !== own; });
     write(back.querySelector('[data-back-name]'), say().back(say()[backPath] || say().last));
     document.querySelector('.mode').setAttribute('aria-label', say()[day() ? 'night' : 'day']);
+    if (lift) lift.setAttribute('aria-label', say().top);
     const pick = choices.find(c => c.dataset.tongue === to);
     choices.forEach(c => c.setAttribute('aria-checked', String(c === pick)));
     langNow.querySelector('.stamp').className = 'stamp stamp-' + to; langNow.querySelector('span').textContent = pick.textContent;
@@ -394,5 +396,50 @@
     else if(e.viewTransition)skip(e.viewTransition);
   });
   addEventListener('pageshow',e=>{if(e.persisted&&root){if(!support)reset();else setTimeout(()=>{if(busy||transitioning)reset();},1500);}});
+  // The balloon waits past the first screen and carries the reader back to the top. Where it would sit over the words it only comes when the reader scrolls up.
+  if (lift) {
+    const narrow = matchMedia('(max-width:979px)');
+    let last = scrollY, flying = false;
+    const look = () => {
+      const y = scrollY, far = y > innerHeight * .8;
+      if (!far) flying = false;
+      if (Math.abs(y - last) > 6 || !far) {
+        lift.classList.toggle('is-here', far && !flying && (!narrow.matches || y < last));
+        last = y;
+      }
+    };
+    // The burner flares, the balloon dips and climbs out of view shedding petals or sparks, clouds rush down past it, and the wax seal hops on arrival.
+    const rise = () => {
+      if (calm.matches) return;
+      const from = lift.getBoundingClientRect(), air = document.createElement('div'), high = innerHeight + 220;
+      const add = (kind, x, y) => { const el = document.createElement('i'); el.className = kind; el.style.left = x + 'px'; el.style.top = y + 'px'; air.append(el); return el; };
+      air.className = 'ascent'; air.setAttribute('aria-hidden', 'true');
+      const wide = innerWidth > 700;
+      [[-.05, 0, 'a'], [.72, 90, 'b'], [.1, 230, 'c'], [.86, 330, 'a'], [.42, 430, 'c'], [-.08, 520, 'b']].slice(0, wide ? 6 : 4).forEach(([x, wait, kind]) => {
+        animate(add('gust ' + kind, innerWidth * x, -210), [{ transform: 'none' }, { transform: `translateY(${high + 210}px)` }], 620, wait, 'cubic-bezier(.35,.1,.7,.9)');
+      });
+      for (let i = 0; i < 16; i++) {
+        const side = (Math.random() - .5) * 90, wait = 120 + i * 34, up = Math.max(0, i - 3) ** 2 * 3.2;
+        animate(add('crumb k' + i % 3, from.left + 20 + (Math.random() - .5) * 26, Math.max(-20, from.top + 52 - up)), [{ transform: 'none', opacity: 0 }, { transform: `translate(${side * .4}px,14px)`, opacity: 1, offset: .15 }, { transform: `translate(${side}px,${90 + Math.random() * 90}px)`, opacity: 0 }], 900, wait, 'linear');
+      }
+      body.append(air);
+      lift.classList.add('is-lit');
+      const seen = { opacity: 1, visibility: 'visible' };
+      release(animate(lift, [{ transform: 'none', ...seen }, { transform: 'translateY(9px) scale(1.06,.93)', ...seen, offset: .16 }, { transform: 'translate(-7px,-24vh) scale(.97,1.04)', ...seen, offset: .52 }, { transform: 'translate(4px,-110vh)', ...seen }], 1150, 0, 'cubic-bezier(.45,.05,.75,.6)'));
+      setTimeout(() => { air.remove(); lift.classList.remove('is-lit'); }, 1700);
+      const seal = post.querySelector('.head .seal');
+      if (seal) release(animate(seal, [{ transform: 'none' }, { transform: 'translateY(-14px) rotate(-7deg)', offset: .4 }, { transform: 'translateY(0) scale(1.07,.92)', offset: .72 }, { transform: 'none' }], 560, 860));
+    };
+    lift.hidden = false;
+    addEventListener('scroll', look, { passive: true });
+    lift.addEventListener('click', e => {
+      flying = true;
+      lift.classList.remove('is-here');
+      rise();
+      scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+      if (!e.detail) post.querySelector('.back').focus({ preventScroll: true });
+    });
+    look();
+  }
   document.querySelectorAll('[data-wallet]').forEach(w=>{const s=w.querySelector('input');function calc(){const v=Math.min(65,Math.max(35,Number(s.value)))/100;if(Number(s.value)!==v*100)s.value=v*100;const up=Math.round((v/(1-v)-1)*100);w.querySelector('[data-share]').textContent=`${+(v*100).toFixed(1)}%`;w.querySelector('.n').style.width=`${v*100}%`;w.querySelector('[data-lift]').textContent=`${up<0?'\u2212'+-up:'+'+up}%`;}s.addEventListener('input',calc);calc();});
 })();

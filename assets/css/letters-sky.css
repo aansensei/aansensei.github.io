@@ -401,3 +401,13 @@ html:lang(ja) .letters :is(.head h1,.big h2,.small h3){word-break:auto-phrase}ht
 [data-art="airship-move-day.png"]{background-image:var(--art-airship-move-day,none)}
 [data-art="airship-move-night.png"]{background-image:var(--art-airship-move-night,none)}
 .letters .when{display:block;font-weight:500;font-size:.94em}
+/* The balloon of a letter page goes back to the top. It floats beside the sheet, or over its corner on narrow screens. */
+.lift{position:fixed;z-index:5;right:max(18px,calc(50vw - 474px));bottom:26px;width:48px;height:68px;padding:0;border:0;background:url(../images/letters-sky/balloon-night.png) 0 0/100% 100%;image-rendering:pixelated;opacity:0;visibility:hidden;transform:translateY(40px);transition:opacity .3s,transform .5s cubic-bezier(.2,.9,.3,1),visibility 0s .5s}
+body.an-day-mode .lift{background-image:url(../images/letters-sky/balloon-day.png)}.lift[hidden]{display:none}
+.lift.is-here{opacity:1;visibility:visible;transform:none;transition-delay:0s;animation:lift-bob 3.6s .5s ease-in-out infinite}.lift.is-here:hover{animation-play-state:paused}.lift:focus-visible{outline:2px solid var(--glow,#0c7f95);outline-offset:6px}
+@keyframes lift-bob{50%{transform:translateY(-6px)}}
+.lift::after{content:"";position:absolute;left:20px;top:40px;width:8px;height:12px;background:linear-gradient(#ffd66b 0 6px,#f4a726 0);opacity:0}.lift.is-lit::after{opacity:1;animation:lift-flame .12s steps(2) infinite}@keyframes lift-flame{50%{height:18px}}
+.ascent{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none;image-rendering:pixelated}.ascent i{position:absolute;display:block}
+.gust{opacity:.94;background:0 0/100% 100% no-repeat}.gust.a{width:232px;height:96px;background-image:url(../images/letters-sky/cloud-a-night.png)}body.an-day-mode .gust.a{background-image:url(../images/letters-sky/cloud-a-day.png)}.gust.b{width:152px;height:68px;background-image:url(../images/letters-sky/cloud-b-night.png)}body.an-day-mode .gust.b{background-image:url(../images/letters-sky/cloud-b-day.png)}.gust.c{width:104px;height:48px;background-image:url(../images/letters-sky/cloud-c-night.png)}body.an-day-mode .gust.c{background-image:url(../images/letters-sky/cloud-c-day.png)}
+.crumb{width:6px;height:6px;background:#ffe9a8}.crumb.k1{background:#8fe6f1}.crumb.k2{background:#f3cf62}body.an-day-mode .crumb{background:#ffb7cb}body.an-day-mode .crumb.k1{background:#fff}body.an-day-mode .crumb.k2{background:#f48fb0}
+@media(max-width:979px){.lift{right:10px;bottom:18px}}@media(max-width:700px){.gust{transform-origin:0 0;zoom:.6}}@media(prefers-reduced-motion:reduce){.lift,.lift.is-here{transition:none;animation:none}}@media print{.lift{display:none}}
