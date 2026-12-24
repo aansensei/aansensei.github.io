@@ -112,28 +112,31 @@ description: "Asking rent moves first and official CPI rent follows about 13 mon
     <p><em>Figure 2: The forecast, and how the same method would have done in the past.</em></p>
 
     <h2 id="4-dashboard">4. The Madison Dashboard</h2>
-    <p>Pick bedrooms, an area, a price band or a move in month, and every number and chart follows. It shows the median rent with a 95% interval, a box plot of the selection against all homes, the total asking rent by area, and the income a rent would need at 30% of pay. The listing table can be downloaded as a CSV file.</p>
-    <img src="/assets/images/shadow-rent/dashboard.webp" alt="Dashboard filters, six headline figures and a box plot of 264 listed homes" width="1200" height="1005" loading="lazy">
-    <p><em>Figure 3: The homes listed on December 24, 2026, before any filter.</em></p>
+    <p>Pick bedrooms, an area, a price band or a move in month, and every number and chart follows. It shows the median rent with a 95% interval, the lowest and highest rent, a box plot of the selection against all homes, the total asking rent by area, and the income a rent would need at 30% of pay. The listing table can be downloaded as a CSV file.</p>
+    <img src="/assets/images/shadow-rent/dashboard.webp" alt="Dashboard filters, eight headline figures and a box plot of 264 listed homes" width="1200" height="998" loading="lazy">
+    <p><em>Figure 3: The homes one landlord listed on December 24, 2026, before any filter.</em></p>
+    <p>Those homes come from a single landlord, so a second source gives the wider picture around campus and downtown: <strong>1,328 floor plans in 493 buildings</strong> from many landlords on December 24, 2026, with 30% already marked rented. Some buildings appear in both lists, so the two are shown apart and never added together. Prices that are plainly per person are left out.</p>
+    <img src="/assets/images/shadow-rent/market.webp" alt="A table of floor plans by number of bedrooms, with the lowest, median and highest advertised rent" width="1200" height="579" loading="lazy">
+    <p><em>Figure 4: The second source, from studios to homes with five or more bedrooms.</em></p>
 
     <h2 id="5-price">5. A Fair Price</h2>
     <p>What should a home like this ask? A regression on the log of rent looks at floor area, bedrooms, bathrooms, area, building type and whether the home is open now. Fitted on 263 listings, it explains 86% of the differences in rent (R² 0.86), and its typical miss on a home it has not seen is 11.8%.</p>
     <p>The estimate sits next to comparable listings, and the page says when the two disagree.</p>
     <img src="/assets/images/shadow-rent/estimate.webp" alt="Sliders for a 700 square foot one bedroom home, with an estimate of 1,662 dollars and a range" width="1200" height="705" loading="lazy">
-    <p><em>Figure 4: An estimate with its range. Here the model and the comparable homes disagree, so the page tells you to trust it less.</em></p>
+    <p><em>Figure 5: An estimate with its range. Here the model and the comparable homes disagree, so the page tells you to trust it less.</em></p>
     <p>For a simpler question, is my rent normal, you can type in a rent and see where it falls among today's listings, one dot for each home.</p>
     <img src="/assets/images/shadow-rent/rent-check.webp" alt="A row of dots, one for each listed home, with a line marking a rent of 1,400 dollars" width="1200" height="660" loading="lazy">
-    <p><em>Figure 5: A rent of $1,400 against the one bedroom homes listed on December 24, 2026.</em></p>
+    <p><em>Figure 6: A rent of $1,400 against the one bedroom homes listed on December 24, 2026.</em></p>
 
     <h2 id="6-madison">6. Madison in 3D</h2>
     <p>Each ZIP code gets a pillar as tall as its typical asking rent, standing on ground colored by the change over a year. You can turn the map, play the years to watch the pillars grow, or zoom in on the UW campus. In November 2026 the metro was up 1.2% from a year earlier, and the downtown ZIP code (53703) had a typical asking rent of $2,083.</p>
     <img src="/assets/images/shadow-rent/madison.webp" alt="A 3D map of Madison ZIP codes with a rent pillar on each and the UW campus in red" width="1200" height="951" loading="lazy">
-    <p><em>Figure 6: The Madison map. Campus outline © OpenStreetMap contributors.</em></p>
+    <p><em>Figure 7: The Madison map. Campus outline © OpenStreetMap contributors.</em></p>
 
     <h2 id="7-pipeline">7. How It Runs</h2>
     <p>The whole project runs without a server, a database or my laptop. <strong>GitHub Actions</strong> is scheduled to do this every day:</p>
     <ol>
-      <li><strong>Collect:</strong> A Python script reads the public sources and saves a dated copy in the repository.</li>
+      <li><strong>Collect:</strong> A Python script reads four public sources and saves a dated copy in the repository.</li>
       <li><strong>Build:</strong> A second script computes the delay, the forecast, its backtest and the price model, then writes the file the page reads.</li>
       <li><strong>Publish:</strong> A <strong>React and TypeScript</strong> page, with charts drawn by hand in SVG and the map in <strong>three.js</strong>, goes out on <strong>GitHub Pages</strong>.</li>
     </ol>
@@ -142,8 +145,9 @@ description: "Asking rent moves first and official CPI rent follows about 13 mon
       <li><strong>Zillow Research:</strong> typical asking rent for the United States, the Madison metro and its ZIP codes.</li>
       <li><strong>FRED:</strong> CPI rent of primary residence, from the Bureau of Labor Statistics.</li>
       <li><strong>Madison Property Management:</strong> the asking rent of each home it lists. The collector asks for one page a day under its own name and stops if <code>robots.txt</code> says no.</li>
-      <li><strong>Census TIGERweb:</strong> the outlines of ZIP codes and lakes.</li>
-      <li><strong>OpenStreetMap:</strong> the outline of the UW campus.</li>
+      <li><strong>Madison Campus and Downtown Apartments:</strong> advertised rent and rented status of each floor plan, from many landlords in ZIP codes 53703, 53715 and 53726.</li>
+      <li><strong>Census TIGERweb:</strong> the outlines of ZIP codes and lakes, fetched once.</li>
+      <li><strong>OpenStreetMap:</strong> the outline of the UW campus, fetched once.</li>
     </ul>
 
     <h2 id="8-version-one">8. What Version One Got Wrong</h2>
@@ -160,14 +164,16 @@ description: "Asking rent moves first and official CPI rent follows about 13 mon
       <li>Asking rents are not signed rents, and they are not what current tenants pay.</li>
       <li>There is no CPI for Madison, so the delay is measured for the whole country.</li>
       <li>One large swing, from 2021 to 2023, drives most of the fit, and the forecast leans on that same swing.</li>
-      <li>The daily listings come from one landlord, mostly near campus and downtown, so they are a sample and not the whole city. That record starts on December 24, 2026.</li>
+      <li>The home by home list, which also feeds the price model, comes from one landlord, mostly near campus and downtown. It is a sample and not the whole city.</li>
+      <li>The second source gives advertised ranges for floor plans, not one rent for each home.</li>
+      <li>The daily local record starts on December 24, 2026.</li>
     </ul>
 
     <h2 id="10-future">10. Future Directions</h2>
     <p>Three items from my old list are done: the CPI comparison is now the heart of the site, there is a forecast, and nothing depends on my computer being on. These are still open:</p>
     <ul>
       <li><strong>Multi-City Expansion:</strong> Run the same pipeline for other university towns like Ann Arbor, Austin, and Boulder.</li>
-      <li><strong>More Local Sources:</strong> Add listings beyond one landlord to reduce the bias of a single company.</li>
+      <li><strong>Wider Local Coverage:</strong> Add listings from the rest of the city, since both local sources lean toward campus and downtown.</li>
       <li><strong>Scoring the Forecast:</strong> Compare each recorded forecast with the official number once it is published.</li>
     </ul>
   </div>
