@@ -1566,6 +1566,12 @@ document.querySelectorAll('.book-container').forEach(function (book) {
   }
   book.addEventListener('pointerenter', fit);
   book.addEventListener('focusin', fit);
+  // the button lies under the cover, so a press counts only when the cover was almost fully open as the press began
+  var cover = book.querySelector('.front-cover'), turned = false;
+  book.addEventListener('pointerdown', function () { turned = new DOMMatrix(getComputedStyle(cover).transform).m11 < -0.97; }, true);
+  book.addEventListener('click', function (e) {
+    if (e.detail && !turned && e.target.closest('a,button')) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
 });
 window.addEventListener('pageshow',function(){
   document.body.style.overflow='';
