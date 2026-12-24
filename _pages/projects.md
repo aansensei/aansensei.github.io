@@ -272,12 +272,12 @@ description: "Data storytelling projects by Cao Thien An Nguyen, from tech layof
 @media(max-width:640px){.book-10 .inside-pages small{font-size:.66rem!important;margin-top:2px!important;}.book-10 .sw-name{font-size:.72rem;}.book-10 .sw-emblem{width:56px;margin-bottom:2px;}}
 @media(prefers-reduced-motion:reduce){.book-10 .sw-half{animation:none;}}
 
-.cover-content{backface-visibility:hidden;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:38px 8px 22px 24px;}
+.cover-content{backface-visibility:hidden;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:38px 18px 22px 34px;}
 .cvf-a{position:absolute;top:11px;left:22px;right:6px;bottom:8px;border:1.5px solid rgba(201,162,39,.58);pointer-events:none;z-index:25;}
 .cvf-b{position:absolute;top:14px;left:25px;right:9px;bottom:11px;border:5px solid transparent;border-image:repeating-linear-gradient(45deg,rgba(201,162,39,.28) 0,rgba(201,162,39,.28) 1px,transparent 1px,transparent 5px) 5 stretch;pointer-events:none;z-index:25;}
 .cvf-c{position:absolute;top:20px;left:31px;right:15px;bottom:17px;border:1px solid rgba(201,162,39,.38);pointer-events:none;z-index:25;}
 .cvf-tp,.cvf-bp{position:absolute;left:44px;right:28px;height:5px;background:linear-gradient(to right,transparent,rgba(201,162,39,.20) 25%,rgba(201,162,39,.20) 75%,transparent);border-top:1px solid rgba(201,162,39,.18);border-bottom:1px solid rgba(201,162,39,.18);pointer-events:none;z-index:25;}
-.cvf-tp{top:31px;}.cvf-bp{bottom:28px;}
+.cvf-tp{top:23px;}.cvf-bp{bottom:28px;}
 .cv-c{position:absolute;pointer-events:none;z-index:26;overflow:visible;}
 .cv-c-tl{top:8px;left:19px;}.cv-c-tr{top:8px;right:3px;}.cv-c-bl{bottom:5px;left:19px;}.cv-c-br{bottom:5px;right:3px;}
 
@@ -350,7 +350,7 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
   .cvf-a{top:9px;left:20px;right:5px;bottom:7px;}
   .cvf-b{top:11px;left:22px;right:8px;bottom:9px;border-width:4px;}
   .cvf-c{top:16px;left:27px;right:12px;bottom:14px;}
-  .cvf-tp{top:25px;left:38px;right:23px;height:4px;}
+  .cvf-tp{top:18px;left:38px;right:23px;height:4px;}
   .cvf-bp{bottom:23px;left:38px;right:23px;height:4px;}
   .cv-c{width:28px!important;height:28px!important;}
   .cv-c-tl{top:6px;left:16px;}.cv-c-tr{top:6px;right:2px;}
@@ -377,7 +377,7 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
   .cvf-a{top:7px;left:18px;right:5px;bottom:6px;}
   .cvf-b{top:9px;left:20px;right:7px;bottom:8px;border-width:3px;}
   .cvf-c{top:13px;left:24px;right:11px;bottom:12px;}
-  .cvf-tp{top:22px;left:34px;right:20px;height:3px;}
+  .cvf-tp{top:15px;left:34px;right:20px;height:3px;}
   .cvf-bp{bottom:20px;left:34px;right:20px;height:3px;}
   .cv-c{width:24px!important;height:24px!important;}
   .cv-c-tl{top:5px;left:15px;}.cv-c-tr{top:5px;right:2px;}
@@ -500,23 +500,6 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
 @media(max-width:400px){
   .shelf-ornament{width:26px;right:5px;bottom:-16px;}
 }
-.shelf-filter{--pad:4px;--gap:2px;--i:0;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);box-sizing:border-box;width:min(100%,460px);margin:4px auto 26px;padding:var(--pad);border-radius:999px;background:linear-gradient(180deg,rgba(255,236,170,.07),rgba(255,236,170,0) 70%),rgba(12,10,32,.62);border:1px solid rgba(201,162,39,.55);box-shadow:inset 0 1px 0 rgba(255,236,170,.16),inset 0 -1px 0 rgba(0,0,0,.35),0 6px 20px rgba(0,0,0,.32);}
-.shelf-tab{position:relative;z-index:1;-webkit-appearance:none;appearance:none;min-height:38px;padding:0 4px 0 calc(4px + .2em);border:0;border-radius:999px;cursor:pointer;white-space:nowrap;font-family:"Cormorant Garamond",serif;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#e8d9a8;background:transparent;transition:color .6s ease,background-color .3s ease;-webkit-tap-highlight-color:transparent;}
-.shelf-tab:hover{background-color:rgba(240,200,74,.12);}
-.shelf-thumb{position:absolute;z-index:0;top:var(--pad);bottom:var(--pad);left:var(--pad);width:calc((100% - 2 * var(--pad) - 2 * var(--gap)) / 3);border-radius:999px;pointer-events:none;background:linear-gradient(180deg,#f9db6f 0%,#dcab20 52%,#b98a17 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(120,80,0,.35),0 2px 12px rgba(240,200,74,.38);transform:translateX(calc(var(--i) * (100% + var(--gap))));transition:transform .85s cubic-bezier(.22,1,.36,1);}
-.shelf-tab[aria-pressed="true"]:hover{background-color:transparent;}
-body.an-day-mode .shelf-thumb{background:linear-gradient(180deg,#43c4de 0%,#14a2c0 52%,#0a6a7e 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(5,60,75,.3),0 2px 12px rgba(10,116,144,.32);}
-.shelf-tab:focus:not(:focus-visible){outline:none;}
-.shelf-tab:focus-visible{outline:2px solid #f0c84a;outline-offset:2px;}
-.shelf-tab[aria-pressed="true"]{color:#1a1206;}
-body.an-day-mode .shelf-filter{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.25)),rgba(236,247,252,.82);border-color:rgba(10,116,144,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(10,116,144,.12),0 6px 20px rgba(10,116,144,.14);}
-body.an-day-mode .shelf-tab{color:#0a6a7e;}
-body.an-day-mode .shelf-tab:hover{background-color:rgba(10,116,144,.1);}
-body.an-day-mode .shelf-tab:focus-visible{outline-color:#0a7490;}
-body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
-@media(max-width:480px){.shelf-filter{--pad:4px;--gap:2px;border-radius:16px;}.shelf-thumb,.shelf-tab{border-radius:12px;}.shelf-tab{font-size:clamp(12px,3.6vw,15px);letter-spacing:.01em;text-transform:none;padding:0 1px;}}
-@media(pointer:coarse){.shelf-tab{min-height:44px;}}
-@media(prefers-reduced-motion:reduce){.shelf-tab,.shelf-thumb{transition:none;}}
 .book-container[hidden]{display:none!important;}
 
 
@@ -597,7 +580,7 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 .book-6 .ps-stardust{position:absolute;inset:14% 10% 35% 20%;pointer-events:none;background:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 82% 48%,#a4f3ec 0 1px,transparent 2px),radial-gradient(circle at 65% 13%,#eed4a7 0 .8px,transparent 1.5px),radial-gradient(circle at 32% 83%,#d9c5ff 0 1px,transparent 2px);animation:ps-twinkle 4s ease-in-out infinite alternate paused;}
 .book-6 .cv-vol{position:relative;background:#080b22d9;border:1px solid #d3bb8c66;border-radius:99px;padding:2px 7px;white-space:nowrap;color:#ded2b5!important;font-size:.47rem!important;letter-spacing:.2em!important;text-shadow:0 1px 4px #05071a,0 0 5px #05071a!important;}
 .book-6 .cv-spine{color:#e1e5ee!important;}
-.book-6 .ps-lettering{position:absolute;left:24px;right:8px;bottom:17px;padding:9px 2px 0;background:radial-gradient(ellipse 75% 62% at 50% 55%,#0b0828c4 30%,#0b082870 68%,#0b082800);}
+.book-6 .ps-lettering{position:absolute;left:24px;right:12px;bottom:24px;padding:9px 2px 0;background:radial-gradient(ellipse 75% 62% at 50% 55%,#0b0828c4 30%,#0b082870 68%,#0b082800);}
 .book-6 .cv-title,body.an-day-mode .book-6 .cv-title{font-size:.76rem!important;line-height:1.3!important;letter-spacing:.02em!important;color:#eef0ff!important;-webkit-text-fill-color:#eef0ff!important;text-shadow:0 1px 3px #000!important;margin:0!important;}
 .book-6 .cv-sub-rule{width:55%;border-color:#d3bb8c80;margin:7px auto!important;}
 .book-6 .cv-sub{font-size:.65rem!important;color:#c6cde0!important;letter-spacing:.01em!important;margin:0!important;}
@@ -621,14 +604,14 @@ body.an-day-mode .shelf-tab[aria-pressed="true"]{color:#fff;}
 .book-6.is-open .ps-stardust,.book-6.is-open .ps-medallion::after{animation-play-state:running;}
 @keyframes ps-twinkle{from{opacity:.3;}to{opacity:1;}}
 @keyframes ps-orbit{to{transform:rotate(360deg);}}
-@media(max-width:900px){.book-6 .ps-lettering{bottom:13px;}.book-6 .cv-sub{font-size:.59rem!important;}}
+@media(max-width:900px){.book-6 .ps-lettering{bottom:23px;}.book-6 .cv-sub{font-size:.59rem!important;}}
 @media(max-width:640px){
  .book-6 .cover-content{padding-top:10px!important;}.book-6 .cv-vol{font-size:.38rem!important;}
- .book-6 .ps-lettering{left:22px;right:7px;bottom:12px;padding-top:6px;}.book-6 .cv-title{font-size:.66rem!important;}.book-6 .cv-sub{font-size:.53rem!important;}.book-6 .cv-sub-rule{margin:4px auto!important;}
+ .book-6 .ps-lettering{left:21px;right:11px;bottom:22px;padding-top:6px;}.book-6 .cv-title{font-size:.66rem!important;}.book-6 .cv-sub{font-size:.53rem!important;}.book-6 .cv-sub-rule{margin:4px auto!important;}
  .book-6 .cover-back{padding:13px 22px 10px 8px;}.book-6 .ps-atlas-label{font-size:.47rem;}.book-6 .ps-atlas-caption{font-size:.51rem;margin-bottom:7px;}.book-6 .cover-back-tag{font-size:.42rem;padding:2px 4px;}.book-6 .cover-back-tags{gap:4px;}
  .book-6 .inside-pages{padding:13px 11px;}.book-6 .inside-pages p{font-size:.64rem!important;line-height:1.4!important;margin:6px 0!important;}.book-6 .btn-story-blue{font-size:.61rem;padding:6px 8px;margin-top:6px;}.book-6 .ps-page-label{font-size:.4rem;letter-spacing:.08em;}
 }
-@media(max-width:400px){.book-6 .cv-title{font-size:.6rem!important;}.book-6 .cv-sub{font-size:.48rem!important;}.book-6 .ps-lettering{bottom:10px;}.book-6 .inside-pages h4{font-size:.74rem!important;}.book-6 .inside-pages p{font-size:.6rem!important;}.book-6 .cover-back-tag{font-size:.39rem;}}
+@media(max-width:400px){.book-6 .cv-title{font-size:.6rem!important;}.book-6 .cv-sub{font-size:.48rem!important;}.book-6 .ps-lettering{bottom:20px;}.book-6 .inside-pages h4{font-size:.74rem!important;}.book-6 .inside-pages p{font-size:.6rem!important;}.book-6 .cover-back-tag{font-size:.39rem;}}
 @media(prefers-reduced-motion:reduce){.book-6 .ps-stardust,.book-6 .ps-medallion::after{animation:none;}}
 
 
@@ -693,7 +676,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
 
 .book-1{--glint:0.25s;}.book-2{--glint:0.37s;}.book-3{--glint:0.49s;}.book-4{--glint:0.61s;}.book-5{--glint:0.73s;}.book-6{--glint:0.85s;}.book-7{--glint:0.97s;}.book-8{--glint:1.09s;}.book-9{--glint:1.21s;}
 </style>
-<link rel="stylesheet" href="{{ '/assets/css/bookcase.css' | relative_url }}?v=1">
+<link rel="stylesheet" href="{{ '/assets/css/bookcase.css' | relative_url }}?v=2">
 
 
 <div class="shelf-filter" role="group" aria-label="Filter the collection">
@@ -705,31 +688,82 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
 
 <div class="bookshelf bookcase" aria-label="Project books">
 <div class="case-crown" aria-hidden="true">
-<svg viewBox="0 0 900 145" preserveAspectRatio="none" class="case-crown-art">
+<svg class="case-defs" width="0" height="0" aria-hidden="true">
   <defs>
-    <linearGradient id="case-lacquer" x1="0" y1="0" x2=".1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="var(--case-bright)"/><stop offset=".42" stop-color="var(--case-rail)"/><stop offset="1" stop-color="var(--case-deep)"/></linearGradient>
-    <linearGradient id="case-pearl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--pearl-a)"/><stop offset=".38" stop-color="var(--pearl-b)"/><stop offset=".7" stop-color="var(--pearl-c)"/><stop offset="1" stop-color="var(--pearl-a)"/></linearGradient>
-    <g id="case-tendril" fill="none" stroke="url(#case-pearl)" stroke-linecap="round">
-      <path d="M34 106 C103 106 105 56 161 56 S225 109 278 76 C312 56 320 28 370 34" stroke-width="2.6"/>
-      <path d="M60 109 C138 99 127 72 166 70 C211 68 226 119 288 86 S316 39 371 42" stroke-width="1"/>
-      <path d="M120 72 C100 76 78 53 88 37 C108 48 116 57 120 72Z M152 57 C145 42 150 32 169 22 C174 42 167 51 152 57Z M243 88 C229 70 237 58 253 52 C260 71 253 83 243 88Z M299 65 C294 44 307 31 325 28 C323 47 312 61 299 65Z" fill="url(#case-pearl)" stroke-width="1"/>
-      <path d="M53 105 C74 80 81 98 68 111 M202 79 C206 53 227 53 232 66 M343 43 C350 66 369 62 379 50" stroke-width="1.4"/>
-      <circle cx="88" cy="37" r="2.5" fill="url(#case-pearl)"/><circle cx="169" cy="22" r="2.5" fill="url(#case-pearl)"/><circle cx="252" cy="52" r="2.5" fill="url(#case-pearl)"/>
-    </g>
+    <linearGradient id="case-lacquer" x1=".18" y1="1" x2=".8" y2="0"><stop stop-color="var(--case-deep)"/><stop offset=".57" stop-color="var(--case-rail)"/><stop offset="1" stop-color="var(--case-bright)"/></linearGradient>
+    <linearGradient id="case-pearl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--pearl-a)"/><stop offset=".34" stop-color="var(--pearl-b)"/><stop offset=".66" stop-color="var(--pearl-c)"/><stop offset="1" stop-color="var(--pearl-a)"/></linearGradient>
+    <linearGradient id="case-sheen" x1="0" y1="0" x2="1" y2="0"><stop stop-color="var(--pearl-a)" stop-opacity="0"/><stop offset=".72" stop-color="var(--pearl-a)" stop-opacity=".32"/><stop offset="1" stop-color="var(--pearl-a)" stop-opacity="0"/></linearGradient>
+    <symbol id="case-lotus" viewBox="0 0 90 90">
+      <circle cx="45" cy="45" r="43" fill="var(--case-deep)" stroke="var(--pearl-a)" stroke-width="2"/>
+      <circle cx="45" cy="45" r="36" fill="none" stroke="var(--pearl-b)" stroke-width="1" stroke-dasharray="1 4"/>
+      <g stroke="var(--case-rail)" stroke-width="1" stroke-linejoin="round">
+        <path d="M45 64C13 64 11 44 14 33C30 35 40 47 45 64Z M45 64C77 64 79 44 76 33C60 35 50 47 45 64Z" fill="var(--pearl-c)"/>
+        <path d="M45 64C23 55 23 32 31 24C39 28 45 44 45 64Z M45 64C67 55 67 32 59 24C51 28 45 44 45 64Z" fill="var(--pearl-b)"/>
+        <path d="M45 64C30 48 33 30 45 15C57 30 60 48 45 64Z" fill="url(#case-pearl)"/>
+        <path d="M45 18V61M31 26L39 53M59 26L51 53M16 35L33 57M74 35L57 57" fill="none" stroke="var(--pearl-a)" opacity=".7"/>
+      </g>
+      <path d="M20 70Q45 80 70 70" fill="none" stroke="url(#case-pearl)" stroke-width="2"/>
+    </symbol>
+    <symbol id="case-leaf" viewBox="0 0 32 24">
+      <path d="M1 22Q3 3 31 1Q27 20 1 22Z" fill="url(#case-pearl)" stroke="var(--case-rail)" stroke-width="1"/>
+      <path d="M2 22L27 4M11 15L7 7M17 11L24 16" fill="none" stroke="var(--case-line)" stroke-width="1"/>
+    </symbol>
+    <symbol id="case-scroll" viewBox="0 0 360 100">
+      <g fill="none" stroke="url(#case-pearl)" stroke-linecap="round">
+        <path d="M3 94C70 94 71 37 137 37S208 92 265 54C291 36 312 23 356 18" stroke-width="2"/>
+        <path d="M19 88C63 80 90 49 135 49S211 101 278 60C302 46 321 33 351 30" stroke-width="1"/>
+        <path d="M43 77Q43 50 63 58T74 78M175 61Q168 36 190 34T205 51M292 39Q293 14 319 17" stroke-width="1"/>
+      </g>
+      <use href="#case-leaf" x="82" y="16" width="32" height="24"/>
+      <use href="#case-leaf" x="149" y="49" width="32" height="24" transform="rotate(85 165 61)"/>
+      <use href="#case-leaf" x="240" y="26" width="32" height="24" transform="rotate(-30 256 38)"/>
+      <use href="#case-leaf" x="310" y="1" width="32" height="24"/>
+    </symbol>
+    <symbol id="case-lattice" viewBox="0 0 24 14">
+      <path d="M0 7L12 1L24 7L12 13Z M0 7H24" fill="none" stroke="url(#case-pearl)" stroke-width="1"/>
+      <path d="M12 4L15 7L12 10L9 7Z" fill="var(--pearl-b)"/>
+    </symbol>
+    <symbol id="case-river" viewBox="0 0 106 240">
+      <g fill="none" stroke="url(#case-pearl)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M2 79Q21 55 31 64L57 29L68 44L83 12L104 41 M1 99Q22 83 36 87L58 65L79 94L106 80" stroke-width="1.5"/>
+        <path d="M2 117Q23 107 52 115T104 116 M8 130Q38 121 70 132T104 130M0 149Q28 139 45 147T100 145M12 165Q39 157 71 168" stroke-width="1"/>
+        <path d="M10 231Q13 183 28 168M17 229Q33 194 45 183M8 231Q3 202 8 190M31 232Q40 209 54 205" stroke-width="1.5"/>
+        <path d="M12 211Q23 197 30 202Q23 216 12 211Z M26 197Q28 182 40 181Q41 192 26 197Z M31 221Q42 209 53 215Q47 225 31 221Z" fill="url(#case-pearl)" stroke="none"/>
+      </g>
+      <g class="case-river-day" fill="url(#case-pearl)" opacity=".5"><path d="M2 79L31 64L57 29L68 44L83 12L104 41V89Q62 75 2 98Z"/><path d="M3 153Q24 144 52 153T104 150V158Q72 167 46 160T3 162Z"/></g>
+      <g class="case-river-night" fill="none" stroke="var(--pearl-a)" stroke-width="1"><path d="M19 54Q23 48 28 54M38 45Q43 38 49 45M78 77Q84 71 89 77"/><path d="M57 107L61 111L57 115L53 111Z"/></g>
+    </symbol>
+    <symbol id="case-joint" viewBox="0 0 22 48">
+      <rect x="2" y="1" width="18" height="46" rx="4" fill="url(#case-lacquer)" stroke="var(--case-edge)" stroke-width="1"/>
+      <path d="M6 5H16M5 42H17M5 10L11 16L17 10M5 38L11 32L17 38" stroke="url(#case-pearl)" fill="none" stroke-width="1"/>
+      <path d="M11 17L16 24L11 31L6 24Z" fill="url(#case-pearl)" stroke="var(--case-line)" stroke-width="1"/>
+    </symbol>
   </defs>
-  <path d="M0 145V105C46 105 60 54 116 54H240C335 47 356 11 450 4C544 11 565 47 660 54H784C840 54 854 105 900 105V145Z" fill="url(#case-lacquer)" stroke="var(--case-edge)" stroke-width="2"/>
-  <path d="M9 138V113C60 113 77 63 120 63H241C338 54 362 19 450 13C538 19 562 54 659 63H780C823 63 840 113 891 113V138Z" fill="none" stroke="url(#case-pearl)" stroke-width="2"/>
-  <path d="M19 131V116C68 114 83 70 125 70H244C338 64 365 28 450 22C535 28 562 64 656 70H775C817 70 832 114 881 116V131" fill="none" stroke="var(--case-line)" stroke-width=".9"/>
-  <use href="#case-tendril"/><use href="#case-tendril" transform="translate(900 0) scale(-1 1)"/>
-  <g transform="translate(450 80)" stroke="url(#case-pearl)" stroke-width="1.5" stroke-linejoin="round">
-    <circle r="37" fill="var(--case-deep)" stroke-width="1.8"/><circle r="31" fill="none" stroke-dasharray="1 4"/>
-    <path d="M0 19C-28 20-32 1-28-10C-13-8-4 2 0 19Z M0 19C28 20 32 1 28-10C13-8 4 2 0 19Z" fill="var(--pearl-c)"/>
-    <path d="M0 19C-20 11-21-8-13-18C-3-13 0 0 0 19Z M0 19C20 11 21-8 13-18C3-13 0 0 0 19Z" fill="var(--pearl-b)"/>
-    <path d="M0 19C-14 5-11-12 0-25C11-12 14 5 0 19Z" fill="url(#case-pearl)"/>
-    <path d="M-25 24Q0 33 25 24" fill="none"/>
-  </g>
-  <path d="M15 138H885" stroke="url(#case-pearl)" stroke-width="3"/>
-</svg></div>
+</svg>
+<svg class="case-crown-art case-wide" viewBox="0 0 900 150">
+  <path d="M1 149V114C46 115 60 64 118 61H242Q330 54 388 22Q450 -5 512 22Q570 54 658 61H782Q839 64 899 114V149Z" fill="url(#case-lacquer)" stroke="var(--case-edge)" stroke-width="2"/>
+  <path d="M13 135V120Q56 111 84 83Q99 72 126 72H243Q337 65 396 31Q450 8 504 31Q563 65 657 72H774Q801 72 816 83Q844 111 887 120V135" fill="none" stroke="url(#case-pearl)" stroke-width="2"/>
+  <path d="M25 130V123Q64 116 91 90Q104 81 130 81H245Q342 74 401 39Q450 20 499 39Q558 74 655 81H770Q796 81 809 90Q836 116 875 123V130" fill="none" stroke="var(--case-line)" stroke-width="1"/>
+  <path d="M118 63H242Q330 56 388 24Q450 -3 512 24Q570 56 658 63H782V73H657Q563 67 504 33Q450 10 396 33Q337 67 243 73H118Z" fill="url(#case-sheen)"/>
+  <use href="#case-scroll" x="24" y="36" width="360" height="100"/>
+  <use href="#case-scroll" x="24" y="36" width="360" height="100" transform="translate(900 0) scale(-1 1)"/>
+  <use href="#case-lotus" x="408" y="39" width="84" height="84"/>
+  <path d="M2 134H898V149H2Z" fill="url(#case-lacquer)" stroke="var(--case-edge)" stroke-width="1"/>
+  <path d="M10 137H890M18 145H882" stroke="url(#case-pearl)" stroke-width="1" fill="none"/>
+</svg>
+<svg class="case-crown-art case-narrow" viewBox="0 0 340 82">
+  <path d="M1 81V57Q27 54 49 39Q64 29 101 30Q124 29 145 11Q170 -5 195 11Q216 29 239 30Q276 29 291 39Q313 54 339 57V81Z" fill="url(#case-lacquer)" stroke="var(--case-edge)" stroke-width="2"/>
+  <path d="M7 71V62Q31 58 54 45Q70 36 103 37Q131 35 151 16Q170 4 189 16Q209 35 237 37Q270 36 286 45Q309 58 333 62V71Z" fill="none" stroke="url(#case-pearl)" stroke-width="1.5"/>
+  <path d="M12 64Q51 64 70 49T133 30M328 64Q289 64 270 49T207 30" fill="none" stroke="url(#case-pearl)" stroke-width="1.5" stroke-linecap="round"/>
+  <use href="#case-leaf" x="43" y="37" width="25" height="18"/>
+  <use href="#case-leaf" x="99" y="22" width="25" height="18"/>
+  <use href="#case-leaf" x="43" y="37" width="25" height="18" transform="translate(340 0) scale(-1 1)"/>
+  <use href="#case-leaf" x="99" y="22" width="25" height="18" transform="translate(340 0) scale(-1 1)"/>
+  <use href="#case-lotus" x="143" y="15" width="54" height="54"/>
+  <path d="M2 71H338V81H2Z" fill="url(#case-lacquer)" stroke="var(--case-edge)" stroke-width="1"/>
+  <path d="M9 74H331M12 79H328" stroke="url(#case-pearl)" stroke-width="1"/>
+</svg>
+</div>
 <svg width="0" height="0" style="position:absolute">
   <defs>
     <radialGradient id="orn-brass" cx="38%" cy="32%" r="75%">
@@ -1427,9 +1461,21 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
   </div>
 </div>
 </div>
-<div class="case-base" aria-hidden="true"><svg viewBox="0 0 900 55" preserveAspectRatio="none"><path d="M6 1H894V12L881 18V38H815L798 52H102L85 38H19V18L6 12Z" fill="url(#case-lacquer)" stroke="var(--case-edge)" stroke-width="2"/><path d="M20 12H880M31 20H869M98 39H802" stroke="url(#case-pearl)" fill="none" stroke-width="1.8"/><path d="M270 30H410L450 42L490 30H630M292 35H405L450 47L495 35H608" stroke="url(#case-pearl)" stroke-width="1" fill="none"/><path d="M450 25L460 34L450 43L440 34Z" fill="url(#case-pearl)"/></svg></div>
+<div class="case-base" aria-hidden="true">
+<svg class="case-wide" viewBox="0 0 900 76">
+  <path d="M5 1H895V21L875 30V55H826L808 74H755L742 52H158L145 74H92L74 55H25V30L5 21Z" fill="url(#case-lacquer)" stroke="var(--case-edge)" stroke-width="2"/>
+  <path d="M14 7H886M26 18H874M36 24H864M42 48H138L153 40H747L762 48H858" stroke="url(#case-pearl)" stroke-width="1.5" fill="none"/>
+  <path d="M92 54L110 65L138 54M762 54L790 65L808 54M322 31H405L450 51L495 31H578M349 37H402L450 59L498 37H551" fill="none" stroke="url(#case-pearl)" stroke-width="1"/>
+  <path d="M450 27L465 43L450 59L435 43Z" fill="url(#case-pearl)" stroke="var(--case-line)" stroke-width="1"/>
+</svg>
+<svg class="case-narrow" viewBox="0 0 340 45">
+  <path d="M2 1H338V13L329 19V31H307L297 44H272L265 30H75L68 44H43L33 31H11V19L2 13Z" fill="url(#case-lacquer)" stroke="var(--case-edge)" stroke-width="1.5"/>
+  <path d="M8 6H332M13 13H327M22 26H68L79 22H261L272 26H318" stroke="url(#case-pearl)" stroke-width="1" fill="none"/>
+  <path d="M110 19H149L170 30L191 19H230M170 14L178 22L170 30L162 22Z" fill="none" stroke="url(#case-pearl)" stroke-width="1"/>
+</svg>
+</div>
 </div>
 
-<script src="{{ '/assets/js/bookcase.js' | relative_url }}?v=1" defer></script>
+<script src="{{ '/assets/js/bookcase.js' | relative_url }}?v=2" defer></script>
 
 {% include write-door.html %}
