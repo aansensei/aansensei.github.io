@@ -10,7 +10,7 @@ Mình là Ân. Mình lớn lên ở Thành phố Hồ Chí Minh, giờ học Kho
 
 **Mình từng tìm được một căn hộ có 2.850 phòng ngủ.** Hồi đó mình viết một con bot đi gom giá thuê nhà, và nó đem về đúng căn đó. Mình nể chủ nhà được khoảng ba giây. Nhìn kỹ lại thì ra trang web đổi bố cục, và con bot đọc luôn diện tích thành số phòng ngủ. Code đâu có hỏng, nó chỉ sai một cách rất tự tin.
 
-<div class="letter-art" role="img" aria-label="Tranh pixel một toà chung cư xiêu vẹo đầy giường ngủ trên hòn đảo bay, có bảng cho thuê 2,850 phòng ngủ và một người thuê nhà xách vali đang hết hồn"><i></i></div>
+<div class="letter-art" data-scene="bedrooms" role="img" aria-label="Tranh pixel một toà chung cư xiêu vẹo đầy giường ngủ trên hòn đảo bay, có bảng cho thuê 2,850 phòng ngủ và một người thuê nhà xách vali đang hết hồn"><i></i></div>
 
 **Mình từng cãi nhau với chatbot về tiếng Anh.** Hè vừa rồi mình làm một con, đặt tên là Ciel. Hỏi nó bằng tiếng Anh, nó đáp bằng tiếng Việt. Mình dặn nó dùng tiếng Anh. Vẫn tiếng Việt. Cái đêm trước khi mình cãi thắng, lúc 23 giờ 46, mình còn dọn 27 thư mục không ai xài. Mười bốn phút sau, mình lật đật trả lại một món, vì hoá ra có người xài. Người đó là chính cái app.
 

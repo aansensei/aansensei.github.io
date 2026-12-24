@@ -11,7 +11,7 @@ languages:
     gist: "Một lời chào mọi người, kèm một căn hộ 2.850 phòng ngủ."
   ja:
     title: "Hello, セカイ"
-    gist: "みなさんへのごあいさつと、{寝室|しんしつ}が2,850ある{部屋|へや}の{話|はなし}。"
+    gist: "みなさんへのごあいさつと、｛寝室｜しんしつ｝が2,850ある｛部屋｜へや｝の｛話｜はなし｝。"
 ---
 <pre class="hello"><code>print(<b>"Hello World"</b>)</code></pre>
 
@@ -25,7 +25,7 @@ I am Ân (uh-n). I grew up in Ho Chi Minh City, and I study Data Science and Eco
 
 **I once found an apartment with 2,850 bedrooms.** I had written a scraper to collect rent prices, and it came back with that. I respected the landlord for about three seconds. Then I looked closer: the website had moved things around, and my scraper was reading the square footage as bedrooms. The code was not broken. It was just wrong with a lot of confidence.
 
-<div class="letter-art" role="img" aria-label="Pixel art of a crooked apartment tower full of beds on a sky island, with a sign that says For rent, 2,850 BR, and one shocked tenant with a suitcase"><i></i></div>
+<div class="letter-art" data-scene="bedrooms" role="img" aria-label="Pixel art of a crooked apartment tower full of beds on a sky island, with a sign that says For rent, 2,850 BR, and one shocked tenant with a suitcase"><i></i></div>
 
 **I have argued with a chatbot about English.** I built one last summer and named it Ciel. You asked in English, it answered in Vietnamese. I told it to use English. Still Vietnamese. The night before I finally won, at 11:46 pm, I also cleaned out 27 folders nobody was using. Fourteen minutes later I was putting something back, because somebody was using it. That somebody was the app.
 

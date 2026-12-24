@@ -26,7 +26,7 @@
   const SAY = {
     en: { back: n => 'Back to ' + n, '/': 'Home', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': 'all letters', last: 'the last page', night: 'Switch to night', day: 'Switch to day', pick: 'Language' },
     vi: { back: n => 'Về ' + n, '/': 'trang chủ', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': 'tất cả thư', last: 'trang trước', night: 'Chuyển sang đêm', day: 'Chuyển sang ngày', pick: 'Ngôn ngữ' },
-    ja: { back: n => n + 'へ{戻|もど}る', '/': 'ホーム', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': '{手紙|てがみ}の{一覧|いちらん}', last: '{前|まえ}のページ', night: '夜にする', day: '昼にする', pick: '言語' }
+    ja: { back: n => n + 'へ｛戻｜もど｝る', '/': 'ホーム', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': '｛手紙｜てがみ｝の｛一覧｜いちらん｝', last: '｛前｜まえ｝のページ', night: '夜にする', day: '昼にする', pick: '言語' }
   };
   const say = () => SAY[html.lang] || SAY.en;
   function readTheme() {
@@ -120,7 +120,8 @@
     html.classList.add(day() ? 'art-night' : 'art-day');
     if (guardianArt.length) return;
     const folder = scene.querySelector('.chibi').src.replace(/[^/]*$/, '');
-    if (document.querySelector('.letter-art')) for (const time of ['day', 'night']) for (const part of ['', 'move-']) { const i = new Image(); i.src = `${folder}bedrooms-${part}${time}.png?v=1`; guardianArt.push(i); }
+    const scenes = new Set([...document.querySelectorAll('.letter-art')].map(a => a.dataset.scene));
+    for (const name of scenes) for (const time of ['day', 'night']) for (const part of ['', 'move-']) { const i = new Image(); i.src = `${folder}${name}-${part}${time}.png?v=1`; guardianArt.push(i); }
     if (calm.matches) return;
     for (const part of ['halo', 'calm', 'open']) for (const time of ['day', 'night']) { const i = new Image(); i.src = `${folder}guardian-${part}-${time}.png?v=1`; guardianArt.push(i); }
   }
@@ -156,12 +157,12 @@
     if (!FONTS[to] || document.querySelector(`link[data-font="${to}"]`)) return Promise.resolve();
     return new Promise(done => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.dataset.font = to; l.href = `https://fonts.googleapis.com/css2?family=${FONTS[to]}&display=swap`; l.onload = l.onerror = done; document.head.append(l); setTimeout(done, 900); });
   }
-  // Japanese strings carry their readings as {kanji|reading}, shown above the kanji as furigana.
-  const plain = text => text.replace(/\{([^|{}]+)\|[^{}]*\}/g, '$1');
+  // Japanese strings carry their readings as ｛kanji｜reading｝, shown above the kanji as furigana.
+  const plain = text => text.replace(/｛([^｜｝]+)｜[^｝]*｝/g, '$1');
   function write(el, text) {
-    el.replaceChildren(...text.split(/(\{[^{}]+\})/).filter(Boolean).map(part => {
-      if (part[0] !== '{') return part;
-      const [kanji, reading] = part.slice(1, -1).split('|'), ruby = document.createElement('ruby'), rt = document.createElement('rt');
+    el.replaceChildren(...text.split(/(｛[^｝]+｝)/).filter(Boolean).map(part => {
+      if (part[0] !== '｛') return part;
+      const [kanji, reading] = part.slice(1, -1).split('｜'), ruby = document.createElement('ruby'), rt = document.createElement('rt');
       rt.textContent = reading; ruby.append(kanji, rt); return ruby;
     }));
   }

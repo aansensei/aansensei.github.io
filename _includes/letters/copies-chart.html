@@ -1,0 +1,102 @@
+{% case include.lang %}{% when 'vi' %}{% capture c_button %}Đếm cả bản sao{% endcapture %}{% capture c_axis %}số lần giảm kích cỡ trên 1.000 cặp bản ghi{% endcapture %}{% capture c_pairs %} cặp{% endcapture %}{% capture c_rise %}mức tăng từ 2021 đến 2023{% endcapture %}{% capture c_share %}các lần đổi kích cỡ là giảm, tính mọi năm{% endcapture %}{% capture c_on %}Đếm mọi dòng. Năm 2021 tụt xuống, vì phần lớn số cặp của nó là bản sao.{% endcapture %}{% capture c_off %}Mỗi ngày sửa giữ một dòng. Bấm nút để đếm luôn cả bản sao.{% endcapture %}{% capture c_label %}Số lần giảm kích cỡ trên 1.000 cặp bản ghi, {% endcapture %}{% capture c_all %}đếm mọi dòng{% endcapture %}{% capture c_one %}mỗi ngày sửa giữ một dòng{% endcapture %}{% capture c_loc %}de-DE{% endcapture %}{% when 'ja' %}{% capture c_button %}コピーも<ruby>数<rt>かぞ</rt></ruby>える{% endcapture %}{% capture c_axis %}1,000ペアあたりのサイズダウン{% endcapture %}{% capture c_pairs %}ペア{% endcapture %}{% capture c_rise %}2021<ruby>年<rt>ねん</rt></ruby>から2023<ruby>年<rt>ねん</rt></ruby>までの<ruby>増<rt>ふ</rt></ruby>え<ruby>方<rt>かた</rt></ruby>{% endcapture %}{% capture c_share %}サイズ<ruby>変更<rt>へんこう</rt></ruby>のうち<ruby>縮小<rt>しゅくしょう</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby>、<ruby>全部<rt>ぜんぶ</rt></ruby>の<ruby>年<rt>とし</rt></ruby>{% endcapture %}{% capture c_on %}<ruby>全部<rt>ぜんぶ</rt></ruby>の<ruby>行<rt>ぎょう</rt></ruby>を<ruby>数<rt>かぞ</rt></ruby>えた<ruby>場合<rt>ばあい</rt></ruby>。2021<ruby>年<rt>ねん</rt></ruby>が<ruby>沈<rt>しず</rt></ruby>むのは、ペアのほとんどがコピーだから。{% endcapture %}{% capture c_off %}<ruby>修正日<rt>しゅうせいび</rt></ruby>ごとに1<ruby>行<rt>ぎょう</rt></ruby>だけ。ボタンを<ruby>押<rt>お</rt></ruby>すと、コピーも<ruby>数<rt>かぞ</rt></ruby>えます。{% endcapture %}{% capture c_label %}1,000ペアあたりのサイズ縮小の回数、{% endcapture %}{% capture c_all %}全部の行を数えた場合{% endcapture %}{% capture c_one %}修正日ごとに1行だけの場合{% endcapture %}{% capture c_loc %}en-US{% endcapture %}{% else %}{% capture c_button %}Count the copies{% endcapture %}{% capture c_axis %}size cuts per 1,000 record pairs{% endcapture %}{% capture c_pairs %} pairs{% endcapture %}{% capture c_rise %}rise from 2021 to 2023{% endcapture %}{% capture c_share %}of size changes are cuts, all years{% endcapture %}{% capture c_on %}Every row counted. 2021 sinks, because most of its pairs are copies.{% endcapture %}{% capture c_off %}One row per modified date. Press the button to count the copies too.{% endcapture %}{% capture c_label %}Size cuts per 1,000 record pairs, {% endcapture %}{% capture c_all %}counting every row{% endcapture %}{% capture c_one %}one row per modified date{% endcapture %}{% capture c_loc %}en-US{% endcapture %}{% endcase %}<div class="play copies-play" data-copies>
+  <button type="button" data-toggle aria-pressed="false">{{ c_button }}</button>
+  <svg viewBox="0 -14 360 250" role="img" aria-label="">
+    <g class="grid"><path d="M34 48H350M34 92H350M34 136H350M34 180H350"/></g>
+    <g class="tick"><text x="28" y="52" text-anchor="end">3</text><text x="28" y="96" text-anchor="end">2</text><text x="28" y="140" text-anchor="end">1</text><text x="28" y="184" text-anchor="end">0</text><text x="70" y="200" text-anchor="middle">2021</text><text x="192" y="200" text-anchor="middle">2022</text><text x="314" y="200" text-anchor="middle">2023</text></g>
+    <path class="ghost" d=""/>
+    <path class="line" pathLength="1" d=""/>
+    <g class="dots"><circle r="5"/><circle r="5"/><circle r="5"/></g>
+    <g class="val"><text text-anchor="middle"></text><text text-anchor="middle"></text><text text-anchor="middle"></text></g>
+    <g class="pairs"><text x="70" y="218" text-anchor="middle"></text><text x="192" y="218" text-anchor="middle"></text><text x="314" y="218" text-anchor="middle"></text></g>
+    <text class="axis" x="28" y="0" text-anchor="start">{{ c_axis }}</text>
+  </svg>
+  <div class="nums"><div><strong data-rise></strong>{{ c_rise }}</div><div class="t"><strong data-share></strong>{{ c_share }}</div></div>
+  <p class="say" data-say aria-live="polite"></p>
+</div>
+{% unless include.lang %}<style>
+.letters .copies-play button{font:600 1rem "Source Serif 4",Georgia,serif;padding:10px 18px;border-radius:999px;border:1.5px solid var(--link);background:transparent;color:var(--link);cursor:inherit;min-height:44px}
+.letters .copies-play button[aria-pressed="true"]{background:var(--link);color:var(--card)}
+.letters .copies-play button:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.letters .copies-play svg{display:block;width:100%;max-width:560px;margin:14px auto 2px;overflow:visible;--clean:#0a6b85;--dirty:#b8480c}
+body:not(.an-day-mode) .letters .copies-play svg{--clean:#8fe6f1;--dirty:#f0a06a}
+.letters .copies-play path{fill:none}
+.letters .copies-play .grid path{stroke:var(--line);stroke-width:.8}
+.letters .copies-play text{font:500 11px "Source Serif 4",Georgia,serif;fill:var(--soft)}
+.letters .copies-play .val text{font-size:13.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.letters .copies-play .line{stroke:var(--clean);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.letters .copies-play .dots circle{fill:var(--clean);stroke:var(--card);stroke-width:1.6}
+.letters .copies-play .ghost{stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4;opacity:0}
+.letters .copies-play.copied .line{stroke:var(--dirty)}
+.letters .copies-play.copied .dots circle{fill:var(--dirty)}
+.letters .copies-play.copied .ghost{opacity:.7}
+.letters .body table{display:table;width:100%;border-collapse:collapse;font-size:.96rem;font-variant-numeric:tabular-nums}
+.letters .body :is(th,td){padding:9px 8px;border:0;border-bottom:1px solid var(--line);background:none;text-align:right;white-space:nowrap}
+.letters .body :is(th,td):first-child{padding-left:0}
+.letters .body .highlight{background:none;margin:0}
+.letters .body pre{overflow-x:auto;padding:16px 18px;border:1px solid var(--line);border-radius:10px;font-size:.86rem;line-height:1.6;background:color-mix(in srgb,var(--line) 16%,transparent)}
+.letters .body pre span{opacity:1!important}
+.letters .body pre :is(code,span){color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;background:none!important;border:0;padding:0;font-size:inherit}
+.letters .body pre span:is(.k,.ow){color:var(--link)!important;-webkit-text-fill-color:var(--link)!important;font-weight:600}
+@media(max-width:700px){.letters .body table{font-size:.84rem}.letters .body :is(th,td){padding:8px 4px}.letters .body pre{font-size:.73rem;padding:14px 10px}}
+@media(prefers-reduced-motion:no-preference){.letters .copies-play.wait .line{stroke-dashoffset:1}.letters .copies-play.wait :is(.dots,.val){opacity:0}
+.letters .copies-play.drawn .line{transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)}.letters .copies-play.drawn :is(.dots,.val){transition:opacity .5s .9s}.letters .copies-play .ghost{transition:opacity .5s}}
+</style>
+{% endunless %}<script>
+(function () {
+  // cuts per 1,000 pairs and pairs per year, recounted from the source data of Shrinkflation Detective
+  const local = (v, n) => v.toLocaleString('{{ c_loc }}', { minimumFractionDigits: n, maximumFractionDigits: n });
+  const views = {
+    false: { rate: [1.22, 3.19, 2.95], pairs: [22898, 42295, 97905], rise: 2.4, share: 65.1 },
+    true: { rate: [0.31, 2.00, 2.48], pairs: [96765, 67385, 116388], rise: 8, share: 64.3 }
+  };
+  const box = document.currentScript.parentNode.querySelector('[data-copies]');
+  const all = q => box.querySelectorAll(q), get = q => box.querySelector(q);
+  const xs = [70, 192, 314], y = v => 180 - v * 44;
+  const path = rates => rates.map((v, i) => (i ? 'L' : 'M') + xs[i] + ' ' + y(v).toFixed(1)).join('');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let copied = false, shown = views.false.rate.slice(), frame = 0;
+  function draw(rates) {
+    get('.line').setAttribute('d', path(rates));
+    all('.dots circle').forEach((dot, i) => { dot.setAttribute('cx', xs[i]); dot.setAttribute('cy', y(rates[i])); });
+    all('.val text').forEach((text, i) => { text.setAttribute('x', xs[i]); text.setAttribute('y', y(rates[i]) - 12); });
+  }
+  function labels() {
+    const view = views[copied];
+    all('.val text').forEach((text, i) => { text.textContent = local(view.rate[i], 2); });
+    all('.pairs text').forEach((text, i) => { text.textContent = local(view.pairs[i], 0) + '{{ c_pairs }}'; });
+    get('[data-rise]').textContent = local(view.rise, 1) + '×';
+    get('[data-share]').textContent = local(view.share, 1) + '%';
+    get('[data-say]').innerHTML = copied ? '{{ c_on }}' : '{{ c_off }}';
+    get('svg').setAttribute('aria-label', '{{ c_label }}' + (copied ? '{{ c_all }}' : '{{ c_one }}') + ': ' + view.rate.map((v, i) => 2021 + i + ' ' + local(v, 2)).join(', '));
+  }
+  function slide(target) {
+    cancelAnimationFrame(frame);
+    if (still) { shown = target.slice(); draw(shown); return; }
+    const from = shown.slice();
+    let began = null;
+    frame = requestAnimationFrame(function step(now) {
+      if (began === null) began = now;
+      const t = Math.min(1, (now - began) / 700), e = 1 - Math.pow(1 - t, 3);
+      shown = from.map((v, i) => v + (target[i] - v) * e);
+      draw(shown);
+      if (t < 1) frame = requestAnimationFrame(step);
+    });
+  }
+  get('[data-toggle]').addEventListener('click', event => {
+    copied = !copied;
+    event.currentTarget.setAttribute('aria-pressed', String(copied));
+    box.classList.toggle('copied', copied);
+    box.classList.remove('wait');
+    labels();
+    slide(views[copied].rate);
+  });
+  get('.ghost').setAttribute('d', path(views.false.rate));
+  draw(shown);
+  labels();
+  if (!('IntersectionObserver' in window)) return;
+  box.classList.add('wait');
+  new IntersectionObserver((seen, eye) => {
+    if (seen.some(s => s.isIntersecting)) { eye.disconnect(); box.classList.add('drawn'); box.classList.remove('wait'); }
+  }, { threshold: 0.35 }).observe(box);
+})();
+</script>
