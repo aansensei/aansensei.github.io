@@ -57,7 +57,7 @@ main{position:relative;z-index:2;padding:0 20px 210px}
 @media(min-width:1241px) and (max-height:849px){.babylon{--c:2px;width:352px;height:420px;margin-left:-176px}}
 @media(min-width:701px) and (max-width:1240px){.scene .sun,.scene .moon{right:9%;top:70px}.cloud.ca{right:-70px;top:96px}}
 /* With older letters below, the city and islands belong to the first screen and scroll away; the sky stays and the cloud sea closes the page. */
-@media(min-width:1241px){.many .scene{position:absolute}.many .sky,.many .stars{position:fixed}.many .babylon,.many .isle{margin-bottom:0}.many .babylon{bottom:auto;top:calc(100vh - 34px - 210*var(--c))}.many .isle-post{bottom:auto;top:calc(100vh - 20px - 74*var(--c))}.many .isle-tree{bottom:auto;top:calc(100vh - 64px - 116*var(--c))}.many .isle-far{top:15vh}.many .isle-far.f2{top:27vh}.many .cloud.ca{top:9vh}.many .cloud.cb{top:34vh}.many .cloud.cc{top:9vh}.many main{padding-bottom:230px}}
+@media(min-width:1241px){.many .scene{position:absolute}.many .sky,.many .stars{position:fixed}.many .babylon,.many .isle{margin-bottom:0}.many .babylon{bottom:auto;top:calc(100vh - 34px - 210*var(--c))}.many .isle-post{bottom:auto;top:calc(100vh - 20px - 74*var(--c))}.many .isle-tree{bottom:auto;top:max(392px,calc(100vh - 64px - 116*var(--c)))}.many .isle-far{top:15vh}.many .isle-far.f2{top:27vh}.many .cloud.ca{top:9vh}.many .cloud.cb{top:34vh}.many .cloud.cc{top:9vh}.many main{padding-bottom:230px}}
 /* Whole device pixels on phones: three at 2x, four at 3x. */
 @media(max-width:700px) and (min-resolution:1.9dppx){.babylon{--c:1.5px}}
 @media(max-width:700px) and (min-resolution:2.8dppx){.babylon{--c:1.33333px}}
@@ -398,3 +398,4 @@ html:lang(ja) .letters :is(.head h1,.big h2,.small h3){word-break:auto-phrase}ht
 [data-art="airship-spin-night.png"]{background-image:var(--art-airship-spin-night,none)}
 [data-art="airship-move-day.png"]{background-image:var(--art-airship-move-day,none)}
 [data-art="airship-move-night.png"]{background-image:var(--art-airship-move-night,none)}
+.letters .when{display:block;font-weight:500;font-size:.94em}

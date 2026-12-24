@@ -14,7 +14,7 @@ Mình là Ân. Mình lớn lên ở Thành phố Hồ Chí Minh, giờ học Kho
 
 **Mình từng cãi nhau với chatbot về tiếng Anh.** Hè vừa rồi mình làm một con, đặt tên là Ciel. Hỏi nó bằng tiếng Anh, nó đáp bằng tiếng Việt. Mình dặn nó dùng tiếng Anh. Vẫn tiếng Việt. Cái đêm trước khi mình cãi thắng, lúc 23 giờ 46, mình còn dọn 27 thư mục không ai xài. Mười bốn phút sau, mình lật đật trả lại một món, vì hoá ra có người xài. Người đó là chính cái app.
 
-**Mình là cú đêm, có số liệu đàng hoàng.** Tính tới lúc viết thư này, trang web của mình đã được cập nhật 398 lần, 70 lần trong số đó là từ nửa đêm tới 4 giờ sáng. Mình không tự hào gì về con số này, nhưng ít ra nó đúng. Mình đếm rồi.
+**Mình là cú đêm, có số liệu đàng hoàng.** Tính tới lúc viết thư này, trang web của mình đã được cập nhật 367 lần, 69 lần trong số đó là từ nửa đêm tới 4 giờ sáng. Mình không tự hào gì về con số này, nhưng ít ra nó đúng. Mình đếm rồi.
 
 ## Mình sẽ gửi gì cho bạn
 

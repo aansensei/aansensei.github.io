@@ -1,6 +1,6 @@
 ---
 title: "Hello, World"
-date: 2026-12-23
+date: 2026-12-18
 gist: "A hello to everyone, and one apartment with 2,850 bedrooms."
 wax: "#0f7d8c"
 wax_night: "#1b8797"
@@ -29,7 +29,7 @@ I am Ân (uh-n). I grew up in Ho Chi Minh City, and I study Data Science and Eco
 
 **I have argued with a chatbot about English.** I built one last summer and named it Ciel. You asked in English, it answered in Vietnamese. I told it to use English. Still Vietnamese. The night before I finally won, at 11:46 pm, I also cleaned out 27 folders nobody was using. Fourteen minutes later I was putting something back, because somebody was using it. That somebody was the app.
 
-**I am a night owl, and I have the data.** As I write this, my website has been updated 398 times, and 70 of those were between midnight and four in the morning. I am not proud of that number, but at least it is correct. I counted.
+**I am a night owl, and I have the data.** As I write this, my website has been updated 367 times, and 69 of those were between midnight and four in the morning. I am not proud of that number, but at least it is correct. I counted.
 
 ## What I will send you
 
