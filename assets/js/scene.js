@@ -45,7 +45,6 @@
     var mainWaitId = null;
     var idleWait = 0;
     var displayFrame = 1000 / 60;
-    var cursorRafId = null;
     var fwTimeoutId = null;
     var shootTimeoutId = null;
 
@@ -143,165 +142,9 @@
       });
     }
 
-    var cX = -1000, cY = -1000, rX = -1000, rY = -1000;
-    var isHovering = false;
+    // flowers, grass and vines lean away from the pointer, so the scene keeps its position
+    var cX = -1000, cY = -1000;
     document.addEventListener('mousemove', function (ev) { cX = ev.clientX; cY = ev.clientY; });
-
-    if (!isTouch) {
-      var MS = 48;
-      var mc = document.createElement('canvas'); mc.id = 'an-moon'; mc.width = MS; mc.height = MS;
-      var mx = mc.getContext('2d');
-      var rg = document.createElement('div'); rg.id = 'an-ring';
-      var cursorLive = false, lastCursorT = performance.now();
-
-      // the native cursor is hidden only after a real mouse movement, never while a finger or stylus is the input
-      function setCursorLive(on) {
-        if (cursorLive === on) return;
-        cursorLive = on;
-        document.body.classList.toggle('an-cursor-on', on);
-        if (!on) {
-          isHovering = false;
-          rg.classList.remove('noble-hover');
-        }
-      }
-
-      function drawCursor(big) {
-        mx.clearRect(0, 0, MS, MS);
-        var cx = MS / 2, cy = MS / 2, r = big ? 11 : 7.5;
-        mx.save();
-
-        if (document.body.classList.contains('an-day-mode')) {
-          mx.shadowColor = '#ff8c00'; mx.shadowBlur = big ? 20 : 10;
-          var g = mx.createRadialGradient(cx, cy, 0, cx, cy, r);
-          g.addColorStop(0, '#ffffff'); g.addColorStop(0.4, '#ffdf00'); g.addColorStop(1, '#ff8c00');
-          mx.fillStyle = g; mx.beginPath(); mx.arc(cx, cy, r, 0, Math.PI * 2); mx.fill();
-
-          if (big) {
-            mx.strokeStyle = 'rgba(255,140,0,0.8)'; mx.lineWidth = 1.5;
-            var t = activeTime * 0.001;
-            for (var i = 0; i < 8; i++) {
-              var ang = (Math.PI / 4) * i + t;
-              mx.beginPath();
-              mx.moveTo(cx + Math.cos(ang) * (r + 2), cy + Math.sin(ang) * (r + 2));
-              mx.lineTo(cx + Math.cos(ang) * (r + 6), cy + Math.sin(ang) * (r + 6));
-              mx.stroke();
-            }
-          }
-        } else {
-          mx.shadowColor = '#f0c84a'; mx.shadowBlur = big ? 16 : 8;
-          var g = mx.createRadialGradient(cx - r * .22, cy - r * .2, 0, cx, cy, r);
-          g.addColorStop(0, big ? '#fff8d5' : '#ffe8a5'); g.addColorStop(.45, big ? '#ffd84a' : '#f0c030'); g.addColorStop(1, '#b88a18');
-          mx.fillStyle = g; mx.beginPath(); mx.arc(cx, cy, r, 0, Math.PI * 2); mx.fill();
-
-          if (!big) {
-            mx.shadowBlur = 0; mx.globalCompositeOperation = 'destination-out';
-            mx.beginPath(); mx.arc(cx + r * .44, cy - r * .08, r * .84, 0, Math.PI * 2); mx.fill();
-          }
-
-          mx.globalCompositeOperation = 'source-over'; mx.fillStyle = 'rgba(140,90,0,.15)';
-          if (!big) {
-            mx.beginPath(); mx.arc(cx - r * .52, cy + r * .26, r * .18, 0, Math.PI * 2); mx.fill();
-            mx.beginPath(); mx.arc(cx - r * .22, cy - r * .32, r * .12, 0, Math.PI * 2); mx.fill();
-          } else {
-            mx.beginPath(); mx.arc(cx - r * .3, cy + r * .3, r * .25, 0, Math.PI * 2); mx.fill();
-            mx.beginPath(); mx.arc(cx + r * .2, cy - r * .4, r * .2, 0, Math.PI * 2); mx.fill();
-            mx.beginPath(); mx.arc(cx + r * .4, cy + r * .1, r * .3, 0, Math.PI * 2); mx.fill();
-            mx.beginPath(); mx.arc(cx - r * .1, cy - r * .1, r * .15, 0, Math.PI * 2); mx.fill();
-          }
-        }
-        mx.restore();
-      }
-
-      // both cursor pieces are centred on the pointer with a transform, so moving them never triggers layout
-      function placeCursor() {
-        mc.style.transform = 'translate(calc(' + cX + 'px - 50%), calc(' + cY + 'px - 50%))';
-        rg.style.transform = 'translate(calc(' + rX + 'px - 50%), calc(' + rY + 'px - 50%))';
-      }
-
-      // the cursor is repainted only when its look changes and moved only while the pointer or ring moves, so a resting pointer costs nothing
-      var drawnCursorKey = '', placedX = NaN, placedY = NaN, placedRX = NaN, placedRY = NaN;
-
-      // the loop ends once the ring has caught up, and any pointer or theme change starts it again
-      function wakeCursor() {
-        if (cursorRafId === null && isTabActive) { lastCursorT = performance.now(); cursorRafId = requestAnimationFrame(cursorLoop); }
-      }
-
-      function cursorLoop() {
-        cursorRafId = null;
-        if (!isTabActive) return;
-        if (!cursorLive) { drawnCursorKey = ''; placedX = NaN; return; }
-        var isDayCursor = document.body.classList.contains('an-day-mode');
-        var cursorKey = (isHovering ? 'h' : 'n') + (isDayCursor ? 'd' : 'n');
-        if (cursorKey !== drawnCursorKey || (isDayCursor && isHovering)) {
-          try {
-            drawCursor(isHovering);
-          } catch (err) {
-            setCursorLive(false);
-            return;
-          }
-          drawnCursorKey = cursorKey;
-        }
-        // the ring eases toward the pointer by elapsed time, so it trails the same at 144fps and at 10fps
-        var cNow = performance.now(), cDt = Math.min(250, cNow - lastCursorT);
-        lastCursorT = cNow;
-        var cEase = 1 - Math.pow(.88, cDt / 16.667);
-        rX += (cX - rX) * cEase; rY += (cY - rY) * cEase;
-        if (Math.abs(cX - rX) < 0.05 && Math.abs(cY - rY) < 0.05) { rX = cX; rY = cY; }
-        if (cX !== placedX || cY !== placedY || rX !== placedRX || rY !== placedRY) {
-          placeCursor();
-          placedX = cX; placedY = cY; placedRX = rX; placedRY = rY;
-        }
-        if (rX !== cX || rY !== cY || (isDayCursor && isHovering)) cursorRafId = requestAnimationFrame(cursorLoop);
-      }
-
-      if (mx) {
-        document.body.append(mc, rg);
-        document.addEventListener('mousemove', wakeCursor, { passive: true });
-        new MutationObserver(wakeCursor).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-
-        document.addEventListener('pointermove', function (ev) {
-          if (ev.pointerType === 'touch' || ev.pointerType === 'pen' ||
-              (ev.target.closest && ev.target.closest('iframe,embed,object'))) {
-            setCursorLive(false);
-            return;
-          }
-          if (!cursorLive) {
-            cX = rX = ev.clientX; cY = rY = ev.clientY;
-            try { drawCursor(isHovering); } catch (err) { return; }
-            placeCursor();
-            setCursorLive(true);
-          }
-        }, { passive: true });
-        document.addEventListener('pointerdown', function (ev) {
-          if (ev.pointerType === 'touch' || ev.pointerType === 'pen') setCursorLive(false);
-        }, { passive: true });
-
-        function releaseCursor() { setCursorLive(false); }
-        document.addEventListener('mouseleave', releaseCursor);
-        document.addEventListener('pointerout', function (ev) {
-          if (!ev.relatedTarget || (ev.relatedTarget.closest && ev.relatedTarget.closest('iframe,embed,object'))) releaseCursor();
-        });
-        document.addEventListener('pointerover', function (ev) {
-          if (ev.target.closest && ev.target.closest('iframe,embed,object')) releaseCursor();
-        });
-        window.addEventListener('blur', releaseCursor);
-        document.addEventListener('visibilitychange', function () {
-          if (document.hidden) releaseCursor();
-        });
-
-        document.addEventListener('mouseover', function (ev) {
-          if (ev.target.closest && ev.target.closest('a,button,.tech-tag,.home-project-card,.hpc-hit')) {
-            isHovering = true; rg.classList.add('noble-hover'); wakeCursor();
-          }
-        });
-        document.addEventListener('mouseout', function (ev) {
-          var el = ev.target.closest && ev.target.closest('a,button,.tech-tag,.home-project-card,.hpc-hit');
-          if (el && !(ev.relatedTarget && el.contains(ev.relatedTarget))) {
-            isHovering = false; rg.classList.remove('noble-hover'); wakeCursor();
-          }
-        });
-      }
-    }
 
     var bg = document.createElement('canvas'); bg.id = 'an-bg'; document.body.prepend(bg);
     // the sky gradient covers every pixel, so the canvas is opaque and the browser skips blending it with the page
@@ -2035,7 +1878,6 @@
         clearTimeout(shootTimeoutId);
         cancelAnimationFrame(mainRafId);
         clearTimeout(mainWaitId);
-        if (cursorRafId) { cancelAnimationFrame(cursorRafId); cursorRafId = null; }
       } else {
         isTabActive = true;
         lastTick = performance.now();
@@ -2052,66 +1894,6 @@
         if (themeT < 0.5) { makeFW(W * 0.5, H * 0.4); } else { spawnPetalBurst(W * 0.5, H * 0.5); }
       }
     });
-
-    // the pointer sheds pixel glitter, gold by night and cyan by day, on one small canvas that only exists while something is falling
-    if (!isTouch) (function () {
-      var dust = document.createElement('canvas'); dust.id = 'an-dust';
-      var dx = dust.getContext('2d');
-      if (!dx) return;
-      var narrow = window.matchMedia('(max-width: 768px)');
-      // one canvas pixel covers PX screen pixels, so every grain sits on the same square grid
-      var PX = 3, grains = [], raf = 0, last = 0, lastX = null, lastY = null, owed = 0;
-      var NIGHT = ['#f0c84a', '#faeab1', '#ffffff'], DAY = ['#0a7490', '#17a6c8', '#3cc4de'];
-
-      function shed(x, y) {
-        var colors = document.body.classList.contains('an-day-mode') ? DAY : NIGHT;
-        grains.push({
-          x: x + (Math.random() - .5) * 14, y: y + (Math.random() - .5) * 14,
-          vx: (Math.random() - .5) * 24, vy: 14 + Math.random() * 26,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          star: Math.random() < .45, age: 0, life: 700 + Math.random() * 600
-        });
-      }
-
-      function fit() {
-        dust.width = Math.ceil(window.innerWidth / PX); dust.height = Math.ceil(window.innerHeight / PX);
-        dust.style.width = dust.width * PX + 'px'; dust.style.height = dust.height * PX + 'px';
-      }
-
-      function fall(now) {
-        var dt = Math.min(50, now - last); last = now;
-        dx.clearRect(0, 0, dust.width, dust.height);
-        grains = grains.filter(function (g) { return (g.age += dt) < g.life; });
-        if (!grains.length) { raf = 0; dust.remove(); return; }
-        grains.forEach(function (g) {
-          g.x += g.vx * dt / 1000; g.y += g.vy * dt / 1000;
-          var k = g.age / g.life, x = Math.floor(g.x / PX), y = Math.floor(g.y / PX);
-          dx.fillStyle = g.color;
-          dx.globalAlpha = k < .7 ? 1 : .5;
-          // a star opens from a dot into a plus and closes again, the other grains stay a single pixel
-          var arm = g.star && k > .15 && k < .7 ? 1 : 0;
-          dx.fillRect(x - arm, y, 1 + arm * 2, 1);
-          if (arm) { dx.fillRect(x, y - 1, 1, 1); dx.fillRect(x, y + 1, 1, 1); }
-        });
-        raf = requestAnimationFrame(fall);
-      }
-
-      // grains are laid by distance travelled, so a fast sweep and a slow one leave the same even trail
-      document.addEventListener('mousemove', function (ev) {
-        var x = ev.clientX, y = ev.clientY, px = lastX, py = lastY;
-        lastX = x; lastY = y;
-        if (px === null || narrow.matches || (reduceMotionQuery && reduceMotionQuery.matches)) return;
-        var way = Math.hypot(x - px, y - py), lite = sceneQuality === 'lite';
-        if (way > 400) return;
-        var gap = lite ? 26 : 13, most = lite ? 40 : 90;
-        owed += way;
-        for (var at = way - owed + gap; owed >= gap; owed -= gap, at += gap) {
-          if (grains.length < most) shed(px + (x - px) * at / way, py + (y - py) * at / way);
-        }
-        if (grains.length && !raf) { fit(); document.body.appendChild(dust); last = performance.now(); raf = requestAnimationFrame(fall); }
-      }, { passive: true });
-      window.addEventListener('resize', function () { if (raf) fit(); });
-    })();
 
     var SYMS = ['∑', '∫', '≈', 'Δ', 'μ', 'σ', 'λ', '∞', 'θ', 'π', 'β', 'ε', '{}', 'f(x)', 'def', '∂', '∇'];
     var SCOL = ['rgba(201,162,39,O)', 'rgba(168,127,22,O)', 'rgba(240,200,74,O)', 'rgba(210,200,240,O)'];

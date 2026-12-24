@@ -71,11 +71,6 @@
     transition: background 1.5s ease;
   }
 
-  /* this class exists only while the JS cursor is drawing, so touch devices and blocked scripts keep the native cursor */
-  body.an-cursor-on {
-    cursor: none;
-  }
-
   body.an-day-mode {
     background: #f0f8ff;
   }
@@ -294,28 +289,6 @@
     box-shadow: 0 4px 14px rgba(0, 102, 102, .25);
   }
 
-  @media(pointer:fine) {
-
-    body.an-cursor-on *,
-    body.an-cursor-on *::before,
-    body.an-cursor-on *::after,
-    body.an-cursor-on a,
-    body.an-cursor-on button,
-    body.an-cursor-on input,
-    body.an-cursor-on label,
-    body.an-cursor-on select,
-    body.an-cursor-on textarea,
-    body.an-cursor-on [role="button"] {
-      cursor: none !important;
-    }
-  }
-
-  body.an-cursor-on iframe,
-  body.an-cursor-on embed,
-  body.an-cursor-on object {
-    cursor: auto !important;
-  }
-
   /* scrollbar: a pill riding a hairline, gold by night and teal by day */
   ::-webkit-scrollbar {
     width: 12px;
@@ -385,111 +358,6 @@
     body.an-day-mode *,
     html:has(body.an-day-mode) {
       scrollbar-color: #0f8a8a #e3f1f9;
-    }
-  }
-
-  #an-moon {
-    position: fixed;
-    left: 0;
-    top: 0;
-    pointer-events: none;
-    z-index: 9999999;
-    transform: translate(-9999px, -9999px);
-    will-change: transform;
-  }
-
-  #an-ring {
-    position: fixed;
-    width: 36px;
-    height: 36px;
-    border: 1px solid rgba(201, 162, 39, .35);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999998;
-    left: 0;
-    top: 0;
-    transform: translate(-9999px, -9999px);
-    transition: width .25s, height .25s, border-color .25s, box-shadow .25s, background .25s;
-    will-change: transform;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  body.an-day-mode #an-ring {
-    border-color: rgba(232, 170, 20, .7);
-  }
-
-  body:not(.an-cursor-on) #an-moon,
-  body:not(.an-cursor-on) #an-ring {
-    visibility: hidden;
-  }
-
-  #an-ring::before,
-  #an-ring::after {
-    content: '';
-    position: absolute;
-    border-radius: 50%;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  #an-ring::before {
-    width: calc(100% + 14px);
-    height: calc(100% + 14px);
-    border: 1px dashed rgba(240, 200, 74, 0.7);
-    animation: anRingSpin 7s linear infinite;
-  }
-
-  #an-ring::after {
-    width: calc(100% + 28px);
-    height: calc(100% + 28px);
-    border: 1px dotted rgba(255, 248, 235, 0.5);
-    animation: anRingSpinRev 10s linear infinite;
-  }
-
-  body.an-day-mode #an-ring::before {
-    border-color: rgba(245, 185, 40, 0.9);
-  }
-
-  body.an-day-mode #an-ring::after {
-    border-color: rgba(232, 160, 20, 0.7);
-  }
-
-  #an-ring.noble-hover {
-    width: 52px !important;
-    height: 52px !important;
-    border-color: rgba(240, 200, 74, 0.9) !important;
-    box-shadow: 0 0 20px rgba(201, 162, 39, 0.6), inset 0 0 12px rgba(201, 162, 39, 0.3) !important;
-    background: rgba(201, 162, 39, 0.08) !important;
-  }
-
-  body.an-day-mode #an-ring.noble-hover {
-    border-color: rgba(240, 180, 30, 0.95) !important;
-    box-shadow: 0 0 20px rgba(240, 180, 30, 0.5), inset 0 0 12px rgba(232, 160, 20, 0.25) !important;
-    background: rgba(240, 180, 30, 0.1) !important;
-  }
-
-  #an-ring.noble-hover::before,
-  #an-ring.noble-hover::after {
-    opacity: 1;
-  }
-
-  /* a hidden ring cannot turn on the compositor, so it holds still until the custom cursor shows */
-  body:not(.an-cursor-on) #an-ring::before,
-  body:not(.an-cursor-on) #an-ring::after {
-    animation-play-state: paused;
-  }
-
-  @keyframes anRingSpin {
-    100% {
-      transform: rotate(360deg);
-    }
-  }
-
-  @keyframes anRingSpinRev {
-    100% {
-      transform: rotate(-360deg);
     }
   }
 
@@ -1125,15 +993,6 @@
     }
   }
 
-  #an-dust {
-    position: fixed;
-    top: 0;
-    left: 0;
-    image-rendering: pixelated;
-    pointer-events: none;
-    z-index: 9999997;
-  }
-
   #an-storm {
     position: fixed;
     top: 0;
@@ -1388,24 +1247,6 @@
     #page-wrapper,
     .search-content {
       background: transparent !important;
-    }
-
-    #an-moon,
-    #an-ring,
-    #an-dust {
-      display: none !important;
-    }
-
-    /* the custom cursor is hidden at this width, so a narrow desktop window gets the native cursor */
-    body.an-cursor-on,
-    body.an-cursor-on * {
-      cursor: auto !important;
-    }
-
-    body.an-cursor-on a,
-    body.an-cursor-on button,
-    body.an-cursor-on [role="button"] {
-      cursor: pointer !important;
     }
 
     .page__inner-wrap,
