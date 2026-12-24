@@ -265,10 +265,12 @@
     left: 4px;
     top: var(--first, 14px);
     width: 3px;
-    height: 0;
+    height: var(--fill-h, 0px);
     border-radius: 3px;
     background: var(--rail-acc);
-    transition: height .25s ease;
+    transform-origin: top center;
+    transform: scaleY(0);
+    transition: transform .25s ease;
   }
 
   .an-toc__list li {
@@ -686,40 +688,52 @@
         });
       }
 
-      // Dot centres are measured so the fill line can end exactly at the section being read
-      var centres = [];
+      // Dot centres are measured so the fill bar can scale cleanly to the section being read
+      var centres = [], fillMax = 0, pageH = 0, lastFill = -1;
       function measure() {
+        pageH = document.documentElement.scrollHeight;
         centres = tlinks.map(function (a) { return a.parentNode.offsetTop + a.offsetHeight / 2; });
         if (!centres.length) return;
+        fillMax = Math.max(0, centres[centres.length - 1] - centres[0]);
         tl.style.setProperty('--first', centres[0] + 'px');
         tl.style.setProperty('--last', (tl.offsetHeight - centres[centres.length - 1]) + 'px');
+        fill.style.setProperty('--fill-h', fillMax + 'px');
+        lastFill = -1;
       }
 
       var active = -1;
       var ticking = false;
       function update() {
         ticking = false;
-        var line = window.innerHeight * 0.3;
+        var vh = window.innerHeight;
+        var line = vh * 0.3;
+        var tops = new Array(items.length);
         var idx = 0;
         for (var i = 0; i < items.length; i++) {
-          if (items[i].target.getBoundingClientRect().top <= line) idx = i;
+          var topY = items[i].target.getBoundingClientRect().top;
+          tops[i] = topY;
+          if (topY <= line) idx = i;
         }
-        var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        var atEnd = vh + window.scrollY >= pageH - 4;
         if (atEnd) idx = items.length - 1;
         // A short block marked data-toc-hold stays current while all of it is still below the top bar
         var held = !atEnd && idx > 0 && items[idx - 1].target.hasAttribute('data-toc-hold') &&
-          items[idx - 1].target.getBoundingClientRect().top >= 80;
+          tops[idx - 1] >= 80;
         if (held) idx -= 1;
 
-        if (centres.length) {
+        if (fillMax > 0) {
           var pos = centres[idx];
           if (idx < items.length - 1 && !atEnd && !held) {
-            var a0 = items[idx].target.getBoundingClientRect().top;
-            var a1 = items[idx + 1].target.getBoundingClientRect().top;
+            var a0 = tops[idx];
+            var a1 = tops[idx + 1];
             var f = a1 > a0 ? Math.min(1, Math.max(0, (line - a0) / (a1 - a0))) : 0;
             pos = centres[idx] + f * (centres[idx + 1] - centres[idx]);
           }
-          fill.style.height = Math.max(0, pos - centres[0]) + 'px';
+          var ratio = Math.min(1, Math.max(0, (pos - centres[0]) / fillMax));
+          if (Math.abs(ratio - lastFill) > 0.0005) {
+            lastFill = ratio;
+            fill.style.transform = 'scaleY(' + ratio.toFixed(4) + ')';
+          }
         }
 
         if (idx === active) return;
@@ -748,6 +762,7 @@
       function onResize() { measure(); onScroll(); }
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onResize);
+      if (window.ResizeObserver) new ResizeObserver(function () { pageH = document.documentElement.scrollHeight; }).observe(document.documentElement);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
       window.addEventListener('load', onResize);
       measure();

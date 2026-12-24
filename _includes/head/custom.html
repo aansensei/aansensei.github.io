@@ -152,10 +152,12 @@
     link.style.cssText += ';position:relative;z-index:1;display:inline-block;';
     avatarImg.style.setProperty('margin-bottom', '0', 'important');
 
+    var ring = document.createElement('span');
+    ring.id = 'an-avatar-ring';
+    ring.style.cssText = 'position:absolute;top:50%;left:50%;width:200px;height:200px;margin-top:-100px;margin-left:-100px;pointer-events:none;z-index:2;';
     var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 200 200');
-    svg.id = 'an-avatar-ring';
-    svg.style.cssText = 'position:absolute;top:50%;left:50%;width:200px;height:200px;margin-top:-100px;margin-left:-100px;pointer-events:none;z-index:2;overflow:visible;';
+    svg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;';
     svg.innerHTML = [
       '<circle cx="100" cy="100" r="62" fill="none" stroke="rgba(212,175,55,0.9)" stroke-width="1.5"/>',
       '<path fill="none" stroke="rgba(212,175,55,0.88)" stroke-width="1.3" stroke-linecap="round" d="M186.67,115.28 A88,88 0 0,1 113.76,186.92 M86.24,186.92 A88,88 0 0,1 13.93,118.30 M13.93,81.70 A88,88 0 0,1 86.24,13.08 M113.76,13.08 A88,88 0 0,1 186.67,84.72"/>',
@@ -179,8 +181,14 @@
       '<path fill="rgba(212,175,55,0.88)" d="M162,33.5 L163.27,36.73 L166.5,38 L163.27,39.27 L162,42.5 L160.73,39.27 L157.5,38 L160.73,36.73 Z"/>',
       '<path fill="rgba(212,175,55,0.88)" d="M38,33.5 L39.27,36.73 L42.5,38 L39.27,39.27 L38,42.5 L36.73,39.27 L33.5,38 L36.73,36.73 Z"/>',
       '<path fill="rgba(212,175,55,0.88)" d="M162,157.5 L163.27,160.73 L166.5,162 L163.27,163.27 L162,166.5 L160.73,163.27 L157.5,162 L160.73,160.73 Z"/>',
-      '<path fill="rgba(212,175,55,0.88)" d="M38,157.5 L39.27,160.73 L42.5,162 L39.27,163.27 L38,166.5 L36.73,163.27 L33.5,162 L36.73,160.73 Z"/>',
-      '<g class="an-ring-orbit">',
+      '<path fill="rgba(212,175,55,0.88)" d="M38,157.5 L39.27,160.73 L42.5,162 L39.27,163.27 L38,166.5 L36.73,163.27 L33.5,162 L36.73,160.73 Z"/>'
+    ].join('');
+    // its own SVG element lets the orbit rotate on the compositor without triggering SVG layout
+    var orbit = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    orbit.setAttribute('viewBox', '0 0 200 200');
+    orbit.setAttribute('class', 'an-ring-orbit');
+    orbit.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;';
+    orbit.innerHTML = [
       '<circle cx="100" cy="100" r="70" fill="none" stroke="rgba(212,175,55,0.52)" stroke-width="0.8" stroke-dasharray="2.5 4"/>',
       '<circle cx="129.9" cy="27.9"  r="1.8" fill="rgba(212,175,55,0.60)"/>',
       '<circle cx="172.1" cy="70.2"  r="1.8" fill="rgba(212,175,55,0.60)"/>',
@@ -189,10 +197,11 @@
       '<circle cx="70.2"  cy="172.1" r="1.8" fill="rgba(212,175,55,0.60)"/>',
       '<circle cx="27.9"  cy="129.9" r="1.8" fill="rgba(212,175,55,0.60)"/>',
       '<circle cx="27.9"  cy="70.2"  r="1.8" fill="rgba(212,175,55,0.60)"/>',
-      '<circle cx="70.2"  cy="27.9"  r="1.8" fill="rgba(212,175,55,0.60)"/>',
-      '</g>'
+      '<circle cx="70.2"  cy="27.9"  r="1.8" fill="rgba(212,175,55,0.60)"/>'
     ].join('');
-    wrap.appendChild(svg);
+    ring.appendChild(svg);
+    ring.appendChild(orbit);
+    wrap.appendChild(ring);
   });
 </script>
 {%- comment -%} The theme's seo.html already prints the og tags, so only the Twitter card tags it skips are printed here, from the same page values. {%- endcomment -%}
@@ -257,6 +266,7 @@
       function applyTheme() {
         if (!document.body) return false;
 
+        document.documentElement.classList.toggle('an-day', isDay);
         if (isDay) document.body.classList.add('an-day-mode');
         else document.body.classList.remove('an-day-mode');
 
@@ -294,9 +304,9 @@
   });
 </script>
 
-<link rel="stylesheet" href="{{ '/assets/css/scene.css?v=3' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/scene.css?v=4' | relative_url }}">
 
-<script src="{{ '/assets/js/scene.js?v=4' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/scene.js?v=5' | relative_url }}" defer></script>
 {% include cursor.html %}
 
 <style>

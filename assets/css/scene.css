@@ -31,8 +31,7 @@
     background: #03010a;
   }
 
-  body.an-day-mode~html,
-  html:has(body.an-day-mode) {
+  html.an-day {
     background: #f0f8ff;
   }
 
@@ -356,7 +355,7 @@
     }
 
     body.an-day-mode *,
-    html:has(body.an-day-mode) {
+    html.an-day {
       scrollbar-color: #0f8a8a #e3f1f9;
     }
   }
@@ -516,7 +515,7 @@
     transition: opacity .4s ease, transform .3s cubic-bezier(.25, 1, .5, 1), border-color .25s ease, box-shadow .25s ease, visibility 0s linear .4s;
   }
 
-  body.an-scene-controls-visible #an-scene-quality {
+  #an-scene-quality.is-visible {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
@@ -561,10 +560,30 @@
     background: rgba(8, 7, 26, .82) !important;
   }
 
-  /* lite drops the backdrop blur: the page wrapper is nearly opaque there, so blurring behind the cards only costs fill rate */
-  body.an-scene-lite *,
-  body.an-scene-lite *::before,
-  body.an-scene-lite *::after {
+  /* lite drops the backdrop blur on frosted surfaces only, avoiding a full-page style recalc */
+  body.an-scene-lite .masthead,
+  body.an-scene-lite .sidebar,
+  body.an-scene-lite .page__inner-wrap,
+  body.an-scene-lite .page__footer::after,
+  body.an-scene-lite .tech-group,
+  body.an-scene-lite .glass-box,
+  body.an-scene-lite .an-toc,
+  body.an-scene-lite .an-rail__fab,
+  body.an-scene-lite .about-content,
+  body.an-scene-lite .song-card,
+  body.an-scene-lite .about-toc,
+  body.an-scene-lite .contact-card,
+  body.an-scene-lite .exp-content,
+  body.an-scene-lite .exp-modal-layer,
+  body.an-scene-lite .exp-modal-card,
+  body.an-scene-lite .pisces-box,
+  body.an-scene-lite .pp-content,
+  body.an-scene-lite #an-overlay,
+  body.an-scene-lite #an-book-overlay,
+  body.an-scene-lite #back-btn,
+  body.an-scene-lite #panel-toggle,
+  body.an-scene-lite #panel-body,
+  body.an-scene-lite .btn-back {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
@@ -1403,9 +1422,9 @@
     fill: #03010a;
   }
 
-  /* the outer orbit turns on the compositor, so it costs no style, layout or paint work */
+  /* the outer orbit rotates as its own SVG layer on the compositor */
   .an-ring-orbit {
-    transform-origin: 100px 100px;
+    transform-origin: 50% 50%;
     will-change: transform;
     animation: anRingOrbit 60s linear infinite;
   }
@@ -1416,9 +1435,36 @@
   .an-rest,
   .an-rest::before,
   .an-rest::after,
-  .an-rest *,
-  .an-rest *::before,
-  .an-rest *::after {
+  .an-rest .ornament-float,
+  .an-rest .orn-glint,
+  .an-rest .orn-globe-spin,
+  .an-rest .orn-quill-sway,
+  .an-rest .orn-ink-shimmer,
+  .an-rest .orn-scale-tilt,
+  .an-rest .orn-scale-level,
+  .an-rest .sw-half,
+  .an-rest .ps-stardust,
+  .an-rest .ps-medallion::after,
+  .an-rest .exp-lines-group,
+  .an-rest .exp-net-beam,
+  .an-rest .exp-node,
+  .an-rest .exp-star,
+  .an-rest .exp-node.active .exp-star::after,
+  .an-rest .exp-node-hint,
+  .an-rest .vinyl-container,
+  .an-rest .vinyl-glow,
+  .an-rest .fa-star,
+  .an-rest .music-note,
+  html.an-page-hidden .an-sym,
+  html.an-page-hidden .an-ring-orbit,
+  html.an-page-hidden .author__bio-cursor,
+  html.an-page-hidden .lab-door::after,
+  html.an-page-hidden .contact-open-dot,
+  html.an-page-hidden .vinyl-container,
+  html.an-page-hidden .vinyl-glow,
+  html.an-page-hidden .exp-net-beam,
+  html.an-page-hidden .exp-star,
+  html.an-page-hidden .exp-node-hint {
     animation-play-state: paused !important;
   }
 

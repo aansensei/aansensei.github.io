@@ -113,6 +113,8 @@
             });
           }
 
+          window._river_lotuses.sort(function (a, b) { return a.y - b.y; });
+          window._river_lanterns.sort(function (a, b) { return a.y - b.y; });
           window._river_bubbles = [];
           window._river_fishes = [];
         }
@@ -537,24 +539,25 @@
         }
 
         // pass 1: all reflections
-        window._river_lotuses.sort(function (a, b) { return a.y - b.y }).forEach(function (lo) {
-          drawLotusObj(lo, true);
-        });
-        window._river_lanterns.sort(function (a, b) { return a.y - b.y }).forEach(function (la) {
-          drawLanternObj(la, true);
-        });
+        for (var li = 0; li < window._river_lotuses.length; li++) {
+          drawLotusObj(window._river_lotuses[li], true);
+        }
+        for (var lni = 0; lni < window._river_lanterns.length; lni++) {
+          drawLanternObj(window._river_lanterns[lni], true);
+        }
 
         // pass 2: all objects on top
-        window._river_lotuses.forEach(function (lo) {
-          drawLotusObj(lo, false);
-        });
-        window._river_lanterns.forEach(function (la) {
+        for (var li2 = 0; li2 < window._river_lotuses.length; li2++) {
+          drawLotusObj(window._river_lotuses[li2], false);
+        }
+        for (var lni2 = 0; lni2 < window._river_lanterns.length; lni2++) {
+          var la = window._river_lanterns[lni2];
           if (!riverStill) {
             la.x += la.speed * 0.015 * frameScale;
             if (la.x > 1.1) la.x = -0.1;
           }
           drawLanternObj(la, false);
-        });
+        }
 
       } catch (err) {
         console.error(err);

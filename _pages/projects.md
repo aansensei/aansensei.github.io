@@ -249,12 +249,13 @@ description: "Data storytelling projects by Cao Thien An Nguyen, from tech layof
 .book-10 .cv-sub-rule{border-top-color:rgba(var(--sw-gold),.6);}
 .book-10 .cv-title,.book-10.book-container.is-open .cv-title,body.an-day-mode .book-10 .cv-title{color:var(--sw-ink)!important;-webkit-text-fill-color:var(--sw-ink)!important;-webkit-text-stroke:.3px var(--sw-ink);text-shadow:0 1px 0 rgba(255,255,255,.85)!important;}
 .book-10 .cv-sub,.book-10.book-container.is-open .cv-sub{color:#5a3d1a!important;font-weight:600!important;}
-.book-10 .sw-card{width:100%;height:100%;filter:drop-shadow(0 2px 3px rgba(90,56,14,.35));}
+.book-10 .sw-card{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.book-10 .sw-card-base{filter:drop-shadow(0 2px 3px rgba(90,56,14,.35));}
 
-.book-10 .sw-half{animation:sw-part 5s ease-in-out infinite;}
-.book-10 .sw-a{--sw-x:-2.6px;}
-.book-10 .sw-b{--sw-x:2.6px;}
-@keyframes sw-part{0%,30%,100%{transform:none;}55%,75%{transform:translateX(var(--sw-x));}}
+.book-10 .sw-a{animation:sw-part-a 5s ease-in-out infinite;}
+.book-10 .sw-b{animation:sw-part-b 5s ease-in-out infinite;}
+@keyframes sw-part-a{0%,30%,100%{transform:none;}55%,75%{transform:translateX(-2.5422%);}}
+@keyframes sw-part-b{0%,30%,100%{transform:none;}55%,75%{transform:translateX(2.5422%);}}
 .book-10 .cover-back{position:absolute;inset:0;display:flex;flex-direction:column;background:linear-gradient(165deg,#2b2019,#17110d);border-radius:6px 14px 14px 6px;overflow:hidden;transform:scaleX(-1);opacity:0;pointer-events:none;}
 .book-10.book-container.is-open .cover-back{opacity:1;}
 .book-10.book-container.is-open .cover-content{opacity:0;}
@@ -676,7 +677,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
 
 .book-1{--glint:0.25s;}.book-2{--glint:0.37s;}.book-3{--glint:0.49s;}.book-4{--glint:0.61s;}.book-5{--glint:0.73s;}.book-6{--glint:0.85s;}.book-7{--glint:0.97s;}.book-8{--glint:1.09s;}.book-9{--glint:1.21s;}
 </style>
-<link rel="stylesheet" href="{{ '/assets/css/bookcase.css' | relative_url }}?v=3">
+<link rel="stylesheet" href="{{ '/assets/css/bookcase.css' | relative_url }}?v=4">
 
 
 <div class="shelf-filter" role="group" aria-label="Filter the collection">
@@ -996,15 +997,12 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
           <div class="cv-rule"><span aria-hidden="true">&#183;</span></div>
           <div class="cv-med">
             <svg class="cv-rings" viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="43" stroke="rgba(148,102,36,.6)" stroke-width="1.5"/><line x1="45" y1="2" x2="45" y2="13" stroke="rgba(148,102,36,.5)" stroke-width="0.9"/><line x1="45" y1="77" x2="45" y2="88" stroke="rgba(148,102,36,.5)" stroke-width="0.9"/><line x1="2" y1="45" x2="13" y2="45" stroke="rgba(148,102,36,.5)" stroke-width="0.9"/><line x1="77" y1="45" x2="88" y2="45" stroke="rgba(148,102,36,.5)" stroke-width="0.9"/><circle cx="45" cy="3" r="2.3" fill="rgba(148,102,36,.68)"/><circle cx="87" cy="45" r="2.3" fill="rgba(148,102,36,.68)"/><circle cx="45" cy="87" r="2.3" fill="rgba(148,102,36,.68)"/><circle cx="3" cy="45" r="2.3" fill="rgba(148,102,36,.68)"/><g stroke="rgba(148,102,36,.42)" stroke-width=".4"><ellipse cx="45" cy="45" rx="39" ry="20" transform="rotate(0 45 45)"/><ellipse cx="45" cy="45" rx="39" ry="20" transform="rotate(15 45 45)"/><ellipse cx="45" cy="45" rx="39" ry="20" transform="rotate(30 45 45)"/><ellipse cx="45" cy="45" rx="39" ry="20" transform="rotate(45 45 45)"/><ellipse cx="45" cy="45" rx="39" ry="20" transform="rotate(60 45 45)"/><ellipse cx="45" cy="45" rx="39" ry="20" transform="rotate(75 45 45)"/><ellipse cx="45" cy="45" rx="39" ry="20" transform="rotate(90 45 45)"/><ellipse cx="45" cy="45" rx="39" ry="20" transform="rotate(105 45 45)"/><ellipse cx="45" cy="45" rx="39" ry="20" transform="rotate(120 45 45)"/><ellipse cx="45" cy="45" rx="39" ry="20" transform="rotate(135 45 45)"/><ellipse cx="45" cy="45" rx="39" ry="20" transform="rotate(150 45 45)"/><ellipse cx="45" cy="45" rx="39" ry="20" transform="rotate(165 45 45)"/></g><circle cx="45" cy="45" r="22" stroke="rgba(148,102,36,.45)" stroke-width="1.5"/></svg>
-            <div class="cv-symbol"><svg class="sw-card" viewBox="0 0 90 90" fill="none" aria-hidden="true"><defs>
+            <div class="cv-symbol"><svg class="sw-card sw-card-base" viewBox="0 0 90 90" fill="none" aria-hidden="true"><defs>
               <linearGradient id="sw-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb27a"/><stop offset=".45" stop-color="#f26a1b"/><stop offset="1" stop-color="#a83c05"/></linearGradient>
               <linearGradient id="sw-plat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#b9bec6"/><stop offset="1" stop-color="#6f757e"/></linearGradient>
               <linearGradient id="sw-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3d2"/><stop offset=".5" stop-color="#d9b26a"/><stop offset="1" stop-color="#8d6426"/></linearGradient></defs>
               <circle cx="45" cy="45" r="30" fill="#fdf8ee" stroke="url(#sw-gold)" stroke-width="1.8"/><circle cx="45" cy="45" r="27.4" stroke="#a97a38" stroke-width="1" stroke-linecap="round" stroke-dasharray="0 2.45"/>
-              <g transform="translate(5.4 5.4) scale(.88)"><g class="sw-half sw-a"><path d="M43.8 34H25.5a4 4 0 0 0-4 4v14a4 4 0 0 0 4 4h18.3Z" fill="url(#sw-orange)" stroke="#8a3407" stroke-width=".6"/><path d="M42 36H26a2.5 2.5 0 0 0-2.5 2.5v13A2.5 2.5 0 0 0 26 54h16" stroke="#ffe0c4" stroke-width=".7" stroke-dasharray="1.6 1.2"/></g>
-              <g class="sw-half sw-b"><path d="M46.2 34h18.3a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H46.2Z" fill="url(#sw-plat)" stroke="#5c626b" stroke-width=".6"/><path d="M48 36h16a2.5 2.5 0 0 1 2.5 2.5v13A2.5 2.5 0 0 1 64 54H48" stroke="#fff" stroke-width=".7" stroke-dasharray="1.6 1.2"/></g></g>
-              <circle cx="45" cy="45" r="8" fill="url(#sw-gold)" stroke="#7a5320" stroke-width=".8"/><circle cx="45" cy="45" r="6.6" stroke="#7a5320" stroke-width="1" stroke-dasharray=".5 .88"/><path d="M41.6 42.6l1.9 5 1.5-3.6 1.5 3.6 1.9-5" stroke="#6b4517" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg></div>
+            </svg><svg class="sw-card sw-half sw-a" viewBox="0 0 90 90" fill="none" aria-hidden="true"><g transform="translate(5.4 5.4) scale(.88)"><path d="M43.8 34H25.5a4 4 0 0 0-4 4v14a4 4 0 0 0 4 4h18.3Z" fill="url(#sw-orange)" stroke="#8a3407" stroke-width=".6"/><path d="M42 36H26a2.5 2.5 0 0 0-2.5 2.5v13A2.5 2.5 0 0 0 26 54h16" stroke="#ffe0c4" stroke-width=".7" stroke-dasharray="1.6 1.2"/></g></svg><svg class="sw-card sw-half sw-b" viewBox="0 0 90 90" fill="none" aria-hidden="true"><g transform="translate(5.4 5.4) scale(.88)"><path d="M46.2 34h18.3a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H46.2Z" fill="url(#sw-plat)" stroke="#5c626b" stroke-width=".6"/><path d="M48 36h16a2.5 2.5 0 0 1 2.5 2.5v13A2.5 2.5 0 0 1 64 54H48" stroke="#fff" stroke-width=".7" stroke-dasharray="1.6 1.2"/></g></svg><svg class="sw-card" viewBox="0 0 90 90" fill="none" aria-hidden="true"><circle cx="45" cy="45" r="8" fill="url(#sw-gold)" stroke="#7a5320" stroke-width=".8"/><circle cx="45" cy="45" r="6.6" stroke="#7a5320" stroke-width="1" stroke-dasharray=".5 .88"/><path d="M41.6 42.6l1.9 5 1.5-3.6 1.5 3.6 1.9-5" stroke="#6b4517" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           </div>
           <div class="cv-rule"><span aria-hidden="true">&#183;</span></div>
           <h3 class="cv-title">Same<br>Wallet</h3>
@@ -1380,7 +1378,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
       </div>
     </div>
     <div class="shelf-ornament">
-      <div class="ornament-float">
+      <div class="ornament-float" style="position:relative;">
         <svg class="ornament-icon" viewBox="0 0 90 130" fill="none">
           <ellipse cx="45" cy="120" rx="20" ry="3.5" fill="rgba(0,0,0,.35)"/>
           <path d="M34 62 L20 90 L34 82 Z" fill="url(#orn-brass)" stroke="rgba(201,162,39,.6)" stroke-width="1.2" stroke-linejoin="round"/>
@@ -1388,12 +1386,12 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
           <path d="M45 8 C57 26 59 52 56 82 L34 82 C31 52 33 26 45 8 Z" fill="url(#orn-brass)" stroke="rgba(201,162,39,.7)" stroke-width="1.3" stroke-linejoin="round"/>
           <circle cx="45" cy="42" r="8" fill="url(#orn-glass)" stroke="rgba(201,162,39,.75)" stroke-width="1.5"/>
           <circle cx="45" cy="42" r="5" fill="none" stroke="rgba(201,162,39,.3)" stroke-width=".8" stroke-dasharray="2 2"/>
-          <path class="orn-glint" d="M41 38 Q43 35 46 36" stroke="#fff" stroke-width="1.4" fill="none" opacity=".7"/>
           <path d="M37 62 H53" stroke="rgba(201,162,39,.5)" stroke-width="1"/>
           <rect x="38" y="82" width="14" height="6" rx="1.5" fill="url(#orn-brass)" stroke="rgba(201,162,39,.6)" stroke-width="1"/>
           <path d="M39 88 Q45 116 51 88 Z" fill="#ff6b4a" opacity=".85"/>
           <path d="M42 88 Q45 104 48 88 Z" fill="#ffd27a" opacity=".9"/>
         </svg>
+        <svg class="ornament-icon orn-glint" viewBox="0 0 90 130" fill="none" style="position:absolute;inset:0;transform-box:view-box;transform-origin:48.333% 28.231%;"><path d="M41 38 Q43 35 46 36" stroke="#fff" stroke-width="1.4" fill="none" opacity=".7"/></svg>
       </div>
       <span class="ornament-label">Starship</span>
     </div>

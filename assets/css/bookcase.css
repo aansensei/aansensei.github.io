@@ -86,6 +86,10 @@ body.an-day-mode .bookcase .case-tier:not(.is-reading) .case-inlay{opacity:.8}
 .bookcase .front-cover,.case-reader .front-cover{position:absolute;inset:0;box-sizing:border-box;height:100%;width:100%;transform-origin:left center;transform-style:preserve-3d;border-radius:5px 12px 12px 5px;transition:transform .53s cubic-bezier(.24,.69,.25,1);overflow:hidden}
 .bookcase .book-container .front-cover{transform:none}
 .bookcase .book-container .inside-pages{pointer-events:none}
+/* closed books are drawn flat, and isolation keeps the parts of a cover below the ornament that floats in front of it */
+.bookcase.is-ready .book,
+.bookcase.is-ready .front-cover{transform-style:flat;isolation:isolate}
+.bookcase.is-ready .cover-content{backface-visibility:visible}
 .bookcase.is-ready .book-container .inside-pages a,.bookcase.is-ready .cover-back a{pointer-events:none!important}
 .bookcase .book-container.is-selected{opacity:.06;transform:translateY(-2px)}
 .bookcase .book-container.nudge-left{transform:translateX(-7px) rotate(-1.4deg);opacity:.84}
@@ -161,8 +165,12 @@ body .case-reader .cover-back-tag{font-size:16px!important;line-height:1.12!impo
 .case-journey .journey-rule{width:84px;height:17px;margin:0 auto 22px;display:block;color:var(--case-line)}
  .bookcase.theme-turn .case-tier-art{animation:case-light-turn 480ms cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--tier-index,0)*65ms)}
 @keyframes case-light-turn{from{opacity:.25;transform:translateY(3px)}to{opacity:1;transform:none}}
-.bookcase:not(.case-in-view) *,.bookcase.case-paused *{animation-play-state:paused!important}
-.case-reader.case-paused *{animation-play-state:paused!important}
+.bookcase:not(.case-in-view) :is(.ornament-float,.orn-glint,.orn-globe-spin,.orn-quill-sway,.orn-ink-shimmer,.orn-scale-tilt,.orn-scale-level,.sw-half,.ps-stardust,.case-tier-art),
+.bookcase:not(.case-in-view) .ps-medallion::after,
+.bookcase.case-paused :is(.ornament-float,.orn-glint,.orn-globe-spin,.orn-quill-sway,.orn-ink-shimmer,.orn-scale-tilt,.orn-scale-level,.sw-half,.ps-stardust,.case-tier-art),
+.bookcase.case-paused .ps-medallion::after,
+.case-reader.case-paused :is(.ornament-float,.orn-glint,.orn-globe-spin,.orn-quill-sway,.orn-ink-shimmer,.orn-scale-tilt,.orn-scale-level,.sw-half,.ps-stardust),
+.case-reader.case-paused .ps-medallion::after{animation-play-state:paused!important}
 .bookcase:not(.is-ready) .case-tier{flex-direction:column;align-items:center}
 .bookcase:not(.is-ready) .book-container{width:min(44%,216px);height:390px;margin-left:min(44%,216px);aspect-ratio:auto}
 .bookcase:not(.is-ready) .front-cover{transform:rotateY(-180deg)!important;pointer-events:auto!important}

@@ -368,7 +368,7 @@
           }
         }
 
-        // both lantern gradients are built once and cached, and globalAlpha drives the flicker
+        // body gradient is cached per lantern position and theme until a resize
         if (!drawCastle._lanternCache || drawCastle._lanternCacheVW !== VW || drawCastle._lanternCacheH !== H) {
           drawCastle._lanternCache = {};
           drawCastle._lanternCacheVW = VW; drawCastle._lanternCacheH = H;
@@ -376,30 +376,57 @@
         var lanternKey = lx + ',' + ly + ',' + colorType + ',' + isNight;
         var lanternGrads = drawCastle._lanternCache[lanternKey];
         if (!lanternGrads) {
-          var haloG = ctx.createRadialGradient(lx, ly, 0, lx, ly, lw * 2.5);
-          haloG.addColorStop(0, glowColor.replace('0.9)', '0.35)'));
-          haloG.addColorStop(1, 'transparent');
           var bodyG = ctx.createLinearGradient(lx - lw / 2, 0, lx + lw / 2, 0);
           bodyG.addColorStop(0, grad0); bodyG.addColorStop(0.5, grad50); bodyG.addColorStop(1, grad100);
-          lanternGrads = { halo: haloG, body: bodyG };
+          lanternGrads = { body: bodyG };
           drawCastle._lanternCache[lanternKey] = lanternGrads;
         }
 
         if (isNight && !isReflection) {
           // skipped in the reflection for the same iOS Safari shadowBlur reason
-          ctx.shadowBlur = 25 * flicker * s * S;
-          ctx.shadowColor = glowColor;
-          var prevAlpha = ctx.globalAlpha;
-          ctx.globalAlpha = prevAlpha * flicker;
-          ctx.fillStyle = lanternGrads.halo;
-          ctx.beginPath(); ctx.arc(lx, ly, lw * 2.5, 0, Math.PI * 2); ctx.fill();
-          ctx.globalAlpha = prevAlpha;
+          // quantizes flicker across 16 steps; draws only halo and shadows into the sprite so the body, ribs and bands stay sharp during sway
+          var q = Math.round(((flicker - 0.6) / 0.4) * 15);
+          if (q < 0) q = 0; else if (q > 15) q = 15;
+          var fq = 0.6 + (q / 15) * 0.4;
+          var blurR = 25 * fq * s;
+          var half = lw * 2.5 + 2 * blurR;
+          var sprKey = 'lan|' + (colorType === 'teal' ? 'teal' : 'red') + '|' + s.toFixed(4) + '|' + q;
+          var spr = getGlowSprite(sprKey, half, half, function (g) {
+            var haloG = g.createRadialGradient(0, 0, 0, 0, 0, lw * 2.5);
+            haloG.addColorStop(0, glowColor.replace('0.9)', '0.35)'));
+            haloG.addColorStop(1, 'transparent');
+            g.shadowBlur = blurR * S;
+            g.shadowColor = glowColor;
+            g.globalAlpha = fq;
+            g.fillStyle = haloG;
+            g.beginPath(); g.arc(0, 0, lw * 2.5, 0, Math.PI * 2); g.fill();
+            // shifts the solid shapes off the sprite so only their shadows land at the center
+            var offPx = Math.ceil((half * 2 + 200) * S);
+            var off = offPx / S;
+            g.globalAlpha = 1;
+            g.shadowOffsetX = offPx;
+            g.fillStyle = '#000';
+            g.beginPath();
+            g.moveTo(-off - lw * 0.35, -lh / 2);
+            g.bezierCurveTo(-off - lw * 0.6, -lh * 0.2, -off - lw * 0.6, lh * 0.2, -off - lw * 0.35, lh / 2);
+            g.lineTo(-off + lw * 0.35, lh / 2);
+            g.bezierCurveTo(-off + lw * 0.6, lh * 0.2, -off + lw * 0.6, -lh * 0.2, -off + lw * 0.35, -lh / 2);
+            g.closePath();
+            g.fill();
+            g.strokeStyle = 'rgba(0,0,0,0.4)'; g.lineWidth = 0.5 * s;
+            g.beginPath(); g.moveTo(-off, -lh / 2); g.lineTo(-off, lh / 2); g.stroke();
+            g.beginPath(); g.moveTo(-off - lw * 0.2, -lh / 2); g.quadraticCurveTo(-off - lw * 0.35, 0, -off - lw * 0.2, lh / 2); g.stroke();
+            g.beginPath(); g.moveTo(-off + lw * 0.2, -lh / 2); g.quadraticCurveTo(-off + lw * 0.35, 0, -off + lw * 0.2, lh / 2); g.stroke();
+            g.strokeStyle = 'rgba(255, 215, 0, 0.7)'; g.lineWidth = 1 * s;
+            g.beginPath(); g.moveTo(-off - lw * 0.48, -lh * 0.15); g.lineTo(-off + lw * 0.48, -lh * 0.15); g.stroke();
+            g.beginPath(); g.moveTo(-off - lw * 0.48, lh * 0.15); g.lineTo(-off + lw * 0.48, lh * 0.15); g.stroke();
+            g.shadowBlur = 0; g.shadowOffsetX = 0;
+          });
+          ctx.drawImage(spr.cv, lx - spr.ox, ly - spr.oy, spr.w, spr.h);
         }
 
-        var lg = lanternGrads.body;
-
         // Lantern body (barrel shape)
-        ctx.fillStyle = lg;
+        ctx.fillStyle = lanternGrads.body;
         ctx.beginPath();
         ctx.moveTo(lx - lw * 0.35, ly - lh / 2);
         ctx.bezierCurveTo(lx - lw * 0.6, ly - lh * 0.2, lx - lw * 0.6, ly + lh * 0.2, lx - lw * 0.35, ly + lh / 2);
@@ -417,8 +444,6 @@
         ctx.strokeStyle = 'rgba(255, 215, 0, 0.7)'; ctx.lineWidth = 1 * s;
         ctx.beginPath(); ctx.moveTo(lx - lw * 0.48, ly - lh * 0.15); ctx.lineTo(lx + lw * 0.48, ly - lh * 0.15); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(lx - lw * 0.48, ly + lh * 0.15); ctx.lineTo(lx + lw * 0.48, ly + lh * 0.15); ctx.stroke();
-
-        ctx.shadowBlur = 0;
 
         // Caps
         ctx.fillStyle = 'rgb(' + cWoodDark + ')';
@@ -870,7 +895,7 @@
         ctx.fillRect(0, groundY, VW, H - groundY);
         }
 
-        if (doLive) {
+        if (doLive && t < 1) {
         ctx.globalAlpha = a * (1 - t);
         // ground lights and their gradients are cached on the function and rebuilt only on resize
         if (!drawCastle._groundLights || drawCastle._glVW !== VW || drawCastle._glH !== H) {
@@ -893,21 +918,24 @@
         });
 
         // distant village lights: each gradient is cached until a resize, and globalAlpha drives the flicker
-        VL.forEach(function (vl) {
+        var vlBaseA = ctx.globalAlpha;
+        for (var vi = 0; vi < VL.length; vi++) {
+          var vl = VL[vi];
           var vx = vl.px * VW, vy = bY - 8 - Math.abs(vl.py);
           var br = .4 + .6 * Math.abs(Math.sin(nt2 * vl.sp + vl.ph));
           if (!vl._grad || vl._gradVW !== VW || vl._gradH !== H) {
             vl._grad = ctx.createRadialGradient(vx, vy, 0, vx, vy, vl.r * 4);
             vl._grad.addColorStop(0, 'hsla(' + vl.hue + ',80%,70%,.7)');
             vl._grad.addColorStop(1, 'transparent');
+            vl._dotCol = 'hsl(' + vl.hue + ',90%,80%)';
             vl._gradVW = VW; vl._gradH = H;
           }
-          var prevAlpha2 = ctx.globalAlpha;
-          ctx.globalAlpha = prevAlpha2 * br;
+          ctx.globalAlpha = vlBaseA * br;
           ctx.fillStyle = vl._grad; ctx.beginPath(); ctx.arc(vx, vy, vl.r * 4, 0, Math.PI * 2); ctx.fill();
-          ctx.globalAlpha = prevAlpha2;
-          ctx.fillStyle = 'hsla(' + vl.hue + ',90%,80%,' + br * .9 + ')'; ctx.beginPath(); ctx.arc(vx, vy, vl.r, 0, Math.PI * 2); ctx.fill();
-        });
+          ctx.globalAlpha = vlBaseA * br * .9;
+          ctx.fillStyle = vl._dotCol; ctx.beginPath(); ctx.arc(vx, vy, vl.r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = vlBaseA;
         }
       }
       ctx.restore();
