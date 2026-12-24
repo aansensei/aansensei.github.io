@@ -676,7 +676,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
 
 .book-1{--glint:0.25s;}.book-2{--glint:0.37s;}.book-3{--glint:0.49s;}.book-4{--glint:0.61s;}.book-5{--glint:0.73s;}.book-6{--glint:0.85s;}.book-7{--glint:0.97s;}.book-8{--glint:1.09s;}.book-9{--glint:1.21s;}
 </style>
-<link rel="stylesheet" href="{{ '/assets/css/bookcase.css' | relative_url }}?v=2">
+<link rel="stylesheet" href="{{ '/assets/css/bookcase.css' | relative_url }}?v=3">
 
 
 <div class="shelf-filter" role="group" aria-label="Filter the collection">
@@ -1475,6 +1475,6 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
 </div>
 </div>
 
-<script src="{{ '/assets/js/bookcase.js' | relative_url }}?v=2" defer></script>
+<script src="{{ '/assets/js/bookcase.js' | relative_url }}?v=3" defer></script>
 
 {% include write-door.html %}

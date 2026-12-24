@@ -68,13 +68,13 @@ body.an-day-mode .shelf-tab:focus-visible{outline-color:#d5fff5}
 .case-inlay{position:absolute;top:10px;bottom:8px;width:min(25%,108px);height:calc(100% - 18px);opacity:.32;pointer-events:none}
 .case-inlay.left{left:3%}.case-inlay.right{right:3%;transform:scaleX(-1)}
 .case-tier:nth-child(2n) .case-inlay{opacity:.42}
-body.an-day-mode .bookcase .case-tier:not(:has(.is-selected)) .case-inlay{opacity:.8}
+body.an-day-mode .bookcase .case-tier:not(.is-reading) .case-inlay{opacity:.8}
 .case-river-day{display:none}body.an-day-mode .case-river-day{display:block}body.an-day-mode .case-river-night{display:none}
 .case-joint{position:absolute;z-index:4;bottom:-18px;height:48px;width:var(--case-side);pointer-events:none}
 .case-joint.left{left:calc(-1 * var(--case-side))}.case-joint.right{right:calc(-1 * var(--case-side))}
 .case-tier-rail{position:absolute;left:calc(-1 * var(--case-side));bottom:-18px;width:calc(100% + 2 * var(--case-side));height:15px;z-index:4;pointer-events:none}
 .case-base{position:relative;margin:-1px -6px 0;z-index:3;filter:drop-shadow(0 9px 7px #04192065)}
-.case-tier:has(.is-selected) .case-inlay{opacity:.72;transition:opacity 220ms cubic-bezier(.23,1,.32,1)}
+.case-tier.is-reading .case-inlay{opacity:.72;transition:opacity 220ms cubic-bezier(.23,1,.32,1)}
 .case-tier .case-inlay{transition:opacity 180ms cubic-bezier(.23,1,.32,1)}
 .bookcase .book-container{
  position:relative;flex:none;width:min(188px,calc((100% - (var(--columns) - 1) * var(--book-gap))/var(--columns)));
@@ -117,6 +117,7 @@ body .case-reader .cover-back .book-letter-link{color:#cfeef0!important;-webkit-
  width:var(--reader-w)!important;height:var(--reader-h)!important;left:var(--reader-x);top:var(--reader-y);
  transform:none;translate:none!important;perspective:1800px;transform-origin:0 0;pointer-events:auto;
 }
+.case-reader.is-leaving{pointer-events:none}
 .case-reader .book{position:absolute;inset:0;perspective:2000px}
 .case-reader .front-cover{box-shadow:inset 3px 0 8px #0004,1px 5px 14px #0007}
 .case-reader.is-open .front-cover{transform:rotateY(-180deg);pointer-events:auto}
@@ -125,7 +126,8 @@ body .case-reader .cover-back .book-letter-link{color:#cfeef0!important;-webkit-
 .case-reader.is-open .cover-back{opacity:1!important;pointer-events:auto!important}
 .case-reader.is-open .cover-content{opacity:0!important;pointer-events:none!important}
 .case-reader .cover-back{width:100%;height:100%;padding:12px 25px 14px 11px;overflow:auto;scrollbar-width:thin;justify-content:flex-start}
-.case-reader .inside-pages{width:100%;height:100%;padding:16px 13px 18px;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.case-reader .inside-pages{width:100%;height:100%;padding:16px 13px 18px;overflow:auto;scrollbar-width:thin}
+.case-reader .has-more{overscroll-behavior:contain}
 .case-reader .inside-pages i{flex-shrink:0;font-size:1.6rem!important;margin-bottom:6px!important}
 body .case-reader .inside-pages h4{font-size:19px!important;line-height:1.15!important;overflow-wrap:anywhere;flex-shrink:0;margin:6px 0!important}
 body .case-reader .inside-pages p,body .case-reader .inside-pages small{font-size:16px!important;font-style:normal!important;line-height:1.30!important;flex-shrink:0;overflow-wrap:anywhere}

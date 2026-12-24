@@ -18,7 +18,7 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(hover:hover) and (pointer:fine)');
   const key='an-bookcase-return-v1', introKey='an-bookcase-arrived-v1';
   let current='all', columns=0, reader=null, source=null, mouse=null, phase='idle', serial=0, closeTimer=0, navigationTimer=0, journey=null;
-  let filterRun=0, entryAnimations=[], lastTheme=document.body.classList.contains('an-day-mode'), suppressFocus=false, lastWidth=0, themeTimer=0, ignoreScrollUntil=0, scrollAtOpen=0;
+  let filterRun=0, entryAnimations=[], lastTheme=document.body.classList.contains('an-day-mode'), suppressFocus=false, lastWidth=0, themeTimer=0, ignoreScrollUntil=0, scrollAtOpen=0, aimed=null, aimTimer=0;
   const get=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}};
   const set=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
   const remove=k=>{try{sessionStorage.removeItem(k)}catch(e){}};
@@ -103,8 +103,9 @@
   }
   function neighbors(b){
     books.forEach(c=>c.classList.remove('nudge-left','nudge-right','is-selected'));
+    bays.querySelectorAll('.is-reading').forEach(t=>t.classList.remove('is-reading'));
     if(!b)return;
-    b.classList.add('is-selected');const row=[...b.parentElement.querySelectorAll('.book-container')],i=row.indexOf(b);
+    b.classList.add('is-selected');b.parentElement.classList.add('is-reading');const row=[...b.parentElement.querySelectorAll('.book-container')],i=row.indexOf(b);
     if(i>0)row[i-1].classList.add('nudge-left');
     if(i+1<row.length)row[i+1].classList.add('nudge-right');
   }
@@ -130,12 +131,20 @@
       if(value!==a.value)el.setAttribute(a.name,value);
     }));
   }
-  function removeReader(){
+  // the open book fades where it stands, already out of reach of the mouse and the keyboard
+  function fadeOut(r){
+    r.inert=true;r.classList.add('is-leaving');
+    r.animate([{opacity:getComputedStyle(r).opacity},{opacity:0}],{duration:170,easing:'ease-out',fill:'both'});
+    setTimeout(()=>r.remove(),180);
+  }
+  function removeReader(soft=false){
     clearTimeout(closeTimer);++serial;
     const focusBack=reader&&reader.contains(document.activeElement);
-    if(reader){reader.getAnimations().forEach(a=>a.cancel());reader.remove();}
+    const old=reader;
+    if(old&&!(soft&&!reduced.matches&&old.animate)){old.getAnimations().forEach(a=>a.cancel());old.remove();}
     if(source){source.setAttribute('aria-expanded','false');if(focusBack){suppressFocus=true;source.focus({preventScroll:true});suppressFocus=false;}}
     reader=null;source=null;phase='idle';neighbors(null);
+    if(old&&old.isConnected)fadeOut(old);
   }
   function close(animate=true){
     if(!reader)return;
@@ -154,7 +163,7 @@
   }
   function open(b,keyboard=false,instant=false){
     if(b.hidden||phase==='navigating'||(source===b&&phase!=='closing'))return;
-    resetEntry();removeReader();
+    resetEntry();removeReader(true);
     const geo=boxFor(b);if(geo.w<1)return;
     scrollAtOpen=scrollY;const token=++serial;source=b;phase='opening';b.setAttribute('aria-expanded','true');
     const r=document.createElement('div');r.className='book-container case-reader '+cls(b)+(keyboard?' keyboard-open':'');
@@ -176,6 +185,8 @@
     r.addEventListener('auxclick',e=>{if(e.target.closest('a')&&!turned){e.preventDefault();e.stopPropagation()}},true);
     r.addEventListener('dragstart',e=>e.preventDefault());
     document.body.append(r);reader=r;neighbors(b);
+    // only a page with more to read keeps the wheel; over any other page the wheel scrolls the site
+    r.querySelectorAll('.inside-pages,.cover-back').forEach(e=>e.classList.toggle('has-more',e.scrollHeight>e.clientHeight+1));
     if(instant||keyboard||reduced.matches){r.classList.add('is-open');phase='open';return}
     const from='translate('+(geo.rect.left-geo.x)+'px,'+(geo.rect.top-geo.y)+'px) scale('+(geo.rect.width/geo.w)+','+(geo.rect.height/geo.h)+')';
     const a=motion(r,[{transform:from},{transform:'none'}],480);
@@ -217,11 +228,23 @@
     if(!reduced.matches){open(b,false,true);setTimeout(()=>close(true),120)}
     else neighbors(null);
   }
+  // a book opens when the mouse settles on it, not when the mouse crosses it or the page scrolls it by
+  function aim(b){
+    clearTimeout(aimTimer);aimed=b;let last=mouse;
+    (function settle(){
+      aimTimer=setTimeout(()=>{
+        if(aimed!==b)return;
+        const far=Math.hypot(mouse.x-last.x,mouse.y-last.y);last=mouse;
+        if(far<16)open(b);else settle();
+      },70);
+    })();
+  }
   books.forEach(b=>{
     b.tabIndex=0;b.setAttribute('role','link');b.setAttribute('aria-label','Read the Tale: '+title(b));b.setAttribute('aria-expanded','false');
     b.querySelectorAll('.cover-back,.inside-pages').forEach(e=>{e.inert=true;e.setAttribute('aria-hidden','true')});
     b.querySelectorAll('a').forEach(a=>a.tabIndex=-1);
-    b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&fine.matches)open(b)});
+    b.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&fine.matches&&aimed!==b&&mouse&&(e.clientX!==mouse.x||e.clientY!==mouse.y))aim(b)},{passive:true});
+    b.addEventListener('pointerleave',()=>{if(aimed===b){clearTimeout(aimTimer);aimed=null}});
     b.addEventListener('focus',()=>{if(!suppressFocus&&b.matches(':focus-visible'))open(b,true)});
     b.addEventListener('pointerdown',e=>{if(e.target.closest('a'))e.preventDefault()},true);
     b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b);},true);
@@ -236,7 +259,7 @@
     if(!fine.matches||!mouse||!reader||phase!=='open'||reader.classList.contains('keyboard-open'))return;
     const r=reader.getBoundingClientRect(),s=source.getBoundingClientRect(), {x,y}=mouse;
     const over=(x>=r.left-r.width-6&&x<=r.right+6&&y>=r.top-6&&y<=r.bottom+6)||(x>=s.left-5&&x<=s.right+5&&y>=s.top-5&&y<=s.bottom+5);
-    if(over)clearTimeout(closeTimer);else{clearTimeout(closeTimer);closeTimer=setTimeout(()=>close(),100)}
+    if(over)clearTimeout(closeTimer);else{clearTimeout(closeTimer);closeTimer=setTimeout(()=>close(),170)}
   }
   document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mouse={x:e.clientX,y:e.clientY};watch()},{passive:true});
   document.addEventListener('pointerdown',e=>{
@@ -251,7 +274,7 @@
       phase='open';close(false);
     }else close();
   });
-  document.addEventListener('scroll',()=>{if(reader&&phase!=='navigating'&&!reader.classList.contains('is-closing')&&performance.now()>ignoreScrollUntil&&Math.abs(scrollY-scrollAtOpen)>15)close(false)},{passive:true});
+  document.addEventListener('scroll',()=>{if(reader&&phase!=='navigating'&&!reader.classList.contains('is-closing')&&performance.now()>ignoreScrollUntil&&Math.abs(scrollY-scrollAtOpen)>15)removeReader(true)},{passive:true});
   tabs.forEach(t=>t.addEventListener('click',()=>setFilter(t.dataset.filter)));
   shelf.classList.add('is-ready');arrange(true);
   const resize=()=>{const w=shelf.getBoundingClientRect().width;if(Math.abs(w-lastWidth)>1){lastWidth=w;close(false);arrange()}};
