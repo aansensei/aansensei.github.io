@@ -163,11 +163,11 @@ html[data-recovery-theme="day"] .hc-logo-day, body.an-day-mode .hc-logo-day { di
 #contact-wrap .cf-state-mascot::before { inset: -9px; }
 #contact-wrap .cf-state-mascot::after { top: -11px; }
 #contact-wrap .cf-state-mascot img { width: 92% !important; height: 92% !important; object-fit: contain !important; border-radius: 50%; margin: 0 !important; border: 0 !important; box-shadow: none !important; }
-#contact-wrap .cf-state-badge { display: block; margin-bottom: 6px; padding: 0; border-radius: 0; color: var(--recovery-accent) !important; -webkit-text-fill-color: var(--recovery-accent) !important; background: transparent; font: 600 10px/1.5 system-ui, sans-serif !important; letter-spacing: .12em; text-transform: uppercase; }
+#contact-wrap .cf-state-badge { display: block; margin-bottom: 6px; padding: 0 14px 0 0; border-radius: 0; color: var(--recovery-accent) !important; -webkit-text-fill-color: var(--recovery-accent) !important; background: transparent; font: 700 12px/1.4 'Cormorant Garamond', Georgia, serif !important; letter-spacing: .12em; text-transform: uppercase; }
 #contact-wrap .cf-state-title { margin: 0 !important; color: var(--recovery-accent) !important; -webkit-text-fill-color: var(--recovery-accent) !important; text-shadow: none !important; font: 500 24px/1.2 'Cormorant Garamond', Georgia, serif !important; }
-#contact-wrap .cf-state-body { display: block; width: auto; margin: 16px 0 0 !important; color: var(--recovery-muted) !important; -webkit-text-fill-color: var(--recovery-muted) !important; font: 15px/1.6 system-ui, sans-serif !important; }
+#contact-wrap .cf-state-body { display: block; width: auto; margin: 16px 0 0 !important; color: var(--recovery-muted) !important; -webkit-text-fill-color: var(--recovery-muted) !important; font: 500 17px/1.5 'Cormorant Garamond', Georgia, serif !important; }
 #contact-wrap .cf-state-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
-#contact-wrap .cf-state-btn { color: var(--recovery-accent) !important; -webkit-text-fill-color: var(--recovery-accent) !important; font: 600 12px/1.4 system-ui, sans-serif !important; }
+#contact-wrap .cf-state-btn { color: var(--recovery-accent) !important; -webkit-text-fill-color: var(--recovery-accent) !important; font: 700 15px/1.3 'Cormorant Garamond', Georgia, serif !important; }
 #contact-wrap .cf-state-btn-primary { color: var(--recovery-action-ink) !important; -webkit-text-fill-color: var(--recovery-action-ink) !important; }
 .cf-state-sparkle { position: absolute; font-style: normal; color: var(--recovery-orbit); animation: anRecoveryTwinkle 5s ease-in-out infinite; pointer-events: none; }
 .cf-state-sparkle.sp1 { right: 12px; top: 9px; }

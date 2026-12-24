@@ -443,8 +443,15 @@
     }
 
     body .sidebar .author__urls li[itemprop="homeLocation"] span {
-      font-size: 1.02rem !important;
+      font-size: .86rem !important;
       letter-spacing: 0 !important;
+    }
+  }
+
+  /* The hidden chain icon keeps out of the text flow, so it never pushes a heading onto a second line */
+  @media (max-width: 1023px) {
+    body .page__content :is(h1, h2, h3, h4) > .header-link {
+      position: absolute;
     }
   }
 
@@ -494,8 +501,8 @@
     user-select: none;
   }
 
-  /* keeps the profile compact above the article on phones; layout stays in CSS so a late sidebar refresh cannot stack the links */
-  @media (max-width: 768px) {
+  /* keeps the profile compact whenever it sits above the article, on phones and upright tablets; layout stays in CSS so a late sidebar refresh cannot stack the links */
+  @media (max-width: 1023px) {
     html body .sidebar {
       padding: 12px 18px 16px !important;
     }
@@ -564,7 +571,7 @@
 
     html body .sidebar .author__urls-wrapper .author__urls {
       display: flex !important;
-      flex-wrap: wrap;
+      flex-flow: row wrap !important;
       justify-content: center;
       gap: 0 clamp(14px, 6vw, 30px) !important;
       width: 100% !important;
@@ -631,6 +638,13 @@
   }
 
   /* tablets and unfolded foldables use the menu button up to 1024px, because the links and the title do not fit in one row */
+  /* between phones and wide screens the logo starts clear of the round eye button in the corner */
+  @media (min-width: 769px) and (max-width: 1340px) {
+    body .masthead .masthead__inner-wrap {
+      padding-left: 50px !important;
+    }
+  }
+
   @media (min-width: 769px) and (max-width: 1024px) {
     body #an-ham-btn {
       display: flex;
@@ -664,6 +678,7 @@
     }
 
     body .home-divider-text {
+      font-size: 12px;
       letter-spacing: .24em;
     }
 

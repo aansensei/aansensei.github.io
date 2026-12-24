@@ -32,6 +32,9 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
 .btn-spotify{display:inline-flex;align-items:center;justify-content:center;gap:7px;background-color:#1DB954;color:#fff!important;text-decoration:none!important;padding:7px 18px;border-radius:28px;font-size:.82rem;font-weight:bold;transition:background-color .3s,transform .2s;}
 .btn-spotify:hover{background-color:#1ed760;transform:scale(1.05);}
 :root{--song-glow:rgba(138,43,226,.5);--song-glow2:rgba(0,212,255,.5);}
+/* a thumb gets a wider press area than the round play button shows */
+#song-play-btn{position:relative;}
+#song-play-btn::after{content:'';position:absolute;inset:-8px;}
 .fav-song-wrapper{position:relative;margin:28px 0;container-type:inline-size;}
 .pixel-tag{font-family:'Press Start 2P',monospace;font-size:.45rem;background:#06041a;color:#00d4ff;padding:7px 11px;position:absolute;top:-18px;left:18px;z-index:20;display:inline-flex;align-items:center;gap:7px;box-shadow:0 -2px 0 #00d4ff,0 2px 0 #00d4ff,-2px 0 0 #00d4ff,2px 0 0 #00d4ff;text-transform:uppercase;text-shadow:0 0 5px rgba(0,212,255,.5);white-space:nowrap;}
 .pixel-tag::after{content:'';position:absolute;bottom:-4px;left:14px;width:4px;height:4px;background:#06041a;box-shadow:-2px 0 0 #00d4ff,2px 0 0 #00d4ff,0 2px 0 #00d4ff;}
@@ -86,7 +89,8 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
   .song-artist{grid-column:2;grid-row:2;align-self:start;margin:0!important;}
   .song-head .song-expand-icon{grid-column:3;grid-row:1/3;}
   .song-controls{grid-column:1/-1;grid-row:3;gap:8px!important;margin-top:14px;}
-  .song-time{font-size:.68rem!important;}
+  .song-time{font-size:12px!important;}
+  .pixel-tag{font-size:9px!important;}
 }
 @container (max-width:210px){
   .vinyl-container,.vinyl-wrap{width:46px!important;height:46px!important;}

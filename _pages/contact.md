@@ -16,14 +16,16 @@ description: "Get in touch with Cao Thien An Nguyen via email, LinkedIn, or GitH
 .contact-card::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(to right,transparent,rgba(201,162,39,.35),transparent);}
 .contact-logo{width:280px;max-width:100%;height:auto;margin:0 auto 20px;display:block;filter:drop-shadow(0 0 16px rgba(0,191,255,.45));transition:transform .5s,filter .4s;}
 .contact-logo:hover{transform:scale(1.06) rotate(2deg);filter:drop-shadow(0 0 28px rgba(0,191,255,.75));}
-.contact-title{font-family:'Cinzel Decorative',serif!important;font-size:1.55rem;color:#f0c84a!important;text-shadow:0 0 24px rgba(201,162,39,.5);margin-top:0;margin-bottom:4px;pointer-events:none!important;cursor:default!important;}
+.contact-title{font-family:'Cinzel Decorative',serif!important;font-size:1.55rem;color:#f0c84a!important;text-shadow:0 0 24px rgba(201,162,39,.5);margin-top:0;margin-bottom:4px;border-bottom:0!important;padding-bottom:0;pointer-events:none!important;cursor:default!important;}
 .contact-div{display:flex;align-items:center;gap:.8rem;margin:14px auto 22px;max-width:300px;}
 .contact-div::before,.contact-div::after{content:'';flex:1;height:1px;background:rgba(201,162,39,.35);}
 .contact-div span{color:#c9a227;font-size:.75rem;}
 .contact-info{margin-bottom:28px;}
 .contact-name{font-family:'Cinzel Decorative',serif!important;font-size:.95rem;color:#f0c84a!important;margin-bottom:4px;pointer-events:none!important;cursor:default!important;}
 .contact-uni{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.98rem;color:rgba(240,230,208,.88);letter-spacing:.07em;margin-bottom:12px;}
-.contact-email{display:inline-flex;align-items:center;gap:8px;font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:rgba(240,230,208,.8)!important;text-decoration:none!important;border-bottom:1px dashed rgba(240,230,208,.3);transition:color .25s,border-color .25s;padding-bottom:2px;}
+.contact-email{display:inline-flex;align-items:center;gap:8px;font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:rgba(240,230,208,.8)!important;text-decoration:none!important;border-bottom:1px dashed rgba(240,230,208,.3);transition:color .25s,border-color .25s;padding-bottom:2px;position:relative;}
+/* the press area is taller than the dashed line shows */
+.contact-email::after{content:'';position:absolute;inset:-9px -6px;}
 .contact-email i{color:#c9a227;}
 .contact-email:hover{color:#f0c84a!important;border-bottom-color:rgba(201,162,39,.5);}
 .contact-icons{display:flex;justify-content:center;gap:20px;}
@@ -165,7 +167,7 @@ body.an-day-mode .cf-status.err{color:#b3261e;}
         <i class="cf-state-sparkle sp2" aria-hidden="true">&#10023;</i>
         <div class="cf-state-head">
           <div class="cf-state-mascot">
-            <img src="/assets/images/kanade-404.png" alt="Kanade plush" width="68" height="68" onerror="this.style.display='none'">
+            <img data-src="/assets/images/kanade-404.png" alt="Kanade plush" width="68" height="68" onerror="this.style.display='none'">
           </div>
           <div>
             <span class="cf-state-badge" id="cfStateBadge">A Scroll Takes Flight</span>
@@ -205,6 +207,8 @@ body.an-day-mode .cf-status.err{color:#b3261e;}
     // A new send/retry must never be hidden by the previous success timer.
     clearTimeout(dismissTimer);clearTimeout(fadeTimer);
     stateCard.classList.remove('is-dismissing');
+    var mascot=stateCard.querySelector('img[data-src]');
+    if(mascot){mascot.src=mascot.dataset.src;mascot.removeAttribute('data-src');}
     stateCard.hidden=false;
     stateCard.setAttribute('data-state',state);
     var words={

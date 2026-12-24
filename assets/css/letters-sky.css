@@ -395,6 +395,7 @@ html:lang(ja) .letters :is(.head h1,.big h2,.small h3){word-break:auto-phrase}ht
 /* The airship hangs over the clouds at the lower right once the page is tall enough to leave that corner open. */
 .airship{display:none;position:absolute;z-index:1;--w:158;--h:134;right:max(7vw,calc(50vw - 516px));bottom:128px;animation:moored 5.5s ease-in-out infinite alternate}.airship .px{display:block;position:relative}
 .airship .turning{background-size:400% 100%;animation:turning .48s steps(4) infinite}.airship .swaying{background-size:1200% 100%;animation:swaying 2.4s steps(12) infinite}@media(min-width:1241px){.many .airship{display:block;--c:3px}}
+@media(min-width:701px) and (max-width:1240px){.many main{padding-bottom:770px}.many .airship{display:block;--c:2px;left:50%;right:auto;margin-left:calc(-79*var(--c));bottom:480px}}
 /* On phones it floats in its own stretch of sky between the last letter and the two islands. */
 @media(max-width:700px){.many main{padding-bottom:590px}.many .airship{display:block;left:50%;right:auto;margin-left:calc(-79*var(--c));bottom:294px}}
 @keyframes moored{from{transform:translateY(-12px)}to{transform:translateY(14px)}}@keyframes turning{to{background-position-x:calc(-4*var(--w)*var(--c))}}@keyframes swaying{to{background-position-x:calc(-12*var(--w)*var(--c))}}

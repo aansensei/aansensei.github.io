@@ -85,6 +85,9 @@ permalink: /hubble/
       margin-bottom: 0;
       transition: background 0.2s;
     }
+    /* thumbs get a wider press area than the tab shows */
+    #panel-toggle { position: relative; }
+    #panel-toggle::after { content: ""; position: absolute; inset: -14px -10px 0; }
     #panel-toggle:hover { background: rgba(255,255,255,0.12); }
     #panel-toggle svg {
       width: 16px; height: 16px;
@@ -126,7 +129,7 @@ permalink: /hubble/
     #panel-body::-webkit-scrollbar-thumb { background: rgba(201,162,39,0.4); border-radius: 2px; }
 
     .panel-date {
-      font-size: 0.72rem;
+      font-size: 12px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: rgba(180,210,255,0.9);
@@ -178,7 +181,7 @@ permalink: /hubble/
       bottom: 14px;
       right: 18px;
       z-index: 30;
-      font-size: 0.65rem;
+      font-size: 12px;
       letter-spacing: 0.08em;
       color: rgba(201,162,39,0.6);
       font-family: 'Cormorant Garamond', serif;
