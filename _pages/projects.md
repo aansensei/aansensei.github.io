@@ -1168,9 +1168,10 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
             <span class="cover-back-tag">Python</span>
             <span class="cover-back-tag">TypeScript</span>
             <span class="cover-back-tag">React</span>
-            <span class="cover-back-tag">SVG</span>
+            <span class="cover-back-tag">three.js</span>
             <span class="cover-back-tag">GitHub Actions</span>
-            <span class="cover-back-tag">Time Series</span>
+            <span class="cover-back-tag">Forecasting</span>
+            <span class="cover-back-tag">Regression</span>
             <span class="cover-back-tag">Economics</span>
           </div>
           {% include letters/project-link.html project='Shadow Rent Index' %}
@@ -1179,7 +1180,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
       <div class="inside-pages">
         <i class="fas fa-home" style="color:#c9477a;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-home"></use></svg></i>
         <h4>Data Story &amp; Dashboard</h4>
-        <p>Asking rent moves first, and official CPI rent follows about 13 months later. Drag one line onto the other and see it</p>
+        <p>Asking rent moves first, and official CPI rent follows about 13 months later. A forecast, a Madison dashboard and a 3D rent map</p>
         <a class="btn-view-story btn-story-rose" href="/projects/shadow-rent/">✦ Read the Tale</a>
       </div>
     </div>

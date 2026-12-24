@@ -2,7 +2,7 @@
 layout: splash
 title: "Shadow Rent Index"
 permalink: /projects/shadow-rent/
-description: "Asking rent moves first and official CPI rent follows about 13 months later. A daily updated site that lets you drag one line onto the other, with a rent map of Madison, WI."
+description: "Asking rent moves first and official CPI rent follows about 13 months later. A daily updated site with a tested forecast, a Madison rent dashboard, a price model and a 3D map."
 ---
 
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -61,11 +61,14 @@ description: "Asking rent moves first and official CPI rent follows about 13 mon
       <li><a href="#executive-summary">Executive Summary</a></li>
       <li><a href="#1-motivation">1. The Motivation</a></li>
       <li><a href="#2-delay">2. Measuring the Delay</a></li>
-      <li><a href="#3-madison">3. Madison, Post by Post</a></li>
-      <li><a href="#4-pipeline">4. How It Runs</a></li>
-      <li><a href="#5-version-one">5. What Version One Got Wrong</a></li>
-      <li><a href="#6-limits">6. Limits</a></li>
-      <li><a href="#7-future">7. Future Directions</a></li>
+      <li><a href="#3-forecast">3. A Forecast With a Scorecard</a></li>
+      <li><a href="#4-dashboard">4. The Madison Dashboard</a></li>
+      <li><a href="#5-price">5. A Fair Price</a></li>
+      <li><a href="#6-madison">6. Madison in 3D</a></li>
+      <li><a href="#7-pipeline">7. How It Runs</a></li>
+      <li><a href="#8-version-one">8. What Version One Got Wrong</a></li>
+      <li><a href="#9-limits">9. Limits</a></li>
+      <li><a href="#10-future">10. Future Directions</a></li>
     </ul>
   </div>
 
@@ -80,7 +83,7 @@ description: "Asking rent moves first and official CPI rent follows about 13 mon
 
     <h2 id="executive-summary">Executive Summary</h2>
     <blockquote>"Official inflation data looks in the rearview mirror. I wanted to build something that looks out the windshield."</blockquote>
-    <p>The Shadow Rent Index shows how far official rent inflation trails the rental market. With data through November 2026, the yearly change in US asking rent (Zillow) leads the yearly change in CPI rent (Bureau of Labor Statistics) by about <strong>13 months</strong>. The correlation is <strong>0.90</strong> at that delay and only 0.14 with no delay. The site lets you drag one line onto the other, walk through a rent map of Madison, WI, and see where your own rent sits among the homes listed today.</p>
+    <p>The Shadow Rent Index shows how far official rent inflation trails the rental market. With data through November 2026, the yearly change in US asking rent (Zillow) leads the yearly change in CPI rent (Bureau of Labor Statistics) by about <strong>13 months</strong>. The correlation is <strong>0.90</strong> at that delay and only 0.14 with no delay. The site lets you drag one line onto the other, turns that delay into a forecast it grades in public, and looks closely at one city, Madison, WI, with a dashboard, a price model and a 3D map.</p>
     <p>That asking rents lead CPI rent is well documented, so this project does not claim a new finding. It makes the delay something you can see and move, and it keeps the numbers fresh.</p>
 
     <h2 id="1-motivation">1. The Motivation: A Macroeconomic Blindspot</h2>
@@ -97,20 +100,42 @@ description: "Asking rent moves first and official CPI rent follows about 13 mon
     </ol>
     <p>The best fit is a shift of 13 months, which is where the line in Figure 1 comes to rest.</p>
 
-    <h2 id="3-madison">3. Madison, Post by Post</h2>
-    <p>Each ZIP code gets a post as tall as its typical asking rent, standing on ground shaded by the change over a year. In November 2026 the metro was up 1.2% from a year earlier, and the downtown ZIP code (53703) had a typical asking rent of $2,083.</p>
-    <img src="/assets/images/shadow-rent/madison.webp" alt="A map of Madison ZIP codes with a rent post on each" width="1200" height="1017" loading="lazy">
-    <p><em>Figure 2: The Madison map. Tall posts mean high rent, dark ground means a faster rise.</em></p>
-    <p>There is also a tool for a simple question: is my rent normal? Type in a rent, and it shows where that rent falls among the homes one local landlord lists today, one dot for each home.</p>
-    <img src="/assets/images/shadow-rent/rent-check.webp" alt="A row of dots, one for each listed home, with a line marking a rent of 1,400 dollars" width="1200" height="660" loading="lazy">
-    <p><em>Figure 3: A rent of $1,400 against the one bedroom homes listed on December 24, 2026.</em></p>
+    <h2 id="3-forecast">3. A Forecast With a Scorecard</h2>
+    <p>If the delay holds, today's asking rents already hint at next year's CPI rent. Before the site shows a forecast, it replays the model on the past, using only the months known at each date, and compares it with the simplest guess: no change at all.</p>
+    <ul>
+      <li><strong>12 months ahead:</strong> the model wins, with an error of 1.15 percentage points against 2.74 for no change.</li>
+      <li><strong>6 months ahead:</strong> it loses, 2.25 against 1.45.</li>
+      <li><strong>3 months ahead:</strong> it loses again, 1.63 against 0.74.</li>
+    </ul>
+    <p>So the model is only worth using about a year out, and the page says so. Each forecast at that distance is recorded once and never rewritten, so it can be scored when the official number comes out.</p>
+    <img src="/assets/images/shadow-rent/forecast.webp" alt="A forecast of CPI rent for November 2027, above a comparison of past errors at 3, 6 and 12 months" width="1200" height="1017" loading="lazy">
+    <p><em>Figure 2: The forecast, and how the same method would have done in the past.</em></p>
 
-    <h2 id="4-pipeline">4. How It Runs</h2>
+    <h2 id="4-dashboard">4. The Madison Dashboard</h2>
+    <p>Pick bedrooms, an area, a price band or a move in month, and every number and chart follows. It shows the median rent with a 95% interval, a box plot of the selection against all homes, the total asking rent by area, and the income a rent would need at 30% of pay. The listing table can be downloaded as a CSV file.</p>
+    <img src="/assets/images/shadow-rent/dashboard.webp" alt="Dashboard filters, six headline figures and a box plot of 264 listed homes" width="1200" height="1005" loading="lazy">
+    <p><em>Figure 3: The homes listed on December 24, 2026, before any filter.</em></p>
+
+    <h2 id="5-price">5. A Fair Price</h2>
+    <p>What should a home like this ask? A regression on the log of rent looks at floor area, bedrooms, bathrooms, area, building type and whether the home is open now. Fitted on 263 listings, it explains 86% of the differences in rent (R² 0.86), and its typical miss on a home it has not seen is 11.8%.</p>
+    <p>The estimate sits next to comparable listings, and the page says when the two disagree.</p>
+    <img src="/assets/images/shadow-rent/estimate.webp" alt="Sliders for a 700 square foot one bedroom home, with an estimate of 1,662 dollars and a range" width="1200" height="705" loading="lazy">
+    <p><em>Figure 4: An estimate with its range. Here the model and the comparable homes disagree, so the page tells you to trust it less.</em></p>
+    <p>For a simpler question, is my rent normal, you can type in a rent and see where it falls among today's listings, one dot for each home.</p>
+    <img src="/assets/images/shadow-rent/rent-check.webp" alt="A row of dots, one for each listed home, with a line marking a rent of 1,400 dollars" width="1200" height="660" loading="lazy">
+    <p><em>Figure 5: A rent of $1,400 against the one bedroom homes listed on December 24, 2026.</em></p>
+
+    <h2 id="6-madison">6. Madison in 3D</h2>
+    <p>Each ZIP code gets a pillar as tall as its typical asking rent, standing on ground colored by the change over a year. You can turn the map, play the years to watch the pillars grow, or zoom in on the UW campus. In November 2026 the metro was up 1.2% from a year earlier, and the downtown ZIP code (53703) had a typical asking rent of $2,083.</p>
+    <img src="/assets/images/shadow-rent/madison.webp" alt="A 3D map of Madison ZIP codes with a rent pillar on each and the UW campus in red" width="1200" height="951" loading="lazy">
+    <p><em>Figure 6: The Madison map. Campus outline © OpenStreetMap contributors.</em></p>
+
+    <h2 id="7-pipeline">7. How It Runs</h2>
     <p>The whole project runs without a server, a database or my laptop. <strong>GitHub Actions</strong> is scheduled to do this every day:</p>
     <ol>
       <li><strong>Collect:</strong> A Python script reads the public sources and saves a dated copy in the repository.</li>
-      <li><strong>Build:</strong> A second script computes the yearly changes and the best delay, then writes one JSON file.</li>
-      <li><strong>Publish:</strong> A <strong>React and TypeScript</strong> page, with every chart drawn by hand in SVG, goes out on <strong>GitHub Pages</strong>.</li>
+      <li><strong>Build:</strong> A second script computes the delay, the forecast, its backtest and the price model, then writes the file the page reads.</li>
+      <li><strong>Publish:</strong> A <strong>React and TypeScript</strong> page, with charts drawn by hand in SVG and the map in <strong>three.js</strong>, goes out on <strong>GitHub Pages</strong>.</li>
     </ol>
     <p>The Python side uses only the standard library. If a source fails, the last good copy stays on the site and is marked as old.</p>
     <ul>
@@ -118,9 +143,10 @@ description: "Asking rent moves first and official CPI rent follows about 13 mon
       <li><strong>FRED:</strong> CPI rent of primary residence, from the Bureau of Labor Statistics.</li>
       <li><strong>Madison Property Management:</strong> the asking rent of each home it lists. The collector asks for one page a day under its own name and stops if <code>robots.txt</code> says no.</li>
       <li><strong>Census TIGERweb:</strong> the outlines of ZIP codes and lakes.</li>
+      <li><strong>OpenStreetMap:</strong> the outline of the UW campus.</li>
     </ul>
 
-    <h2 id="5-version-one">5. What Version One Got Wrong</h2>
+    <h2 id="8-version-one">8. What Version One Got Wrong</h2>
     <p>The first version scraped apartment listings from my laptop into <strong>PostgreSQL</strong> and showed them in <strong>Streamlit</strong>. It ran, but its data had three problems:</p>
     <ul>
       <li><strong>No dates:</strong> The rows did not say when they were collected, so the project could not show change over time, which was the whole point.</li>
@@ -129,36 +155,38 @@ description: "Asking rent moves first and official CPI rent follows about 13 mon
     </ul>
     <p>So I rebuilt it. Version two uses sources that publish their own history, keeps one dated snapshot of the local listings per day, and drops the database.</p>
 
-    <h2 id="6-limits">6. Limits</h2>
+    <h2 id="9-limits">9. Limits</h2>
     <ul>
       <li>Asking rents are not signed rents, and they are not what current tenants pay.</li>
       <li>There is no CPI for Madison, so the delay is measured for the whole country.</li>
-      <li>One large swing, from 2021 to 2023, drives most of the fit. It is not a forecast.</li>
+      <li>One large swing, from 2021 to 2023, drives most of the fit, and the forecast leans on that same swing.</li>
       <li>The daily listings come from one landlord, mostly near campus and downtown, so they are a sample and not the whole city. That record starts on December 24, 2026.</li>
     </ul>
 
-    <h2 id="7-future">7. Future Directions</h2>
-    <p>Two items from my old list are done: the CPI comparison is now the heart of the site, and nothing depends on my computer being on. These are still open:</p>
+    <h2 id="10-future">10. Future Directions</h2>
+    <p>Three items from my old list are done: the CPI comparison is now the heart of the site, there is a forecast, and nothing depends on my computer being on. These are still open:</p>
     <ul>
       <li><strong>Multi-City Expansion:</strong> Run the same pipeline for other university towns like Ann Arbor, Austin, and Boulder.</li>
       <li><strong>More Local Sources:</strong> Add listings beyond one landlord to reduce the bias of a single company.</li>
-      <li><strong>Predictive Modeling:</strong> Test whether the delay can say anything useful about the months ahead, once there is more than one large swing to learn from.</li>
+      <li><strong>Scoring the Forecast:</strong> Compare each recorded forecast with the official number once it is published.</li>
     </ul>
   </div>
 
   <div class="glass-box col-right">
-    <img src="/assets/images/shadow-rent/cover-600.webp" alt="The Shadow Rent Index site, with asking rent and CPI rent on one chart" class="cover-img" width="600" height="375" decoding="async">
+    <img src="/assets/images/shadow-rent/cover-600.webp" alt="The Shadow Rent Index site, with asking rent and CPI rent on one chart" class="cover-img" width="600" height="403" decoding="async">
     <h2 class="proj-title">Shadow Rent Index</h2>
     <div class="proj-skills">
       <span class="proj-skill">Python</span>
       <span class="proj-skill">TypeScript</span>
       <span class="proj-skill">React</span>
+      <span class="proj-skill">three.js</span>
       <span class="proj-skill">SVG</span>
-      <span class="proj-skill">Vite</span>
       <span class="proj-skill">GitHub Actions</span>
       <span class="proj-skill">GitHub Pages</span>
       <span class="proj-skill">Time Series</span>
-      <span class="proj-skill">Correlation</span>
+      <span class="proj-skill">Forecasting</span>
+      <span class="proj-skill">Backtesting</span>
+      <span class="proj-skill">Regression</span>
       <span class="proj-skill">Economics</span>
     </div>
     <hr class="proj-divider">
