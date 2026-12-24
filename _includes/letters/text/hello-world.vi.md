@@ -1,26 +1,31 @@
-Gần như ai học lập trình cũng bắt đầu bằng một chương trình in ra đúng câu này. Mở blog bằng câu khác thì thấy cứ sai sai.
+<pre class="hello"><code>print(<b>"Hello World"</b>)</code></pre>
 
-Chào bạn, mình là Ân. Mình lớn lên ở Thành phố Hồ Chí Minh, nơi qua đường là chơi Crossy Road ngoài đời thật mà chỉ có đúng một mạng. Giờ mình học Khoa học Dữ liệu và Kinh tế ở UW-Madison. Ở đây hết xe máy để né rồi, tới lượt gió muốn thổi mình ngã.
+Chào mọi người!
 
-Các trang dự án của mình là bản đã dọn dẹp gọn gàng. Chúng bỏ qua khúc vui nhất: thấy một con số đẹp như mơ, mình mừng hết lớn, rồi phát hiện ra nó sai. Mấy lá thư này để dành cho khúc vui nhất đó.
+Đây là chương trình đầu tiên mà gần như ai học code cũng viết. Thường thì nó cũng là chương trình cuối cùng chạy đúng ngay lần đầu. Nên mình thấy mượn nó để chào là hợp nhất.
 
-## Sao lại là thư
+Mình là Ân. Mình lớn lên ở Thành phố Hồ Chí Minh, giờ học Khoa học Dữ liệu và Kinh tế ở UW-Madison. Mừng bạn ghé blog của mình. Lúc đầu nó chỉ là một trang trơn với vài cái phong bì. Rồi mình muốn thêm chút trời ở phía sau cho đẹp, và giờ nó có nguyên một thành phố bay, một vị thần mặt trời, với một cô bé đứng canh hòm thư. Tất cả chỉ để nói một câu chào.
 
-Ngày học xong phổ thông, chiếc áo đồng phục của mình biến thành cuốn lưu bút. Bạn bè, thầy cô ký tên, viết lời chúc, và có cả vài điều viết ra thì dễ hơn nói. Tới giờ, dòng nào cũng dẫn mình về một kỷ niệm.
+## Ba chuyện nhỏ cho đỡ lạ nhau
 
-Chưa ai ký lên dashboard của mình kiểu đó cả. Nên thôi, mình viết thư.
+**Mình từng tìm được một căn hộ có 2.850 phòng ngủ.** Hồi đó mình viết một con bot đi gom giá thuê nhà, và nó đem về đúng căn đó. Mình nể chủ nhà được khoảng ba giây. Nhìn kỹ lại thì ra trang web đổi bố cục, và con bot đọc luôn diện tích thành số phòng ngủ. Code đâu có hỏng, nó chỉ sai một cách rất tự tin.
 
-## Trong thư có gì
+<div class="letter-art" role="img" aria-label="Tranh pixel một toà chung cư xiêu vẹo đầy giường ngủ trên hòn đảo bay, có bảng cho thuê 2,850 phòng ngủ và một người thuê nhà xách vali đang hết hồn"><i></i></div>
 
-- **Mỗi lần một ý.** Nói cho dễ hiểu trước, toán xếp hàng đợi sau.
-- **Những lần mình sai.** Kể lại đàng hoàng, để bạn khỏi sai giống mình mà đi sai kiểu mới.
-- **Đồ để nghịch.** Cái gì kéo thanh trượt là hiểu nhanh hơn đọc cả đoạn thì bạn sẽ có thanh trượt.
-- **Nguồn đàng hoàng.** "Trust me bro" không được tính.
+**Mình từng cãi nhau với chatbot về tiếng Anh.** Hè vừa rồi mình làm một con, đặt tên là Ciel. Hỏi nó bằng tiếng Anh, nó đáp bằng tiếng Việt. Mình dặn nó dùng tiếng Anh. Vẫn tiếng Việt. Cái đêm trước khi mình cãi thắng, lúc 23 giờ 46, mình còn dọn 27 thư mục không ai xài. Mười bốn phút sau, mình lật đật trả lại một món, vì hoá ra có người xài. Người đó là chính cái app.
 
-## Trong thư không có gì
+**Mình là cú đêm, có số liệu đàng hoàng.** Tính tới lúc viết thư này, trang web của mình đã được cập nhật 398 lần, 70 lần trong số đó là từ nửa đêm tới 4 giờ sáng. Mình không tự hào gì về con số này, nhưng ít ra nó đúng. Mình đếm rồi.
 
-Lịch đăng bài. Hứa ra một con số là blog này có ngay con số sai đầu tiên. Thư sẽ được viết ở đâu đó giữa "Imma lock in rn" và "Giờ đi ăn ở đâu?"
+## Mình sẽ gửi gì cho bạn
 
-Nếu có gì làm bạn tò mò, hoặc bạn bắt được mình sai chỗ nào, [viết lại cho mình](/contact/) nha. Ai biết ở Madison có quán mì xào giòn nào ngon thì càng phải viết.
+Thư kể chuyện làm mấy thứ với dữ liệu, chủ yếu là khúc giữa hài hước, lúc nó còn chưa chịu chạy. Mỗi lần một ý, nói cho dễ hiểu trước rồi mới tới toán, và có đồ cho bạn nghịch mỗi khi nghịch dễ hiểu hơn nghe mình giảng.
 
-Ân
+Mình không hứa lịch đăng bài. Hứa ra là blog này có ngay con số sai đầu tiên.
+
+## Tới lượt bạn
+
+Giờ bạn biết tên mình, giờ ngủ của mình, và gu chọn nhà của mình rồi. Chào lại mình một câu đi! Kể mình nghe bạn là ai, đang làm gì, hay chương trình đầu tiên của bạn in ra chữ gì. [Viết cho mình ở đây](/contact/) nha.
+
+Hẹn gặp bạn ở lá thư sau,
+
+<p class="sign">aansensei</p>

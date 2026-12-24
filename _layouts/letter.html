@@ -3,7 +3,7 @@ layout: letters-world
 ---
 <div class="letters letters-post" data-letter-post style="--wax-day:{{ page.wax | default: '#0f7d8c' | escape }};--wax-night:{{ page.wax_night | default: '#1b8797' | escape }}">
   <div class="wrap reading paper settled"><article class="read">
-    <a class="back all-letters-sheet" href="{{ '/blog/' | relative_url }}" data-vi="Tất cả thư" data-ja="手紙の一覧">All letters</a>
+    <a class="back all-letters-sheet" href="{{ '/blog/' | relative_url }}" data-vi="Tất cả thư" data-ja="{手紙|てがみ}の{一覧|いちらん}">All letters</a>
     <header class="head">
       {% include letters/seal.html %}
       <h1 data-vi="{{ page.languages.vi.title | default: page.title | escape }}" data-ja="{{ page.languages.ja.title | default: page.title | escape }}">{{ page.title | escape }}</h1><p class="meta">{% if page.project %}<b>{{ page.project | escape }}</b>, {% endif %}{% include letters/reading-time.html post=page %}</p>
@@ -12,9 +12,9 @@ layout: letters-world
     <div class="body">
       {% if page.gist %}<p class="short" data-vi="{{ page.languages.vi.gist | default: page.gist | escape }}" data-ja="{{ page.languages.ja.gist | default: page.gist | escape }}">{{ page.gist | escape }}</p>{% endif %}
       <div class="tongue" lang="en">{{ content }}</div>
-      {% for tongue in page.languages %}{% capture text %}letters/text/{{ page.slug }}.{{ tongue[0] }}.md{% endcapture %}<div class="tongue" lang="{{ tongue[0] }}" hidden>{% capture words %}{% include {{ text }} %}{% endcapture %}{{ words | markdownify }}</div>
+      {% for tongue in page.languages %}{% capture text %}letters/text/{{ page.slug }}.{{ tongue[0] }}.md{% endcapture %}<div class="tongue" lang="{{ tongue[0] }}" hidden>{% capture words %}{% include {{ text }} %}{% endcapture %}{% if tongue[0] == 'ja' %}{% assign words = words | replace: '{', '<ruby>' | replace: '|', '<rt>' | replace: '}', '</rt></ruby>' %}{% endif %}{{ words | markdownify }}</div>
       {% endfor %}
-      {% if page.project_url and page.project_url != '' or page.code_url and page.code_url != '' or page.previous %}<nav class="ends" aria-label="Letter links">{% if page.project_url and page.project_url != '' %}<a href="{{ page.project_url | escape }}" data-vi="Xem dự án" data-ja="プロジェクトを見る">See the project</a>{% endif %}{% if page.code_url and page.code_url != '' %}<a href="{{ page.code_url | escape }}" data-vi="Xem code" data-ja="コードを見る">Read the code</a>{% endif %}{% if page.previous %}<a href="{{ page.previous.url | relative_url }}" data-vi="Thư tiếp theo" data-ja="次の手紙">Next letter</a>{% endif %}</nav>{% endif %}
+      {% if page.project_url and page.project_url != '' or page.code_url and page.code_url != '' or page.previous %}<nav class="ends" aria-label="Letter links">{% if page.project_url and page.project_url != '' %}<a href="{{ page.project_url | escape }}" data-vi="Xem dự án" data-ja="プロジェクトを{見|み}る">See the project</a>{% endif %}{% if page.code_url and page.code_url != '' %}<a href="{{ page.code_url | escape }}" data-vi="Xem code" data-ja="コードを{見|み}る">Read the code</a>{% endif %}{% if page.previous %}<a href="{{ page.previous.url | relative_url }}" data-vi="Thư tiếp theo" data-ja="{次|つぎ}の{手紙|てがみ}">Next letter</a>{% endif %}</nav>{% endif %}
     </div>
   </article></div>
 </div>

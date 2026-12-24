@@ -24,9 +24,9 @@
   const release = a => { if (a) a.finished.then(() => a.cancel(), () => {}); };
   const plainClick = e => !e.defaultPrevented && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey;
   const SAY = {
-    en: { back: n => 'Back to ' + n, '/': 'Home', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': 'all letters', last: 'the last page', night: 'Switch to night', day: 'Switch to day', pick: 'Language', also: ['Also in ', ' and ', ''] },
-    vi: { back: n => 'Về ' + n, '/': 'trang chủ', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': 'tất cả thư', last: 'trang trước', night: 'Chuyển sang đêm', day: 'Chuyển sang ngày', pick: 'Ngôn ngữ', also: ['Có cả bản ', ' và ', ''] },
-    ja: { back: n => n + 'へ戻る', '/': 'ホーム', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': '手紙の一覧', last: '前のページ', night: '夜にする', day: '昼にする', pick: '言語', also: ['', ' と ', ' でも読めます'] }
+    en: { back: n => 'Back to ' + n, '/': 'Home', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': 'all letters', last: 'the last page', night: 'Switch to night', day: 'Switch to day', pick: 'Language' },
+    vi: { back: n => 'Về ' + n, '/': 'trang chủ', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': 'tất cả thư', last: 'trang trước', night: 'Chuyển sang đêm', day: 'Chuyển sang ngày', pick: 'Ngôn ngữ' },
+    ja: { back: n => n + 'へ{戻|もど}る', '/': 'ホーム', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': '{手紙|てがみ}の{一覧|いちらん}', last: '{前|まえ}のページ', night: '夜にする', day: '昼にする', pick: '言語' }
   };
   const say = () => SAY[html.lang] || SAY.en;
   function readTheme() {
@@ -118,8 +118,10 @@
   function inactiveArt() {
     if (document.hidden) return;
     html.classList.add(day() ? 'art-night' : 'art-day');
-    if (guardianArt.length || calm.matches) return;
+    if (guardianArt.length) return;
     const folder = scene.querySelector('.chibi').src.replace(/[^/]*$/, '');
+    if (document.querySelector('.letter-art')) for (const time of ['day', 'night']) for (const part of ['', 'move-']) { const i = new Image(); i.src = `${folder}bedrooms-${part}${time}.png?v=1`; guardianArt.push(i); }
+    if (calm.matches) return;
     for (const part of ['halo', 'calm', 'open']) for (const time of ['day', 'night']) { const i = new Image(); i.src = `${folder}guardian-${part}-${time}.png?v=1`; guardianArt.push(i); }
   }
   function warmArt() { if ('requestIdleCallback' in window) requestIdleCallback(inactiveArt, { timeout: 3000 }); else setTimeout(inactiveArt, 1500); }
@@ -154,23 +156,23 @@
     if (!FONTS[to] || document.querySelector(`link[data-font="${to}"]`)) return Promise.resolve();
     return new Promise(done => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.dataset.font = to; l.href = `https://fonts.googleapis.com/css2?family=${FONTS[to]}&display=swap`; l.onload = l.onerror = done; document.head.append(l); setTimeout(done, 900); });
   }
-  const also = tongues.length > 1 ? document.createElement('p') : null;
-  if (also) { also.className = 'also'; post.querySelector('.meta').after(also); }
+  // Japanese strings carry their readings as {kanji|reading}, shown above the kanji as furigana.
+  const plain = text => text.replace(/\{([^|{}]+)\|[^{}]*\}/g, '$1');
+  function write(el, text) {
+    el.replaceChildren(...text.split(/(\{[^{}]+\})/).filter(Boolean).map(part => {
+      if (part[0] !== '{') return part;
+      const [kanji, reading] = part.slice(1, -1).split('|'), ruby = document.createElement('ruby'), rt = document.createElement('rt');
+      rt.textContent = reading; ruby.append(kanji, rt); return ruby;
+    }));
+  }
   function speak(to) {
     html.lang = to;
-    texts.forEach(el => { el.textContent = el.dataset[to]; });
-    document.title = document.querySelector('.letters h1').textContent + ' | An Nguyen';
+    texts.forEach(el => { write(el, el.dataset[to]); });
+    document.title = plain(document.querySelector('.letters h1').dataset[to]) + ' | An Nguyen';
     const own = tongues.some(t => t.lang === to) ? to : 'en';
     tongues.forEach(t => { t.hidden = t.lang !== own; });
-    back.querySelector('[data-back-name]').textContent = say().back(say()[backPath] || say().last);
+    write(back.querySelector('[data-back-name]'), say().back(say()[backPath] || say().last));
     document.querySelector('.mode').setAttribute('aria-label', say()[day() ? 'night' : 'day']);
-    if (also) {
-      const [before, between, after] = say().also, names = tongues.filter(t => t.lang !== own).map(t => {
-        const b = document.createElement('button'); b.type = 'button'; b.lang = t.lang;
-        b.textContent = choices.find(c => c.dataset.tongue === t.lang).textContent; b.addEventListener('click', () => choose(t.lang)); return b;
-      });
-      also.replaceChildren(before, ...names.flatMap((b, i) => i ? [between, b] : [b]), after);
-    }
     const pick = choices.find(c => c.dataset.tongue === to);
     choices.forEach(c => c.setAttribute('aria-checked', String(c === pick)));
     langNow.querySelector('.stamp').className = 'stamp stamp-' + to; langNow.querySelector('span').textContent = pick.textContent;
@@ -185,7 +187,7 @@
   async function choose(to) {
     if (to === html.lang) { openLang(false, true); return; }
     try { localStorage.setItem('an_tongue', to); } catch (_) {}
-    const pick = choices.find(c => c.dataset.tongue === to), ink = post ? [...post.querySelectorAll('.back,.head h1,.meta,.also,.short,.ends')] : [...root.querySelectorAll('.top>*,.copy>*')];
+    const pick = choices.find(c => c.dataset.tongue === to), ink = post ? [...post.querySelectorAll('.back,.head h1,.meta,.short,.ends')] : [...root.querySelectorAll('.top>*,.copy>*')];
     choices.forEach(c => c.setAttribute('aria-checked', String(c === pick)));
     release(animate(pick.querySelector('.stamp'), [{ transform: 'scale(1)' }, { transform: 'scale(.82) rotate(-4deg)', offset: .35 }, { transform: 'scale(1)' }], 260));
     await Promise.all([loadFont(to), calm.matches ? 0 : wait(300)]);

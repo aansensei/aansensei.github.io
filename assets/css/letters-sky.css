@@ -362,8 +362,19 @@ html:lang(ja) .letters h1,html:lang(ja) .letters h2,html:lang(ja) .letters h3{fo
 html:lang(ja) .letters .body,html:lang(ja) .letters .body p,html:lang(ja) .letters .body li{font-family:"Source Serif 4","Klee One",serif;line-height:1.95;font-style:normal;line-break:strict}html:lang(ja) .letters .top p,html:lang(ja) .letters .gist,html:lang(ja) .letters .meta,html:lang(ja) .letters .go,html:lang(ja) .letters .back,html:lang(ja) .home{font-family:"Cormorant Garamond","Klee One",serif;font-style:normal}
 @media(max-width:480px){.lang-now{gap:7px;padding:0 4px;font-size:1rem}.home{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){.stamp,.lang-menu .stamp::after{transition:none!important}}
-html:lang(vi) .letters .top h1{font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.15}html:lang(ja) .letters .top h1{line-height:1;font-size:clamp(2.4rem,5vw,3.7rem)}html:lang(ja) .letters .gist,html:lang(ja) .letters .body p,html:lang(ja) .letters .body li{word-break:auto-phrase}html:lang(ja) .letters .gist{text-wrap:balance}
+html:lang(vi) .letters .top h1{font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.15}html:lang(ja) .letters .top h1{line-height:1;font-size:clamp(2.4rem,5vw,3.7rem)}html:lang(ja) .letters .gist{word-break:auto-phrase}html:lang(ja) .letters .gist{text-wrap:balance}
 html:lang(ja) .letters .gist,html:lang(ja) .letters .top p{font-size:1.05rem;line-height:1.6}html:lang(ja) .letters .meta,html:lang(ja) .letters .go{font-size:1rem}
-/* One quiet line under the title names the other languages. Each name switches the letter. */
-.letters .also{color:var(--soft);font:500 1rem "Cormorant Garamond","Klee One",Georgia,serif;margin-top:2px}
-.letters .also button{appearance:none;border:0;background:none;color:var(--link);font:600 1em "Cormorant Garamond","Klee One",Georgia,serif;cursor:inherit;padding:10px 3px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.letters .also button:hover{text-decoration-thickness:2px}.letters .also button:focus-visible{outline:2px solid var(--link);outline-offset:-4px}
+/* Readings above the kanji. They are left out when the text is selected and copied. */
+ruby{ruby-align:center}rt{font-size:.5em;line-height:1.1;letter-spacing:0;text-indent:0;font-weight:500;user-select:none!important;-webkit-user-select:none!important}
+html:lang(ja) .letters .body p,html:lang(ja) .letters .body li{line-height:2.25}html:lang(ja) .letters .body h2{line-height:1.7}html:lang(ja) .letters .gist{line-height:1.9}html:lang(ja) .letters .top h1{font-size:clamp(2rem,4.2vw,3rem)}html:lang(ja) .letters .top h1 rt{font-size:.3em}html:lang(ja) .letters .top p{line-height:1.5;margin-top:2px}html:lang(ja) .letters .body .short{padding-top:18px}
+/* The one line of code that opens the first letter. */
+.letters .hello{margin:0;padding:16px 20px;overflow-x:auto;background:rgba(63,143,161,.12);border-left:4px solid var(--link);color:var(--ink);font:500 1.08rem/1.5 ui-monospace,"Cascadia Code",Consolas,Menlo,monospace}.letters .hello code{font:inherit;background:none;padding:0;color:inherit}.letters .hello b{font-weight:500;color:#b23a2a}body:not(.an-day-mode) .letters .hello b{color:#ffb59c}
+.letters .hello code::after{content:"";display:inline-block;width:.55em;height:1.1em;margin-left:4px;vertical-align:-.18em;background:var(--link);animation:hello-caret 1.1s steps(1) infinite}@keyframes hello-caret{50%{opacity:0}}
+/* The pixel picture inside a letter. Whole pixel scales keep it crisp, and narrow screens show its middle. */
+.letters .letter-art{--u:3px;position:relative;height:calc(128*var(--u));overflow:hidden;background:url("../images/letters-sky/bedrooms-day.png?v=1") 50% 0/calc(220*var(--u)) auto no-repeat;image-rendering:pixelated;user-select:none;-webkit-user-select:none}
+.letters .letter-art i{position:absolute;top:0;left:50%;width:calc(220*var(--u));height:100%;margin-left:calc(-110*var(--u));background:url("../images/letters-sky/bedrooms-move-day.png?v=1") 0 0/calc(880*var(--u)) auto no-repeat;image-rendering:pixelated;animation:letter-art 2.4s steps(4) infinite}
+body:not(.an-day-mode) .letters .letter-art{background-image:url("../images/letters-sky/bedrooms-night.png?v=1")}body:not(.an-day-mode) .letters .letter-art i{background-image:url("../images/letters-sky/bedrooms-move-night.png?v=1")}
+@keyframes letter-art{to{background-position:calc(-880*var(--u)) 0}}
+@media(max-width:700px){.letters .letter-art{--u:2px}}
+@media(prefers-reduced-motion:reduce){.letters .letter-art i,.letters .hello code::after{animation:none}}
+html .letters .body .tongue .sign{font:italic 600 1.5rem "Cormorant Garamond",Georgia,serif;margin-top:1.4em}
