@@ -8,15 +8,15 @@ description: "Get in touch with Cao Thien An Nguyen via email, LinkedIn, or GitH
 
 <style>
 .page__title{display:none!important;}
-#contact-wrap{padding:10px 0 60px;text-align:center;}
-.contact-chapter{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.8rem;color:#c9a227;letter-spacing:.3em;opacity:.65;margin-bottom:.6rem;}
+#contact-wrap{padding:6px 0 48px;text-align:center;}
+.contact-chapter{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.8rem;color:#c9a227;letter-spacing:.3em;opacity:.75;margin:0 0 18px;}
 .contact-chapter::before{content:'— ';}.contact-chapter::after{content:' —';}
-.contact-card{background:rgba(6,4,22,.6);backdrop-filter:blur(22px);border:1px solid rgba(201,162,39,.22);border-radius:20px;padding:50px;max-width:620px;margin:0 auto;box-shadow:0 12px 48px rgba(0,0,0,.5),inset 0 1px 0 rgba(201,162,39,.1);position:relative;overflow:hidden;}
+.contact-card{background:rgba(6,4,22,.6);backdrop-filter:blur(22px);border:1px solid rgba(201,162,39,.22);border-radius:20px;padding:34px 44px 40px;max-width:620px;margin:0 auto;box-shadow:0 12px 48px rgba(0,0,0,.5),inset 0 1px 0 rgba(201,162,39,.1);position:relative;overflow:hidden;}
 .contact-card::before{content:'';position:absolute;top:0;left:10%;right:10%;height:2px;background:linear-gradient(to right,transparent,#c9a227,transparent);}
 .contact-card::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(to right,transparent,rgba(201,162,39,.35),transparent);}
-.contact-logo{width:300px;max-width:100%;height:auto;margin:0 auto 24px;display:block;filter:drop-shadow(0 0 16px rgba(0,191,255,.45));transition:transform .5s,filter .4s;}
+.contact-logo{width:280px;max-width:100%;height:auto;margin:0 auto 20px;display:block;filter:drop-shadow(0 0 16px rgba(0,191,255,.45));transition:transform .5s,filter .4s;}
 .contact-logo:hover{transform:scale(1.06) rotate(2deg);filter:drop-shadow(0 0 28px rgba(0,191,255,.75));}
-.contact-title{font-family:'Cinzel Decorative',serif!important;font-size:1.55rem;color:#f0c84a!important;text-shadow:0 0 24px rgba(201,162,39,.5);margin-bottom:4px;pointer-events:none!important;cursor:default!important;}
+.contact-title{font-family:'Cinzel Decorative',serif!important;font-size:1.55rem;color:#f0c84a!important;text-shadow:0 0 24px rgba(201,162,39,.5);margin-top:0;margin-bottom:4px;pointer-events:none!important;cursor:default!important;}
 .contact-div{display:flex;align-items:center;gap:.8rem;margin:14px auto 22px;max-width:300px;}
 .contact-div::before,.contact-div::after{content:'';flex:1;height:1px;background:rgba(201,162,39,.35);}
 .contact-div span{color:#c9a227;font-size:.75rem;}
@@ -124,7 +124,7 @@ body.an-day-mode .cf-status.err{color:#b3261e;}
 <div id="contact-wrap">
   <p class="contact-chapter">The Final Chapter</p>
   <div class="contact-card reveal-item">
-    <img src="/assets/images/ncta-logo.svg" alt="NCTA Logo" class="contact-logo" width="1046" height="526">
+    <img src="/assets/images/ncta-logo.webp" alt="NCTA Logo" class="contact-logo" width="600" height="302">
     <h2 class="contact-title">Let's Connect</h2>
     <div class="contact-div"><span>✦</span></div>
     <div class="contact-info">
@@ -134,13 +134,13 @@ body.an-day-mode .cf-status.err{color:#b3261e;}
         <p class="contact-open"><span class="contact-open-dot" aria-hidden="true"></span>Open to internships</p>
         <p class="contact-welcome">I would really love to connect with you.</p>
       </div>
-      <a href="mailto:cnguyen49@wisc.edu" class="contact-email"><i class="fas fa-envelope"></i> cnguyen49@wisc.edu</a>
+      <a href="mailto:cnguyen49@wisc.edu" class="contact-email"><i class="fas fa-envelope"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-envelope"></use></svg></i> cnguyen49@wisc.edu</a>
     </div>
     <div class="contact-icons{% if site.posts.size > 0 %} has-blog{% endif %}">
-      {% if site.posts.size > 0 %}<a href="{{ '/blog/' | relative_url }}" class="contact-icon-btn" title="Blog" aria-label="Blog"><i class="fas fa-feather-alt"></i></a>{% endif %}
-      <a href="https://github.com/aansensei" target="_blank" class="contact-icon-btn" title="GitHub"><i class="fab fa-github"></i></a>
-      <a href="https://www.linkedin.com/in/cao-thien-an-nguyen" target="_blank" class="contact-icon-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-      <a href="mailto:cnguyen49@wisc.edu" class="contact-icon-btn" title="Email"><i class="fas fa-paper-plane"></i></a>
+      {% if site.posts.size > 0 %}<a href="{{ '/blog/' | relative_url }}" class="contact-icon-btn" title="Blog" aria-label="Blog"><i class="fas fa-feather-alt"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-feather-alt"></use></svg></i></a>{% endif %}
+      <a href="https://github.com/aansensei" target="_blank" class="contact-icon-btn" title="GitHub"><i class="fab fa-github"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-github"></use></svg></i></a>
+      <a href="https://www.linkedin.com/in/cao-thien-an-nguyen" target="_blank" class="contact-icon-btn" title="LinkedIn"><i class="fab fa-linkedin-in"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-linkedin-in"></use></svg></i></a>
+      <a href="mailto:cnguyen49@wisc.edu" class="contact-icon-btn" title="Email"><i class="fas fa-paper-plane"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-paper-plane"></use></svg></i></a>
     </div>
     <p class="contact-poem">If you've reached this page,<br>perhaps <span>the data has a story for you too.</span><br>Let's write the next chapter together.</p>
   </div>
@@ -156,7 +156,7 @@ body.an-day-mode .cf-status.err{color:#b3261e;}
       <input type="text" name="_honey" class="cf-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_template" value="table">
-      <button type="submit" class="cf-send" id="cfSend"><i class="fas fa-paper-plane cf-plane" id="cfIcon"></i><span id="cfLabel">Send message</span></button>
+      <button type="submit" class="cf-send" id="cfSend"><i class="fas fa-paper-plane cf-plane" id="cfIcon"><svg class="fa-svg fa-line svg-paper-plane" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-paper-plane"></use></svg><svg class="fa-svg fa-line svg-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-check"></use></svg></i><span id="cfLabel">Send message</span></button>
       <p class="cf-status" id="cfStatus" role="status" aria-live="polite"></p>
 
       <!-- An orbit seal for each stage of this message's journey. -->

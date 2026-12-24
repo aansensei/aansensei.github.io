@@ -38,7 +38,7 @@ description: "Analyzing Vietnam's semiconductor talent shortage against Taiwan's
 <div class="project-grid">
 
   <div class="glass-box col-left">
-    <a href="/projects/" class="back-btn" ><i class="fas fa-arrow-left"></i>Back to Collection</a>
+    <a href="/projects/" class="back-btn" ><i class="fas fa-arrow-left"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-arrow-left"></use></svg></i>Back to Collection</a>
     <p class="toc-title">🌙 Contents</p>
     <ul class="toc-list">
       <li><a href="#my-role">My Role</a></li>
@@ -76,7 +76,7 @@ description: "Analyzing Vietnam's semiconductor talent shortage against Taiwan's
   </div>
 
   <div class="glass-box col-right">
-    <img src="/assets/images/figure-semi.png" alt="Semiconductor Industry Data" class="cover-img">
+    <img src="/assets/images/figure-semi-660.webp" alt="Semiconductor Industry Data" class="cover-img" width="660" height="296">
     <h2 class="proj-title">IRJEMS Publication</h2>
     <div class="proj-skills">
       <span class="proj-skill">Literature Review</span>
@@ -87,7 +87,7 @@ description: "Analyzing Vietnam's semiconductor talent shortage against Taiwan's
       <span class="proj-skill">Academic Writing</span>
     </div>
     <hr class="proj-divider">
-    <a href="https://irjems.org/irjems-v3i8p112.html" target="_blank" class="btn-action btn-neon-link"><i class="fas fa-book-open"></i> View Full Paper</a>
+    <a href="https://irjems.org/irjems-v3i8p112.html" target="_blank" class="btn-action btn-neon-link"><i class="fas fa-book-open"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-book-open"></use></svg></i> View Full Paper</a>
   </div>
 
 

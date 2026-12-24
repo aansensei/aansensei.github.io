@@ -137,3 +137,14 @@ body .page__content .letters .body :is(.draft,.say,.src){color:var(--soft)!impor
 .blog-end{clear:both;padding-top:44px}
 
 .letters-teaser,.letters-teaser *,.blog-end{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.letters-teaser .wrap{padding:clamp(18px,2.4vw,26px) clamp(18px,3vw,34px)}
+.letters-teaser .big{grid-template-columns:minmax(180px,34%) 1fr;gap:clamp(16px,2.4vw,28px)}
+.letters-teaser .meta{font-size:16px}
+.letters-teaser .big h2{font-size:clamp(22px,2.3vw,31px);line-height:1.18;margin:4px 0 8px}
+.letters-teaser .gist{font-size:clamp(16px,1.5vw,20px);line-height:1.38}
+.letters-teaser .go{margin-top:10px;font-size:17px}
+.letters-teaser .all-letters{margin-top:8px;font-size:17px}
+@media(max-width:700px){
+  .letters-teaser .big{grid-template-columns:1fr;gap:10px}
+  .letters-teaser .big .envw{max-width:220px;margin:-10px auto 0}
+}

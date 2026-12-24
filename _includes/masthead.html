@@ -667,6 +667,7 @@
   }
 </style>
 
+{% include fa-sprite.html %}
 <div class="masthead" style="position:relative;">
   <div class="masthead__inner-wrap" style="background:transparent!important;">
     <div class="masthead__menu" id="site-nav" tabindex="-1">
@@ -675,7 +676,7 @@
         <!-- logo -->
         <a id="an-nav-logo-link" href="{{ '/' | relative_url }}" aria-label="AanSekai Home"
           style="display:inline-flex;align-items:center;flex-shrink:0;margin-right:2px;">
-          <img id="an-nav-logo" src="{{ '/assets/images/ncta-logo.svg' | relative_url }}" alt="NCTA" width="1046" height="526"
+          <img id="an-nav-logo" src="{{ '/assets/images/ncta-logo.webp' | relative_url }}" alt="NCTA" width="600" height="302"
             style="height:68px;width:auto;filter:drop-shadow(0 0 6px rgba(0,191,255,.5));transition:transform .3s;"
             onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
         </a>
@@ -708,7 +709,7 @@
           <li class="masthead__menu-item" style="margin-left: 8px;">
             <a href="#" id="an-theme-toggle-desktop" title="Space-Time Alteration" aria-label="Toggle light and dark theme"
               style="padding: 6px 12px !important; border-radius: 50% !important;">
-              <i class="fas fa-sun" id="an-theme-icon-desktop" style="font-size: 1rem; transition: transform 0.5s;"></i>
+              <i class="fas fa-sun" id="an-theme-icon-desktop" style="font-size: 1rem; transition: transform 0.5s;"><svg class="fa-svg fa-line svg-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-sun"></use></svg><svg class="fa-svg fa-line svg-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-moon"></use></svg></i>
             </a>
           </li>
         </ul>

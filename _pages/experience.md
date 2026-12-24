@@ -287,14 +287,14 @@ body.an-day-mode .exp-course-spark{clip-path:ellipse(30% 50% at 50% 50%);}
 var EXP_DATA = {
   education: {
     nodes: [
-      {x:28,y:30,logo:"/assets/images/uwmadison-logo.jpg",role:"B.S. in Economics & Data Science",org:"University of Wisconsin–Madison · Madison, WI",date:"2025 – 2029",highlights:[],hint:"see related coursework",courses:{
+      {x:28,y:30,logo:"/assets/images/uwmadison-logo-96.webp",role:"B.S. in Economics & Data Science",org:"University of Wisconsin–Madison · Madison, WI",date:"2025 – 2029",highlights:[],hint:"see related coursework",courses:{
         groups:[
           {name:"Economics",items:["ECON 101","ECON 102","ECON 302"]},
           {name:"Mathematics",items:["MATH 221 / 222","MATH 340","E C E 532"]},
           {name:"Data Science & Computing",items:["COMP SCI 220","COMP SCI 320","COMP SCI 544"]}
         ]
       }},
-      {x:68,y:62,logo:"/assets/images/ais-logo.jpg",role:"High School Diploma",org:"The Asian International School · Ho Chi Minh City, Vietnam",date:"August 2013 – June 2025",highlights:[
+      {x:68,y:62,logo:"/assets/images/ais-logo-96.webp",role:"High School Diploma",org:"The Asian International School · Ho Chi Minh City, Vietnam",date:"August 2013 – June 2025",highlights:[
         "<strong>Track:</strong> Block A01, covering Mathematics, Physics, and English."
       ],tags:["Entrepreneurship","Leadership","Teamwork","Collaboration","Communication","Community Service","Event Organization","Critical Thinking","Logical Thinking","Problem Solving","HTML","Piano","Violin","Music Theory","Sight Singing","Music Dictation"]}
     ],
@@ -302,33 +302,33 @@ var EXP_DATA = {
   },
   experience: {
     nodes: [
-      {x:22,y:36,logo:"/assets/images/visa-logo.jpg",role:"Finance Chair",org:"Vietnamese International Student Association, UW-Madison · Madison, WI",date:"September 2026 - Present",highlights:[
+      {x:22,y:36,logo:"/assets/images/visa-logo-96.webp",role:"Finance Chair",org:"Vietnamese International Student Association, UW-Madison · Madison, WI",date:"September 2026 - Present",highlights:[
         "<strong>Funding &amp; Grant Applications:</strong> Collaborate with Associated Students of Madison (ASM) and International Student Services (ISS) on funding opportunities and grant applications, including the Global Badger Experience Grant (GBEG), to support cultural and community programming.",
         "<strong>Executive Board Collaboration:</strong> Work with an eight-member executive board to coordinate event logistics and identify funding needs for activities that strengthen connections among students.",
         "<strong>Fundraising &amp; Community Support:</strong> Research additional fundraising opportunities and help plan charity fundraising events to support organizational programming and community causes.",
         "<strong>Previously · Rotational Program Intern (joined February 2026):</strong> Supported logistics, volunteer coordination, and on-site operations for Tet in All Directions (2026), a cultural celebration with 500+ attendees.",
         "<strong>Cultural Workshop 2026:</strong> Led the planning and development of a presentation on Vietnamese cultural traditions and student community resources for 30+ participants."
       ]},
-      {x:52,y:11,logo:"/assets/images/sadec-logo-square.png",logoDay:"/assets/images/sadec-logo-square-dark.png",role:"AI Engineer Intern",org:"SADEC Technology JSC · Ho Chi Minh City, Vietnam",date:"June 2026 – August 2026",highlights:[
+      {x:52,y:11,logo:"/assets/images/sadec-logo-square-96.webp",logoDay:"/assets/images/sadec-logo-square-dark-96.webp",role:"AI Engineer Intern",org:"SADEC Technology JSC · Ho Chi Minh City, Vietnam",date:"June 2026 – August 2026",highlights:[
         "Built Ciel, an enterprise RAG chatbot that answers employee questions from company documents with inline citations, supporting Vietnamese, English, Japanese, and Chinese.",
         "Designed a hybrid retrieval pipeline (BM25, vector search, and FlashRank cross-encoder reranking) with clickable citations, so employees can check an answer against the source text."
       ]},
-      {x:80,y:36,logo:"/assets/images/mushroom-of-love-logo.jpg",role:"Founder & Project Lead",org:"Mush-Room of Love · Ho Chi Minh City, Vietnam",date:"2023 – 2025",highlights:[
+      {x:80,y:36,logo:"/assets/images/mushroom-of-love-logo-96.webp",role:"Founder & Project Lead",org:"Mush-Room of Love · Ho Chi Minh City, Vietnam",date:"2023 – 2025",highlights:[
         "<strong>Leadership &amp; Operations:</strong> Recruited and led a dedicated team of 7 students to manage the full product lifecycle, from sourcing organic mushrooms at farms and designing eco-friendly packaging to executing Facebook sales campaigns.",
         "<strong>Sales Performance:</strong> Successfully distributed 154 kg of inventory to over 240 customers, generating 40.1 million VND in net profit with a 35% margin in the first year.",
         "<strong>Community Impact:</strong> Directed 100% of proceeds to Huynh De Nhu Nghia Shelter, and organized a charity music event with the team, delivering gifts and spiritual encouragement to visually impaired students."
       ]},
-      {x:80,y:60,logo:"/assets/images/ulsa-logo.jpg",role:"Research Assistant",org:"University of Labour and Social Affairs · Ho Chi Minh City, Vietnam",date:"March 2024 – July 2024",highlights:[
+      {x:80,y:60,logo:"/assets/images/ulsa-logo-96.webp",role:"Research Assistant",org:"University of Labour and Social Affairs · Ho Chi Minh City, Vietnam",date:"March 2024 – July 2024",highlights:[
         "<strong>Market Research &amp; Analysis:</strong> Conducted an in-depth analysis of the semiconductor human resource shortage in Vietnam versus Taiwan, synthesizing data from 20+ industry reports to identify a critical 80% supply-demand gap.",
         "<strong>Case Study Development:</strong> Executed a comparative case study on TSMC's talent strategy, extracting lessons on specialization and FDI attraction to propose 3 policy recommendations for Vietnam's workforce development.",
         "<strong>Publication:</strong> Co-authored and published the peer-reviewed article \"Current Situation of Human Resources in the Semiconductor Industry in Vietnam and Experiences From Taiwan\" in the International Research Journal of Economics and Management Studies (Vol. 3, No. 8)."
       ]},
-      {x:58,y:86,logo:"/assets/images/hodeco-logo.png",role:"Business Intern",org:"Ba Ria – Vung Tau House Development JSC · Ho Chi Minh City, Vietnam",date:"July 2024",highlights:[
+      {x:58,y:86,logo:"/assets/images/hodeco-logo-96.webp",role:"Business Intern",org:"Ba Ria – Vung Tau House Development JSC · Ho Chi Minh City, Vietnam",date:"July 2024",highlights:[
         "<strong>Data Analysis:</strong> Analyzed a real estate dataset of 500+ properties using Advanced Excel (Pivot Tables, VLOOKUP), identifying 3 underperforming assets and proposing pricing adjustments.",
         "<strong>Sales Reporting &amp; Presentation:</strong> Spearheaded the weekly sales reporting process, cleansing corrupt raw datasets to ensure 98% data accuracy, and presented strategic insights to 20 stakeholders, cutting preparation time by 30%.",
         "<strong>Market Research:</strong> Conducted competitor analysis that contributed to a 10% refinement in the company's marketing strategy for Q3."
       ]},
-      {x:88,y:86,logo:"/assets/images/bamboo-capital-logo.png",role:"Business Intern",org:"Bamboo Capital Group · Ho Chi Minh City, Vietnam",date:"July 2023",highlights:[
+      {x:88,y:86,logo:"/assets/images/bamboo-capital-logo-96.webp",role:"Business Intern",org:"Bamboo Capital Group · Ho Chi Minh City, Vietnam",date:"July 2023",highlights:[
         "<strong>Data Integrity &amp; Operations:</strong> Managed the accurate entry of weekly sales data into the company's ERP, ensuring 100% data accuracy to support warehouse inventory operations and logistics planning.",
         "<strong>Strategic Market Research:</strong> Conducted a comprehensive analysis of 5+ key distribution channels, identifying coverage gaps and proposing improvements adopted by the marketing team.",
         "<strong>Process Optimization:</strong> Streamlined administrative workflows by digitizing a backlog of physical documents, reducing file retrieval time by 20% and enhancing information security."
@@ -428,7 +428,7 @@ var COURSE_KEYS = {
       var isDayMode = document.body.classList.contains("an-day-mode");
       var logoSrc = (isDayMode && item.logoDay) ? item.logoDay : item.logo;
       var starInner = logoSrc
-        ? '<img src="' + logoSrc + '" alt="">'
+        ? '<img src="' + logoSrc + '" alt="" width="38" height="38" decoding="async">'
         : '<i class="fas ' + item.icon + '"></i>';
       var hintHtml = item.hint ? '<span class="exp-node-hint">' + (finePointer ? 'click to ' : 'tap to ') + item.hint + '</span>' : '';
       div.innerHTML =

@@ -230,15 +230,15 @@ title: "Xin chào! I'm An"
   .grim-vol {
     position: absolute; top: 13px; right: 20px;
     font-family: 'Cormorant Garamond', serif;
-    font-style: italic; font-size: .70rem; letter-spacing: .14em;
-    color: rgba(201,162,39,.46);
+    font-style: italic; font-size: max(12px, .70rem); letter-spacing: .14em;
+    color: rgba(226,188,72,.86);
     transition: color .35s ease;
   }
 
   .grim-chapter {
     font-family: 'Cormorant Garamond', serif;
-    font-style: italic; font-size: .72rem;
-    color: rgba(201,162,39,.44); letter-spacing: .25em; margin-bottom: 7px;
+    font-style: italic; font-size: max(12px, .72rem);
+    color: rgba(226,188,72,.86); letter-spacing: .25em; margin-bottom: 7px;
     transition: letter-spacing .5s ease, color .35s ease;
   }
   .grim-chapter::before { content: '— '; }
@@ -423,9 +423,9 @@ title: "Xin chào! I'm An"
     animation: cornerPulse 1.6s ease-in-out infinite;
   }
 
-  .home-project-card.is-hovered .grim-vol { color: rgba(240,200,74,.80); }
+  .home-project-card.is-hovered .grim-vol { color: rgba(244,210,96,.96); }
 
-  .home-project-card.is-hovered .grim-chapter { letter-spacing: .34em; color: rgba(201,162,39,.70); }
+  .home-project-card.is-hovered .grim-chapter { letter-spacing: .34em; color: rgba(240,200,74,.92); }
 
   .home-project-card.is-hovered .grim-rune {
     color: rgba(240,200,74,.88);
@@ -472,8 +472,8 @@ title: "Xin chào! I'm An"
     .home-project-card {
       padding: 18px 16px 18px 32px;
     }
-    .grim-chapter { letter-spacing: .16em; font-size: .68rem; }
-    .grim-vol     { font-size: .62rem; right: 14px; top: 11px; }
+    .grim-chapter { letter-spacing: .16em; font-size: max(12px, .68rem); }
+    .grim-vol     { font-size: max(12px, .75rem); right: 14px; top: 11px; }
     .grim-corner.tl, .grim-corner.bl { left: 18px; }
     .grim-footer-row { flex-wrap: wrap; }
     .grim-footer-row .btn-cta-project { font-size: .88rem; padding: 9px 18px; }

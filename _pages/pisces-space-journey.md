@@ -136,7 +136,7 @@ body:not(.an-day-mode) .pisces-main svg [stop-color="#0e173c"]{stop-color:#1c150
 <div class="pisces-grid">
 
   <aside class="pisces-box pisces-sidebar">
-    <a href="/projects/" class="pisces-back"><i class="fas fa-arrow-left"></i>Back to Collection</a>
+    <a href="/projects/" class="pisces-back"><i class="fas fa-arrow-left"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-arrow-left"></use></svg></i>Back to Collection</a>
     <p class="pisces-toc-title">✦ Contents</p>
     <ul class="pisces-toc">
       <li><a href="#the-idea">The Idea</a></li>
@@ -538,7 +538,7 @@ body:not(.an-day-mode) .pisces-main svg [stop-color="#0e173c"]{stop-color:#1c150
   </main>
 
   <aside class="pisces-box pisces-sidebar pisces-meta">
-    <img src="/assets/images/pisces-space-journey-cover-2026-10-square.webp" alt="Pisces Space Journey cover artwork showing the player ship facing Egregor" class="pisces-cover" width="793" height="793">
+    <img src="/assets/images/pisces-space-journey-cover-2026-10-square-660.webp" alt="Pisces Space Journey cover artwork showing the player ship facing Egregor" class="pisces-cover" width="660" height="660">
     <h2 class="pisces-title">Pisces:<br>Space Journey</h2>
     <div class="pisces-tags">
       <span class="pisces-tag">HTML</span>
@@ -550,8 +550,8 @@ body:not(.an-day-mode) .pisces-main svg [stop-color="#0e173c"]{stop-color:#1c150
     </div>
     <hr class="pisces-divider">
     <div class="pisces-actions">
-      <a href="https://aansensei.dev/space-shooter/" target="_blank" class="btn-action btn-live"><i class="fas fa-rocket"></i><span>Initiate Hyperjump</span></a>
-      <a href="https://github.com/aansensei/space-shooter" target="_blank" class="btn-action btn-git"><i class="fab fa-github"></i><span>Source Code</span></a>
+      <a href="https://aansensei.dev/space-shooter/" target="_blank" class="btn-action btn-live"><i class="fas fa-rocket"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-rocket"></use></svg></i><span>Initiate Hyperjump</span></a>
+      <a href="https://github.com/aansensei/space-shooter" target="_blank" class="btn-action btn-git"><i class="fab fa-github"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-github"></use></svg></i><span>Source Code</span></a>
     </div>
   </aside>
 

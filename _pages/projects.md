@@ -830,7 +830,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         </div>
         <div class="cover-back">
           <div class="cover-back-graph" style="display:flex;align-items:center;justify-content:center;background:#050b18;">
-            <img src="/assets/images/chatrag/cover.png" alt="A cited answer in chatRAG" style="width:100%;height:100%;object-fit:contain;">
+            <img src="/assets/images/chatrag/cover-360.webp" alt="A cited answer in chatRAG" width="360" height="216" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;">
           </div>
           <div class="cover-back-tags">
             <span class="cover-back-tag">FastAPI</span>
@@ -848,7 +848,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         </div>
       </div>
       <div class="inside-pages">
-        <i class="fas fa-robot" style="color:#4d9fff;"></i>
+        <i class="fas fa-robot" style="color:#4d9fff;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-robot"></use></svg></i>
         <h4>SADEC Technology</h4>
         <p>Enterprise RAG chatbot answering from company documents with real citations</p>
         <button class="btn-view-story btn-story-green" onclick="openBookCard(this)">✦ Read the Tale</button>
@@ -911,7 +911,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         </div>
       </div>
       <div class="inside-pages">
-        <i class="fa-solid fa-chart-line" style="color:#0e7490;"></i>
+        <i class="fa-solid fa-chart-line" style="color:#0e7490;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-chart-line"></use></svg></i>
         <h4>Macroeconomic Forecasting Lab</h4>
         <p>Scoring forecasts of US jobs, inflation and GDP against the first published number, using only data known at the time</p>
         <button class="btn-view-story btn-story-cyan" onclick="openBookCard(this)">✦ Read the Tale</button>
@@ -979,7 +979,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         </div>
       </div>
       <div class="inside-pages">
-        <i class="fas fa-search" style="color:#888;"></i>
+        <i class="fas fa-search" style="color:#888;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-search"></use></svg></i>
         <h4>Shrinkflation Detective</h4>
         <p>A retail price integrity engine that compares package sizes and price per unit over time</p>
         <button class="btn-view-story btn-story-dark" onclick="openBookCard(this)">✦ Read the Tale</button>
@@ -1102,7 +1102,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         </div>
         <div class="cover-back">
           <div class="cover-back-graph" style="background:#140704;">
-            <img src="/assets/images/hiddencare-preview.webp?v=hidden-lens-20261108" data-fallback-src="/assets/images/hiddencare-preview.png" alt="A brass lens reveals people hidden within health records, illustrating HiddenCare label bias research" title="Copyright (c) 2026 Cao Thien An Nguyen · github.com/aansensei" style="width:100%;height:100%;object-fit:cover;">
+            <img src="/assets/images/hiddencare-preview-360.webp" data-fallback-src="/assets/images/hiddencare-preview.png" alt="A brass lens reveals people hidden within health records, illustrating HiddenCare label bias research" title="Copyright (c) 2026 Cao Thien An Nguyen · github.com/aansensei" width="360" height="270" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;">
           </div>
           <div class="cover-back-tags">
             <span class="cover-back-tag">Python</span>
@@ -1120,7 +1120,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         </div>
       </div>
       <div class="inside-pages">
-        <i class="fa-solid fa-heart-pulse" style="color:#ff7a45;"></i>
+        <i class="fa-solid fa-heart-pulse" style="color:#ff7a45;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-heart-pulse"></use></svg></i>
         <h4>Algorithmic Epidemiology Lab</h4>
         <p>Evaluating proxy outcome bias in algorithmic diabetes screening across 12,459 CDC NHANES adults</p>
         <button class="btn-view-story btn-story-coral" onclick="openBookCard(this)">✦ Read the Tale</button>
@@ -1181,7 +1181,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         </div>
         <div class="cover-back">
           <div class="cover-back-graph">
-            <img src="/assets/images/shadow-dashboard.png" alt="Dashboard">
+            <img src="/assets/images/shadow-dashboard-360.webp" alt="Dashboard" width="360" height="142" loading="lazy" decoding="async">
           </div>
           <div class="cover-back-tags">
             <span class="cover-back-tag">Python</span>
@@ -1198,7 +1198,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         </div>
       </div>
       <div class="inside-pages">
-        <i class="fas fa-home" style="color:#c9477a;"></i>
+        <i class="fas fa-home" style="color:#c9477a;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-home"></use></svg></i>
         <h4>Data Story &amp; Dashboard</h4>
         <p>Automated ETL pipeline scraping live Madison rental listings to track housing inflation 6–9 months ahead of CPI</p>
         <button class="btn-view-story btn-story-rose" onclick="openBookCard(this)">✦ Read the Tale</button>
@@ -1252,7 +1252,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         </div>
         <div class="cover-back">
           <div class="cover-back-graph" style="display:flex;align-items:center;justify-content:center;background:#0a0014;">
-            <img src="/assets/images/irjems-preview.png" alt="IRJEMS Paper" style="width:100%;height:100%;object-fit:contain;">
+            <img src="/assets/images/irjems-preview-360.webp" alt="IRJEMS Paper" width="360" height="170" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;">
           </div>
           <div class="cover-back-tags">
             <span class="cover-back-tag">Literature Review</span>
@@ -1266,7 +1266,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
       </div>
       <div class="inside-pages">
         <span class="pub-badge">IRJEMS</span>
-        <i class="fas fa-microchip" style="color:#7209b7;margin-bottom:8px;"></i>
+        <i class="fas fa-microchip" style="color:#7209b7;margin-bottom:8px;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-microchip"></use></svg></i>
         <h4>Vol 3, Issue 8 (2024)</h4>
         <p>Peer-reviewed publication</p>
         <button class="btn-view-story btn-story-neon" onclick="openBookCard(this)">✦ Read the Tale</button>
@@ -1321,7 +1321,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         </div>
         <div class="cover-back">
           <div class="cover-back-graph">
-            <img src="/assets/images/dashboard_preview.png" alt="Dashboard">
+            <img src="/assets/images/dashboard_preview-360.webp" alt="Dashboard" width="360" height="166" loading="lazy" decoding="async">
           </div>
           <div class="cover-back-tags">
             <span class="cover-back-tag">Python</span>

@@ -55,7 +55,7 @@ description: "The Shadow Rent Index is a Python and PostgreSQL pipeline estimati
 <div class="project-grid">
 
   <div class="glass-box col-left">
-    <a href="/projects/" class="back-btn"><i class="fas fa-arrow-left"></i>Back to Collection</a>
+    <a href="/projects/" class="back-btn"><i class="fas fa-arrow-left"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-arrow-left"></use></svg></i>Back to Collection</a>
     <p class="toc-title">🌙 Contents</p>
     <ul class="toc-list">
       <li><a href="#executive-summary">Executive Summary</a></li>
@@ -71,7 +71,7 @@ description: "The Shadow Rent Index is a Python and PostgreSQL pipeline estimati
   <div class="glass-box col-main">
     <h1>Shadow Rent Index: Real-Time Housing Inflation Oracle</h1>
 
-    <img src="/assets/images/shadow-dashboard.png" alt="Shadow Rent Index Dashboard">
+    <img src="/assets/images/shadow-dashboard-1200.webp" alt="Shadow Rent Index Dashboard" width="1200" height="472">
 
     <h2 id="executive-summary">Executive Summary</h2>
     <blockquote>"Official inflation data looks in the rearview mirror. I wanted to build something that looks out the windshield."</blockquote>
@@ -137,7 +137,7 @@ description: "The Shadow Rent Index is a Python and PostgreSQL pipeline estimati
   </div>
 
   <div class="glass-box col-right">
-    <img src="/assets/images/shadow-dashboard.png" alt="Shadow Rent Dashboard" class="cover-img">
+    <img src="/assets/images/shadow-dashboard-1200.webp" alt="Shadow Rent Dashboard" class="cover-img" width="1200" height="472" decoding="async">
     <h2 class="proj-title">Shadow Rent Index</h2>
     <div class="proj-skills">
       <span class="proj-skill">Python</span>
@@ -157,8 +157,8 @@ description: "The Shadow Rent Index is a Python and PostgreSQL pipeline estimati
       <span class="proj-skill">Windows Task Scheduler</span>
     </div>
     <hr class="proj-divider">
-    <a href="https://aansensei-shadow-rent-index.hf.space" target="_blank" class="btn-action btn-live"><i class="fas fa-chart-line"></i> Live Dashboard</a>
-    <a href="https://github.com/aansensei/shadow-rent-index" target="_blank" class="btn-action btn-git"><i class="fab fa-github"></i> View Source Code</a>
+    <a href="https://aansensei-shadow-rent-index.hf.space" target="_blank" class="btn-action btn-live"><i class="fas fa-chart-line"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-chart-line"></use></svg></i> Live Dashboard</a>
+    <a href="https://github.com/aansensei/shadow-rent-index" target="_blank" class="btn-action btn-git"><i class="fab fa-github"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-github"></use></svg></i> View Source Code</a>
   </div>
 
 

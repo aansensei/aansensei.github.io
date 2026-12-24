@@ -658,7 +658,7 @@
     }
 
     body .grim-chapter {
-      font-size: .66rem;
+      font-size: max(12px, .66rem);
       letter-spacing: .14em;
       white-space: nowrap;
     }
@@ -889,6 +889,15 @@
     -webkit-user-select: none !important;
     user-select: none !important;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  /* keeps the profile card in view on Home and Contact when the window fits it */
+  @media (min-width: 1025px) and (min-height: 620px) {
+    body:has(.home-intro) .sidebar.sticky,
+    body:has(#contact-wrap) .sidebar.sticky {
+      position: sticky !important;
+      top: 104px !important;
+    }
   }
 
   /* Large blurred surfaces over the animated scene cost GPU time, so phones and tablets get a lighter blur */

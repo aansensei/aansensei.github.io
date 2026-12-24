@@ -132,6 +132,11 @@ body.an-day-mode .catchphrases span{border-color:rgba(0,102,102,.3);background:r
 /* contents: a sticky card under the author card on wide screens, below 1025px a collapsible row at the top of the page */
 #main{position:relative;}
 .about-toc-top{clear:both;padding-top:12px;}
+@media(max-width:1024px){
+  .about-toc-top{min-height:62px;}
+  .about-toc{box-sizing:border-box;min-height:50px;margin:0;border:1px solid var(--rail-line);border-radius:12px;background:var(--rail-panel);}
+  .about-toc>ul.toc-list{display:none;}
+}
 .about-toc-rail{position:absolute;bottom:20px;}
 .about-toc-rail .about-toc{position:sticky;top:104px;margin:0;padding:20px 18px;max-height:calc(100vh - 124px);overflow-y:auto;border-radius:14px;background:rgba(6,4,22,.6);border:1px solid rgba(201,162,39,.2);backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(0,0,0,.35);}
 body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);border-color:rgba(0,102,102,.26);box-shadow:0 10px 30px rgba(19,60,90,.18);}
@@ -152,7 +157,7 @@ body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);bor
     </ul>
   </div>
 
-  <img src="/assets/images/about-cover.jpg" alt="An Nguyen" class="about-cover-img reveal-item" width="2560" height="1984">
+  <img src="/assets/images/about-cover-1536.webp" alt="An Nguyen" class="about-cover-img reveal-item" width="1536" height="1190">
 
   <p id="about-hello">Xin chào mọi người! I am Ân (uh-n). My journey started in the vibrant streets of Ho Chi Minh City, Vietnam, and has led me all the way to Madison.</p>
 
@@ -174,7 +179,7 @@ body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);bor
   <p>When those twelve years ended, my school uniform turned into a guest book. Classmates and teachers filled it with signatures, wishes, and a few things that are easier to say in marker.</p>
 
   <figure class="about-photo about-photo-wide">
-    <img src="/assets/images/about-signed-shirt.jpg" alt="A white Asian International School uniform shirt covered in handwritten messages and signatures" width="1000" height="929" loading="lazy" decoding="async">
+    <img src="/assets/images/about-signed-shirt-1000.webp" alt="A white Asian International School uniform shirt covered in handwritten messages and signatures" width="1000" height="929" loading="lazy" decoding="async">
     <figcaption>Twelve years, written by hand.</figcaption>
   </figure>
 
@@ -187,7 +192,7 @@ body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);bor
   <h2 id="madison">Landing in Madison</h2>
 
   <figure class="about-photo">
-    <img src="/assets/images/about-snow.jpg" alt="An taking a selfie in the snow in front of Science Hall" width="960" height="1280" loading="lazy" decoding="async">
+    <img src="/assets/images/about-snow-600.webp" alt="An taking a selfie in the snow in front of Science Hall" width="600" height="800" loading="lazy" decoding="async">
     <figcaption>Science Hall, on a perfectly normal Madison day.</figcaption>
   </figure>
 
@@ -209,7 +214,7 @@ body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);bor
   <div class="highlight-quote">"Where data whispers untold stories"</div>
 
   <figure class="about-photo">
-    <img src="/assets/images/about-business.jpg" alt="An in a black suit with one hand on the glasses frame" width="960" height="1200" loading="lazy" decoding="async">
+    <img src="/assets/images/about-business-600.webp" alt="An in a black suit with one hand on the glasses frame" width="600" height="750" loading="lazy" decoding="async">
     <figcaption>This picture looks good by the way.<br>Source: Trust me bro</figcaption>
   </figure>
 
@@ -228,7 +233,7 @@ body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);bor
   <h2 id="music">In D Minor, 3/4</h2>
 
   <figure class="about-photo">
-    <img src="/assets/images/about-violin.jpg" alt="An playing the violin on stage" width="960" height="1076" loading="lazy" decoding="async">
+    <img src="/assets/images/about-violin-600.webp" alt="An playing the violin on stage" width="600" height="672" loading="lazy" decoding="async">
     <figcaption>On stage at I "See" Your Voice.</figcaption>
   </figure>
 
@@ -268,27 +273,27 @@ body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);bor
         <div class="song-info" style="flex:1;min-width:0;">
           <div class="song-title-row" style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
             <span style="color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:.02em;">SToRY</span>
-            <i class="fa-solid fa-star" style="color:#fde047;font-size:.7rem;animation:bounce 2s infinite;"></i>
+            <i class="fa-solid fa-star" style="color:#fde047;font-size:.7rem;animation:bounce 2s infinite;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-star"></use></svg></i>
           </div>
           <p class="song-artist" style="color:#67e8f9;font-size:.8rem;font-weight:700;opacity:.85;margin:0 0 10px;">Leo/need</p>
           <div class="song-controls" style="display:flex;align-items:center;gap:10px;">
             <button id="song-play-btn" type="button" aria-label="Play favorite song" style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;transition:background .2s;flex-shrink:0;" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background='rgba(255,255,255,.1)'">
-              <i id="song-play-icon" class="fa-solid fa-pause" style="font-size:.75rem;"></i>
+              <i id="song-play-icon" class="fa-solid fa-pause" style="font-size:.75rem;"><svg class="fa-svg fa-line svg-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-pause"></use></svg><svg class="fa-svg fa-line svg-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-play"></use></svg></i>
             </button>
             <div class="song-progress-bar" style="flex:1;"><div class="song-progress-fill"></div></div>
             <span class="song-time" style="color:#9ca3af;font-size:.72rem;font-family:monospace;white-space:nowrap;">1:18 / 3:36</span>
           </div>
         </div>
         <!-- Expand arrow -->
-        <i class="fa-solid fa-chevron-down song-expand-icon" style="font-size:1rem;flex-shrink:0;"></i>
+        <i class="fa-solid fa-chevron-down song-expand-icon" style="font-size:1rem;flex-shrink:0;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-chevron-down"></use></svg></i>
       </div>
       <!-- Expandable body -->
       <div class="song-expandable">
         <div class="song-expandable-inner">
           <div class="song-divider"></div>
           <div class="song-why-box">
-            <i class="fa-solid fa-quote-left" style="position:absolute;top:14px;right:16px;left:auto;color:rgba(0,212,255,.15);font-size:1.8rem;"></i>
-            <h4 style="color:#67e8f9;font-weight:700;margin:0 0 10px;display:flex;align-items:center;gap:6px;font-size:.92rem;position:relative;z-index:1;"><i class="fa-solid fa-heart" style="color:#f472b6;"></i> Why I love this song?</h4>
+            <i class="fa-solid fa-quote-left" style="position:absolute;top:14px;right:16px;left:auto;color:rgba(0,212,255,.15);font-size:1.8rem;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-quote-left"></use></svg></i>
+            <h4 style="color:#67e8f9;font-weight:700;margin:0 0 10px;display:flex;align-items:center;gap:6px;font-size:.92rem;position:relative;z-index:1;"><i class="fa-solid fa-heart" style="color:#f472b6;"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-heart"></use></svg></i> Why I love this song?</h4>
             <p style="font-size:.85rem;color:#cbd5e1;line-height:1.75;margin:0;padding-left:20px;position:relative;z-index:1;">
               My favorite song is SToRY by DECO*27 and kemu from the Project SEKAI movie. It is a commissioned song for Leo/need, a band of childhood friends who found their way back to each other through music. I really love this song because it feels like a warm hug whenever I feel stressed about school.<br><br>
               There is a beautiful part in the lyrics that goes:<br>
@@ -298,8 +303,8 @@ body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);bor
             </p>
           </div>
           <div class="song-btn-row">
-            <a href="https://open.spotify.com/track/1KqITEnkHQw9MsQ0ObRESq?si=78d8273351594c01" target="_blank" class="song-btn song-btn-spotify"><i class="fa-brands fa-spotify" style="font-size:1.1rem;"></i> Listen on Spotify</a>
-            <a href="https://youtu.be/9fnQklaziX4?si=pzvwqiunD33vpNzv" target="_blank" class="song-btn song-btn-youtube"><i class="fa-brands fa-youtube" style="font-size:1.1rem;"></i> Watch on YouTube</a>
+            <a href="https://open.spotify.com/track/1KqITEnkHQw9MsQ0ObRESq?si=78d8273351594c01" target="_blank" class="song-btn song-btn-spotify"><i class="fa-brands fa-spotify" style="font-size:1.1rem;"><svg class="fa-svg" viewBox="0 0 496 512" style="width:0.9688em" aria-hidden="true" focusable="false"><use href="#ico-spotify"></use></svg></i> Listen on Spotify</a>
+            <a href="https://youtu.be/9fnQklaziX4?si=pzvwqiunD33vpNzv" target="_blank" class="song-btn song-btn-youtube"><i class="fa-brands fa-youtube" style="font-size:1.1rem;"><svg class="fa-svg" viewBox="0 0 576 512" style="width:1.125em" aria-hidden="true" focusable="false"><use href="#ico-youtube"></use></svg></i> Watch on YouTube</a>
           </div>
         </div>
       </div>
@@ -314,49 +319,49 @@ body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);bor
 
   <div class="spotify-grid">
     <div class="artist-card reveal-item">
-      <img src="/assets/images/artist-leoneed.jpg" alt="Leo/need" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
+      <img src="/assets/images/artist-leoneed-320.webp" alt="Leo/need" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
       <div class="artist-name">Leo/need</div>
-      <a href="https://open.spotify.com/artist/7CXyP7IN0L3ySUeIQ6Ymu1" target="_blank" class="btn-spotify"><i class="fab fa-spotify"></i> Spotify</a>
+      <a href="https://open.spotify.com/artist/7CXyP7IN0L3ySUeIQ6Ymu1" target="_blank" class="btn-spotify"><i class="fab fa-spotify"><svg class="fa-svg" viewBox="0 0 496 512" style="width:0.9688em" aria-hidden="true" focusable="false"><use href="#ico-spotify"></use></svg></i> Spotify</a>
     </div>
     <div class="artist-card reveal-item">
-      <img src="/assets/images/artist-yoasobi.jpg" alt="YOASOBI" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
+      <img src="/assets/images/artist-yoasobi-320.webp" alt="YOASOBI" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
       <div class="artist-name">YOASOBI</div>
-      <a href="https://open.spotify.com/artist/64tJ2EAv1R6UaZqc4iOCyj" target="_blank" class="btn-spotify"><i class="fab fa-spotify"></i> Spotify</a>
+      <a href="https://open.spotify.com/artist/64tJ2EAv1R6UaZqc4iOCyj" target="_blank" class="btn-spotify"><i class="fab fa-spotify"><svg class="fa-svg" viewBox="0 0 496 512" style="width:0.9688em" aria-hidden="true" focusable="false"><use href="#ico-spotify"></use></svg></i> Spotify</a>
     </div>
     <div class="artist-card reveal-item">
-      <img src="/assets/images/artist-myuk.jpg" alt="Myuk" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
+      <img src="/assets/images/artist-myuk-320.webp" alt="Myuk" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
       <div class="artist-name">Myuk</div>
-      <a href="https://open.spotify.com/artist/7oVNI7cJUA5f1Qvu8vQlq9" target="_blank" class="btn-spotify"><i class="fab fa-spotify"></i> Spotify</a>
+      <a href="https://open.spotify.com/artist/7oVNI7cJUA5f1Qvu8vQlq9" target="_blank" class="btn-spotify"><i class="fab fa-spotify"><svg class="fa-svg" viewBox="0 0 496 512" style="width:0.9688em" aria-hidden="true" focusable="false"><use href="#ico-spotify"></use></svg></i> Spotify</a>
     </div>
     <div class="artist-card reveal-item">
-      <img src="/assets/images/artist-nightcord.jpg" alt="Nightcord at 25:00" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
+      <img src="/assets/images/artist-nightcord-320.webp" alt="Nightcord at 25:00" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
       <div class="artist-name">Nightcord at 25:00</div>
-      <a href="https://open.spotify.com/artist/1VMXuPyhNldYomz8ojLKP7" target="_blank" class="btn-spotify"><i class="fab fa-spotify"></i> Spotify</a>
+      <a href="https://open.spotify.com/artist/1VMXuPyhNldYomz8ojLKP7" target="_blank" class="btn-spotify"><i class="fab fa-spotify"><svg class="fa-svg" viewBox="0 0 496 512" style="width:0.9688em" aria-hidden="true" focusable="false"><use href="#ico-spotify"></use></svg></i> Spotify</a>
     </div>
     <div class="artist-card reveal-item">
-      <img src="/assets/images/artist-yorushika.jpg" alt="Yorushika" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
+      <img src="/assets/images/artist-yorushika-320.webp" alt="Yorushika" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
       <div class="artist-name">Yorushika</div>
-      <a href="https://open.spotify.com/artist/4UK2Lzi6fBfUi9rpDt6cik" target="_blank" class="btn-spotify"><i class="fab fa-spotify"></i> Spotify</a>
+      <a href="https://open.spotify.com/artist/4UK2Lzi6fBfUi9rpDt6cik" target="_blank" class="btn-spotify"><i class="fab fa-spotify"><svg class="fa-svg" viewBox="0 0 496 512" style="width:0.9688em" aria-hidden="true" focusable="false"><use href="#ico-spotify"></use></svg></i> Spotify</a>
     </div>
     <div class="artist-card reveal-item">
-      <img src="/assets/images/artist-zutomayo.jpg" alt="Zutomayo" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
+      <img src="/assets/images/artist-zutomayo-320.webp" alt="Zutomayo" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
       <div class="artist-name">Zutomayo</div>
-      <a href="https://open.spotify.com/artist/38WbKH6oKAZskBhqDFA8Uj" target="_blank" class="btn-spotify"><i class="fab fa-spotify"></i> Spotify</a>
+      <a href="https://open.spotify.com/artist/38WbKH6oKAZskBhqDFA8Uj" target="_blank" class="btn-spotify"><i class="fab fa-spotify"><svg class="fa-svg" viewBox="0 0 496 512" style="width:0.9688em" aria-hidden="true" focusable="false"><use href="#ico-spotify"></use></svg></i> Spotify</a>
     </div>
     <div class="artist-card reveal-item">
-      <img src="/assets/images/artist-mrsgreenapple.jpg" alt="Mrs. GREEN APPLE" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
+      <img src="/assets/images/artist-mrsgreenapple-320.webp" alt="Mrs. GREEN APPLE" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
       <div class="artist-name">Mrs. GREEN APPLE</div>
-      <a href="https://open.spotify.com/artist/4QvgGvpgzgyUOo8Yp8LDm9" target="_blank" class="btn-spotify"><i class="fab fa-spotify"></i> Spotify</a>
+      <a href="https://open.spotify.com/artist/4QvgGvpgzgyUOo8Yp8LDm9" target="_blank" class="btn-spotify"><i class="fab fa-spotify"><svg class="fa-svg" viewBox="0 0 496 512" style="width:0.9688em" aria-hidden="true" focusable="false"><use href="#ico-spotify"></use></svg></i> Spotify</a>
     </div>
     <div class="artist-card reveal-item">
-      <img src="/assets/images/artist-kenshi.jpg" alt="Kenshi Yonezu" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
+      <img src="/assets/images/artist-kenshi-320.webp" alt="Kenshi Yonezu" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
       <div class="artist-name">Kenshi Yonezu</div>
-      <a href="https://open.spotify.com/artist/1snhtMLeb2DYoMOcVbb8iB" target="_blank" class="btn-spotify"><i class="fab fa-spotify"></i> Spotify</a>
+      <a href="https://open.spotify.com/artist/1snhtMLeb2DYoMOcVbb8iB" target="_blank" class="btn-spotify"><i class="fab fa-spotify"><svg class="fa-svg" viewBox="0 0 496 512" style="width:0.9688em" aria-hidden="true" focusable="false"><use href="#ico-spotify"></use></svg></i> Spotify</a>
     </div>
     <div class="artist-card reveal-item">
-      <img src="/assets/images/artist-tsukuyomi.jpg" alt="Tsukuyomi" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
+      <img src="/assets/images/artist-tsukuyomi-320.webp" alt="Tsukuyomi" class="artist-img" width="100" height="100" loading="lazy" decoding="async">
       <div class="artist-name">Tsukuyomi</div>
-      <a href="https://open.spotify.com/artist/2mcj8ajoE1eFlNkAihw5Cg" target="_blank" class="btn-spotify"><i class="fab fa-spotify"></i> Spotify</a>
+      <a href="https://open.spotify.com/artist/2mcj8ajoE1eFlNkAihw5Cg" target="_blank" class="btn-spotify"><i class="fab fa-spotify"><svg class="fa-svg" viewBox="0 0 496 512" style="width:0.9688em" aria-hidden="true" focusable="false"><use href="#ico-spotify"></use></svg></i> Spotify</a>
     </div>
   </div>
 {% if site.posts.size > 0 %}

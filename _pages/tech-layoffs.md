@@ -51,7 +51,7 @@ description: "A data analysis of tech industry layoff trends, built with Python 
 <div class="project-grid">
 
   <div class="glass-box col-left">
-    <a href="/projects/" class="back-btn" ><i class="fas fa-arrow-left"></i>Back to Collection</a>
+    <a href="/projects/" class="back-btn" ><i class="fas fa-arrow-left"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-arrow-left"></use></svg></i>Back to Collection</a>
     <p class="toc-title">🌙 Contents</p>
     <ul class="toc-list">
       <li><a href="#executive-summary">Executive Summary</a></li>
@@ -90,7 +90,7 @@ description: "A data analysis of tech industry layoff trends, built with Python 
       <li><strong>Labor Level:</strong> I utilized <strong>Layoffs.fyi</strong>, a crowdsourced database, to get granular, company-specific layoff numbers.</li>
     </ul>
 
-    <img src="/assets/images/top_industries_layoffs.png" alt="Top Industries">
+    <img src="/assets/images/top_industries_layoffs-1200.webp" alt="Top Industries" width="1200" height="557">
     <p><em>Figure 1: Sector Vulnerability Analysis (SQL Aggregation). The data reveals that Retail and Consumer sectors—most sensitive to inflation and interest rates—suffered the highest volume of layoffs, validating the connection to macro-economic shifts.</em></p>
 
     <h2 id="3-methodology">3. Methodology &amp; Hypothesis</h2>
@@ -106,7 +106,7 @@ description: "A data analysis of tech industry layoff trends, built with Python 
       </li>
     </ul>
 
-    <img src="/assets/images/advanced_recession_analysis.png" alt="Perfect Storm Chart">
+    <img src="/assets/images/advanced_recession_analysis-1200.webp" alt="Perfect Storm Chart" width="1200" height="590" loading="lazy" decoding="async">
     <p><em>Figure 2: "The Perfect Storm" (Dual-Axis Analysis). The blue line represents Meta's stock price, and the grey bars represent layoffs. Visual inspection confirms the hypothesis: a stock crash at month (t) is consistently followed by a layoff spike at month (t+3).</em></p>
 
     <h2 id="4-key-results">4. Key Results &amp; Critical Findings</h2>
@@ -115,7 +115,7 @@ description: "A data analysis of tech industry layoff trends, built with Python 
       <li><strong>Feature Importance:</strong> The Machine Learning model independently validated the economic theory. As shown below, the model ranked "Lagged Stock Returns" and "Interest Rates" as the most critical predictors for layoffs.</li>
     </ul>
 
-    <img src="/assets/images/feature_importance.png" alt="Feature Importance">
+    <img src="/assets/images/feature_importance-1200.webp" alt="Feature Importance" width="1200" height="715" loading="lazy" decoding="async">
     <p><em>Figure 3: Random Forest Feature Importance. The model identifies 'Interest Rate' and 'Lagged Returns' as the primary drivers of layoffs, outweighing other factors.</em></p>
 
     <ul>
@@ -126,7 +126,7 @@ description: "A data analysis of tech industry layoff trends, built with Python 
       </li>
     </ul>
 
-    <img src="/assets/images/model_prediction_comparison.png" alt="Prediction vs Reality">
+    <img src="/assets/images/model_prediction_comparison-1200.webp" alt="Prediction vs Reality" width="1200" height="679" loading="lazy" decoding="async">
     <p><em>Figure 4: Forecast vs. Reality. The Green line (ML Prediction) captures the upward trend but fails to reach the peak of the Black line (Actual). This gap represents the "Psychological Factor" or Social Contagion that standard economic models miss.</em></p>
 
     <h2 id="5-conclusion">5. Conclusion</h2>
@@ -141,7 +141,7 @@ description: "A data analysis of tech industry layoff trends, built with Python 
   </div>
 
   <div class="glass-box col-right">
-    <img src="/assets/images/dashboard_preview.png" alt="Dashboard" class="cover-img">
+    <img src="/assets/images/dashboard_preview-660.webp" alt="Dashboard" class="cover-img" width="660" height="304" decoding="async">
     <h2 class="proj-title">Tech Layoffs Dashboard</h2>
     <div class="proj-skills">
       <span class="proj-skill">Python</span>
@@ -157,8 +157,8 @@ description: "A data analysis of tech industry layoff trends, built with Python 
       <span class="proj-skill">Seaborn</span>
     </div>
     <hr class="proj-divider">
-    <a href="https://aansensei-tech-layoff-analytics.hf.space" target="_blank" class="btn-action btn-live"><i class="fas fa-chart-line"></i> View Live App</a>
-    <a href="https://github.com/aansensei/Tech_Layoff_Project" target="_blank" class="btn-action btn-git"><i class="fab fa-github"></i> Source Code</a>
+    <a href="https://aansensei-tech-layoff-analytics.hf.space" target="_blank" class="btn-action btn-live"><i class="fas fa-chart-line"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-chart-line"></use></svg></i> View Live App</a>
+    <a href="https://github.com/aansensei/Tech_Layoff_Project" target="_blank" class="btn-action btn-git"><i class="fab fa-github"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-github"></use></svg></i> Source Code</a>
   </div>
 
 

@@ -71,7 +71,7 @@ body.an-day-mode .arch-frame{--box:rgba(19,92,158,.07);--edge:rgba(19,92,158,.45
 <div class="project-grid">
 
   <div class="glass-box col-left">
-    <a href="/projects/" class="back-btn" ><i class="fas fa-arrow-left"></i>Back to Collection</a>
+    <a href="/projects/" class="back-btn" ><i class="fas fa-arrow-left"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-arrow-left"></use></svg></i>Back to Collection</a>
     <p class="toc-title">🌙 Contents</p>
     <ul class="toc-list">
       <li><a href="#context-goal">Context &amp; Goal</a></li>
@@ -94,10 +94,10 @@ body.an-day-mode .arch-frame{--box:rgba(19,92,158,.07);--edge:rgba(19,92,158,.45
     <p>SADEC Technology JSC's problem was simple to state and expensive to live with: employees were spending real work hours digging through shared drives and asking coworkers the same recurring questions. Where's the policy, what does this report say, which version of this file is current. The company's goal was an internal assistant, later nicknamed <strong>"Ciel,"</strong> that could sit on top of its documents and answer in plain language, in <strong>Vietnamese, English, Japanese, or Chinese</strong>, and that would say so when the documents did not hold the answer.</p>
     <p>The non-negotiable part of the brief: it had to work for <strong>non-technical staff</strong>, respect <strong>department-scoped permissions</strong>, and be trustworthy enough that people would actually rely on it instead of double-checking the source file every time.</p>
 
-    <img src="/assets/images/chatrag/chat-answer.png" width="1600" height="950" alt="The chatRAG interface: folders on the left, a question about hotel limits and an answer that cites Travel_Expense_Policy">
+    <img src="/assets/images/chatrag/chat-answer-1200.webp" width="1200" height="712" alt="The chatRAG interface: folders on the left, a question about hotel limits and an answer that cites Travel_Expense_Policy">
     <p><em>Figure 1: The full Ciel interface as it looks today, with the sidebar, a conversation and a cited answer. Every screenshot on this page uses sample documents from a fictional company.</em></p>
 
-    <img src="/assets/images/chatrag/source-panel.png" width="1600" height="950" loading="lazy" alt="The source panel open beside the answer, showing the retrieved excerpt and a short summary of the document">
+    <img src="/assets/images/chatrag/source-panel-1200.webp" width="1200" height="712" loading="lazy" decoding="async" alt="The source panel open beside the answer, showing the retrieved excerpt and a short summary of the document">
     <p><em>Figure 2: Clicking an <code>[N]</code> opens the excerpt behind it, with a button to open the full document.</em></p>
 
     <h2 id="ideation">The Ideation Phase</h2>
@@ -135,7 +135,7 @@ body.an-day-mode .arch-frame{--box:rgba(19,92,158,.07);--edge:rgba(19,92,158,.45
 
     <h3>Asking about a picture</h3>
     <p>You can pick, paste or drag a picture into the chat and ask about it. The picture is read for that question only and never goes into the knowledge base.</p>
-    <img src="/assets/images/chatrag/image-question.png" width="1440" height="900" loading="lazy" alt="A picture of a room booking attached to a question, and Ciel answering which room, team and time">
+    <img src="/assets/images/chatrag/image-question-1200.webp" width="1200" height="750" loading="lazy" decoding="async" alt="A picture of a room booking attached to a question, and Ciel answering which room, team and time">
     <p><em>Figure 4: A question about an attached picture of a room booking.</em></p>
 
     <h3>Accounts that people can manage</h3>
@@ -180,7 +180,7 @@ body.an-day-mode .arch-frame{--box:rgba(19,92,158,.07);--edge:rgba(19,92,158,.45
       <span class="proj-skill">sentence-transformers</span>
     </div>
     <hr class="proj-divider">
-    <a href="https://github.com/aansensei/chatRAG" target="_blank" class="btn-action btn-git"><i class="fab fa-github"></i> Source Code</a>
+    <a href="https://github.com/aansensei/chatRAG" target="_blank" class="btn-action btn-git"><i class="fab fa-github"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-github"></use></svg></i> Source Code</a>
   </div>
 
 

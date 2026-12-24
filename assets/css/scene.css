@@ -1,0 +1,1817 @@
+  /* default palette, night */
+  :root {
+    --gold: #c9a227;
+    --gold-l: #f0c84a;
+    --gold-p: #faeab1;
+    --gg: rgba(201, 162, 39, .4);
+    --teal: #a87f16;
+    --teal-l: #e6bd4a;
+    --rose: #c94f7c;
+    --parch: #f8f4ec;
+    --glass: rgba(6, 4, 25, 0.45);
+    --gbord: rgba(201, 162, 39, .22);
+    --gblur: blur(14px);
+  }
+
+  /* day palette */
+  body.an-day-mode {
+    --gold: #b8860b;
+    --gold-l: #006666;
+    --gold-p: #0b4f6c;
+    --gg: rgba(184, 134, 11, .4);
+    --teal: #008080;
+    --teal-l: #006666;
+    --rose: #c71585;
+    --parch: #2c2c2c;
+    --glass: rgba(255, 255, 255, 0.65);
+    --gbord: rgba(184, 134, 11, .3);
+  }
+
+  html {
+    background: #03010a;
+  }
+
+  body.an-day-mode~html,
+  html:has(body.an-day-mode) {
+    background: #f0f8ff;
+  }
+
+  /* the page backdrop carries the sky's own colours, so no pale or black band can show where the sky canvas has not covered yet */
+  body {
+    background-image: linear-gradient(180deg, #010107, #061528 30%, #091135 60%, #18083e) !important;
+    background-attachment: fixed !important;
+  }
+
+  body.an-day-mode {
+    background-image: linear-gradient(180deg, #2c5e97, #4992b4 30%, #54c7cb 60%, #b3dfc5 75%, #ffe4aa 87%, #ffcc69) !important;
+  }
+
+  /* phones scroll the backdrop with the page, so its foot is the colour of the meadow */
+  @media (hover: none), (pointer: coarse) {
+    body.an-day-mode {
+      background-image: linear-gradient(180deg, #2c5e97, #4992b4 30%, #54c7cb 60%, #b3dfc5 80%, #71944f 96%) !important;
+    }
+  }
+
+  html,
+  body {
+    overflow-x: hidden !important;
+    max-width: 100vw;
+  }
+
+  html {
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    background: #03010a;
+    font-family: 'EB Garamond', Georgia, serif;
+    color: var(--parch);
+    /* color has no transition here: every element inherits it, so fading it on body would restyle the whole page each frame */
+    transition: background 1.5s ease;
+  }
+
+  /* this class exists only while the JS cursor is drawing, so touch devices and blocked scripts keep the native cursor */
+  body.an-cursor-on {
+    cursor: none;
+  }
+
+  body.an-day-mode {
+    background: #f0f8ff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .page__title,
+  .site-title,
+  .site-title a,
+  #an-nav-title,
+  #an-nav-subtitle,
+  .masthead__title,
+  .masthead__title a,
+  .archive__item-title,
+  .page__lead {
+    font-family: 'Cinzel Decorative', serif !important;
+    color: var(--gold-l) !important;
+    text-shadow: 0 0 14px var(--gg) !important;
+    font-weight: 700 !important;
+  }
+
+  #an-nav-subtitle {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 1rem !important;
+    font-style: italic !important;
+    font-weight: 600 !important;
+  }
+
+  body.an-day-mode h1,
+  body.an-day-mode h2,
+  body.an-day-mode h3,
+  body.an-day-mode h4,
+  body.an-day-mode .page__title,
+  body.an-day-mode .site-title,
+  body.an-day-mode .site-title a,
+  body.an-day-mode #an-nav-title,
+  body.an-day-mode #an-nav-subtitle,
+  body.an-day-mode .masthead__title,
+  body.an-day-mode .masthead__title a,
+  body.an-day-mode .archive__item-title,
+  body.an-day-mode .page__lead {
+    color: #b8860b !important;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.9) !important;
+  }
+
+  .page__inner-wrap,
+  .sidebar,
+  .tech-group,
+  .home-project-card {
+    transition: background 1.5s ease, border-color 1.5s ease, box-shadow 1.5s ease !important;
+  }
+
+  p,
+  span,
+  a,
+  .tech-tag,
+  strong,
+  em {
+    transition: color 1.5s ease, text-shadow 1.5s ease, background 1.5s ease, border-color 1.5s ease !important;
+  }
+
+  body.an-day-mode .home-intro {
+    color: #2c2c2c !important;
+  }
+
+  body.an-day-mode .home-project-desc {
+    color: #444 !important;
+  }
+
+  body.an-day-mode .home-link {
+    color: #006666 !important;
+    border-bottom-color: rgba(0, 102, 102, 0.3) !important;
+  }
+
+  body.an-day-mode .home-link:hover {
+    color: #b8860b !important;
+  }
+
+  body.an-day-mode .tech-tag {
+    background: rgba(0, 128, 128, 0.1) !important;
+    color: #006666 !important;
+    border-color: rgba(0, 128, 128, 0.3) !important;
+  }
+
+  body.an-day-mode .home-project-card {
+    background: rgba(255, 255, 255, 0.75) !important;
+  }
+
+  body.an-day-mode .tech-group {
+    background: rgba(255, 255, 255, 0.65) !important;
+  }
+
+  body.an-day-mode .page__inner-wrap,
+  body.an-day-mode .sidebar {
+    background: rgba(255, 255, 255, 0.65) !important;
+  }
+
+  /* project case study pages share the glass box layout, tinted light teal and sky blue by day */
+  body.an-day-mode .glass-box {
+    background: rgba(255, 255, 255, .74);
+    border-color: rgba(0, 102, 102, .26);
+    box-shadow: 0 10px 30px rgba(19, 60, 90, .18), inset 0 1px 0 rgba(255, 255, 255, .7);
+  }
+
+  body.an-day-mode .glass-box::before {
+    background: linear-gradient(to right, transparent, rgba(15, 138, 138, .55), transparent);
+  }
+
+  body.an-day-mode .col-left::-webkit-scrollbar-thumb {
+    background: rgba(0, 102, 102, .4);
+  }
+
+  body.an-day-mode .author-box {
+    border-bottom-color: rgba(0, 102, 102, .2);
+  }
+
+  body.an-day-mode .author-box img {
+    border-color: #0f8a8a;
+    box-shadow: 0 0 14px rgba(0, 128, 128, .3);
+  }
+
+  body.an-day-mode .author-box h3,
+  body.an-day-mode .proj-title,
+  body.an-day-mode .col-main h1 {
+    color: #006666 !important;
+    -webkit-text-fill-color: #006666 !important;
+    text-shadow: none !important;
+  }
+
+  body.an-day-mode .col-main h1 {
+    border-bottom-color: rgba(0, 102, 102, .25);
+  }
+
+  .col-main h1,
+  .col-main h2,
+  .col-main h3 {
+    overflow-wrap: anywhere;
+  }
+
+  body.an-day-mode .toc-title {
+    color: #006666 !important;
+  }
+
+  body.an-day-mode .toc-list a {
+    color: rgba(31, 42, 51, .75) !important;
+  }
+
+  body.an-day-mode .toc-list a:hover {
+    color: #006666 !important;
+  }
+
+  body.an-day-mode .col-main {
+    color: rgba(31, 42, 51, .9);
+  }
+
+  body.an-day-mode .col-main h2,
+  body.an-day-mode .col-main h3 {
+    color: #135c9e !important;
+    -webkit-text-fill-color: #135c9e !important;
+    text-shadow: none !important;
+  }
+
+  body.an-day-mode .col-main strong {
+    color: #0b3d5c !important;
+  }
+
+  body.an-day-mode .col-main em {
+    color: #135c9e !important;
+  }
+
+  body.an-day-mode .col-main blockquote {
+    border-left-color: #0f8a8a;
+    color: #006666 !important;
+    background: rgba(0, 128, 128, .07);
+  }
+
+  body.an-day-mode .col-main code {
+    background: rgba(19, 92, 158, .09) !important;
+    color: #0e4a85 !important;
+    border-color: rgba(19, 92, 158, .25) !important;
+  }
+
+  body.an-day-mode .col-main img {
+    box-shadow: 0 5px 20px rgba(19, 60, 90, .25), 0 0 0 1px rgba(0, 102, 102, .15);
+  }
+
+  body.an-day-mode .intern-meta {
+    color: rgba(31, 42, 51, .8) !important;
+  }
+
+  body.an-day-mode .cover-img {
+    box-shadow: 0 0 22px rgba(19, 60, 90, .3), 0 0 0 1px rgba(0, 102, 102, .18);
+  }
+
+  body.an-day-mode .proj-skill {
+    background: rgba(0, 128, 128, .08);
+    border-color: rgba(0, 102, 102, .3);
+    color: #006666 !important;
+  }
+
+  body.an-day-mode .proj-divider {
+    border-top-color: rgba(0, 102, 102, .25);
+  }
+
+  body.an-day-mode .btn-git {
+    color: #1f2a33 !important;
+    background: rgba(0, 128, 128, .08);
+    border-color: rgba(0, 102, 102, .35);
+  }
+
+  body.an-day-mode .btn-git:hover {
+    background: rgba(0, 128, 128, .16);
+    border-color: #006666;
+    box-shadow: 0 4px 14px rgba(0, 102, 102, .25);
+  }
+
+  @media(pointer:fine) {
+
+    body.an-cursor-on *,
+    body.an-cursor-on *::before,
+    body.an-cursor-on *::after,
+    body.an-cursor-on a,
+    body.an-cursor-on button,
+    body.an-cursor-on input,
+    body.an-cursor-on label,
+    body.an-cursor-on select,
+    body.an-cursor-on textarea,
+    body.an-cursor-on [role="button"] {
+      cursor: none !important;
+    }
+  }
+
+  body.an-cursor-on iframe,
+  body.an-cursor-on embed,
+  body.an-cursor-on object {
+    cursor: auto !important;
+  }
+
+  /* scrollbar: a pill riding a hairline, gold by night and teal by day */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: linear-gradient(90deg, transparent calc(50% - .5px), rgba(201, 162, 39, .28) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)) #08061a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    min-height: 56px;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background:
+      radial-gradient(circle, #fffbe8 0 1.3px, rgba(255, 251, 232, .35) 2px, transparent 3px) padding-box,
+      linear-gradient(180deg, #7a5a12, #e2bb45 30%, #fbe08a 50%, #e2bb45 70%, #7a5a12) padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    border-width: 2px;
+    background:
+      radial-gradient(circle, #fff 0 1.6px, rgba(255, 255, 255, .5) 2.6px, transparent 4px) padding-box,
+      linear-gradient(180deg, #a57b1c, #f4cf5c 30%, #fff0ae 50%, #f4cf5c 70%, #a57b1c) padding-box;
+  }
+
+  ::-webkit-scrollbar-track:horizontal {
+    background: transparent;
+  }
+
+  /* scrollbar pseudo elements do not restyle through :has(), so the day theme is mirrored onto the root element */
+  html.an-day ::-webkit-scrollbar-track,
+  html.an-day::-webkit-scrollbar-track {
+    background: linear-gradient(90deg, transparent calc(50% - .5px), rgba(12, 113, 141, .24) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)) #e3f1f9;
+  }
+
+  html.an-day ::-webkit-scrollbar-thumb,
+  html.an-day::-webkit-scrollbar-thumb {
+    background:
+      radial-gradient(circle, #fff 0 1.3px, rgba(255, 255, 255, .4) 2px, transparent 3px) padding-box,
+      linear-gradient(180deg, #085469, #128aa8 30%, #43c0d4 50%, #128aa8 70%, #085469) padding-box;
+  }
+
+  html.an-day ::-webkit-scrollbar-thumb:hover,
+  html.an-day::-webkit-scrollbar-thumb:hover {
+    background:
+      radial-gradient(circle, #fff 0 1.6px, rgba(255, 255, 255, .55) 2.6px, transparent 4px) padding-box,
+      linear-gradient(180deg, #0a6a84, #17a6c8 30%, #6fdbea 50%, #17a6c8 70%, #0a6a84) padding-box;
+  }
+
+  /* browsers without the webkit pseudo elements get the same colours through the standard properties */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #c9a227 #08061a;
+    }
+
+    body.an-day-mode *,
+    html:has(body.an-day-mode) {
+      scrollbar-color: #0f8a8a #e3f1f9;
+    }
+  }
+
+  #an-moon {
+    position: fixed;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    z-index: 9999999;
+    transform: translate(-9999px, -9999px);
+    will-change: transform;
+  }
+
+  #an-ring {
+    position: fixed;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(201, 162, 39, .35);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999998;
+    left: 0;
+    top: 0;
+    transform: translate(-9999px, -9999px);
+    transition: width .25s, height .25s, border-color .25s, box-shadow .25s, background .25s;
+    will-change: transform;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body.an-day-mode #an-ring {
+    border-color: rgba(232, 170, 20, .7);
+  }
+
+  body:not(.an-cursor-on) #an-moon,
+  body:not(.an-cursor-on) #an-ring {
+    visibility: hidden;
+  }
+
+  #an-ring::before,
+  #an-ring::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  #an-ring::before {
+    width: calc(100% + 14px);
+    height: calc(100% + 14px);
+    border: 1px dashed rgba(240, 200, 74, 0.7);
+    animation: anRingSpin 7s linear infinite;
+  }
+
+  #an-ring::after {
+    width: calc(100% + 28px);
+    height: calc(100% + 28px);
+    border: 1px dotted rgba(255, 248, 235, 0.5);
+    animation: anRingSpinRev 10s linear infinite;
+  }
+
+  body.an-day-mode #an-ring::before {
+    border-color: rgba(245, 185, 40, 0.9);
+  }
+
+  body.an-day-mode #an-ring::after {
+    border-color: rgba(232, 160, 20, 0.7);
+  }
+
+  #an-ring.noble-hover {
+    width: 52px !important;
+    height: 52px !important;
+    border-color: rgba(240, 200, 74, 0.9) !important;
+    box-shadow: 0 0 20px rgba(201, 162, 39, 0.6), inset 0 0 12px rgba(201, 162, 39, 0.3) !important;
+    background: rgba(201, 162, 39, 0.08) !important;
+  }
+
+  body.an-day-mode #an-ring.noble-hover {
+    border-color: rgba(240, 180, 30, 0.95) !important;
+    box-shadow: 0 0 20px rgba(240, 180, 30, 0.5), inset 0 0 12px rgba(232, 160, 20, 0.25) !important;
+    background: rgba(240, 180, 30, 0.1) !important;
+  }
+
+  #an-ring.noble-hover::before,
+  #an-ring.noble-hover::after {
+    opacity: 1;
+  }
+
+  /* a hidden ring cannot turn on the compositor, so it holds still until the custom cursor shows */
+  body:not(.an-cursor-on) #an-ring::before,
+  body:not(.an-cursor-on) #an-ring::after {
+    animation-play-state: paused;
+  }
+
+  @keyframes anRingSpin {
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes anRingSpinRev {
+    100% {
+      transform: rotate(-360deg);
+    }
+  }
+
+  /* the sky is as tall as the screen without browser bars, so it also fills the strip behind a floating phone toolbar */
+  #an-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* on touch screens the scene reaches past the screen edge, for phones that show the page behind a bottom toolbar */
+  #an-bg.an-bg-bleed {
+    height: calc(100vh + 160px);
+    height: calc(100lvh + 160px);
+  }
+
+  /* back link on every project page: a gold pill sized in px because the theme scales the root font on wide screens; a page can retint it through --back-a, --back-b and --back-glow */
+  body a.back-btn,
+  body a.pisces-back {
+    position: relative;
+    overflow: hidden;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    margin-bottom: 24px !important;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 240, 190, .55);
+    background: linear-gradient(135deg, var(--back-a, #f6d365), var(--back-b, #c9a227));
+    color: #2a1c05 !important;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-shadow: none !important;
+    box-shadow: 0 6px 18px rgba(var(--back-glow, 201, 162, 39), .38), inset 0 1px 0 rgba(255, 255, 255, .55);
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+
+  body a.back-btn i,
+  body a.pisces-back i {
+    flex-shrink: 0;
+    font-size: 12px;
+    transition: transform .3s ease;
+  }
+
+  body a.back-btn::after,
+  body a.pisces-back::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .55), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+    animation: anBackSheen 4.5s ease-in-out infinite;
+  }
+
+  body a.back-btn:hover,
+  body a.pisces-back:hover {
+    color: #2a1c05 !important;
+    text-shadow: none !important;
+    transform: translateY(-2px);
+    box-shadow: 0 9px 26px rgba(var(--back-glow, 201, 162, 39), .6), inset 0 1px 0 rgba(255, 255, 255, .6);
+  }
+
+  body a.back-btn:hover i,
+  body a.pisces-back:hover i {
+    transform: translateX(-3px);
+  }
+
+  /* :where() keeps this default tint at zero specificity, so a page that sets its own --back-* colours wins */
+  :where(body.an-day-mode a.back-btn, body.an-day-mode a.pisces-back) {
+    --back-a: #8fe3d8;
+    --back-b: #0f8a8a;
+    --back-glow: 15, 138, 138;
+  }
+
+  body.an-day-mode a.back-btn,
+  body.an-day-mode a.pisces-back {
+    color: #06302f !important;
+  }
+
+  body.an-day-mode a.back-btn:hover,
+  body.an-day-mode a.pisces-back:hover {
+    color: #06302f !important;
+  }
+
+  /* 475% of the sheen's own width is the 190% of the button it crosses */
+  @keyframes anBackSheen {
+
+    0%,
+    55% {
+      transform: translateX(0) skewX(-20deg);
+    }
+
+    100% {
+      transform: translateX(475%) skewX(-20deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    body a.back-btn::after,
+    body a.pisces-back::after {
+      animation: none;
+    }
+  }
+
+  #an-scene-quality,
+  #an-top {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #an-scene-quality ::selection,
+  #an-top ::selection {
+    background: transparent;
+  }
+
+  #an-scene-quality {
+    position: fixed;
+    right: 8.2rem;
+    bottom: 2.3rem;
+    z-index: 9000;
+    border: 1px solid rgba(201, 162, 39, .4);
+    border-radius: 999px;
+    padding: 7px 15px 6px;
+    color: rgba(240, 200, 74, .9);
+    background: rgba(10, 8, 25, .72);
+    box-shadow: 0 0 12px rgba(0, 0, 0, .45), inset 0 0 8px rgba(201, 162, 39, .08);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: .78rem;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: .14em;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(14px);
+    transition: opacity .4s ease, transform .3s cubic-bezier(.25, 1, .5, 1), border-color .25s ease, box-shadow .25s ease, visibility 0s linear .4s;
+  }
+
+  body.an-scene-controls-visible #an-scene-quality {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity .4s ease, transform .3s cubic-bezier(.25, 1, .5, 1), border-color .25s ease, box-shadow .25s ease, visibility 0s linear 0s;
+  }
+
+  #an-scene-quality:hover,
+  #an-scene-quality:focus-visible {
+    border-color: rgba(240, 200, 74, .85);
+    box-shadow: 0 0 16px rgba(201, 162, 39, .4), inset 0 0 8px rgba(201, 162, 39, .15);
+  }
+
+  body.an-day-mode #an-scene-quality {
+    color: #006666;
+    border-color: rgba(0, 102, 102, .45);
+    background: rgba(255, 255, 255, .72);
+    box-shadow: 0 2px 12px rgba(0, 102, 102, .2);
+  }
+
+  body.an-day-mode #an-scene-quality:hover,
+  body.an-day-mode #an-scene-quality:focus-visible {
+    border-color: rgba(184, 134, 11, .9);
+    box-shadow: 0 2px 16px rgba(184, 134, 11, .45);
+  }
+
+  @media (max-width: 768px) {
+    #an-scene-quality {
+      right: auto;
+      left: 50%;
+      translate: -50% 0;
+      bottom: 2.1rem;
+      font-size: .72rem;
+      padding: 6px 12px 5px;
+    }
+  }
+
+  body.an-scene-lite .sidebar,
+  body.an-scene-lite .page__inner-wrap {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: rgba(8, 7, 26, .82) !important;
+  }
+
+  /* lite drops the backdrop blur: the page wrapper is nearly opaque there, so blurring behind the cards only costs fill rate */
+  body.an-scene-lite *,
+  body.an-scene-lite *::before,
+  body.an-scene-lite *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  body.an-day-mode.an-scene-lite .sidebar,
+  body.an-day-mode.an-scene-lite .page__inner-wrap {
+    background: rgba(255, 255, 255, .84) !important;
+  }
+
+  body.an-scene-lite #an-grain {
+    display: none;
+  }
+
+  .masthead {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .masthead::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: inherit;
+    pointer-events: none;
+  }
+
+  /* layer hints for the iOS Safari fast scroll gap only, because on desktop they can disturb wheel and trackpad hit testing */
+  @media (hover: none),
+  (pointer: coarse) {
+    .masthead {
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+      will-change: transform;
+    }
+  }
+
+  html,
+  .initial-content,
+  .page__content,
+  #main,
+  .wrapper,
+  .page,
+  .archive,
+  #page-wrapper {
+    background: transparent !important;
+  }
+
+  .sidebar {
+    background: var(--glass) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
+    backdrop-filter: blur(14px) saturate(150%) !important;
+    border-radius: 16px !important;
+    padding: 28px 20px !important;
+    border: 1px solid var(--gbord) !important;
+    text-align: center !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(201, 162, 39, .09) !important;
+    position: relative !important;
+    overflow: visible !important;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+
+  body.an-day-mode .sidebar {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .15), inset 0 1px 0 rgba(184, 134, 11, .1) !important;
+  }
+
+  .sidebar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    border-radius: 2px;
+  }
+
+  .author__urls-wrapper button,
+  .author__urls-wrapper .btn--inverse,
+  .author__urls-wrapper [class*="btn"] {
+    display: none !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  .author__urls-wrapper,
+  .author__urls-wrapper nav,
+  .author__urls-wrapper .author__urls {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-top: 12px !important;
+    padding-top: 12px !important;
+    border-top: 1px solid rgba(201, 162, 39, .14) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  @keyframes avatarBreath {
+
+    0%,
+    100% {
+      box-shadow: 0 0 16px rgba(212, 175, 55, .4), 0 0 38px rgba(212, 175, 55, .1) !important;
+    }
+
+    50% {
+      box-shadow: 0 0 26px rgba(212, 175, 55, .65), 0 0 60px rgba(212, 175, 55, .18) !important;
+    }
+  }
+
+  .author__avatar img {
+    border-radius: 50% !important;
+    aspect-ratio: 1/1 !important;
+    object-fit: cover !important;
+    width: 120px !important;
+    height: 120px !important;
+    margin-bottom: 12px !important;
+    border: 2px solid rgba(212, 175, 55, .85) !important;
+    box-shadow: 0 0 16px rgba(212, 175, 55, .4), 0 0 38px rgba(212, 175, 55, .1) !important;
+    animation: avatarBreath 4s ease-in-out infinite !important;
+    transition: transform .4s cubic-bezier(.25, 1, .5, 1) !important;
+    cursor: pointer !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  .author__avatar a:hover img {
+    transform: scale(1.06) !important;
+    box-shadow: 0 0 28px rgba(212, 175, 55, .7), 0 0 65px rgba(212, 175, 55, .22) !important;
+  }
+
+  .author__name {
+    font-family: 'Cinzel Decorative', serif !important;
+    color: var(--gold-l) !important;
+    font-size: .95rem !important;
+    line-height: 1.4 !important;
+    text-shadow: 0 0 14px var(--gg) !important;
+    margin-top: 42px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .author__bio {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 1.1rem !important;
+    color: var(--teal-l) !important;
+    font-style: italic !important;
+    font-weight: 600 !important;
+    margin-bottom: 12px !important;
+  }
+
+  body.an-day-mode .author__bio {
+    color: #006666 !important;
+  }
+
+  .author__location,
+  .author__urls-wrapper p {
+    color: rgba(255, 248, 235, .7) !important;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: .9rem !important;
+  }
+
+  body.an-day-mode .author__location,
+  body.an-day-mode .author__urls-wrapper p {
+    color: #444 !important;
+  }
+
+  .author__urls a {
+    color: rgba(255, 248, 235, .82) !important;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: .9rem !important;
+    text-decoration: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 110px !important;
+  }
+
+  body.an-day-mode .author__urls a {
+    color: #444 !important;
+  }
+
+  .author__urls a:hover {
+    color: var(--gold-l) !important;
+    padding-left: 4px !important;
+  }
+
+  .author__urls a i {
+    color: var(--gold) !important;
+    width: 16px !important;
+  }
+
+  /* the theme reserves a table of contents column that no page here uses, so its width is reclaimed */
+  .page {
+    padding-right: 0 !important;
+  }
+
+  .page__inner-wrap {
+    background: var(--glass) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
+    backdrop-filter: blur(14px) saturate(150%) !important;
+    border-radius: 16px !important;
+    padding: 40px !important;
+    border: 1px solid var(--gbord) !important;
+    margin-top: 20px !important;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(201, 162, 39, .07) !important;
+    position: relative !important;
+    container-type: inline-size;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+
+  body.an-day-mode .page__inner-wrap {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .1), inset 0 1px 0 rgba(184, 134, 11, .1) !important;
+  }
+
+  .page__inner-wrap::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  ::selection {
+    background: rgba(201, 162, 39, .32) !important;
+    color: #fff !important;
+  }
+
+  /* day mode selects with a teal wash and dark text, and surfaces that stay dark keep white text */
+  body.an-day-mode ::selection {
+    background: rgba(15, 138, 138, .3) !important;
+    color: #06302f !important;
+  }
+
+  body.an-day-mode .front-cover ::selection,
+  body.an-day-mode .song-card ::selection,
+  body.an-day-mode .pisces-figure ::selection {
+    background: rgba(15, 138, 138, .55) !important;
+    color: #fff !important;
+  }
+
+  .page__footer {
+    background: transparent !important;
+    margin-top: 50px;
+    border-top: 0 !important;
+  }
+
+  .page__footer-copyright,
+  .page__footer .social-icons {
+    display: none !important;
+  }
+
+  /* the copyright line sits on a small frosted plate, so it stays readable over the scene behind the page */
+  .page__footer::after {
+    content: "✦  © 2026 Cao Thien An Nguyen  ✦";
+    display: block;
+    width: fit-content;
+    max-width: 92%;
+    box-sizing: border-box;
+    margin: 1rem auto 1.2rem;
+    padding: .32rem 1.1rem;
+    text-align: center;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 162, 39, .4);
+    background: rgba(6, 4, 25, .6);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .35);
+    color: #f0c84a;
+    text-shadow: 0 0 12px rgba(201, 162, 39, .45);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: .9rem;
+    letter-spacing: .12em;
+  }
+
+  #an-ham-btn {
+    position: relative;
+  }
+
+  #an-ham-btn::before,
+  #an-bg-peek::before,
+  #an-scene-quality::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+  }
+
+  body.an-day-mode .page__footer::after {
+    border-color: rgba(0, 102, 102, .32);
+    background: rgba(255, 255, 255, .78);
+    box-shadow: 0 4px 18px rgba(19, 60, 90, .2);
+    color: #006666;
+    text-shadow: none;
+  }
+
+  @media (max-width: 768px) {
+    /* extra room so the fixed scene button does not cover the copyright plate at the page end */
+    .page__footer {
+      padding-bottom: 4.2rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .page__footer::after {
+      padding: .28rem .8rem;
+      font-size: .8rem;
+      letter-spacing: .06em;
+    }
+  }
+
+  .btn-cta-project,
+  .btn-action {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    color: #fff !important;
+    text-decoration: none !important;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 30px;
+    letter-spacing: .05em;
+    transition: all .4s cubic-bezier(.25, 1, .5, 1);
+    position: relative;
+    z-index: 10;
+    border: none;
+  }
+
+  .btn-blue {
+    background: linear-gradient(135deg, #2a9d8f, #1565c0);
+    box-shadow: 0 0 14px rgba(42, 157, 143, .5);
+    border: 1px solid rgba(82, 201, 185, .3);
+  }
+
+  .btn-blue:hover {
+    box-shadow: 0 0 24px rgba(42, 157, 143, .8);
+    transform: translateY(-2px);
+  }
+
+  .btn-neon {
+    background: linear-gradient(45deg, var(--rose), #7209b7);
+    box-shadow: 0 0 14px rgba(201, 79, 124, .45);
+    border: 1px solid rgba(201, 79, 124, .3);
+  }
+
+  .btn-neon:hover {
+    box-shadow: 0 0 24px rgba(201, 79, 124, .8);
+    transform: translateY(-2px);
+  }
+
+  .btn-crimson {
+    background: linear-gradient(135deg, #8b0000, #c0392b);
+    box-shadow: 0 0 14px rgba(139, 0, 0, .55);
+    border: 1px solid rgba(192, 57, 43, .35);
+  }
+
+  .btn-crimson:hover {
+    box-shadow: 0 0 24px rgba(192, 57, 43, .85);
+    transform: translateY(-2px);
+  }
+
+  .btn-azure {
+    background: linear-gradient(135deg, #1565c0, #4d9fff);
+    box-shadow: 0 0 14px rgba(77, 159, 255, .5);
+    border: 1px solid rgba(77, 159, 255, .3);
+  }
+
+  .btn-azure:hover {
+    box-shadow: 0 0 24px rgba(77, 159, 255, .8);
+    transform: translateY(-2px);
+  }
+
+  .initial-content {
+    opacity: 0;
+    animation: anUp .8s cubic-bezier(.25, 1, .5, 1) .2s forwards;
+  }
+
+  .reveal-item {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity .8s ease-out, transform .8s cubic-bezier(.25, 1, .5, 1);
+  }
+
+  .reveal-item.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @keyframes anUp {
+    from {
+      opacity: 0;
+      transform: translateY(28px)
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0)
+    }
+  }
+
+  #an-dust {
+    position: fixed;
+    top: 0;
+    left: 0;
+    image-rendering: pixelated;
+    pointer-events: none;
+    z-index: 9999997;
+  }
+
+  #an-storm {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .an-sym {
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    opacity: 0;
+    animation: anSymUp linear infinite;
+  }
+
+  @keyframes anSymUp {
+    0% {
+      transform: translateY(110vh) rotate(0);
+      opacity: 0
+    }
+
+    10% {
+      opacity: var(--op)
+    }
+
+    90% {
+      opacity: var(--op)
+    }
+
+    100% {
+      transform: translateY(-10vh) rotate(var(--r));
+      opacity: 0
+    }
+  }
+
+  #an-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(2, 1, 10, .97);
+    backdrop-filter: blur(20px);
+    z-index: 999999;
+    display: block;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s;
+    perspective: 1400px;
+  overflow: hidden;}
+
+  body.an-day-mode #an-overlay {
+    background: rgba(255, 255, 255, .95);
+  overflow: hidden;}
+
+  #an-book {
+    width: 220px;
+    height: 340px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-style: preserve-3d;
+    transform: translate(-50%, -50%) scale(0);
+  }
+
+  .ab-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 5px 14px 14px 5px;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform .7s cubic-bezier(.4, 0, .2, 1);
+  }
+
+  #ab-back {
+    background: #06031a;
+    transform: translateZ(-6px);
+    z-index: 1;
+  }
+
+  #ab-p1 {
+    background: linear-gradient(to left, #cec6ae, #eae4d4);
+    border: 1px solid #c5bcaa;
+    transform: translateZ(-4px);
+    z-index: 2;
+  }
+
+  #ab-p2 {
+    background: linear-gradient(to right, #d5cdb8, #ede8dc);
+    border: 1px solid #c5bcaa;
+    transform: translateZ(-2px);
+    z-index: 3;
+  }
+
+  #ab-p3 {
+    background: linear-gradient(to left, #d2cabc, #e8e4d8);
+    border: 1px solid #c5bcaa;
+    transform: translateZ(0);
+    z-index: 4;
+  }
+
+  #ab-front {
+    border: 1px solid rgba(201, 162, 39, .4);
+    box-shadow: 0 0 32px rgba(0, 0, 0, .7), 0 0 22px var(--gg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 22px;
+    transform: translateZ(2px);
+    z-index: 5;
+  }
+
+  body.an-day-mode #ab-front {
+    box-shadow: 0 0 32px rgba(0, 0, 0, .2), 0 0 22px rgba(184, 134, 11, .3);
+  }
+
+  #ab-front h3 {
+    color: #fff !important;
+    font-family: 'Cinzel Decorative', serif !important;
+    font-size: 1.25rem !important;
+    text-shadow: 0 0 16px rgba(255, 255, 255, .8) !important;
+    margin: 0 !important;
+    pointer-events: none !important;
+    line-height: 1.4 !important;
+  }
+
+  #an-top {
+    position: fixed;
+    bottom: 1.6rem;
+    right: 1.4rem;
+    z-index: 9000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s, transform .3s cubic-bezier(.25, 1, .5, 1);
+    transform: translateY(20px);
+    background: none;
+    border: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    line-height: 0;
+  }
+
+  #an-top.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  #an-top:hover {
+    transform: translateY(-6px) scale(1.08);
+  }
+
+  #an-top img {
+    width: 54px;
+    height: 54px;
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px rgba(201, 162, 39, .5));
+  }
+
+  /* the label sits on a small solid pill, so it stays readable over the meadow, the stars and the page text */
+  #an-top span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    line-height: 1;
+    color: #f6d765;
+    background: rgba(10, 8, 25, .86);
+    border: 1px solid rgba(240, 200, 74, .6);
+    border-radius: 999px;
+    padding: 4px 9px 3px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+    white-space: nowrap;
+    transition: background-color .25s ease, color .25s ease;
+  }
+
+  body.an-day-mode #an-top span {
+    color: #00504e;
+    background: rgba(255, 255, 255, .92);
+    border-color: rgba(0, 102, 102, .55);
+    box-shadow: 0 2px 6px rgba(8, 66, 96, .22);
+  }
+
+  @media (max-width: 768px) {
+    #an-top {
+      right: 1rem;
+      bottom: 1.3rem;
+    }
+
+    #an-top img {
+      width: 46px;
+      height: 46px;
+    }
+
+    #an-top span {
+      font-size: .72rem;
+      padding: 3px 8px 2px;
+    }
+  }
+
+  /* the back to top label shares its baseline with the floating contents button */
+  @media (max-width: 1024px) {
+    #an-top {
+      bottom: max(14px, env(safe-area-inset-bottom));
+    }
+  }
+
+  #an-top:hover span,
+  #an-top:focus-visible span {
+    background: #f0c84a;
+    color: #1a1204;
+  }
+
+  body.an-day-mode #an-top:hover span,
+  body.an-day-mode #an-top:focus-visible span {
+    background: #006666;
+    color: #ffffff;
+  }
+
+  #an-top:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+    border-radius: 12px;
+  }
+
+  @media(max-width:768px) {
+
+    body,
+    * {
+      cursor: auto !important;
+    }
+
+    /* body keeps an opaque background as the last layer under the canvas, so a resize gap shows its colour instead of white */
+    html,
+    #main,
+    .wrapper,
+    .page,
+    .archive,
+    .initial-content,
+    #page-wrapper,
+    .search-content {
+      background: transparent !important;
+    }
+
+    #an-moon,
+    #an-ring,
+    #an-dust {
+      display: none !important;
+    }
+
+    /* the custom cursor is hidden at this width, so a narrow desktop window gets the native cursor */
+    body.an-cursor-on,
+    body.an-cursor-on * {
+      cursor: auto !important;
+    }
+
+    body.an-cursor-on a,
+    body.an-cursor-on button,
+    body.an-cursor-on [role="button"] {
+      cursor: pointer !important;
+    }
+
+    .page__inner-wrap,
+    .sidebar {
+      padding: 20px !important;
+      margin-left: 10px !important;
+      margin-right: 10px !important;
+      width: calc(100% - 20px) !important;
+      background: rgba(6, 4, 25, 0.10) !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+    }
+
+    body.an-day-mode .page__inner-wrap,
+    body.an-day-mode .sidebar {
+      background: rgba(255, 255, 255, 0.55) !important;
+      margin-left: 10px !important;
+      margin-right: 10px !important;
+      width: calc(100% - 20px) !important;
+    }
+
+    .author__avatar img {
+      width: 90px !important;
+      height: 90px !important;
+    }
+
+    #an-avatar-ring {
+      width: 150px !important;
+      height: 150px !important;
+      margin-top: -75px !important;
+      margin-left: -75px !important;
+    }
+
+    .author__name {
+      font-size: .88rem !important;
+    }
+
+    .author__urls-wrapper .author__urls,
+    .author__urls-wrapper nav.author__urls {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      position: static !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 8px !important;
+      padding: 0 !important;
+      margin-top: 10px !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      height: auto !important;
+      width: auto !important;
+      overflow: visible !important;
+    }
+
+    .author__urls-wrapper .author__urls::before,
+    .author__urls-wrapper .author__urls::after {
+      display: none !important;
+    }
+
+    .author__urls a {
+      color: rgba(255, 248, 235, .85) !important;
+      font-size: .88rem !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      text-align: left !important;
+    }
+
+    body.an-day-mode .author__urls a {
+      color: #444 !important;
+    }
+  }
+
+  .greedy-nav .site-title,
+  .greedy-nav .site-title a,
+  .greedy-nav .site-title:link,
+  .greedy-nav .site-title:visited,
+  .greedy-nav .site-title:hover,
+  .greedy-nav .site-title:active,
+  .masthead .site-title,
+  .masthead .site-title a,
+  .masthead .masthead__title,
+  .masthead .masthead__title a,
+  .masthead .masthead__title:link,
+  .masthead .masthead__title:visited,
+  .masthead .masthead__title:hover,
+  .masthead .masthead__title:focus,
+  .masthead #an-nav-title {
+    background: linear-gradient(90deg, #c9a227, #f0c84a, #fff2a6, #f0c84a);
+    background-size: 200% auto;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: var(--gold-l) !important;
+    opacity: 1 !important;
+    filter: none !important;
+    text-decoration: none !important;
+  }
+
+  body.an-day-mode .greedy-nav .site-title,
+  body.an-day-mode .greedy-nav .site-title a,
+  body.an-day-mode .greedy-nav .site-title:link,
+  body.an-day-mode .greedy-nav .site-title:visited,
+  body.an-day-mode .greedy-nav .site-title:hover,
+  body.an-day-mode .greedy-nav .site-title:active,
+  body.an-day-mode .masthead .site-title,
+  body.an-day-mode .masthead .site-title a,
+  body.an-day-mode .masthead .masthead__title,
+  body.an-day-mode .masthead .masthead__title a,
+  body.an-day-mode .masthead .masthead__title:link,
+  body.an-day-mode .masthead .masthead__title:visited,
+  body.an-day-mode .masthead .masthead__title:hover,
+  body.an-day-mode .masthead .masthead__title:focus,
+  body.an-day-mode .masthead #an-nav-title {
+    background: linear-gradient(90deg, #006666, #0f8a8a, #135c9e, #0f8a8a);
+    background-size: 200% auto;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: #b8860b !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  .page__title,
+  .masthead__title,
+  .masthead__title a,
+  .site-title,
+  .site-title a,
+  .contact-title,
+  .cover-content h3 {
+    color: var(--gold-l) !important;
+    -webkit-text-fill-color: var(--gold-l) !important;
+    text-shadow: 0 0 10px var(--gg) !important;
+    font-family: 'Cinzel Decorative', serif !important;
+    opacity: 1 !important;
+  }
+
+  /* the page title and the author name do not react to clicks */
+  .page__title,
+  .page__title a,
+  .author__name,
+  .author__name a {
+    pointer-events: none !important;
+    cursor: default !important;
+  }
+
+  /* masks for the Saturn body and the Moon crescent, tinted to match the background */
+  .an-ring-mask {
+    fill: #03010a;
+  }
+
+  /* the outer orbit turns on the compositor, so it costs no style, layout or paint work */
+  .an-ring-orbit {
+    transform-origin: 100px 100px;
+    will-change: transform;
+    animation: anRingOrbit 60s linear infinite;
+  }
+
+  @keyframes anRingOrbit { to { transform: rotate(360deg); } }
+
+  /* decorative loops far outside the screen hold still until they come near it */
+  .an-rest,
+  .an-rest::before,
+  .an-rest::after,
+  .an-rest *,
+  .an-rest *::before,
+  .an-rest *::after {
+    animation-play-state: paused !important;
+  }
+
+  body.an-day-mode .an-ring-mask {
+    fill: transparent;
+  }
+
+  #an-vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 99996;
+    background: radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(0, 0, 0, 0.52) 100%);
+    transition: background 1.5s ease;
+  }
+
+  body.an-day-mode #an-vignette {
+    background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.18) 100%);
+  }
+
+  #an-grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 99997;
+    opacity: 0.042;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  body.an-day-mode #an-grain {
+    opacity: 0.028;
+  }
+
+  @keyframes twBlink {
+
+    0%,
+    100% {
+      opacity: 1
+    }
+
+    50% {
+      opacity: 0
+    }
+  }
+
+  .author__bio-cursor {
+    display: inline-block;
+    color: var(--teal-l);
+    animation: twBlink 0.7s step-end infinite;
+    font-style: normal;
+    margin-left: 1px;
+  }
+
+  body.an-day-mode .author__bio-cursor {
+    color: #008080;
+  }
+
+  /* the sidebar and the content card share one glass surface, and every colour comes from the tokens in these two rules */
+  :root {
+    --panel-r: 20px;
+    --panel-bg: linear-gradient(180deg, rgba(14, 11, 40, .62), rgba(6, 4, 24, .46));
+    --panel-edge: rgba(201, 162, 39, .30);
+    --panel-lit: inset 0 1px 0 rgba(255, 228, 150, .10), inset 0 0 0 1px rgba(255, 255, 255, .025);
+    --panel-shadow: 0 24px 54px -22px rgba(0, 0, 0, .75), 0 2px 10px rgba(0, 0, 0, .35);
+    --row-hover: rgba(201, 162, 39, .13);
+    --row-edge: rgba(201, 162, 39, .42);
+    --ink: rgba(255, 248, 235, .94);
+    --ink-soft: rgba(255, 248, 235, .72);
+  }
+
+  body.an-day-mode {
+    --panel-bg: linear-gradient(180deg, rgba(255, 255, 255, .84), rgba(255, 255, 255, .64));
+    --panel-edge: rgba(184, 134, 11, .38);
+    --panel-lit: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 0 1px rgba(255, 255, 255, .35);
+    --panel-shadow: 0 24px 54px -24px rgba(8, 66, 96, .42), 0 2px 10px rgba(8, 66, 96, .10);
+    --row-hover: rgba(0, 128, 128, .10);
+    --row-edge: rgba(0, 128, 128, .40);
+    --ink: #1f2a33;
+    --ink-soft: #3b4853;
+  }
+
+  body .sidebar,
+  body.an-day-mode .sidebar,
+  body .page__inner-wrap,
+  body.an-day-mode .page__inner-wrap {
+    background: var(--panel-bg) !important;
+    border: 1px solid var(--panel-edge) !important;
+    border-radius: var(--panel-r) !important;
+    box-shadow: var(--panel-lit), var(--panel-shadow) !important;
+  }
+
+  /* the sidebar top lines up with the content card and stays fully opaque, because the theme dims it until hovered */
+  body .sidebar,
+  body.an-day-mode .sidebar {
+    opacity: 1 !important;
+  }
+
+  body .sidebar {
+    top: 0 !important;
+    margin-top: 20px !important;
+    padding: 32px 22px 16px !important;
+  }
+
+  /* one hairline between the profile and the links, fading out at both ends */
+  body .sidebar .author__urls-wrapper {
+    border-top: 0 !important;
+    margin-top: 14px !important;
+    padding-top: 16px !important;
+    width: 100% !important;
+    position: relative !important;
+    /* the list is centred as a block, because the phone wrapper lays it out in a row */
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  body .sidebar .author__urls-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 6%;
+    right: 6%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--panel-edge), transparent);
+  }
+
+  body .sidebar .author__urls-wrapper .author__urls {
+    border-top: 0 !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    min-width: 200px;
+    align-items: stretch !important;
+    gap: 6px !important;
+    /* the list has its own 1px inline top border, so the top pixel is clipped to avoid a double hairline */
+    clip-path: inset(1px 0 0 0);
+  }
+
+  body .sidebar .author__urls li {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    line-height: 1.2;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* the location is plain text laid out like the link rows, so its icon sits in the same column */
+  body .sidebar .author__urls li[itemprop="homeLocation"] {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 40px;
+    padding: 4px 18px;
+    border: 1px solid transparent;
+    box-sizing: border-box;
+    font-style: italic;
+    font-size: 1.04rem;
+    letter-spacing: .04em;
+    color: var(--ink-soft);
+  }
+
+  body .sidebar .author__urls li[itemprop="homeLocation"] i {
+    width: 22px;
+    margin: 0;
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+
+  /* the links are full width rows with a comfortable touch height and one icon column */
+  body .sidebar .author__urls a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    min-height: 44px;
+    padding: 8px 18px !important;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: var(--ink) !important;
+    font-size: 1.06rem !important;
+    font-weight: 600;
+    letter-spacing: .03em;
+    transition: background-color .25s ease, border-color .25s ease, color .25s ease !important;
+  }
+
+  body .sidebar .author__urls a i {
+    width: 22px !important;
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--gold) !important;
+  }
+
+  body .sidebar .author__urls a:hover,
+  body .sidebar .author__urls a:focus-visible {
+    padding-left: 18px !important;
+    background: var(--row-hover);
+    border-color: var(--row-edge);
+    color: var(--ink) !important;
+  }
+
+  body .sidebar .author__urls a:focus-visible,
+  body .masthead__menu-item a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* the current page is marked in the menu with a filled pill and a gold underline */
+  body .masthead .masthead__menu-item a.is-current {
+    background: rgba(201, 162, 39, .17) !important;
+    border-color: rgba(201, 162, 39, .62) !important;
+    color: #f0c84a !important;
+    box-shadow: inset 0 -2px 0 rgba(240, 200, 74, .8);
+  }
+
+  body.an-day-mode .masthead .masthead__menu-item a.is-current {
+    background: rgba(255, 255, 255, .92) !important;
+    border-color: rgba(0, 102, 102, .6) !important;
+    color: #00504e !important;
+    font-weight: 700 !important;
+    box-shadow: inset 0 -2px 0 rgba(184, 134, 11, .9), 0 2px 8px rgba(0, 102, 102, .14);
+  }
+
+  @media (max-width: 768px) {
+
+    /* keeps the logo clear of the background peek button, and the menu button gets a full touch size */
+    body #an-main-nav {
+      padding-left: 30px !important;
+    }
+
+    body #an-ham-btn {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
