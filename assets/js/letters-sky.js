@@ -10,7 +10,6 @@
   const support = 'PageSwapEvent' in window && 'PageRevealEvent' in window;
   const TTL = 300000;
   const key = 'letters-sky-return';
-  const openedKey = 'letters-sky-opened';
   const get = k => { try { return sessionStorage.getItem(k); } catch (_) { return null; } };
   const set = (k, v) => { try { sessionStorage.setItem(k, v); } catch (_) {} };
   const remove = k => { try { sessionStorage.removeItem(k); } catch (_) {} };
@@ -24,6 +23,12 @@
   };
   const release = a => { if (a) a.finished.then(() => a.cancel(), () => {}); };
   const plainClick = e => !e.defaultPrevented && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey;
+  const SAY = {
+    en: { back: n => 'Back to ' + n, '/': 'Home', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': 'all letters', last: 'the last page', night: 'Switch to night', day: 'Switch to day', pick: 'Language', also: ['Also in ', ' and ', ''] },
+    vi: { back: n => 'Về ' + n, '/': 'trang chủ', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': 'tất cả thư', last: 'trang trước', night: 'Chuyển sang đêm', day: 'Chuyển sang ngày', pick: 'Ngôn ngữ', also: ['Có cả bản ', ' và ', ''] },
+    ja: { back: n => n + 'へ戻る', '/': 'ホーム', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': '手紙の一覧', last: '前のページ', night: '夜にする', day: '昼にする', pick: '言語', also: ['', ' と ', ' でも読めます'] }
+  };
+  const say = () => SAY[html.lang] || SAY.en;
   function readTheme() {
     const now = Date.now(), act = +(get('an_act') || 0), ts = +(get('an_ts') || 0);
     if (act && now - act > TTL) { remove('an_theme'); remove('an_ts'); }
@@ -34,15 +39,89 @@
     html.classList.toggle('an-day-mode', isDay);
     body.classList.toggle('an-day-mode', isDay);
     const themeButton = document.querySelector('.mode');
-    themeButton.setAttribute('aria-label', isDay ? 'Switch to night' : 'Switch to day');
+    themeButton.setAttribute('aria-label', say()[isDay ? 'night' : 'day']);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = isDay ? '#5dc5db' : '#083345';
     if (persist) { set('an_theme', isDay ? 'day' : 'night'); set('an_ts', Date.now()); }
     set('an_act', Date.now());
   }
   applyTheme(day(), false);
-  document.querySelector('.mode').addEventListener('click', () => { applyTheme(!day(), true); send(); });
-  function inactiveArt() { if (!document.hidden) html.classList.add(day() ? 'art-night' : 'art-day'); }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  let turning = false;
+  // Grows a blocky circle of new sky from the guardian. The ring of light hides its edge.
+  function wave(ring, x, y, cell, toDay) {
+    const W = ring.width, H = ring.height, ctx = ring.getContext('2d'), cx = Math.round(x / cell), cy = Math.round(y / cell);
+    const far = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 14, start = performance.now();
+    const light = toDay ? [[255, 255, 255], [255, 226, 143], [242, 184, 79]] : [[242, 251, 253], [143, 214, 226], [63, 147, 166]];
+    return new Promise(resolve => (function step() {
+      const t = Math.min(1, (performance.now() - start) / 1050), R = far * (t * t * (1.6 - .6 * t)), right = [], left = [];
+      for (let j = -Math.floor(R); j < R; j++) {
+        const half = Math.round(Math.sqrt(Math.max(0, R * R - (j + .5) * (j + .5)))), a = (cy + j) * cell, b = a + cell;
+        if (b < 0 || a > H * cell || !half) continue;
+        right.push(`${(cx + half) * cell}px ${a}px`, `${(cx + half) * cell}px ${b}px`);
+        left.push(`${(cx - half) * cell}px ${a}px`, `${(cx - half) * cell}px ${b}px`);
+      }
+      html.style.setProperty('--wave', right.length ? `polygon(${right.concat(left.reverse()).join()})` : 'circle(0)');
+      const image = ctx.createImageData(W, H), px = image.data;
+      for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+        const u = Math.hypot(i - cx + .5, j - cy + .5) - R;
+        if (u > 4 || u < -13) continue;
+        const near = Math.abs(u) < 1.6, fade = u > 0 ? 1 - u / 4 : 1 + u / 13;
+        if (!near && BAYER[(j & 3) * 4 + (i & 3)] >= fade * 13) continue;
+        const c = light[near ? 0 : u > -6 ? 1 : 2], k = (j * W + i) * 4;
+        px[k] = c[0]; px[k + 1] = c[1]; px[k + 2] = c[2]; px[k + 3] = 255;
+      }
+      ctx.putImageData(image, 0, 0);
+      if (t < 1) requestAnimationFrame(step); else resolve();
+    })());
+  }
+  async function turnSky() {
+    if (turning) return;
+    const toDay = !day();
+    if (calm.matches || document.hidden || intro || busy || transitioning) { applyTheme(toDay, true); send(); return; }
+    turning = true;
+    set('an_theme', toDay ? 'day' : 'night'); set('an_ts', Date.now()); set('an_act', Date.now());
+    html.classList.add('art-day', 'art-night');
+    const box = scene.querySelector(toDay ? '.moon' : '.sun').getBoundingClientRect(), wide = html.clientWidth, g = innerWidth > 1240 ? 3 : 2, cell = innerWidth > 700 ? 8 : 6;
+    const sx = box.left + box.width / 2, sy = box.top + box.height / 2;
+    const x = Math.min(wide - 42 * g - 6, Math.max(42 * g + 6, sx)), y = Math.max(24 * g + 8, sy);
+    const guardian = document.createElement('div'); guardian.className = 'guardian'; guardian.setAttribute('aria-hidden', 'true');
+    guardian.style.left = x + 'px'; guardian.style.top = y + 'px';
+    for (const part of ['halo', 'calm', 'open']) { const i = document.createElement('i'); i.className = part; guardian.append(i); }
+    const ring = document.createElement('canvas'); ring.className = 'sky-ring'; ring.setAttribute('aria-hidden', 'true');
+    ring.width = Math.ceil(innerWidth / cell); ring.height = Math.ceil(innerHeight / cell); ring.style.width = ring.width * cell + 'px'; ring.style.height = ring.height * cell + 'px';
+    const home = `translate(${sx - x}px,${sy - y}px) scale(.45)`;
+    guardian.style.transformOrigin = `50% ${24 * g}px`;
+    try {
+      body.append(guardian, ring); html.classList.add('sky-turn');
+      animate(guardian, [{ transform: home, opacity: 0 }, { opacity: 1, offset: .5 }, { transform: 'none', opacity: 1 }], 420, 0, 'cubic-bezier(.2,.8,.25,1)');
+      await wait(500); guardian.classList.add('raised'); await wait(140);
+      if (document.startViewTransition) {
+        const turn = document.startViewTransition(() => applyTheme(toDay, true));
+        turn.finished.catch(() => {});
+        await turn.ready.then(() => { scene.classList.add('paused'); return wave(ring, x, y, cell, toDay); }, () => {});
+        await turn.finished.catch(() => {});
+        pauseScene();
+      } else { html.classList.remove('sky-turn'); applyTheme(toDay, true); await wave(ring, x, y, cell, toDay); }
+      ring.remove(); await wait(120); guardian.classList.remove('raised'); await wait(260);
+      html.classList.remove('sky-turn');
+      const leave = animate(guardian, [{ transform: 'none', opacity: 1 }, { opacity: 1, offset: .4 }, { transform: home, opacity: 0 }], 420, 0, 'cubic-bezier(.6,0,.8,.4)');
+      if (leave) await leave.finished.catch(() => {});
+    } finally {
+      if (day() !== toDay) applyTheme(toDay, true);
+      guardian.remove(); ring.remove(); html.classList.remove('sky-turn'); html.style.removeProperty('--wave'); turning = false; send();
+    }
+  }
+  document.querySelector('.mode').addEventListener('click', turnSky);
+  const guardianArt = [];
+  function inactiveArt() {
+    if (document.hidden) return;
+    html.classList.add(day() ? 'art-night' : 'art-day');
+    if (guardianArt.length || calm.matches) return;
+    const folder = scene.querySelector('.chibi').src.replace(/[^/]*$/, '');
+    for (const part of ['halo', 'calm', 'open']) for (const time of ['day', 'night']) { const i = new Image(); i.src = `${folder}guardian-${part}-${time}.png?v=1`; guardianArt.push(i); }
+  }
   function warmArt() { if ('requestIdleCallback' in window) requestIdleCallback(inactiveArt, { timeout: 3000 }); else setTimeout(inactiveArt, 1500); }
   addEventListener('load', warmArt, { once: true });
   setInterval(() => { if (!document.hidden) set('an_act', Date.now()); }, 30000);
@@ -57,13 +136,76 @@
   try { const u = new URL(document.referrer); if (u.origin === location.origin && u.pathname !== location.pathname) from = u; } catch (_) {}
   const previousEntry = () => window.navigation ? navigation.canGoBack : history.length > 1;
   const fromList = from && from.pathname === '/blog/' && !!post && previousEntry();
-  const labels = { '/': 'Home', '/about/': 'About Me', '/contact/': 'Contact', '/projects/': 'Projects', '/experience/': 'Experience', '/blog/': 'all letters' };
+  let backPath = '/';
   if (from && previousEntry()) {
     back.href = from.href;
-    back.querySelector('[data-back-name]').textContent = 'Back to ' + (labels[from.pathname] || 'the last page');
+    backPath = from.pathname;
     back.addEventListener('click', e => { if (plainClick(e)) { e.preventDefault(); history.back(); } });
   }
   if (fromList) post.querySelector('.all-letters-sheet').addEventListener('click', e => { if (plainClick(e)) { e.preventDefault(); history.back(); } });
+
+  // Letters can be read in three languages. English is the default and the choice is kept for the next visit.
+  const FONTS = { vi: 'Playfair+Display+SC:wght@400;700', ja: 'Kaisei+Decol:wght@500;700&family=Klee+One:wght@400;600' };
+  const lang = document.querySelector('.lang'), langNow = lang.querySelector('.lang-now'), langMenu = lang.querySelector('.lang-menu');
+  const choices = [...langMenu.querySelectorAll('[data-tongue]')];
+  const texts = [...document.querySelectorAll('[data-vi]')], tongues = [...document.querySelectorAll('.tongue')];
+  texts.forEach(el => { el.dataset.en = el.textContent; });
+  function loadFont(to) {
+    if (!FONTS[to] || document.querySelector(`link[data-font="${to}"]`)) return Promise.resolve();
+    return new Promise(done => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.dataset.font = to; l.href = `https://fonts.googleapis.com/css2?family=${FONTS[to]}&display=swap`; l.onload = l.onerror = done; document.head.append(l); setTimeout(done, 900); });
+  }
+  const also = tongues.length > 1 ? document.createElement('p') : null;
+  if (also) { also.className = 'also'; post.querySelector('.meta').after(also); }
+  function speak(to) {
+    html.lang = to;
+    texts.forEach(el => { el.textContent = el.dataset[to]; });
+    document.title = document.querySelector('.letters h1').textContent + ' | An Nguyen';
+    const own = tongues.some(t => t.lang === to) ? to : 'en';
+    tongues.forEach(t => { t.hidden = t.lang !== own; });
+    back.querySelector('[data-back-name]').textContent = say().back(say()[backPath] || say().last);
+    document.querySelector('.mode').setAttribute('aria-label', say()[day() ? 'night' : 'day']);
+    if (also) {
+      const [before, between, after] = say().also, names = tongues.filter(t => t.lang !== own).map(t => {
+        const b = document.createElement('button'); b.type = 'button'; b.lang = t.lang;
+        b.textContent = choices.find(c => c.dataset.tongue === t.lang).textContent; b.addEventListener('click', () => choose(t.lang)); return b;
+      });
+      also.replaceChildren(before, ...names.flatMap((b, i) => i ? [between, b] : [b]), after);
+    }
+    const pick = choices.find(c => c.dataset.tongue === to);
+    choices.forEach(c => c.setAttribute('aria-checked', String(c === pick)));
+    langNow.querySelector('.stamp').className = 'stamp stamp-' + to; langNow.querySelector('span').textContent = pick.textContent;
+    langNow.setAttribute('aria-label', `${say().pick}: ${pick.textContent}`);
+  }
+  function openLang(open, focus) {
+    if (langMenu.hidden === !open) return;
+    langMenu.hidden = !open; langNow.setAttribute('aria-expanded', String(open));
+    if (open) { choices.forEach((c, i) => release(animate(c, [{ opacity: 0, transform: 'translateY(-14px) rotate(-5deg)' }, { opacity: 1, transform: 'none' }], 260, i * 55, 'cubic-bezier(.2,.9,.3,1.2)'))); if (focus) choices.find(c => c.getAttribute('aria-checked') === 'true').focus(); }
+    else if (focus) langNow.focus();
+  }
+  async function choose(to) {
+    if (to === html.lang) { openLang(false, true); return; }
+    try { localStorage.setItem('an_tongue', to); } catch (_) {}
+    const pick = choices.find(c => c.dataset.tongue === to), ink = post ? [...post.querySelectorAll('.back,.head h1,.meta,.also,.short,.ends')] : [...root.querySelectorAll('.top>*,.copy>*')];
+    choices.forEach(c => c.setAttribute('aria-checked', String(c === pick)));
+    release(animate(pick.querySelector('.stamp'), [{ transform: 'scale(1)' }, { transform: 'scale(.82) rotate(-4deg)', offset: .35 }, { transform: 'scale(1)' }], 260));
+    await Promise.all([loadFont(to), calm.matches ? 0 : wait(300)]);
+    const old = ink.concat(tongues.filter(t => !t.hidden)).map(el => animate(el, [{ opacity: 1 }, { opacity: 0 }], 150)).filter(Boolean);
+    await Promise.all(old.map(a => a.finished.catch(() => {})));
+    speak(to); old.forEach(a => a.cancel()); openLang(false, true);
+    const shown = tongues.find(t => !t.hidden);
+    ink.concat(shown ? [...shown.children] : []).forEach((el, i) => release(animate(el, [{ opacity: 0, transform: 'translateY(7px)' }, { opacity: 1, transform: 'none' }], 300, Math.min(i, 12) * 35)));
+  }
+  langNow.addEventListener('click', () => openLang(langMenu.hidden, true));
+  choices.forEach(c => c.addEventListener('click', () => choose(c.dataset.tongue)));
+  document.addEventListener('pointerdown', e => { if (!lang.contains(e.target)) openLang(false); });
+  lang.addEventListener('focusout', e => { if (e.relatedTarget && !lang.contains(e.relatedTarget)) openLang(false); });
+  lang.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !langMenu.hidden) { e.preventDefault(); openLang(false, true); return; }
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!step) return;
+    e.preventDefault(); if (langMenu.hidden) { openLang(true, true); return; }
+    choices[(choices.indexOf(document.activeElement) + step + choices.length) % choices.length].focus();
+  });
+  loadFont(html.lang); speak(SAY[html.lang] ? html.lang : 'en');
 
   function pauseScene() { scene.classList.toggle('paused', document.hidden || transitioning); }
   if ('IntersectionObserver' in window) {
@@ -179,6 +321,7 @@
     route.setAttribute('viewBox',`0 0 ${bounds.width} ${bounds.height}`);route.querySelectorAll('path').forEach(p=>p.setAttribute('d',d));
     const track=(flight+d).trim();if(track) flyer.style.offsetPath=`path("${track.replace(/M/g,(m,i)=>i?'L':'M')}")`;
   }
+  function skip(turn) { turn.ready.catch(() => {}); turn.finished.catch(() => {}); turn.skipTransition(); }
   function send() {
     if (!root || !flyer || calm.matches || busy || intro || document.hidden || !cards.length) return;
     routePath(); flyer.getAnimations().forEach(a=>a.cancel());
@@ -190,9 +333,15 @@
     cards.forEach((a,i)=>release(animate(q(a,'.envw'),[{opacity:0,transform:`translate(26px,-46px) rotate(${i%2?-7:6}deg)`},{opacity:1,transform:'none'}],620,Math.min(i,9)*120,'cubic-bezier(.2,.8,.25,1)')));
     q(cards[0],'.whole').style.opacity='0'; stampTimer=setTimeout(()=>stamp(cards[0]),560);planeTimer=setTimeout(send,900);
   }
+  // The opening plays on every visit and reload. Coming back from a letter has its own animation.
+  const reloaded = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
+  function fromLetter() {
+    const last = window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url;
+    return last ? new URL(last).pathname.startsWith('/blog/') : !!(from && from.pathname.startsWith('/blog/'));
+  }
   function arrival() {
-    if (!root || !cards.length || calm.matches || get(openedKey) || (from && from.pathname.startsWith('/blog/'))) return false;
-    set(openedKey,'1');
+    if (!root || !cards.length || calm.matches || (!reloaded && fromLetter())) return false;
+    if (reloaded) { history.scrollRestoration = 'manual'; scrollTo(0, 0); addEventListener('load', () => setTimeout(() => { history.scrollRestoration = 'auto'; }), { once: true }); }
     const veil=document.createElement('div');veil.className='veil';veil.setAttribute('aria-hidden','true');
     for(const cls of ['bank up b1','bank down b1','bank up','bank down']) {const i=document.createElement('i');i.className=cls;veil.append(i);}
     const plane=document.createElement('img');plane.className='courier';plane.src=flyer.querySelector('img').src;plane.alt='';plane.draggable=false;veil.append(plane);body.append(veil);
@@ -229,17 +378,17 @@
   addEventListener('pageswap', e => {
     if(!e.viewTransition||calm.matches)return;
     const to=e.activation&&e.activation.entry&&e.activation.entry.url;
-    if(root && !(active||find(to))) {e.viewTransition.skipTransition();return;}
-    if(post && to && new URL(to).pathname!=='/blog/') {e.viewTransition.skipTransition();return;}
+    if(root && !(active||find(to))) {skip(e.viewTransition);return;}
+    if(post && to && new URL(to).pathname!=='/blog/') {skip(e.viewTransition);return;}
     transitioning=true;pauseScene();
     if(root){const a=active||find(to);if(a){try{a.classList.add('is-opening');openPose(a);proxies(a);}catch(_){}}}
   });
   addEventListener('pagereveal', e=>{
-    if(root){const prev=saved(),enteredFrom=window.navigation&&navigation.activation&&navigation.activation.from&&navigation.activation.from.url;const returning=prev&&(enteredFrom===prev.url||document.referrer===prev.url);const a=returning&&find(prev.url);if(!a){reset();if(e.viewTransition)e.viewTransition.skipTransition();return;}
+    if(root){const prev=saved(),enteredFrom=window.navigation&&navigation.activation&&navigation.activation.from&&navigation.activation.from.url;const returning=prev&&!reloaded&&(enteredFrom===prev.url||document.referrer===prev.url);const a=returning&&find(prev.url);if(!a){reset();if(e.viewTransition)skip(e.viewTransition);return;}
       if(e.viewTransition&&!calm.matches){transitioning=true;pauseScene();active=a;a.classList.add('is-opening');scrollTo(0,prev.y);openPose(a);try{proxies(a)}catch(_){}e.viewTransition.finished.then(()=>{close(a);busy=false;active=null;transitioning=false;pauseScene();},reset);}
       else {reset();scrollTo(0,prev.y);}a.focus({preventScroll:true});
-    } else if(post&&e.viewTransition&&!calm.matches&&fromList){transitioning=true;pauseScene();post.querySelectorAll('.back,.head h1,.head p,.body>*').forEach((el,i)=>{if(i<9)release(animate(el,[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],320,130+i*32));});e.viewTransition.finished.then(()=>{transitioning=false;pauseScene();},()=>{transitioning=false;pauseScene();});}
-    else if(e.viewTransition)e.viewTransition.skipTransition();
+    } else if(post&&e.viewTransition&&!calm.matches&&fromList){transitioning=true;pauseScene();post.querySelectorAll('.back,.head h1,.head p,.short,.tongue:not([hidden])>*').forEach((el,i)=>{if(i<9)release(animate(el,[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],320,130+i*32));});e.viewTransition.finished.then(()=>{transitioning=false;pauseScene();},()=>{transitioning=false;pauseScene();});}
+    else if(e.viewTransition)skip(e.viewTransition);
   });
   addEventListener('pageshow',e=>{if(e.persisted&&root){if(!support)reset();else setTimeout(()=>{if(busy||transitioning)reset();},1500);}});
   document.querySelectorAll('[data-wallet]').forEach(w=>{const s=w.querySelector('input');function calc(){const v=Math.min(65,Math.max(35,Number(s.value)))/100;if(Number(s.value)!==v*100)s.value=v*100;const up=Math.round((v/(1-v)-1)*100);w.querySelector('[data-share]').textContent=`${+(v*100).toFixed(1)}%`;w.querySelector('.n').style.width=`${v*100}%`;w.querySelector('[data-lift]').textContent=`${up<0?'\u2212'+-up:'+'+up}%`;}s.addEventListener('input',calc);calc();});

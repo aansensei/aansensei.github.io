@@ -1,30 +1,41 @@
 ---
 title: "Hello, World"
 date: 2026-12-23
-gist: "Why these letters exist, what goes in them, and what stays out."
+gist: "Who is writing, why it comes in an envelope, and what is inside."
 wax: "#0f7d8c"
 wax_night: "#1b8797"
 drawing: hello
+languages:
+  vi:
+    title: "Xin chào, Thế giới"
+    gist: "Ai đang viết, sao lại là thư, và bên trong có gì."
+  ja:
+    title: "Hello, セカイ"
+    gist: "書いてる人のことと、手紙にした理由。"
 ---
-I am An. I grew up in Saigon, I study Data Science and Economics at UW-Madison, and I like building things with data.
+The first program almost everyone writes prints these two words. Starting a blog any other way felt illegal.
 
-My project pages show how things turned out. They are tidy, and tidy pages leave out the part I enjoy most: the number that looked great and was wrong, the question I should have asked first, the small idea that finally made it work. These letters are for that part.
+Hi, I am Ân (uh-n). I grew up in Ho Chi Minh City, where crossing the street is a live action Crossy Road and you only get one life. Now I study Data Science and Economics at UW-Madison, where the motorbikes are gone and the wind tries to knock you over instead.
+
+My project pages are the tidy version of my work. They skip the best part: a number looks amazing, I get very excited, and then the number turns out to be wrong. These letters are for the best part.
 
 ## Why letters
 
-When I finished school in Saigon, my uniform turned into a guest book. Classmates and teachers covered it with signatures and wishes, and every line still leads back to a memory. A few honest sentences can stay with someone longer than a polished page, so I am borrowing the format.
+When my school years ended, my uniform turned into a guest book. Classmates and teachers covered it with signatures, wishes, and a few things that are easier to say in marker. Every line still leads back to a memory.
 
-## What goes in
+Nobody has ever signed one of my dashboards like that. So, letters.
 
-- **One idea at a time.** Plain words first, the math after.
-- **What I got wrong.** It is usually the useful part.
-- **Something to move.** If dragging a slider explains it better than a paragraph, you get the slider.
-- **Sources.** So you can check me.
+## What is inside
 
-## What stays out
+- **One idea at a time.** Plain words go first. The math waits its turn.
+- **My mistakes.** Explained properly, so you can skip them and make new ones.
+- **Things to poke.** If a slider explains it better than a paragraph, you get the slider.
+- **Real sources.** "Trust me bro" is not one of them.
 
-A schedule. I will write when I have learned something worth your time.
+## What is not inside
 
-If a letter makes you curious, or you think I am wrong, write back. My address is on the [contact page](/contact/).
+A schedule. If I promised one, it would be the first wrong number on this blog. Letters get written somewhere between "Imma lock in rn" and "Where should we go eating?"
 
-An
+If something here makes you curious, or you catch me being wrong, [write back](/contact/). Tips on where to find good mì xào giòn in Madison are also very welcome.
+
+Ân

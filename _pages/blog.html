@@ -7,17 +7,17 @@ author_profile: false
 ---
 <div class="letters letters-index" data-letters-index{% if site.posts.size > 1 %} data-many{% endif %}>
   <div class="wrap"><section class="list">
-    <div class="top"><h1>Letters</h1><p>What I learned while building things with data</p></div>
+    <div class="top"><h1 data-vi="Thư tay" data-ja="手紙">Letters</h1><p data-vi="Những điều mình học được khi nghịch dữ liệu" data-ja="データをいじりながら学んだこと">What I learned while building things with data</p></div>
     {% if site.posts.size > 0 %}{% assign latest = site.posts.first %}
     <a class="letter big" href="{{ latest.url | relative_url }}" data-letter style="--wax-day:{{ latest.wax | default: '#0f7d8c' | escape }};--wax-night:{{ latest.wax_night | default: '#1b8797' | escape }}">
       {% include letters/sky-envelope.html post=latest uid='latest' delay=0 %}
-      <span class="copy"><span class="meta">Latest letter{% if latest.project %}, <b>{{ latest.project | escape }}</b>{% endif %}</span><h2>{{ latest.title | escape }}</h2>{% if latest.gist %}<p class="gist">{{ latest.gist | escape }}</p>{% endif %}<span class="go">Open the letter</span></span>
+      <span class="copy"><span class="meta"><span data-vi="Thư mới nhất" data-ja="最新の手紙">Latest letter</span>{% if latest.project %}, <b>{{ latest.project | escape }}</b>{% endif %}</span><h2 data-vi="{{ latest.languages.vi.title | default: latest.title | escape }}" data-ja="{{ latest.languages.ja.title | default: latest.title | escape }}">{{ latest.title | escape }}</h2>{% if latest.gist %}<p class="gist" data-vi="{{ latest.languages.vi.gist | default: latest.gist | escape }}" data-ja="{{ latest.languages.ja.gist | default: latest.gist | escape }}">{{ latest.gist | escape }}</p>{% endif %}<span class="go" data-vi="Mở thư" data-ja="手紙を読む">Open the letter</span></span>
     </a>
     {% if site.posts.size > 1 %}<div class="rest">
       {% for letter in site.posts offset:1 %}
       {% assign delay = forloop.index | times: 0.12 %}{% assign uid = forloop.index | prepend: 'older' %}
       <a class="letter small" href="{{ letter.url | relative_url }}" data-letter style="--wax-day:{{ letter.wax | default: '#0f7d8c' | escape }};--wax-night:{{ letter.wax_night | default: '#1b8797' | escape }}">
-        {% include letters/sky-envelope.html post=letter uid=uid delay=delay %}<span class="copy">{% if letter.project %}<span class="meta"><b>{{ letter.project | escape }}</b></span>{% endif %}<h3>{{ letter.title | escape }}</h3></span>
+        {% include letters/sky-envelope.html post=letter uid=uid delay=delay %}<span class="copy">{% if letter.project %}<span class="meta"><b>{{ letter.project | escape }}</b></span>{% endif %}<h3 data-vi="{{ letter.languages.vi.title | default: letter.title | escape }}" data-ja="{{ letter.languages.ja.title | default: letter.title | escape }}">{{ letter.title | escape }}</h3></span>
       </a>
       {% endfor %}
     </div>{% endif %}

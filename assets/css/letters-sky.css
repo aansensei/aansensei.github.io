@@ -205,7 +205,7 @@ body:not(.an-day-mode) .letters .moon{transform:scaleX(1);transition:transform .
 .letters .fig{display:block;width:190px;height:22px;margin:16px auto 0;overflow:visible}
 .letters .head h1{font-size:clamp(1.9rem,4.6vw,2.9rem);margin-bottom:10px}
 .letters .body{font-family:"Source Serif 4",Georgia,serif;font-size:1.09rem;line-height:1.72}
-.letters .body>*+*{margin-top:1.25em}
+.letters .body>*+*,.letters .tongue>*+*{margin-top:1.25em}
 .letters .body h2{font-size:1.7rem;margin-top:1.7em}
 .letters .short{font-size:1.2rem;line-height:1.6;padding-top:26px}
 .letters .short b{color:var(--wax-t)}
@@ -315,9 +315,55 @@ body:not(.an-day-mode) .letters{--wax-t:#8fe6f1}
 @media(max-width:700px){.letters .small{grid-template-columns:minmax(75px,104px) minmax(0,1fr)}.letters .rest{padding-left:8px}.letters .read{min-width:0}.letters .wrap.reading{padding:20px 18px 28px}.letters .head h1{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.letters .letter:hover .envw,.letters .letter:active .envw{transform:none!important}}
 
-.sky-tools{display:inline-flex;align-items:center;gap:6px}.rss{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:inherit;font:700 1.02rem "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;text-decoration:none}.rss:hover{text-decoration:underline;text-underline-offset:4px}.rss:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 /* The plane flies past both edges without widening the page. */
 main{overflow-x:clip}
 @media(max-width:380px){.scene .sun,.scene .moon{width:42px;height:42px;top:58px;right:12px}}
 /* A phone on its side shows the title and the whole envelope at once. */
 @media(min-width:701px) and (max-height:500px){.sky-bar{padding-top:4px;padding-bottom:0}.letters .top{padding-top:0;margin-top:-34px}.letters .top h1{font-size:2.5rem}.letters .top p{font-size:1.05rem;margin-top:0}.letters .big{margin-top:14px;grid-template-columns:270px 1fr}.scene .sun,.scene .moon{width:54px;height:54px;top:50px}}
+/* A list under a heading keeps the same gap as a paragraph. */
+.letters .body h2+ul,.letters .body h2+ol{margin-top:1.15em}
+/* The scrollbar is a mossy pillar that floats down the sky. */
+html::-webkit-scrollbar{width:18px}html::-webkit-scrollbar-button{display:none}html::-webkit-scrollbar-thumb{min-height:72px;border:solid transparent;border-width:8px 0 14px}
+html::-webkit-scrollbar-track{background:url("../images/letters-sky/pillar-track-night.png?v=1") 0 0/18px 16px repeat}html::-webkit-scrollbar-thumb{background:url("../images/letters-sky/pillar-top-night.png?v=1") top/18px 10px no-repeat border-box,url("../images/letters-sky/pillar-low-night.png?v=1") bottom/18px 16px no-repeat border-box,url("../images/letters-sky/pillar-mid-night.png?v=1") 0 0/18px 16px repeat-y padding-box}
+html.an-day-mode::-webkit-scrollbar-track{background:url("../images/letters-sky/pillar-track-day.png?v=1") 0 0/18px 16px repeat}html.an-day-mode::-webkit-scrollbar-thumb{background:url("../images/letters-sky/pillar-top-day.png?v=1") top/18px 10px no-repeat border-box,url("../images/letters-sky/pillar-low-day.png?v=1") bottom/18px 16px no-repeat border-box,url("../images/letters-sky/pillar-mid-day.png?v=1") 0 0/18px 16px repeat-y padding-box}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:#3f8fa1 #0a3446}html.an-day-mode{scrollbar-color:#4d9fb2 #a9e6ee}}
+/* The guardian of the sky steps out of the sun or the moon and sends the other half of the day across the page. */
+.guardian{--g:3px;position:fixed;z-index:6;width:calc(84*var(--g));height:calc(88*var(--g));margin:calc(-24*var(--g)) 0 0 calc(-42*var(--g));pointer-events:none;image-rendering:pixelated}
+.guardian i{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat}.guardian .open,.guardian.raised .calm{opacity:0}.guardian.raised .open{opacity:1}
+body .guardian .halo{background-image:url("../images/letters-sky/guardian-halo-night.png?v=1")}body .guardian .calm{background-image:url("../images/letters-sky/guardian-calm-night.png?v=1")}body .guardian .open{background-image:url("../images/letters-sky/guardian-open-night.png?v=1")}
+body.an-day-mode .guardian .halo{background-image:url("../images/letters-sky/guardian-halo-day.png?v=1")}body.an-day-mode .guardian .calm{background-image:url("../images/letters-sky/guardian-calm-day.png?v=1")}body.an-day-mode .guardian .open{background-image:url("../images/letters-sky/guardian-open-day.png?v=1")}
+.sky-ring{position:fixed;left:0;top:0;z-index:7;pointer-events:none;image-rendering:pixelated}
+@media(max-width:1240px){.guardian{--g:2px}}
+.sky-turn .scene .sun,.sky-turn .scene .moon{opacity:0!important}
+.sky-turn body,.sky-turn .scene,.sky-turn .scene *,.sky-turn .sky-bar *,.sky-turn main *:not(.sun):not(.moon){transition:none!important}
+.sky-turn .scene,.sky-turn .letters *{view-transition-name:none!important}.sky-turn .sky-ring{view-transition-name:sky-ring}
+.sky-turn::view-transition-group(*),.sky-turn::view-transition-old(*){animation:none}.sky-turn::view-transition-old(sky-ring){display:none}
+.sky-turn::view-transition-new(sky-ring){animation:none;mix-blend-mode:normal}
+.sky-turn::view-transition-new(root){animation:sky-hold 1.12s linear both;mix-blend-mode:normal;clip-path:var(--wave,circle(0))}
+@keyframes sky-hold{from,to{opacity:1}}
+/* Only the words of a letter can be selected. Titles, buttons and pictures cannot. */
+body,.letters .ends,.letters .ends *,.letters .play,.letters .play *{user-select:none;-webkit-user-select:none}a,button,img,svg{-webkit-user-drag:none}
+.letters .body ::selection,.letters .body::selection{background:#1b8797;color:#fff}
+/* The language picker: a stamp in the bar that drops three stamps, the chosen one is postmarked. */
+.sky-tools{display:inline-flex;align-items:center;gap:6px}.lang{position:relative;display:inline-flex}
+.lang button{display:inline-flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;color:inherit;font:700 1.12rem "Cormorant Garamond","Klee One",Georgia,serif;cursor:inherit;padding:0 8px;white-space:nowrap}
+.lang button:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.stamp{position:relative;flex:none;width:22px;height:26px;background-size:100% 100%;image-rendering:pixelated;filter:drop-shadow(0 1px 0 rgba(4,50,64,.35));transition:transform .18s ease-out}
+.stamp-en{background-image:url("../images/letters-sky/stamp-en.png?v=1")}.stamp-vi{background-image:url("../images/letters-sky/stamp-vi.png?v=1")}.stamp-ja{background-image:url("../images/letters-sky/stamp-ja.png?v=1")}
+.lang-now:hover .stamp{transform:translateY(-2px) rotate(-4deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 6px);display:grid;gap:2px;padding:10px;background:#f4fcfd;color:#0b3440;box-shadow:0 -4px 0 #1f6f86,0 4px 0 #1f6f86,-4px 0 0 #1f6f86,4px 0 0 #1f6f86,0 12px 0 rgba(4,50,64,.18)}.lang-menu[hidden]{display:none}
+body:not(.an-day-mode) .lang-menu{background:#0b3344;color:#dff6f9;box-shadow:0 -4px 0 #4aa7ba,0 4px 0 #4aa7ba,-4px 0 0 #4aa7ba,4px 0 0 #4aa7ba,0 12px 0 rgba(0,0,0,.3)}
+.lang-menu button{min-height:64px;gap:14px;padding:4px 16px 4px 8px;text-align:left}.lang-menu .stamp{width:44px;height:52px}
+.lang-menu button:hover{background:rgba(63,143,161,.16)}.lang-menu button:hover .stamp{transform:translateY(-2px) rotate(-3deg)}
+.lang-menu .stamp::after{content:"";position:absolute;inset:0;background:url("../images/letters-sky/postmark.png?v=1") 0 0/100% 100%;opacity:0;transform:scale(1.7) rotate(-14deg)}
+.lang-menu [aria-checked=true] .stamp::after{opacity:1;transform:rotate(-6deg);transition:transform .2s cubic-bezier(.3,0,.2,1),opacity .08s}
+html:lang(vi) .letters h1,html:lang(vi) .letters h2,html:lang(vi) .letters h3{font-family:"Playfair Display SC","Cormorant Garamond",serif}html:lang(vi) .letters .body h2{font-size:1.45rem}
+html:lang(ja) .letters h1,html:lang(ja) .letters h2,html:lang(ja) .letters h3{font-family:"IM Fell English SC","Kaisei Decol",serif}html:lang(ja) .letters .body h2{font-size:1.45rem;font-weight:500}html:lang(ja) .letters .top h1{letter-spacing:.18em;text-indent:.18em}
+html:lang(ja) .letters .body,html:lang(ja) .letters .body p,html:lang(ja) .letters .body li{font-family:"Source Serif 4","Klee One",serif;line-height:1.95;font-style:normal;line-break:strict}html:lang(ja) .letters .top p,html:lang(ja) .letters .gist,html:lang(ja) .letters .meta,html:lang(ja) .letters .go,html:lang(ja) .letters .back,html:lang(ja) .home{font-family:"Cormorant Garamond","Klee One",serif;font-style:normal}
+@media(max-width:480px){.lang-now{gap:7px;padding:0 4px;font-size:1rem}.home{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.stamp,.lang-menu .stamp::after{transition:none!important}}
+html:lang(vi) .letters .top h1{font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.15}html:lang(ja) .letters .top h1{line-height:1;font-size:clamp(2.4rem,5vw,3.7rem)}html:lang(ja) .letters .gist,html:lang(ja) .letters .body p,html:lang(ja) .letters .body li{word-break:auto-phrase}html:lang(ja) .letters .gist{text-wrap:balance}
+html:lang(ja) .letters .gist,html:lang(ja) .letters .top p{font-size:1.05rem;line-height:1.6}html:lang(ja) .letters .meta,html:lang(ja) .letters .go{font-size:1rem}
+/* One quiet line under the title names the other languages. Each name switches the letter. */
+.letters .also{color:var(--soft);font:500 1rem "Cormorant Garamond","Klee One",Georgia,serif;margin-top:2px}
+.letters .also button{appearance:none;border:0;background:none;color:var(--link);font:600 1em "Cormorant Garamond","Klee One",Georgia,serif;cursor:inherit;padding:10px 3px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.letters .also button:hover{text-decoration-thickness:2px}.letters .also button:focus-visible{outline:2px solid var(--link);outline-offset:-4px}

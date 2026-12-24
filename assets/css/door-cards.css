@@ -30,3 +30,5 @@ body.an-day-mode .lab-door-wrap.write-door a.lab-door{--door-face:rgba(255,255,2
 .lab-door-wrap .lab-door .write-flap{transform-box:fill-box;transform-origin:50% 0;transition:transform .45s cubic-bezier(.22,1,.36,1)}
 .lab-door:hover .write-flap,.lab-door:focus-visible .write-flap{transform:scaleY(-.7)}
 @media(prefers-reduced-motion:reduce){.lab-door-wrap .lab-door .write-flap{transition:none}.lab-door-wrap.write-door a.lab-door{transition:none!important}}
+
+.lab-door-wrap,.lab-door-wrap *{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}

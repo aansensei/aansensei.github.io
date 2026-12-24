@@ -204,12 +204,6 @@
   }
 
   /* Home page rhythm: one reading column and generous gaps */
-  body .home-chapter {
-    font-size: .8rem;
-    letter-spacing: .34em;
-    margin-bottom: 1.2rem;
-  }
-
   body .home-intro {
     font-size: var(--step-1);
     line-height: 1.85;
@@ -290,8 +284,7 @@
     color: #4d7384 !important;
   }
 
-  body.an-day-mode .home-divider-text,
-  body.an-day-mode .home-chapter {
+  body.an-day-mode .home-divider-text {
     color: #0a6a7e !important;
     opacity: 1;
   }
@@ -364,6 +357,141 @@
       width: auto !important;
       flex: 0 0 auto;
     }
+  }
+
+  /* Beside the article the whole profile stays inside its panel. Lower screens get a smaller picture and closer rows. */
+  @media (min-width: 1024px) {
+    body .sidebar {
+      --pic: 120px;
+      --ring: 200px;
+      --row: 38px;
+    }
+
+    body .sidebar .author__avatar,
+    body .sidebar .author__avatar img {
+      height: var(--pic) !important;
+    }
+
+    body .sidebar .author__avatar img {
+      width: var(--pic) !important;
+    }
+
+    body .sidebar #an-avatar-ring {
+      width: var(--ring) !important;
+      height: var(--ring) !important;
+      margin: calc(var(--ring) / -2) 0 0 calc(var(--ring) / -2) !important;
+    }
+
+    body .sidebar .author__name {
+      margin-top: calc((var(--ring) - var(--pic)) / 2 + 4px) !important;
+    }
+
+    /* two lines are reserved, so the links do not move while the motto is typed */
+    body .sidebar .author__bio {
+      min-height: 2.5em;
+      line-height: 1.25 !important;
+      margin-bottom: 8px !important;
+    }
+
+    body .sidebar .author__urls li,
+    body .sidebar .author__urls li[itemprop="homeLocation"] {
+      display: block;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    body .sidebar .author__urls li a,
+    body .sidebar .author__urls li[itemprop="homeLocation"] {
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+      min-height: var(--row) !important;
+      box-sizing: border-box;
+      padding: 0 14px !important;
+      margin: 0 !important;
+    }
+
+    body .sidebar .author__urls li i {
+      flex: 0 0 24px;
+      width: 24px !important;
+      margin: 0 !important;
+      text-align: center;
+    }
+
+    body .sidebar .author__urls li span {
+      padding: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    body .sidebar .author__urls-wrapper .author__urls {
+      gap: 0 !important;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1240px) {
+    body .sidebar {
+      --pic: 92px;
+      --ring: 153px;
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+    }
+
+    body .sidebar .author__urls li a,
+    body .sidebar .author__urls li[itemprop="homeLocation"] {
+      gap: 8px !important;
+      padding: 0 2px !important;
+    }
+
+    body .sidebar .author__urls li[itemprop="homeLocation"] span {
+      font-size: 1.02rem !important;
+      letter-spacing: 0 !important;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-height: 740px) {
+    body .sidebar {
+      --pic: 92px;
+      --ring: 153px;
+      --row: 34px;
+      padding-top: 18px !important;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-height: 640px) {
+    body .sidebar {
+      --pic: 74px;
+      --ring: 123px;
+      --row: 31px;
+      padding-top: 8px !important;
+      padding-bottom: 10px !important;
+    }
+
+    body .sidebar .author__name {
+      font-size: 1.12rem !important;
+      margin-bottom: 4px !important;
+    }
+
+    body .sidebar .author__bio {
+      font-size: 1.25rem !important;
+    }
+
+    body .sidebar .author__urls-wrapper {
+      margin-top: 6px !important;
+      padding-top: 8px !important;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-height: 575px) {
+    body .sidebar {
+      --pic: 64px;
+      --ring: 106px;
+      --row: 28px;
+    }
+  }
+
+  body .sidebar {
+    -webkit-user-select: none;
+    user-select: none;
   }
 
   /* keeps the profile compact above the article on phones; layout stays in CSS so a late sidebar refresh cannot stack the links */
@@ -747,7 +875,6 @@
   body .proj-skill,
   body .pisces-tag,
   body .tech-tag,
-  body .home-chapter,
   body .home-divider,
   body .grim-chapter,
   body .grim-vol,

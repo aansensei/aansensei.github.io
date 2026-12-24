@@ -135,3 +135,5 @@ body .page__content .letters .body :is(.draft,.say,.src){color:var(--soft)!impor
 
 .letters .read .head .fig-split{height:22px;overflow:hidden}.letters .back,.letters .ends a,.letters .all-letters{text-decoration:none!important}.letters .back:hover,.letters .ends a:hover,.letters .all-letters:hover{text-decoration:underline!important}.letters .letter,.letters-post{--wax-t:color-mix(in srgb,var(--wax-day) 87%,#000 13%)}body:not(.an-day-mode) .letters .letter,body:not(.an-day-mode) .letters-post{--wax-t:color-mix(in srgb,var(--wax-night) 52%,#fff 48%)}
 .blog-end{clear:both;padding-top:44px}
+
+.letters-teaser,.letters-teaser *,.blog-end{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
