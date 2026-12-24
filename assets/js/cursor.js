@@ -1,5 +1,5 @@
-// Pixel glitter that falls behind the pointer, gold by night and cyan by day.
-// It is decoration only: the pointer itself is a picture set in cursor.css and does not need this file.
+// Two decorations around the pointer: pixel glitter that falls behind it, and petals that open when it reaches a link.
+// The pointer itself is a picture set in cursor.css and does not need this file.
 (function () {
   if (!window.matchMedia || !matchMedia('(pointer: fine)').matches || !matchMedia('(hover: hover)').matches) return;
 
@@ -62,6 +62,40 @@
       if (grains.length && !raf) { fit(); body.appendChild(dust); last = performance.now(); raf = requestAnimationFrame(fall); }
     }, { passive: true });
     window.addEventListener('resize', function () { if (raf) fit(); });
+
+    // reaching a link opens a ring of petals around the flower of the pointer, which drifts outward and is gone in under a second
+    var LINKS = 'a,button,[role="button"],[onclick],label,select,summary,.tech-tag,.home-project-card,.hpc-hit,.song-card,.book-container,.gh-canvas';
+    var ring = document.createElement('div'), petals = '', on = null, shown = 0, open = [];
+    ring.id = 'an-bloom'; ring.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 8; i++) petals += '<i style="rotate:' + i * 45 + 'deg"><svg viewBox="-6 -14 12 15"><path d="M0 0C-5-3.5-5.8-8.5-3-12.2-1.9-13.5-.6-13 0-11.7.6-13 1.9-13.5 3-12.2 5.8-8.5 5-3.5 0 0z"/></svg></i>';
+    ring.innerHTML = '<b></b>' + petals;
+
+    function bloom(x, y) {
+      open.forEach(function (a) { a.cancel(); });
+      // the heart of the flower sits this far from the exact point of the picture
+      ring.style.transform = 'translate(' + (x + 17) + 'px,' + (y + 17) + 'px)';
+      body.appendChild(ring);
+      open = Array.prototype.map.call(ring.querySelectorAll('svg'), function (petal, n) {
+        return petal.animate([
+          { transform: 'translateY(-4px) scale(.2)', opacity: 0 },
+          { transform: 'translateY(-17px) scale(1)', opacity: 1, offset: .38 },
+          { transform: 'translateY(-21px) scale(.95) rotate(8deg)', opacity: .9, offset: .62 },
+          { transform: 'translateY(-34px) scale(.45) rotate(40deg)', opacity: 0 }
+        ], { duration: 760, delay: n * 14, easing: 'cubic-bezier(.2,.8,.4,1)', fill: 'both' });
+      });
+      open.push(ring.firstChild.animate([{ transform: 'scale(.3)', opacity: .9 }, { transform: 'scale(1)', opacity: 0 }], { duration: 620, easing: 'ease-out', fill: 'both' }));
+      var latest = open[open.length - 2];
+      latest.onfinish = function () { if (open.indexOf(latest) > -1) ring.remove(); };
+    }
+
+    document.addEventListener('pointerover', function (ev) {
+      var link = ev.pointerType === 'mouse' && ev.target.closest ? ev.target.closest(LINKS) : null;
+      if (link === on) return;
+      on = link;
+      if (!link || !ring.animate || narrow.matches || still.matches || performance.now() - shown < 160) return;
+      shown = performance.now();
+      bloom(ev.clientX, ev.clientY);
+    }, { passive: true });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
