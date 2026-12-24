@@ -213,7 +213,7 @@
   function pauseScene() { scene.classList.toggle('paused', document.hidden || transitioning); }
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('offscreen', !entry.isIntersecting)), { rootMargin: '50px' });
-    scene.querySelectorAll('.babylon,.isle,.cloud,.sea').forEach(x => io.observe(x));
+    scene.querySelectorAll('.babylon,.isle,.cloud,.sea,.airship').forEach(x => io.observe(x));
   }
   if (matchMedia('(hover:hover) and (pointer:fine)').matches && !calm.matches) {
     const layers = [...scene.querySelectorAll('[data-depth]')];
