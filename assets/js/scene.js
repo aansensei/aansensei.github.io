@@ -253,6 +253,7 @@
     }
     // the buffer is resized only when the size really changed, because assigning canvas.width wipes it and would blank the sky
     function resize() {
+      if (sceneQuality === 'lite') clearMeadowLayers();
       var nw = window.innerWidth, nh = bg.clientHeight ? bg.clientHeight - BLEED : window.innerHeight;
       var dpr = window.devicePixelRatio || 1;
       var ns = sceneScale(nw, nh);
@@ -909,28 +910,43 @@
       c.globalAlpha = 1;
     }
 
-    var _meadowGeoKey = '', _meadowColKey = '';
-    function drawMeadow(a, t) {
-      if (t < 0.01) return;
-      ctx.save();
-      var bY = H * (H > W ? 0.65 : 0.82), mH = H - bY, nt = activeTime * 0.001;
-      var sc = Math.max(W / 1280, H > W ? 1.2 : 0.4);
-      var geoKey = W + '|' + H + '|' + S;
-      var colKey = geoKey + '|' + t;
+    var GRASS_MID = GRASS.length >> 1;
+    var MEADOW_LAYERS = {
+      layers: [
+        { cv: document.createElement('canvas'), cx: null },
+        { cv: document.createElement('canvas'), cx: null },
+        { cv: document.createElement('canvas'), cx: null }
+      ],
+      ready: false,
+      dirty: true,
+      turn: 0,
+      w: 0, h: 0, s: 0,
+      sw: 0, sh: 0, y0Px: 0
+    };
+    var _meadowGeoKey = '', _meadowColKey = '', _meadowMinY = 0;
+
+    // shrinks the three swaying meadow layer buffers when light mode turns off animation
+    function clearMeadowLayers() {
+      if (!MEADOW_LAYERS) return;
+      for (var i = 0; i < MEADOW_LAYERS.layers.length; i++) {
+        var cv = MEADOW_LAYERS.layers[i].cv;
+        if (cv.width || cv.height) { cv.width = 0; cv.height = 0; }
+      }
+      MEADOW_LAYERS.ready = false;
+      MEADOW_LAYERS.dirty = true;
+      MEADOW_LAYERS.turn = 0;
+      MEADOW_LAYERS.w = 0; MEADOW_LAYERS.h = 0; MEADOW_LAYERS.s = 0;
+      MEADOW_LAYERS.sw = 0; MEADOW_LAYERS.sh = 0; MEADOW_LAYERS.y0Px = 0;
+    }
+
+    // caches meadow geometry, colors, flower head sprites and the highest unbent pixel row
+    function ensureMeadowData(bY, mH, sc, geoKey, colKey, t) {
       var rebuildGeo = _meadowGeoKey !== geoKey;
       var rebuildCol = _meadowColKey !== colKey;
-      if (rebuildGeo) { _meadowGeoKey = geoKey; }
+      if (rebuildGeo) { _meadowGeoKey = geoKey; _meadowMinY = H; }
       if (rebuildCol) { _meadowColKey = colKey; }
+      if (!rebuildGeo && !rebuildCol) return false;
 
-      // hills and the royal path sit in a still picture; grass and flowers keep their sway
-      ensureMeadowGround();
-      var stemA = a * t, headA = stemA * t;
-      ctx.globalAlpha = stemA;
-      ctx.drawImage(MEADOW_GROUND.cv, 0, MEADOW_GROUND.y0, W, H - MEADOW_GROUND.y0);
-
-      var checkPtr = cY > H * 0.5;
-      // soft grass, far to near
-      ctx.lineCap = 'round';
       for (var gi = 0; gi < GRASS.length; gi++) {
         var g = GRASS[gi];
         if (rebuildGeo) {
@@ -942,24 +958,14 @@
           g._lw = (0.7 + g.layer * 1.3) * sc;
           g._lit = g.layer < 0.34 ? 28 : g.layer < 0.67 ? 34 : 40;
           g._baseA = 0.42 + g.layer * 0.48;
+          var gTop = g._py - g._gh - g._lw * 0.5;
+          if (gTop < _meadowMinY) _meadowMinY = gTop;
         }
         if (rebuildCol) {
           g._col = 'hsla(' + g.hue + ',' + g.sat + '%,' + g._lit + '%,' + (t * g._baseA) + ')';
         }
-        var px = g._px, py = g._py, gh = g._gh;
-        var sway = Math.sin(nt * 1.1 + g.ph) * g._swayBase;
-        if (checkPtr) {
-          var dx = px - cX, dy = py - cY, d2 = dx * dx + dy * dy;
-          if (d2 < 8100 && d2 > 0) sway += dx / Math.sqrt(d2) * 14;
-        }
-        ctx.strokeStyle = g._col;
-        ctx.lineWidth = g._lw;
-        ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo(px + sway * 0.5, py - gh * 0.55, px + sway, py - gh); ctx.stroke();
       }
 
-      // wild flowers, sorted far to near
-      var diffAlpha = Math.abs(headA - stemA) > 0.0001;
-      ctx.lineCap = 'round';
       for (var fi = 0; fi < FLOWERS_BY_DEPTH.length; fi++) {
         var fl = FLOWERS_BY_DEPTH[fi];
         if (rebuildGeo) {
@@ -977,10 +983,67 @@
           fl._headSpr = head;
           fl._hw2 = head.ox * 2;
           fl._hh2 = head.oy * 2;
+          var fTop = fl._py - head.oy;
+          var sTop = fl._py - fl._stemW * 0.5;
+          if (sTop < fTop) fTop = sTop;
+          if (fTop < _meadowMinY) _meadowMinY = fTop;
         }
         if (rebuildCol) {
           fl._stemCol = 'rgba(38,108,28,' + (t * fl._baseA * 0.88) + ')';
         }
+      }
+
+      if (rebuildGeo) {
+        for (var pi = 0; pi < MPETALS.length; pi++) {
+          var p = MPETALS[pi];
+          p._rx = p.r * sc;
+          p._ry = p.r * 0.45 * sc;
+        }
+      }
+      return rebuildGeo;
+    }
+
+    // checks whether the pointer is close enough to bend any grass blade or flower
+    function meadowPointerNear(bY, mH) {
+      if (cY <= H * 0.5) return false;
+      if (cX < -110 || cX > W + 110) return false;
+      var maxGrassY = bY + mH * 0.96 + 90;
+      var maxFlowerY = bY + mH * 0.88 + 110;
+      if (cY < bY - 110 || cY > (maxGrassY > maxFlowerY ? maxGrassY : maxFlowerY)) return false;
+      for (var gi = 0; gi < GRASS.length; gi++) {
+        var g = GRASS[gi];
+        var dx = g._px - cX, dy = g._py - cY, d2 = dx * dx + dy * dy;
+        if (d2 < 8100 && d2 > 0) return true;
+      }
+      for (var fi = 0; fi < FLOWERS_BY_DEPTH.length; fi++) {
+        var fl = FLOWERS_BY_DEPTH[fi];
+        var fdx = fl._px - cX, fdy = fl._py - cY, fd2 = fdx * fdx + fdy * fdy;
+        if (fd2 < 12100 && fd2 > 0) return true;
+      }
+      return false;
+    }
+
+    function paintMeadowGrass(c, start, end, nt, checkPtr) {
+      c.lineCap = 'round';
+      for (var gi = start; gi < end; gi++) {
+        var g = GRASS[gi];
+        var px = g._px, py = g._py, gh = g._gh;
+        var sway = Math.sin(nt * 1.1 + g.ph) * g._swayBase;
+        if (checkPtr) {
+          var dx = px - cX, dy = py - cY, d2 = dx * dx + dy * dy;
+          if (d2 < 8100 && d2 > 0) sway += dx / Math.sqrt(d2) * 14;
+        }
+        c.strokeStyle = g._col;
+        c.lineWidth = g._lw;
+        c.beginPath(); c.moveTo(px, py); c.quadraticCurveTo(px + sway * 0.5, py - gh * 0.55, px + sway, py - gh); c.stroke();
+      }
+    }
+
+    function paintMeadowFlowers(c, nt, checkPtr, stemA, headA) {
+      var diffAlpha = Math.abs(headA - stemA) > 0.0001;
+      c.lineCap = 'round';
+      for (var fi = 0; fi < FLOWERS_BY_DEPTH.length; fi++) {
+        var fl = FLOWERS_BY_DEPTH[fi];
         var fpx = fl._px, fpy = fl._py;
         var fsway = Math.sin(nt * fl.sp + fl.ph) * fl._swayBase;
         if (checkPtr) {
@@ -988,20 +1051,90 @@
           if (fd2 < 12100 && fd2 > 0) fsway += fdx / Math.sqrt(fd2) * 18;
         }
         var fsx = fpx + fsway * 0.4;
-        if (diffAlpha) ctx.globalAlpha = stemA;
-        ctx.strokeStyle = fl._stemCol;
-        ctx.lineWidth = fl._stemW;
-        ctx.beginPath(); ctx.moveTo(fpx, fl._stemBot); ctx.quadraticCurveTo(fsx, fl._stemMid, fsx, fpy); ctx.stroke();
-        if (diffAlpha) ctx.globalAlpha = headA;
+        if (diffAlpha) c.globalAlpha = stemA;
+        c.strokeStyle = fl._stemCol;
+        c.lineWidth = fl._stemW;
+        c.beginPath(); c.moveTo(fpx, fl._stemBot); c.quadraticCurveTo(fsx, fl._stemMid, fsx, fpy); c.stroke();
+        if (diffAlpha) c.globalAlpha = headA;
         var hSpr = fl._headSpr;
-        ctx.drawImage(hSpr.cv, fsx - hSpr.ox, fpy - hSpr.oy, fl._hw2, fl._hh2);
+        c.drawImage(hSpr.cv, fsx - hSpr.ox, fpy - hSpr.oy, fl._hw2, fl._hh2);
+      }
+    }
+
+    function paintMeadowLayer(idx, nt, sw, sh, y0Px) {
+      var slot = MEADOW_LAYERS.layers[idx];
+      var lc = slot.cx;
+      if (!lc) { lc = slot.cx = slot.cv.getContext('2d'); }
+      lc.setTransform(1, 0, 0, 1, 0, 0);
+      lc.clearRect(0, 0, sw, sh);
+      lc.setTransform(S, 0, 0, S, 0, -y0Px);
+      lc.globalAlpha = 1;
+      if (idx === 0) paintMeadowGrass(lc, 0, GRASS_MID, nt, false);
+      else if (idx === 1) paintMeadowGrass(lc, GRASS_MID, GRASS.length, nt, false);
+      else paintMeadowFlowers(lc, nt, false, 1, 1);
+    }
+
+    function drawMeadow(a, t) {
+      if (t < 0.01) return;
+      ctx.save();
+      var bY = H * (H > W ? 0.65 : 0.82), mH = H - bY, nt = activeTime * 0.001;
+      var sc = Math.max(W / 1280, H > W ? 1.2 : 0.4);
+      var geoKey = W + '|' + H + '|' + S;
+      var colKey = geoKey + '|' + t;
+      ensureMeadowData(bY, mH, sc, geoKey, colKey, t);
+
+      // hills and the royal path sit in a still picture; grass and flowers keep their sway
+      ensureMeadowGround();
+      var stemA = a * t, headA = stemA * t;
+      ctx.globalAlpha = stemA;
+      ctx.drawImage(MEADOW_GROUND.cv, 0, MEADOW_GROUND.y0, W, H - MEADOW_GROUND.y0);
+
+      // draw directly while day and night fade or when the pointer bends a blade or flower
+      var useDirect = t !== 1 || meadowPointerNear(bY, mH);
+      if (useDirect) {
+        MEADOW_LAYERS.dirty = true;
+        var checkPtr = cY > H * 0.5;
+        paintMeadowGrass(ctx, 0, GRASS.length, nt, checkPtr);
+        paintMeadowFlowers(ctx, nt, checkPtr, stemA, headA);
+      } else {
+        var y0Px = Math.max(0, Math.floor(_meadowMinY * S) - 2);
+        var sw = Math.max(1, Math.round(W * S));
+        var sh = Math.max(1, Math.ceil(H * S) - y0Px);
+        var needAll = !MEADOW_LAYERS.ready || MEADOW_LAYERS.dirty
+          || MEADOW_LAYERS.w !== W || MEADOW_LAYERS.h !== H || MEADOW_LAYERS.s !== S
+          || MEADOW_LAYERS.sw !== sw || MEADOW_LAYERS.sh !== sh || MEADOW_LAYERS.y0Px !== y0Px;
+        if (needAll) {
+          if (MEADOW_LAYERS.sw !== sw || MEADOW_LAYERS.sh !== sh) {
+            for (var li = 0; li < MEADOW_LAYERS.layers.length; li++) {
+              MEADOW_LAYERS.layers[li].cv.width = sw;
+              MEADOW_LAYERS.layers[li].cv.height = sh;
+            }
+            MEADOW_LAYERS.sw = sw; MEADOW_LAYERS.sh = sh;
+          }
+          MEADOW_LAYERS.w = W; MEADOW_LAYERS.h = H; MEADOW_LAYERS.s = S; MEADOW_LAYERS.y0Px = y0Px;
+          paintMeadowLayer(0, nt, sw, sh, y0Px);
+          paintMeadowLayer(1, nt, sw, sh, y0Px);
+          paintMeadowLayer(2, nt, sw, sh, y0Px);
+          MEADOW_LAYERS.ready = true;
+          MEADOW_LAYERS.dirty = false;
+          MEADOW_LAYERS.turn = 0;
+        } else {
+          paintMeadowLayer(MEADOW_LAYERS.turn, nt, sw, sh, y0Px);
+          MEADOW_LAYERS.turn = (MEADOW_LAYERS.turn + 1) % 3;
+        }
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalAlpha = stemA;
+        ctx.drawImage(MEADOW_LAYERS.layers[0].cv, 0, y0Px);
+        ctx.drawImage(MEADOW_LAYERS.layers[1].cv, 0, y0Px);
+        ctx.drawImage(MEADOW_LAYERS.layers[2].cv, 0, y0Px);
+        ctx.restore();
       }
 
       // drifting petals and pollen
       for (var pi = 0; pi < MPETALS.length; pi++) {
         var p = MPETALS[pi];
         if (!p._col) p._col = 'hsla(' + p.hue + ',65%,75%,1)';
-        if (rebuildGeo) { p._rx = p.r * sc; p._ry = p.r * 0.45 * sc; }
         var ppx = (p.x + Math.sin(nt * p.sp + p.ph) * 0.055) * W;
         var rawY = (p.y - nt * p.sp * 0.038) % 1;
         var ppy = bY + ((rawY + 1) % 1) * mH;
@@ -1080,6 +1213,7 @@
 
     // lite paints the meadow into a still picture: ground and grass at once, then the flowers in batches across idle slots
     function drawMeadowCached(a, t) {
+      clearMeadowLayers();
       if (t < 0.01 || a <= 0.003) return;
       var bY = H * (H > W ? 0.65 : 0.82), mH = H - bY;
       var y0 = Math.max(0, Math.floor(bY - mH * 0.4));
