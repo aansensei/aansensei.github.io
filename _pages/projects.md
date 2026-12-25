@@ -1414,7 +1414,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
       <span class="ornament-label">Starship</span>
     </div>
   </div>
-<div class="book-container book-9" data-category="recreational" data-url="/under-construction.html" data-bg="linear-gradient(160deg,#1c1813,#4a3a2a,#8a3326)" data-title="Sand Stratagem">
+<div class="book-container book-9" data-category="recreational" data-url="/sand_stratagem/" data-bg="linear-gradient(160deg,#1c1813,#4a3a2a,#8a3326)" data-title="Sand Stratagem">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
@@ -1466,7 +1466,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         </svg>
         <h4>Sand Stratagem</h4>
         <p>Become the War Immortal. Raise your army and command your generals.</p>
-        <a class="btn-view-story btn-story-seal" href="/under-construction.html">✦ Read the Tale</a>
+        <a class="btn-view-story btn-story-seal" href="/sand_stratagem/">✦ Take Command</a>
       </div>
     </div>
     <div class="shelf-ornament" aria-hidden="true">
