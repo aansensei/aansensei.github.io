@@ -35,6 +35,7 @@ body.an-day-mode .lab-door-wrap.write-door a.lab-door{--door-face:rgba(255,255,2
 
 /* The way into the gacha: a banner in the colours of the game, with a rainbow frame. */
 .lucky-wrap{margin-top:20px}
+.lucky-wrap.home-lucky{margin-top:2.5rem}
 .lucky{position:relative;display:grid;place-items:center;height:112px;padding:0 24px;isolation:isolate;text-decoration:none!important;-webkit-tap-highlight-color:transparent;transition:transform .35s cubic-bezier(.2,2.2,.4,1)}
 .lucky-frame,.lucky-face{position:absolute;overflow:hidden;pointer-events:none}
 .lucky-frame{inset:0;z-index:-2;border-radius:18px;box-shadow:0 7px 0 #0b2450,0 26px 40px -14px rgba(20,70,190,.75);container-type:inline-size}
