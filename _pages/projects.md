@@ -1478,7 +1478,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
-          <img class="gl-cover" src="{{ '/assets/images/gacha-cover.webp' | relative_url }}?v=1" alt="" width="720" height="1180" draggable="false">
+          <img class="gl-cover" src="{{ '/assets/images/gacha-cover.webp' | relative_url }}?v=2" alt="" width="720" height="1180" draggable="false">
           <span class="cv-spine">VOL · XI</span>
           <h3 class="cv-title gl-title">Feeling Lucky</h3>
         </div>
