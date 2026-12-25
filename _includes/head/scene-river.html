@@ -30,6 +30,33 @@
       c.fillRect(0, bY - y0, W, H - bY);
     }
 
+    // moonlight on the water: two pictures of short silver streaks that brighten in turn
+    var MOON_PATH = { cvs: [document.createElement('canvas'), document.createElement('canvas')], key: '', x: 0, w: 0, h: 0 };
+    function ensureMoonPath(bY, sc) {
+      var key = W + '|' + H + '|' + S;
+      if (MOON_PATH.key === key) return;
+      var half = (H > W ? 66 : 120) * sc, rh = Math.ceil(H - bY);
+      MOON_PATH.key = key; MOON_PATH.x = skyLightX() - half; MOON_PATH.w = half * 2; MOON_PATH.h = rh;
+      MOON_PATH.cvs.forEach(function (cv, n) {
+        fitBuffer(cv, half * 2, rh);
+        var c = cv.getContext('2d');
+        paintOn(c);
+        c.clearRect(0, 0, half * 2, rh);
+        if (n === 0) {
+          var pool = c.createRadialGradient(0, 0, 0, 0, 0, half);
+          pool.addColorStop(0, 'rgba(150,190,255,0.3)'); pool.addColorStop(1, 'rgba(150,190,255,0)');
+          c.save(); c.translate(half, rh * 0.3); c.scale(0.8, rh * 0.68 / half); c.fillStyle = pool; c.fillRect(-half * 1.25, -half * 2, half * 2.5, half * 4); c.restore();
+        }
+        for (var k = 0; k < 44; k++) {
+          var seed = k * 4.7 + n * 211, d = (k + prand(seed)) / 44;
+          var off = (prand(seed + 1) + prand(seed + 2) - 1) * half * (0.16 + 0.62 * d);
+          var len = (4 + 20 * d) * (0.45 + prand(seed + 3)) * sc;
+          c.fillStyle = 'rgba(222,236,255,' + (0.85 - 0.45 * d) * (1 - Math.abs(off) / half) + ')';
+          c.beginPath(); c.ellipse(half + off, 2 + (rh - 4) * Math.pow(d, 1.25), len, (0.55 + 0.9 * d) * sc, 0, 0, Math.PI * 2); c.fill();
+        }
+      });
+    }
+
     function drawRiver(a, t) {
       var riverA = a * (1 - t);
       if (riverA < 0.01) return;
@@ -155,6 +182,12 @@
             ctx.restore();
             if (baseTransform) ctx.setTransform(baseTransform);
           }
+        }
+
+        ensureMoonPath(bY, sc);
+        for (var mk = 0; mk < 2; mk++) {
+          ctx.globalAlpha = riverA * (0.66 + 0.3 * Math.sin(nt * 1.1 + mk * Math.PI));
+          ctx.drawImage(MOON_PATH.cvs[mk], MOON_PATH.x + Math.sin(nt * 0.7 + mk * 2) * 1.6 * sc, bY, MOON_PATH.w, MOON_PATH.h);
         }
 
         // wind ripples that shimmer in place

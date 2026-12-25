@@ -662,6 +662,11 @@
       ctx.globalCompositeOperation = 'source-over';
     }
 
+    // where the sun and the moon rest across the page, so ridges, grass, blossoms and water are lit from the same side
+    function skyLightX() {
+      return W < 768 ? W - 85 : W - Math.max(65, Math.min(110, Math.min(W, H) * 0.11)) * 2.2;
+    }
+
     // each ridge layer is painted once for night and once for day, then the two pictures fade
     var MTN_CACHE = [], MTN_CACHE_KEY = '';
     var MTN_CACHE_MARGIN = 80;
@@ -701,10 +706,30 @@
       ctx.fillRect(0, minY, MVW, H - minY);
       ctx.restore();
 
+      // the slopes nearest the sun or the moon catch its light, and the far ridges catch the most
+      var lightX = skyLightX() + (MVW - W) / 2, lightR = Math.max(W * 0.46, 260), near = 1 - i * 0.2;
+      var tone = t > 0.5 ? '255,236,190,' : '190,214,255,';
+      var slope = ctx.createRadialGradient(lightX, minY, 0, lightX, minY, lightR);
+      slope.addColorStop(0, 'rgba(' + tone + (t > 0.5 ? 0.2 : 0.22) * near + ')');
+      slope.addColorStop(0.45, 'rgba(' + tone + 0.08 * near + ')');
+      slope.addColorStop(1, 'rgba(' + tone + '0)');
+      ctx.fillStyle = slope;
+      ctx.fill();
+
       // lit rim that sharpens the crest
       ctx.strokeStyle = 'rgba(210,226,255,' + (0.28 + 0.12 * t) + ')';
       ctx.lineWidth = 1.15;
       ctx.stroke();
+      // the nearest crest carries firs, so only the three behind it get a bright edge
+      if (i < 3) {
+        var crest = ctx.createLinearGradient(lightX - lightR, 0, lightX + lightR, 0);
+        crest.addColorStop(0, 'rgba(' + tone + '0)');
+        crest.addColorStop(0.5, 'rgba(' + tone + 0.85 * near + ')');
+        crest.addColorStop(1, 'rgba(' + tone + '0)');
+        ctx.strokeStyle = crest;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
 
       // small firs stand in loose groups on the nearest crest, with bare stretches between them
       if (i === 3) {
@@ -862,10 +887,34 @@
     var MEADOW_GROUND = { cv: document.createElement('canvas'), w: 0, h: 0, s: 0, y0: 0 };
 
     // hills and the path do not sway, so they are painted once for the window size
+    // shade that seats the wall and the trees on the grass, painted into the still ground
+    function paintMeadowShade(c, bY, mH, trees) {
+      c.save();
+      c.globalCompositeOperation = 'source-atop';
+      var foot = c.createLinearGradient(0, bY - mH * 0.04, 0, bY + mH * 0.26);
+      foot.addColorStop(0, 'rgba(14,52,44,0.5)'); foot.addColorStop(0.4, 'rgba(14,52,44,0.2)'); foot.addColorStop(1, 'rgba(14,52,44,0)');
+      c.fillStyle = foot;
+      c.fillRect(0, bY - mH * 0.3, W, mH * 0.6);
+      if (trees) {
+        // soft shade under each canopy, leaning away from the sun
+        var narrow = W < 768 && H > W, reach = Math.min(W, H) * (narrow ? 0.34 : 0.4);
+        [[0.05, 1], [0.95, -1]].forEach(function (tr) {
+          var mx = tr[0] * W + tr[1] * reach * 0.42 - reach * 0.12, my = bY + mH * (narrow ? 0.72 : 0.6);
+          var pool = c.createRadialGradient(0, 0, 0, 0, 0, reach);
+          pool.addColorStop(0, 'rgba(12,54,40,0.34)'); pool.addColorStop(0.55, 'rgba(12,54,40,0.2)'); pool.addColorStop(1, 'rgba(12,54,40,0)');
+          c.save(); c.translate(mx, my); c.scale(1, 0.3); c.fillStyle = pool; c.fillRect(-reach, -reach, reach * 2, reach * 2); c.restore();
+        });
+      }
+      c.restore();
+    }
+
     function ensureMeadowGround() {
       var bY = H * (H > W ? 0.65 : 0.82), mH = H - bY;
       var y0 = Math.max(0, Math.floor(bY - mH * 0.4));
-      if (MEADOW_GROUND.w === W && MEADOW_GROUND.h === H && MEADOW_GROUND.s === S && MEADOW_GROUND.y0 === y0) return;
+      // light mode draws no trees, so its ground carries no tree shade
+      var trees = sceneQuality !== 'lite';
+      if (MEADOW_GROUND.w === W && MEADOW_GROUND.h === H && MEADOW_GROUND.s === S && MEADOW_GROUND.y0 === y0 && MEADOW_GROUND.trees === trees) return;
+      MEADOW_GROUND.trees = trees;
       fitBuffer(MEADOW_GROUND.cv, W, Math.max(1, Math.ceil(H - y0)));
       MEADOW_GROUND.w = W; MEADOW_GROUND.h = H; MEADOW_GROUND.s = S; MEADOW_GROUND.y0 = y0;
       var c = MEADOW_GROUND.cv.getContext('2d');
@@ -908,6 +957,7 @@
         c.beginPath(); c.moveTo(W / 2 - pwid / 2, py2); c.lineTo(W / 2 + pwid / 2, py2); c.stroke();
       }
       c.globalAlpha = 1;
+      paintMeadowShade(c, bY, mH, trees);
     }
 
     var GRASS_MID = GRASS.length >> 1;
@@ -1295,7 +1345,7 @@
           c.beginPath(); c.arc(ox, oy, r, 0, Math.PI * 2); c.fill();
           if (!low && r > 6 * s) {
             c.fillStyle = 'rgba(255,244,244,0.35)';
-            c.beginPath(); c.arc(ox - r * 0.25, oy - r * 0.3, r * 0.5, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.arc(ox + r * 0.25, oy - r * 0.3, r * 0.5, 0, Math.PI * 2); c.fill();
           }
         }
       }
@@ -1333,6 +1383,13 @@
         paintOn(c);
         c.translate(cx + CHERRY.ox, cy + CHERRY.oy);
         paintBlossoms(c, s, cl[0], cl[1]);
+        // each cluster is paler toward the sun and a deeper pink on its far side
+        var sunlit = c.createLinearGradient(-28 * s, 34 * s, 26 * s, -20 * s);
+        sunlit.addColorStop(0, 'rgba(222,96,140,0.3)'); sunlit.addColorStop(0.5, 'rgba(240,140,170,0)'); sunlit.addColorStop(1, 'rgba(255,248,226,0.42)');
+        c.globalCompositeOperation = 'source-atop';
+        c.fillStyle = sunlit;
+        c.fillRect(-CHERRY.ox, -CHERRY.oy, CHERRY.w, CHERRY.h);
+        c.globalCompositeOperation = 'source-over';
       });
     }
 
