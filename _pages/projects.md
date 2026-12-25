@@ -504,6 +504,24 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
 .book-container[hidden]{display:none!important;}
 
 
+/* Feeling Lucky: the whole front is one painted cover, drawn in the same ink as the fish in the game */
+.book-11{--gl-ink:#16325c;}
+.book-11 .front-cover{border-color:#16325c;background:#1b84db;}
+.book-11 .front-cover::before{z-index:2;}
+.book-11 .cover-content{padding:0;overflow:hidden;border-radius:inherit;}
+.book-11 .gl-cover{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;pointer-events:none;-webkit-user-drag:none;}
+.book-11 .cv-spine{z-index:3;}
+.book-11 .gl-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.book-11 .cover-back{position:absolute;inset:0;display:flex;flex-direction:column;background:linear-gradient(170deg,#0f4f86,#0a2f5c);border-radius:6px 14px 14px 6px;overflow:hidden;transform:scaleX(-1);opacity:0;pointer-events:none;}
+.book-11.book-container.is-open .cover-back{opacity:1;}
+.book-11.book-container.is-open .cover-content{opacity:0;}
+.book-11 .cover-back-graph{display:block;border-color:#e9c766;}
+.book-11 .gl-odds{display:block;width:100%;height:100%;}
+.book-11 .cover-back-tag{color:#e6f7ff!important;border-color:#8fd8f566;}
+.book-11 .inside-pages h4,body.an-day-mode .book-11 .inside-pages h4{color:var(--gl-ink)!important;-webkit-text-fill-color:var(--gl-ink)!important;}
+.book-11 .inside-pages p{text-wrap:balance;}
+.book-11 .gl-float{width:58px;height:58px;margin-bottom:2px;}
+.btn-story-lucky{background:linear-gradient(135deg,#0f86c9,#16325c)!important;}
 .book-9{--ss-ink:#241f19;--ss-soft:#3f3225;--ss-paper:#e0c99a;--ss-red:#9e3024;--ss-edge:#7a6038;--ss-han:"LXGW WenKai TC","Noto Serif TC",PMingLiU,serif;user-select:none;-webkit-user-select:none;}
 .book-9 svg{pointer-events:none;}
 .book-9 .front-cover{position:relative;background:var(--ss-paper) url("{{ '/assets/images/sand-stratagem-inkwash.webp' | relative_url }}?v=2") center bottom/cover no-repeat;border:1px solid var(--ss-edge);border-radius:2px 4px 4px 2px;box-shadow:4px 6px 18px #0007;}
@@ -1454,6 +1472,46 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
     <div class="shelf-ornament" aria-hidden="true">
       <div class="ornament-float"><svg class="ornament-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="2" y="2" width="60" height="60" rx="5" fill="#9e3024"/><path d="M21 13 L52 18 L43 26 L52 34 L21 36 Z" fill="#f1e7cc"/><line x1="21" y1="11" x2="21" y2="49" stroke="#f1e7cc" stroke-width="4.8" stroke-linecap="round"/><path d="M10 51 Q31 41 54 52" fill="none" stroke="#f1e7cc" stroke-width="4.8" stroke-linecap="round"/></svg></div>
       <span class="ornament-label">Command seal</span>
+    </div>
+  </div>
+<div class="book-container book-11" data-category="recreational" data-url="/gacha/" data-bg="linear-gradient(160deg,#0a2f5c,#1c7cc0,#7ecbf2)" data-title="Feeling Lucky">
+    <div class="book">
+      <div class="front-cover">
+        <div class="cover-content">
+          <img class="gl-cover" src="{{ '/assets/images/gacha-cover.webp' | relative_url }}?v=1" alt="" width="720" height="1180" draggable="false">
+          <span class="cv-spine">VOL · XI</span>
+          <h3 class="cv-title gl-title">Feeling Lucky</h3>
+        </div>
+        <div class="cover-back">
+          <div class="cover-back-graph">
+            <svg class="gl-odds" viewBox="0 0 176 138" role="img" aria-label="Chances: N 34%, HN 29%, R 22%, SR 12%, SSR 2.4%, UR 0.6%"><defs><linearGradient id="gl-ur" x1="0" x2="1"><stop offset="0" stop-color="#ff5b72"/><stop offset=".18" stop-color="#ff9a3c"/><stop offset=".34" stop-color="#ffd83c"/><stop offset=".5" stop-color="#47cf7c"/><stop offset=".67" stop-color="#3cbcf3"/><stop offset=".84" stop-color="#7d8bff"/><stop offset="1" stop-color="#d07cff"/></linearGradient></defs><g font-family="Cormorant Garamond,serif" font-size="12" font-weight="700"><text x="36" y="25" text-anchor="end" fill="#a9bccd">N</text><rect x="42" y="15" width="105.4" height="11" rx="1.5" fill="#a9bccd"/><text x="152.4" y="25" fill="#e6f7ff">34%</text><text x="36" y="45" text-anchor="end" fill="#4fd0b2">HN</text><rect x="42" y="35" width="89.9" height="11" rx="1.5" fill="#4fd0b2"/><text x="136.9" y="45" fill="#e6f7ff">29%</text><text x="36" y="65" text-anchor="end" fill="#58bdf6">R</text><rect x="42" y="55" width="68.2" height="11" rx="1.5" fill="#58bdf6"/><text x="115.2" y="65" fill="#e6f7ff">22%</text><text x="36" y="85" text-anchor="end" fill="#b892ff">SR</text><rect x="42" y="75" width="37.2" height="11" rx="1.5" fill="#b892ff"/><text x="84.2" y="85" fill="#e6f7ff">12%</text><text x="36" y="105" text-anchor="end" fill="#ffc44d">SSR</text><rect x="42" y="95" width="7.4" height="11" rx="1.5" fill="#ffc44d"/><text x="54.4" y="105" fill="#e6f7ff">2.4%</text><text x="36" y="125" text-anchor="end" fill="url(#gl-ur)">UR</text><rect x="42" y="115" width="1.9" height="11" rx="1.5" fill="url(#gl-ur)"/><text x="48.9" y="125" fill="#e6f7ff">0.6%</text></g></svg>
+          </div>
+          <div class="cover-back-tags">
+            <span class="cover-back-tag">WebGL</span><span class="cover-back-tag">Canvas 2D</span>
+            <span class="cover-back-tag">Web Audio</span><span class="cover-back-tag">JavaScript</span>
+            <span class="cover-back-tag">1,000 cards</span><span class="cover-back-tag">Free diamonds</span>
+          </div>
+          {% include letters/project-link.html project='Feeling Lucky' %}
+        </div>
+      </div>
+      <div class="inside-pages">
+        <svg class="gl-float" viewBox="0 0 64 64" fill="none" stroke="#16325c" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M32 3v11M32 50v11" stroke-width="3"/><path d="M14 32a18 18 0 0 1 36 0Z" fill="#ff5f8f"/><path d="M50 32a18 18 0 0 1-36 0Z" fill="#fff"/><path d="M21 27c1-5 4-8 8-9" stroke="#fff" stroke-width="2.6"/></svg>
+        <h4>Feeling Lucky</h4>
+        <p>Fish for one of 1,000 cards. The odds are real, and most of the sea is garbage.</p>
+        <a class="btn-view-story btn-story-lucky" href="/gacha/">✦ Try Your Luck</a>
+      </div>
+    </div>
+    <div class="shelf-ornament">
+      <div class="ornament-float">
+        <svg class="ornament-icon" viewBox="0 0 90 130" fill="none" aria-hidden="true">
+          <ellipse cx="45" cy="120" rx="20" ry="3.5" fill="rgba(0,0,0,.35)"/>
+          <path d="M28 116h34l-6-9H34Z" fill="url(#orn-brass)" stroke="rgba(201,162,39,.7)" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M45 107V88M45 12v16" stroke="url(#orn-brass)" stroke-width="4" stroke-linecap="round"/><path d="M45 12v16M45 88v18" stroke="#c9a227" stroke-width="3" stroke-linecap="round"/>
+          <path d="M15 58a30 30 0 0 1 60 0Z" fill="#e8527e"/><path d="M75 58a30 30 0 0 1-60 0Z" fill="#fdf6e6"/><path d="M15 58h60" stroke="#c9a227" stroke-width="4"/><circle cx="45" cy="58" r="30" stroke="#8a6414" stroke-width="1.4"/>
+          <path class="orn-glint" d="M24 50Q28 38 39 34" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
+        </svg>
+      </div>
+      <span class="ornament-label">Lucky float</span>
     </div>
   </div>
 </div>

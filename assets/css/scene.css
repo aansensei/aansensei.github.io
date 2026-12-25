@@ -861,6 +861,17 @@
     display: none !important;
   }
 
+  /* the quiet way into the gacha, just above the copyright line */
+  .footer-lucky { margin: 0; text-align: center; }
+  .footer-lucky a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; z-index: 0; font: italic 600 1rem 'Cormorant Garamond', serif; color: #fbe9b7; text-decoration: underline dotted 1px; text-underline-offset: 4px; }
+  .footer-lucky a::before { content: ""; position: absolute; inset: 7px 0; z-index: -1; border-radius: 999px; background: rgba(6, 4, 25, .6); }
+  body.an-day-mode .footer-lucky a { color: #0d4a3c; }
+  body.an-day-mode .footer-lucky a::before { background: rgba(255, 255, 255, .78); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .footer-lucky a:hover { animation: lucky-bob .5s ease-in-out infinite alternate; }
+  }
+  @keyframes lucky-bob { from { transform: translateY(1px) rotate(-1.5deg); } to { transform: translateY(-3px) rotate(1.5deg); } }
+
   /* the copyright line sits on a small frosted plate, so it stays readable over the scene behind the page */
   .page__footer::after {
     content: "✦  © 2026 Cao Thien An Nguyen  ✦";
