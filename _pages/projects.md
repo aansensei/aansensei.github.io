@@ -504,7 +504,7 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
 .book-container[hidden]{display:none!important;}
 
 
-/* Feeling Lucky: the whole front is one painted cover, drawn in the same ink as the fish in the game */
+/* Try Catch: the whole front is one painted cover, drawn in the same ink as the fish in the game */
 .book-11{--gl-ink:#16325c;}
 .book-11 .front-cover{border-color:#16325c;background:#1b84db;}
 .book-11 .front-cover::before{z-index:2;}
@@ -1474,13 +1474,13 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
       <span class="ornament-label">Command seal</span>
     </div>
   </div>
-<div class="book-container book-11" data-category="recreational" data-url="/gacha/" data-bg="linear-gradient(160deg,#0a2f5c,#1c7cc0,#7ecbf2)" data-title="Feeling Lucky">
+<div class="book-container book-11" data-category="recreational" data-url="/gacha/" data-bg="linear-gradient(160deg,#0a2f5c,#1c7cc0,#7ecbf2)" data-title="Try Catch">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
-          <img class="gl-cover" src="{{ '/assets/images/gacha-cover.webp' | relative_url }}?v=2" alt="" width="720" height="1180" draggable="false">
+          <img class="gl-cover" src="{{ '/assets/images/gacha-cover.webp' | relative_url }}?v=3" alt="" width="720" height="1180" draggable="false">
           <span class="cv-spine">VOL · XI</span>
-          <h3 class="cv-title gl-title">Feeling Lucky</h3>
+          <h3 class="cv-title gl-title">Try Catch</h3>
         </div>
         <div class="cover-back">
           <div class="cover-back-graph">
@@ -1491,14 +1491,14 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
             <span class="cover-back-tag">Web Audio</span><span class="cover-back-tag">JavaScript</span>
             <span class="cover-back-tag">1,000 cards</span><span class="cover-back-tag">Free diamonds</span>
           </div>
-          {% include letters/project-link.html project='Feeling Lucky' %}
+          {% include letters/project-link.html project='Try Catch' %}
         </div>
       </div>
       <div class="inside-pages">
         <svg class="gl-float" viewBox="0 0 64 64" fill="none" stroke="#16325c" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M32 3v11M32 50v11" stroke-width="3"/><path d="M14 32a18 18 0 0 1 36 0Z" fill="#ff5f8f"/><path d="M50 32a18 18 0 0 1-36 0Z" fill="#fff"/><path d="M21 27c1-5 4-8 8-9" stroke="#fff" stroke-width="2.6"/></svg>
-        <h4>Feeling Lucky</h4>
-        <p>Fish for one of 1,000 cards. The odds are real, and most of the sea is garbage.</p>
-        <a class="btn-view-story btn-story-lucky" href="/gacha/">✦ Try Your Luck</a>
+        <h4>Try Catch</h4>
+        <p>A gacha you play by fishing. 1,000 cards, real odds, and most of the sea is garbage.</p>
+        <a class="btn-view-story btn-story-lucky" href="/gacha/">✦ Cast a Line</a>
       </div>
     </div>
     <div class="shelf-ornament">
