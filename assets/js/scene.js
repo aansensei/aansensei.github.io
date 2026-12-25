@@ -1302,7 +1302,8 @@
     }
 
     function cherryScale() {
-      if (W < 768 && H > W) return 0.55;
+      // on an upright phone the blossoms grow with the trunk, measured on a 402 px wide screen
+      if (W < 768 && H > W) return Math.min(1, 0.65 * W / 402);
       return Math.max(W / 1280, W < 768 ? 0.7 : 0.4);
     }
 
@@ -1416,7 +1417,7 @@
         drawBranch(endX, endY, len * (0.7 + prand(seed + 6) * 0.1), angle + 0.4 + prand(seed + 7) * 0.2, depth - 1, seed * 1.2 + 2, shockValue);
       }
 
-      var scale = Math.min(W, H) * (narrow ? 0.15 : 0.22);
+      var scale = Math.min(W, H) * (narrow ? 0.178 : 0.22);
       var lean = narrow ? -0.18 : 0.3;
       drawTree(W * 0.05, -0.1, -Math.PI / 2 + lean, 100, treeLeftShock);
       drawTree(W * 0.95, 0.1, -Math.PI / 2 - lean, 200, treeRightShock);
