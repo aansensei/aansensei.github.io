@@ -22,7 +22,7 @@ body .lab-door-wrap .lab-door-title{font-family:'Cormorant Garamond',serif;font-
 @media (prefers-reduced-motion:reduce){.lab-door::after{display:none;}.lab-door-live{display:none;}.lab-door-still{display:inline;}}
 .lab-door-wrap.home-lab{margin:2.5rem 0 0;}
 
-.lab-door-wrap.write-door{clear:both;margin:40px 0 0}
+.lab-door-wrap.write-door{flex-direction:column;clear:both;margin:40px 0 0}
 .lab-door-wrap.write-door.in-grid{margin:0;grid-column:2;order:99}
 @media(max-width:1024px){.lab-door-wrap.write-door.in-grid{grid-column:1/-1}}
 body .lab-door-wrap.write-door a.lab-door{--door-face:rgba(8,6,28,.88)}
