@@ -142,9 +142,30 @@
       });
     }
 
-    // flowers, grass and vines lean away from the pointer, so the scene keeps its position
+    // flowers, grass, vines and cherry branches respond to the pointer and release when a touch ends or cancels
     var cX = -1000, cY = -1000, cMovedAt = -1000;
-    document.addEventListener('mousemove', function (ev) { cX = ev.clientX; cY = ev.clientY; cMovedAt = activeTime; });
+    var lastTouchEnd = -1e9, lastPointerType = 'mouse', touchScrolls = false;
+    function releasePointer() { lastTouchEnd = performance.now(); cX = -1000; cY = -1000; }
+    document.addEventListener('pointerdown', function (ev) { lastPointerType = ev.pointerType || 'mouse'; }, { passive: true });
+    document.addEventListener('mousemove', function (ev) {
+      if (performance.now() - lastTouchEnd < 500) return;
+      cX = ev.clientX; cY = ev.clientY; cMovedAt = activeTime;
+    });
+    document.addEventListener('touchstart', function (ev) {
+      if (!ev.touches || !ev.touches.length) return;
+      touchScrolls = false;
+      cX = ev.touches[0].clientX; cY = ev.touches[0].clientY; cMovedAt = activeTime;
+    }, { passive: true });
+    document.addEventListener('touchmove', function (ev) {
+      if (!ev.touches || !ev.touches.length) return;
+      cX = ev.touches[0].clientX; cY = ev.touches[0].clientY; cMovedAt = activeTime;
+    }, { passive: true });
+    document.addEventListener('touchend', function (ev) {
+      if (!ev.touches || !ev.touches.length) releasePointer();
+    }, { passive: true });
+    document.addEventListener('touchcancel', releasePointer, { passive: true });
+    // the browser cancels the pointer when a finger starts to scroll the page: the trees still follow it, the grass rests to keep scrolling light
+    document.addEventListener('pointercancel', function () { touchScrolls = true; releasePointer(); }, { passive: true });
 
     var bg = document.createElement('canvas'); bg.id = 'an-bg'; document.body.prepend(bg);
     // the sky gradient covers every pixel, so the canvas is opaque and the browser skips blending it with the page
@@ -343,7 +364,6 @@
 
 {% include head/scene-fireworks.html %}
 
-    var treeLeftShock = 0, treeRightShock = 0;
     var SHIP_SMOKE = [];
     var SHIP_WIND = [];
     var shipBaseX = -300;
@@ -353,13 +373,26 @@
         var isDay = themeT > 0.5;
         var clickedTree = false;
 
-        if (isDay && sceneQuality !== 'lite' && casA > 0.4 && ev.clientY > H * 0.4) {
-          if (ev.clientX < W * 0.3) {
-            treeLeftShock = 2.0; clickedTree = true;
-            spawnPetalBurst(W * 0.15, H * 0.8);
-          } else if (ev.clientX > W * 0.7) {
-            treeRightShock = 2.0; clickedTree = true;
-            spawnPetalBurst(W * 0.85, H * 0.8);
+        if (isDay && sceneQuality !== 'lite' && casA > 0.4) {
+          var slack = (lastPointerType === 'touch' || lastPointerType === 'pen' || isTouch) ? 24 : 12;
+          var treeHit = hitTestCherryTrees(ev.clientX, ev.clientY, slack);
+          if (treeHit) {
+            clickedTree = true;
+            var reduced = isReducedMotion();
+            if (!reduced) {
+              var pushDir = ev.clientX >= treeHit.csx ? -1 : 1;
+              if (treeHit.kind === 'trunk') {
+                addTreeImpulse(treeHit.treeIdx, treeHit.lx, treeHit.ly, true, 0.95, 0, treeHit.treeIdx === 0 ? 1 : -1, 0.15);
+              } else {
+                addTreeImpulse(treeHit.treeIdx, treeHit.lx, treeHit.ly, false, 1.0, 0, pushDir, 0.35);
+              }
+            }
+            if (treeHit.kind === 'trunk') {
+              spawnCrownPetals(treeHit.treeIdx, reduced ? 8 : 30, false, 1);
+            } else {
+              var pCount = reduced ? (4 + Math.floor(Math.random() * 3)) : (10 + Math.floor(Math.random() * 9));
+              spawnClusterPetals(treeHit, pCount);
+            }
           }
         }
 
@@ -393,9 +426,18 @@
       }
     });
 
+    function maxLoosePetals() { return (isTouch || W < 768) ? 70 : 120; }
+    function countLoosePetals() {
+      var n = 0;
+      for (var i = 0; i < FF.length; i++) if (FF[i].type === 'petal') n++;
+      return n;
+    }
+
     function spawnPetalBurst(cx, cy) {
       if (sceneQuality === 'lite') return;
-      for (var k = 0; k < 45; k++) {
+      var room = maxLoosePetals() - countLoosePetals();
+      var count = Math.min(45, room);
+      for (var k = 0; k < count; k++) {
         var angle = Math.random() * Math.PI * 2;
         var speed = Math.random() * 0.01 + 0.008;
         FF.push({
@@ -409,6 +451,8 @@
           sp: Math.random() * 2 + 1,
           isTemp: true,
           type: 'petal',
+          age: 0,
+          maxAge: 4.5 + Math.random() * 2.5,
           rotX: Math.random() * Math.PI * 2,
           rotSpd: (Math.random() - 0.5) * 0.2,
           swayPhase: Math.random() * Math.PI * 2,
@@ -436,6 +480,10 @@
           f.x += f.vx * frameScale; f.y += f.vy * frameScale;
           var sway = Math.sin(nt * (f.swaySpd || 2) + (f.swayPhase || 0)) * 0.0008;
           f.x += sway * frameScale; f.rotX = (f.rotX || 0) + (f.rotSpd || 0.05) * frameScale;
+          if (f.maxAge) {
+            f.age = (f.age || 0) + frameScale / 60;
+            if (f.age >= f.maxAge) { FF.splice(i, 1); continue; }
+          }
         } else {
           f.x += (f.vx + Math.sin(nt * f.sp + f.ph) * 0.0002) * frameScale;
           f.y += (f.vy + Math.cos(nt * f.sp * 0.8 + f.ph) * 0.0001) * frameScale;
@@ -485,7 +533,9 @@
 
         if (aDay > 0) {
           if (f.type === 'petal') {
-            var petalAlpha = aDay * (f.isTemp ? Math.min(1, (1 - f.y) * 4) : 1);
+            var lifeFade = f.maxAge ? Math.max(0, Math.min(1, (f.maxAge - f.age) / 1.0)) : 1;
+            var edgeFade = Math.min(1, (1 - f.y) * 4, Math.min(f.x, 1 - f.x) * 12);
+            var petalAlpha = aDay * (f.isTemp ? Math.max(0, Math.min(lifeFade, edgeFade)) : 1);
             var flip = Math.cos(f.rotX);
             ctx.fillStyle = 'rgba(255, 182, 193, ' + petalAlpha + ')';
             ctx.save(); ctx.translate(px, py); ctx.rotate(nt * f.sp * 2 + f.ph); ctx.scale(1, flip);
@@ -1055,7 +1105,7 @@
 
     // checks whether the pointer is close enough to bend any grass blade or flower
     function meadowPointerNear(bY, mH) {
-      if (cY <= H * 0.5) return false;
+      if (touchScrolls || cY <= H * 0.5) return false;
       if (cX < -110 || cX > W + 110) return false;
       var maxGrassY = bY + mH * 0.96 + 90;
       var maxFlowerY = bY + mH * 0.88 + 110;
@@ -1393,6 +1443,186 @@
       });
     }
 
+    var TREE_MAX_IMPULSES = 6;
+    var TREE_MAX_ENERGY = 1.8;
+    var TREE_STATE = [
+      { nodes: [], count: 0, impulses: [], offX: [], offY: [], s: 1 },
+      { nodes: [], count: 0, impulses: [], offX: [], offY: [], s: 1 }
+    ];
+    var treeFullyInViewAt = -1;
+    var treeGustDone = false;
+
+    function isReducedMotion() {
+      return !!(reduceMotionQuery && reduceMotionQuery.matches);
+    }
+
+    function clearTreeMotion() {
+      for (var ti = 0; ti < TREE_STATE.length; ti++) {
+        var ts = TREE_STATE[ti];
+        ts.impulses.length = 0;
+        for (var i = 0; i < ts.offX.length; i++) { ts.offX[i] = 0; ts.offY[i] = 0; }
+      }
+    }
+
+    function pointToSegDist2(px, py, x0, y0, x1, y1) {
+      var vx = x1 - x0, vy = y1 - y0;
+      var len2 = vx * vx + vy * vy;
+      var u = len2 > 0 ? ((px - x0) * vx + (py - y0) * vy) / len2 : 0;
+      if (u < 0) u = 0; else if (u > 1) u = 1;
+      var dx = px - (x0 + u * vx), dy = py - (y0 + u * vy);
+      return dx * dx + dy * dy;
+    }
+
+    // tests a screen point against the drawn blossom clusters first, then trunk and limbs
+    function hitTestCherryTrees(px, py, slack) {
+      if (themeT <= 0.5 || sceneQuality === 'lite' || casA <= 0.4) return null;
+      var best = null, bestD2 = Infinity;
+      for (var ti = 0; ti < 2; ti++) {
+        var ts = TREE_STATE[ti];
+        for (var i = 0; i < ts.count; i++) {
+          var nd = ts.nodes[i];
+          if (nd.depth > 3) continue;
+          var r = nd.cr + slack;
+          var dx = px - nd.csx, dy = py - nd.csy, d2 = dx * dx + dy * dy;
+          if (d2 <= r * r && d2 < bestD2) {
+            bestD2 = d2;
+            best = { treeIdx: ti, kind: 'cluster', lx: nd.lx, ly: nd.ly, csx: nd.csx, csy: nd.csy, cr: nd.cr, s: ts.s };
+          }
+        }
+      }
+      if (best) return best;
+      for (var ti2 = 0; ti2 < 2; ti2++) {
+        var ts2 = TREE_STATE[ti2];
+        for (var j = 0; j < ts2.count; j++) {
+          var seg = ts2.nodes[j];
+          if (seg.depth <= 3) continue;
+          var sr = seg.halfW + slack;
+          var sd2 = pointToSegDist2(px, py, seg.sx0, seg.sy0, seg.sx1, seg.sy1);
+          if (sd2 <= sr * sr && sd2 < bestD2) {
+            bestD2 = sd2;
+            best = {
+              treeIdx: ti2,
+              kind: seg.depth >= 5 ? 'trunk' : 'branch',
+              lx: seg.lx, ly: seg.ly,
+              csx: seg.sx1, csy: seg.sy1,
+              cr: seg.halfW, s: ts2.s
+            };
+          }
+        }
+      }
+      return best;
+    }
+
+    // queues a damped wave impulse with bounded buildup so fast presses stay gentle
+    function addTreeImpulse(treeIdx, lx, ly, isTrunk, ampScale, startDelay, dirX, dirY) {
+      var ts = TREE_STATE[treeIdx];
+      if (!ts) return;
+      var activePower = 0;
+      for (var i = 0; i < ts.impulses.length; i++) {
+        var im = ts.impulses[i];
+        activePower += im.amp * Math.exp(-Math.max(0, im.age - im.startDelay) * 2.8);
+      }
+      var amp = Math.min(ampScale, Math.max(0.08, (TREE_MAX_ENERGY - activePower) * 0.72));
+      if (activePower >= TREE_MAX_ENERGY * 0.92 && ts.impulses.length >= TREE_MAX_IMPULSES) {
+        return;
+      }
+      if (ts.impulses.length >= TREE_MAX_IMPULSES) {
+        var oldestIdx = 0;
+        for (var j = 1; j < ts.impulses.length; j++) {
+          if (ts.impulses[j].age > ts.impulses[oldestIdx].age) oldestIdx = j;
+        }
+        ts.impulses.splice(oldestIdx, 1);
+      }
+      ts.impulses.push({
+        lx: lx, ly: ly, isTrunk: isTrunk,
+        amp: amp, age: 0, startDelay: startDelay,
+        dirX: dirX, dirY: dirY
+      });
+    }
+
+    function pushPetal(px, py, vx, vy, r, ph, sp, rotX, rotSpd, swayPhase, swaySpd, maxAge) {
+      var sx = Math.max(4, Math.min(W - 4, px));
+      var sy = Math.max(4, Math.min(H - 12, py));
+      FF.push({
+        x: sx / W, y: sy / H, vx: vx, vy: vy, r: r, hue: 330,
+        ph: ph, sp: sp, isTemp: true, type: 'petal',
+        age: 0, maxAge: maxAge,
+        rotX: rotX, rotSpd: rotSpd, swayPhase: swayPhase, swaySpd: swaySpd
+      });
+    }
+
+    function spawnClusterPetals(hit, count) {
+      if (sceneQuality === 'lite') return;
+      var room = maxLoosePetals() - countLoosePetals();
+      var n = Math.min(room, count);
+      for (var k = 0; k < n; k++) {
+        var ox = (Math.random() - 0.5) * 52 * hit.s;
+        var oy = (Math.random() - 0.5) * 44 * hit.s;
+        var drift = (Math.random() - 0.5) * 0.0022 + 0.0008;
+        pushPetal(
+          hit.csx + ox, hit.csy + oy,
+          drift, 0.001 + Math.random() * 0.0022,
+          Math.random() * 1.8 + 1.3,
+          Math.random() * Math.PI * 2,
+          Math.random() * 1.6 + 0.8,
+          Math.random() * Math.PI * 2,
+          (Math.random() - 0.5) * 0.16,
+          Math.random() * Math.PI * 2,
+          Math.random() * 1.8 + 1.0,
+          4.5 + Math.random() * 2.5
+        );
+      }
+    }
+
+    // deterministic true uses prand so the initial gust never shifts Math.random calls
+    function spawnCrownPetals(treeIdx, count, deterministic, seedBase) {
+      if (sceneQuality === 'lite') return;
+      var ts = TREE_STATE[treeIdx];
+      if (!ts || !ts.count) return;
+      var room = maxLoosePetals() - countLoosePetals();
+      var n = Math.min(room, count);
+      if (n <= 0) return;
+      var clusters = [];
+      var allClusters = [];
+      for (var i = 0; i < ts.count; i++) {
+        var cnd = ts.nodes[i];
+        if (cnd.depth > 3) continue;
+        allClusters.push(cnd);
+        if (cnd.csx >= 4 && cnd.csx <= W - 4 && cnd.csy >= 4 && cnd.csy <= H - 8) {
+          clusters.push(cnd);
+        }
+      }
+      if (!clusters.length) clusters = allClusters;
+      if (!clusters.length) return;
+      for (var k = 0; k < n; k++) {
+        var sb = seedBase + k * 7.31;
+        var r1 = deterministic ? prand(sb) : Math.random();
+        var r2 = deterministic ? prand(sb + 1.1) : Math.random();
+        var r3 = deterministic ? prand(sb + 2.2) : Math.random();
+        var r4 = deterministic ? prand(sb + 3.3) : Math.random();
+        var r5 = deterministic ? prand(sb + 4.4) : Math.random();
+        var r6 = deterministic ? prand(sb + 5.5) : Math.random();
+        var r7 = deterministic ? prand(sb + 6.6) : Math.random();
+        var r8 = deterministic ? prand(sb + 7.7) : Math.random();
+        var cl = clusters[Math.floor(r1 * clusters.length)];
+        var ox = (r2 - 0.5) * 44 * ts.s;
+        var oy = (r3 - 0.5) * 36 * ts.s;
+        pushPetal(
+          cl.csx + ox, cl.csy + oy,
+          (r4 - 0.5) * 0.002 + (deterministic ? 0.0014 : 0.0006),
+          0.001 + r5 * 0.002,
+          r6 * 1.8 + 1.3,
+          r7 * Math.PI * 2,
+          r8 * 1.5 + 0.8,
+          r2 * Math.PI * 2,
+          (r3 - 0.5) * 0.16,
+          r4 * Math.PI * 2,
+          r5 * 1.8 + 1.0,
+          4.5 + r6 * 2.5
+        );
+      }
+    }
+
     var bendX = 0, bendY = 0, bend = 0;
     function drawCherryBlossomTrees(a, t) {
       if (t < 0.01) return;
@@ -1402,6 +1632,36 @@
       var narrow = W < 768 && H > W;
       var s = cherryScale();
       var baseA = a * t, blosA = baseA * t;
+      var reduced = isReducedMotion();
+
+      // one soft gust passes through both trees once per page load after they stay fully in view
+      if (!treeGustDone) {
+        if (reduced) {
+          treeGustDone = true;
+        } else if (casA >= 0.99 && themeT > 0.99 && TREE_STATE[0].count > 0 && TREE_STATE[1].count > 0) {
+          if (treeFullyInViewAt < 0) treeFullyInViewAt = activeTime;
+          else if (activeTime - treeFullyInViewAt >= 5200) {
+            treeGustDone = true;
+            addTreeImpulse(0, 0, -120 * s, true, 0.65, 0, 1, 0.15);
+            addTreeImpulse(1, 0, -120 * s, true, 0.65, 0.22, 1, 0.15);
+            spawnCrownPetals(0, 4, true, 301);
+            spawnCrownPetals(1, 3, true, 507);
+          }
+        } else if (casA < 0.99) {
+          treeFullyInViewAt = -1;
+        }
+      }
+
+      // advance active spring wave impulses and retire settled ones
+      var dtSec = frameScale / 60;
+      for (var ti = 0; ti < 2; ti++) {
+        var imps = TREE_STATE[ti].impulses;
+        for (var ii = imps.length - 1; ii >= 0; ii--) {
+          imps[ii].age += dtSec;
+          if (imps[ii].age > imps[ii].startDelay + 2.1) imps.splice(ii, 1);
+        }
+      }
+
       // the branches follow the pointer with a short delay, so they lean away and swing back without a jolt
       var nearTrees = cY > H * 0.4, follow = 1 - Math.pow(0.86, frameScale);
       if (nearTrees) {
@@ -1410,31 +1670,80 @@
       }
       bend += ((nearTrees ? 1 : 0) - bend) * follow;
       var checkPtr = bend > 0.01;
+      var petalRoom = checkPtr ? maxLoosePetals() - countLoosePetals() : 0;
 
-      var shockDecay = Math.pow(0.92, frameScale);
-      treeLeftShock *= shockDecay; treeRightShock *= shockDecay;
       ctx.lineCap = 'round';
 
       // each tree is drawn from its own root, so the pointer is turned into that tree's coordinates
       var ptrX = 0, ptrY = 0, rootX = 0, rootCos = 1, rootSin = 0, canShed = false;
-      function drawTree(x, turn, angle, seed, shockValue) {
+      var curTree = null, curNodeIdx = 0;
+      var waveSpeed = 420 * s, waveFalloff = 170 * s, trunkSpeed = 560 * s, maxNodeOff = 16 * Math.max(s, 0.85), maxStep = 3.0 * frameScale;
+      var clusterRadius = 32 * s;
+      // a small tree on a phone answers a press with nearly the same reach as a large one
+      var give = Math.max(s * 1.5, 1.7);
+      function drawTree(treeIdx, x, turn, angle, seed) {
+        curTree = TREE_STATE[treeIdx];
+        curTree.s = s;
+        curTree.count = 0;
+        curNodeIdx = 0;
         rootX = x; rootCos = Math.cos(turn); rootSin = Math.sin(turn);
         var rx = bendX - x, ry = bendY - H;
         ptrX = rx * rootCos + ry * rootSin; ptrY = ry * rootCos - rx * rootSin;
-        canShed = activeTime - cMovedAt < 250;
+        canShed = activeTime - cMovedAt < 250 && petalRoom > 0;
         ctx.save(); ctx.translate(x, H); ctx.rotate(turn);
-        drawBranch(0, 0, scale, angle, 6, seed, shockValue);
+        drawBranch(0, 0, scale, angle, 6, seed);
         ctx.restore();
       }
 
-      function drawBranch(startX, startY, len, angle, depth, seed, shockValue) {
+      function drawBranch(startX, startY, len, angle, depth, seed) {
         if (depth === 0) return;
+        var ni = curNodeIdx++;
         var endX = startX + Math.cos(angle) * len, endY = startY + Math.sin(angle) * len;
         var swayX = Math.sin(nt * 1.5 + depth) * (depth < 3 ? 8 * s : 2 * s);
         var swayY = Math.cos(nt * 1.2 + depth * 0.8) * (depth < 3 ? 4 * s : 1 * s);
 
-        if (shockValue > 0.01) {
-          swayX += Math.sin(nt * 25 + depth) * shockValue * 15 * s; swayY += Math.cos(nt * 20 + depth) * shockValue * 5 * s;
+        var imps = curTree.impulses;
+        if (imps.length > 0 && !reduced) {
+          var wx = 0, wy = 0;
+          for (var ii = 0; ii < imps.length; ii++) {
+            var im = imps[ii];
+            var u, atten, env, dw;
+            if (im.isTrunk) {
+              var hAbove = Math.max(0, -endY);
+              u = im.age - (im.startDelay + hAbove / trunkSpeed);
+              if (u <= 0) continue;
+              atten = 0.25 + 0.75 * Math.min(1, hAbove / (160 * s));
+              env = Math.sin(u * 7.5) * Math.exp(-u * 3.0) * Math.min(1, u * 10);
+              dw = depth <= 3 ? 0.28 : depth === 4 ? 0.22 : depth === 5 ? 0.16 : 0.10;
+              wx += im.dirX * im.amp * 16 * give * atten * env * dw;
+              wy += im.dirY * im.amp * 4 * give * atten * env * dw;
+            } else {
+              var ddx = endX - im.lx, ddy = endY - im.ly;
+              var wDist = Math.sqrt(ddx * ddx + ddy * ddy);
+              u = im.age - (im.startDelay + wDist / waveSpeed);
+              if (u <= 0) continue;
+              atten = Math.exp(-wDist / waveFalloff);
+              env = Math.sin(u * 15) * Math.exp(-u * 3.8) * Math.min(1, u * 16);
+              dw = depth <= 3 ? 0.45 : depth === 4 ? 0.30 : depth === 5 ? 0.16 : 0.08;
+              wx += im.dirX * im.amp * 14 * give * atten * env * dw;
+              wy += im.dirY * im.amp * 6 * give * atten * env * dw;
+            }
+          }
+          wx = wx / (1 + Math.abs(wx) / maxNodeOff);
+          wy = wy / (1 + Math.abs(wy) / maxNodeOff);
+          var pox = curTree.offX[ni] || 0, poy = curTree.offY[ni] || 0;
+          var dxStep = wx - pox, dyStep = wy - poy;
+          var stepLen = Math.sqrt(dxStep * dxStep + dyStep * dyStep);
+          if (stepLen > maxStep) {
+            var inv = maxStep / stepLen;
+            wx = pox + dxStep * inv;
+            wy = poy + dyStep * inv;
+          }
+          curTree.offX[ni] = wx;
+          curTree.offY[ni] = wy;
+          swayX += wx; swayY += wy;
+        } else if (curTree.offX[ni] || curTree.offY[ni]) {
+          curTree.offX[ni] = 0; curTree.offY[ni] = 0;
         }
         endX += swayX; endY += swayY;
 
@@ -1449,14 +1758,35 @@
             // a moving pointer shakes loose at most one petal per tree in a frame
             if (canShed && depth <= 3 && Math.random() < 0.03 * force * frameScale) {
               canShed = false;
-              FF.push({
-                x: (rootX + endX * rootCos - endY * rootSin) / W, y: (H + endX * rootSin + endY * rootCos) / H, vx: (Math.random() - 0.5) * 0.003, vy: Math.random() * 0.002 + 0.001,
-                r: Math.random() * 1.5 + 1.2, hue: 330, ph: Math.random() * Math.PI * 2, sp: Math.random() * 2 + 1, isTemp: true,
-                type: 'petal', rotX: Math.random() * Math.PI * 2, rotSpd: (Math.random() - 0.5) * 0.2, swayPhase: Math.random() * Math.PI * 2, swaySpd: Math.random() * 2 + 1
-              });
+              petalRoom--;
+              pushPetal(
+                rootX + endX * rootCos - endY * rootSin,
+                H + endX * rootSin + endY * rootCos,
+                (Math.random() - 0.5) * 0.003, Math.random() * 0.002 + 0.001,
+                Math.random() * 1.5 + 1.2,
+                Math.random() * Math.PI * 2, Math.random() * 2 + 1,
+                Math.random() * Math.PI * 2, (Math.random() - 0.5) * 0.2,
+                Math.random() * Math.PI * 2, Math.random() * 2 + 1,
+                4.5 + Math.random() * 2.5
+              );
             }
           }
         }
+
+        // record drawn branch and blossom coordinates for hit testing
+        var sx0 = rootX + startX * rootCos - startY * rootSin;
+        var sy0 = H + startX * rootSin + startY * rootCos;
+        var sx1 = rootX + endX * rootCos - endY * rootSin;
+        var sy1 = H + endX * rootSin + endY * rootCos;
+        var cly = endY + 14 * s;
+        var csx = rootX + endX * rootCos - cly * rootSin;
+        var csy = H + endX * rootSin + cly * rootCos;
+        var rec = curTree.nodes[ni];
+        if (!rec) rec = curTree.nodes[ni] = {};
+        rec.sx0 = sx0; rec.sy0 = sy0; rec.sx1 = sx1; rec.sy1 = sy1;
+        rec.csx = csx; rec.csy = csy; rec.lx = endX; rec.ly = endY;
+        rec.depth = depth; rec.cr = clusterRadius; rec.halfW = depth * 1.25 * s;
+        curTree.count = ni + 1;
 
         // Branches
         ctx.strokeStyle = CHERRY_STROKE[depth];
@@ -1470,14 +1800,14 @@
           ctx.globalAlpha = baseA;
         }
 
-        drawBranch(endX, endY, len * (0.7 + prand(seed + 4) * 0.1), angle - 0.4 - prand(seed + 5) * 0.2, depth - 1, seed * 1.1 + 1, shockValue);
-        drawBranch(endX, endY, len * (0.7 + prand(seed + 6) * 0.1), angle + 0.4 + prand(seed + 7) * 0.2, depth - 1, seed * 1.2 + 2, shockValue);
+        drawBranch(endX, endY, len * (0.7 + prand(seed + 4) * 0.1), angle - 0.4 - prand(seed + 5) * 0.2, depth - 1, seed * 1.1 + 1);
+        drawBranch(endX, endY, len * (0.7 + prand(seed + 6) * 0.1), angle + 0.4 + prand(seed + 7) * 0.2, depth - 1, seed * 1.2 + 2);
       }
 
       var scale = Math.min(W, H) * (narrow ? 0.178 : 0.22);
       var lean = narrow ? -0.18 : 0.3;
-      drawTree(W * 0.05, -0.1, -Math.PI / 2 + lean, 100, treeLeftShock);
-      drawTree(W * 0.95, 0.1, -Math.PI / 2 - lean, 200, treeRightShock);
+      drawTree(0, W * 0.05, -0.1, -Math.PI / 2 + lean, 100);
+      drawTree(1, W * 0.95, 0.1, -Math.PI / 2 - lean, 200);
       ctx.restore();
     }
 
@@ -2203,7 +2533,7 @@
 
       if (casA <= 0) {
         // nothing below the castle is simulated off screen, so drop whatever a click left behind
-        treeLeftShock = 0; treeRightShock = 0;
+        clearTreeMotion();
         for (var fi = FF.length - 1; fi >= 0; fi--) { if (FF[fi].isTemp) FF.splice(fi, 1); }
       }
       if (casA > 0) {

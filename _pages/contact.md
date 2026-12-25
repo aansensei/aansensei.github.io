@@ -76,6 +76,10 @@ description: "Get in touch with Cao Thien An Nguyen via email, LinkedIn, or GitH
 .cf-status{min-height:0;margin:8px 0 0;text-align:center;font-family:'Cormorant Garamond',serif;font-size:1rem;line-height:1.5;}
 .cf-status.ok{color:var(--teal-l);}
 .cf-status.err{color:#ff9aa8;}
+.cf-field-err{margin:5px 0 0;font-family:'Cormorant Garamond',serif;font-size:.96rem;line-height:1.35;color:#ff9aa8;}
+body.an-day-mode .cf-field-err{color:#a11b1b;}
+.contact-card .cf-row input[aria-invalid="true"],.contact-card .cf-row textarea[aria-invalid="true"]{border-color:#ff9aa8!important;}
+body.an-day-mode .contact-card .cf-row input[aria-invalid="true"],body.an-day-mode .contact-card .cf-row textarea[aria-invalid="true"]{border-color:#a11b1b!important;}
 @media(max-width:480px){
   .contact-card{padding:34px 20px;}
   .contact-poem{letter-spacing:.02em;}
@@ -336,10 +340,47 @@ body.an-day-mode .cf-status.err{color:#b3261e;}
       message:form.elements['message'].value.trim()
     };
   }
+  form.noValidate=true;
+  function clearFieldError(el){
+    if(!el)return;
+    el.removeAttribute('aria-invalid');
+    el.removeAttribute('aria-describedby');
+    var err=el.parentNode&&el.parentNode.querySelector('.cf-field-err');
+    if(err)err.remove();
+  }
+  function setFieldError(el,msg){
+    clearFieldError(el);
+    var id=el.id+'-err';
+    var p=document.createElement('p');
+    p.className='cf-field-err';
+    p.id=id;
+    p.setAttribute('role','alert');
+    p.textContent=msg;
+    el.setAttribute('aria-invalid','true');
+    el.setAttribute('aria-describedby',id);
+    el.parentNode.appendChild(p);
+  }
+  function validateFields(){
+    var rules=[
+      {el:form.elements['name'],msg:'Please enter your name.'},
+      {el:form.elements['email'],msg:'Please enter a valid email address.',email:true},
+      {el:form.elements['subject'],msg:'Please enter a subject.'},
+      {el:form.elements['message'],msg:'Please write a short message.'}
+    ];
+    var firstBad=null;
+    rules.forEach(function(r){
+      var v=r.el.value.trim();
+      var bad=!v||(r.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+      if(bad){setFieldError(r.el,r.msg);if(!firstBad)firstBad=r.el;}
+      else{clearFieldError(r.el);}
+    });
+    if(firstBad){firstBad.focus();return false;}
+    return true;
+  }
   function submitData(isRetry){
     if(sending||btn.disabled)return;
     if(form.elements['_honey'].value)return;
-    if(!form.checkValidity()){form.reportValidity();return;}
+    if(!validateFields())return;
     say('');clearTimeout(resetTimer);
     var data=collectFormData();
     lastData=data;
@@ -365,7 +406,8 @@ body.an-day-mode .cf-status.err{color:#b3261e;}
       submitData(true);
     });
   }
-  form.addEventListener('input',function(){
+  form.addEventListener('input',function(e){
+    if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))clearFieldError(e.target);
     if(stateCard&&!stateCard.hidden&&stateCard.dataset.state==='error')mailtoBtn.href=mailtoHref(collectFormData());
   });
   if(copyBtn){

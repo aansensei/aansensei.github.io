@@ -170,8 +170,8 @@
   body.an-day-mode .masthead .masthead__menu-item a,
   body .masthead .masthead__menu-item a:hover,
   body.an-day-mode .masthead .masthead__menu-item a:hover,
-  body .masthead .masthead__menu-item a:focus,
-  body.an-day-mode .masthead .masthead__menu-item a:focus,
+  body .masthead .masthead__menu-item a:focus:not(:focus-visible),
+  body.an-day-mode .masthead .masthead__menu-item a:focus:not(:focus-visible),
   body .masthead .masthead__menu-item a:active,
   body.an-day-mode .masthead .masthead__menu-item a:active,
   body .masthead .masthead__menu-item a.is-current,
@@ -198,8 +198,9 @@
     color: var(--r-nav) !important;
   }
 
-  body .masthead .masthead__menu-item a:focus-visible {
-    outline: 1px solid var(--r-nav);
+  body .masthead .masthead__menu-item a:focus-visible,
+  body.an-day-mode .masthead .masthead__menu-item a:focus-visible {
+    outline: 2px solid var(--r-nav) !important;
     outline-offset: 3px;
   }
 
@@ -749,7 +750,7 @@
   }
 
   body.an-day-mode .song-card span[style*="9ca3af"] {
-    color: rgba(44, 44, 44, .62) !important;
+    color: rgba(44, 44, 44, .76) !important;
   }
 
   body.an-day-mode .song-card #song-play-btn {

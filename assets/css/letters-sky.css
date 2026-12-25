@@ -299,7 +299,7 @@ body:not(.an-day-mode) .letters{--ink:#e6f8fa;--soft:#a9d5dd;--line:#1f5c6d;--ca
 @media(max-width:380px){.letters .top h1{font-size:2.6rem}
 .letters .top p{font-size:1rem}
 .letters .big h2{font-size:1.55rem}}
-.letters{--wax-t:#0a5e6c;font-size:16px;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.letters{--wax-t:#073c46;font-size:16px;color:var(--ink);min-width:0;overflow-wrap:anywhere}
 body:not(.an-day-mode) .letters{--wax-t:#8fe6f1}
 .letters .letter{display:grid;text-decoration:none;color:var(--ink);position:relative;min-width:0;z-index:1}
 .letters .letter-copy,.letters .copy{min-width:0;overflow-wrap:anywhere}.letters .meta b{color:var(--wax-t)}

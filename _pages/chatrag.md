@@ -177,7 +177,7 @@ body.an-day-mode .arch-frame{--box:rgba(19,92,158,.07);--edge:rgba(19,92,158,.45
   </div>
 
   <div class="glass-box col-right">
-    <img src="/assets/images/chatrag/cover.png" alt="A cited answer in chatRAG" class="cover-img">
+    <img src="/assets/images/chatrag/cover.png" alt="A cited answer in chatRAG" class="cover-img" width="597" height="358">
     <h2 class="proj-title">ChatRAG · Ciel</h2>
     <div class="proj-skills">
       <span class="proj-skill">FastAPI</span>

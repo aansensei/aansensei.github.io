@@ -25,6 +25,21 @@
     display: none !important;
   }
 
+  /* reserve collapsed contents height before script setup so project cards do not shift on phones */
+  @media (max-width: 1024px) and (scripting: enabled) {
+    html:not(.an-has-toc) .col-left:has(ul.toc-list li:nth-child(3)) > ul.toc-list,
+    html:not(.an-has-toc) .col-left:has(ul.toc-list li:nth-child(3)) > .toc-title,
+    html:not(.an-has-toc) .pisces-sidebar:has(ul.pisces-toc li:nth-child(3)) > ul.pisces-toc,
+    html:not(.an-has-toc) .pisces-sidebar:has(ul.pisces-toc li:nth-child(3)) > .pisces-toc-title {
+      display: none !important;
+    }
+
+    html:not(.an-has-toc) .col-left:has(ul.toc-list li:nth-child(3)),
+    html:not(.an-has-toc) .pisces-sidebar:has(ul.pisces-toc li:nth-child(3)) {
+      min-height: 140px;
+    }
+  }
+
   /* Left card */
   body .col-left,
   body .pisces-sidebar {

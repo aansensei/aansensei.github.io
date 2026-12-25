@@ -21,7 +21,7 @@ description: "Education and work experience of Cao Thien An Nguyen, from an AI e
   --exp-text:#f8f4ec;
   --exp-text-dim:rgba(240,230,208,.6);
   --exp-text-dimmer:rgba(240,230,208,.55);
-  --exp-text-faint:rgba(240,230,208,.4);
+  --exp-text-faint:rgba(240,230,208,.74);
   --exp-text-body:rgba(240,230,208,.88);
   --exp-star-bg:rgba(248,244,236,.96);
   --exp-star-icon:#8a6a10;
@@ -48,7 +48,7 @@ body.an-day-mode .exp-modal-layer{
   --exp-text:#1f2a33;
   --exp-text-dim:rgba(31,42,51,.76);
   --exp-text-dimmer:rgba(31,42,51,.66);
-  --exp-text-faint:rgba(31,42,51,.56);
+  --exp-text-faint:rgba(31,42,51,.78);
   --exp-text-body:rgba(31,42,51,.9);
   --exp-star-bg:rgba(255,255,255,.98);
   --exp-star-icon:#006666;

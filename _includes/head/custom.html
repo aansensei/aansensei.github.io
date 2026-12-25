@@ -55,24 +55,17 @@
     box-shadow: 0 0 8px rgba(0, 0, 0, .5);
   }
 
-  /* the press area reaches past the small eye */
+  /* the press area reaches past the small eye without touching the logo beside it */
   #an-bg-peek::after {
-    content: "";
+    content: '';
     position: absolute;
-    inset: -9px -4px -9px -9px;
+    inset: -9px -8px -9px -10px;
+    border-radius: 50%;
   }
 
   #an-bg-peek svg path,
   #an-bg-peek svg circle {
     stroke: #f0c84a !important;
-  }
-
-  /* the touch area reaches past the small round button */
-  #an-bg-peek::after {
-    content: '';
-    position: absolute;
-    inset: -9px;
-    border-radius: 50%;
   }
 
   #an-bg-peek:hover {
@@ -304,9 +297,9 @@
   });
 </script>
 
-<link rel="stylesheet" href="{{ '/assets/css/scene.css?v=4' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/scene.css?v=5' | relative_url }}">
 
-<script src="{{ '/assets/js/scene.js?v=9' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/scene.js?v=10' | relative_url }}" defer></script>
 {% include cursor.html %}
 
 <style>

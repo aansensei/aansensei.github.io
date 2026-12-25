@@ -103,7 +103,7 @@ body.an-day-mode .pisces-sigil strong{color:#0b3d5c!important;}
 body.an-day-mode .pisces-sigil .pisces-origin{color:#006666;}
 body.an-day-mode .pisces-figure{background:#0a0f26;border-color:rgba(0,102,102,.35);}
 body.an-day-mode .pisces-figure .pisces-caption{color:rgba(240,230,208,.72);}
-body.an-day-mode .pisces-caption{color:rgba(31,42,51,.62);}
+body.an-day-mode .pisces-caption{color:rgba(31,42,51,.76);}
 body.an-day-mode .pisces-screenshot-img{border-color:rgba(0,102,102,.3);box-shadow:0 10px 26px rgba(19,60,90,.28);}
 body.an-day-mode .pisces-faq details{background:rgba(255,255,255,.55);border-color:rgba(0,102,102,.25);}
 body.an-day-mode .pisces-faq summary{color:#1f2a33;}

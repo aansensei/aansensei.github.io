@@ -29,14 +29,14 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
 .artist-img{width:100px;height:100px;border-radius:50%;object-fit:cover;margin-bottom:12px;border:3px solid #282828;transition:border-color .3s;}
 .artist-card:hover .artist-img{border-color:#1DB954;}
 .artist-name{color:#fff!important;font-weight:bold;font-size:1.05rem;margin-bottom:12px;}
-.btn-spotify{display:inline-flex;align-items:center;justify-content:center;gap:7px;background-color:#1DB954;color:#fff!important;text-decoration:none!important;padding:7px 18px;border-radius:28px;font-size:.82rem;font-weight:bold;transition:background-color .3s,transform .2s;}
+.btn-spotify{display:inline-flex;align-items:center;justify-content:center;gap:7px;background-color:#1DB954;color:#05210e!important;text-decoration:none!important;padding:7px 18px;border-radius:28px;font-size:.82rem;font-weight:bold;transition:background-color .3s,transform .2s;}
 .btn-spotify:hover{background-color:#1ed760;transform:scale(1.05);}
 :root{--song-glow:rgba(138,43,226,.5);--song-glow2:rgba(0,212,255,.5);}
 /* a thumb gets a wider press area than the round play button shows */
 #song-play-btn{position:relative;}
 #song-play-btn::after{content:'';position:absolute;inset:-8px;}
 .fav-song-wrapper{position:relative;margin:28px 0;container-type:inline-size;}
-.pixel-tag{font-family:'Press Start 2P',monospace;font-size:.45rem;background:#06041a;color:#00d4ff;padding:7px 11px;position:absolute;top:-18px;left:18px;z-index:20;display:inline-flex;align-items:center;gap:7px;box-shadow:0 -2px 0 #00d4ff,0 2px 0 #00d4ff,-2px 0 0 #00d4ff,2px 0 0 #00d4ff;text-transform:uppercase;text-shadow:0 0 5px rgba(0,212,255,.5);white-space:nowrap;}
+.pixel-tag{font-family:'Press Start 2P',monospace;font-size:11px;background:#06041a;color:#00d4ff;padding:7px 11px;position:absolute;top:-20px;left:18px;z-index:20;display:inline-flex;align-items:center;gap:7px;box-shadow:0 -2px 0 #00d4ff,0 2px 0 #00d4ff,-2px 0 0 #00d4ff,2px 0 0 #00d4ff;text-transform:uppercase;text-shadow:0 0 5px rgba(0,212,255,.5);white-space:nowrap;}
 .pixel-tag::after{content:'';position:absolute;bottom:-4px;left:14px;width:4px;height:4px;background:#06041a;box-shadow:-2px 0 0 #00d4ff,2px 0 0 #00d4ff,0 2px 0 #00d4ff;}
 .song-card{background:rgba(15,23,42,.75);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:20px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6),0 0 20px var(--song-glow),inset 0 0 10px rgba(255,255,255,.04);transition:box-shadow .4s,transform .4s;cursor:pointer;position:relative;overflow:visible;}
 .song-card:hover{box-shadow:0 15px 35px -5px rgba(0,0,0,.7),0 0 30px var(--song-glow2),inset 0 0 15px rgba(255,255,255,.07);transform:translateY(-2px);}
@@ -90,7 +90,7 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
   .song-head .song-expand-icon{grid-column:3;grid-row:1/3;}
   .song-controls{grid-column:1/-1;grid-row:3;gap:8px!important;margin-top:14px;}
   .song-time{font-size:12px!important;}
-  .pixel-tag{font-size:9px!important;}
+  .pixel-tag{font-size:11px!important;}
 }
 @container (max-width:210px){
   .vinyl-container,.vinyl-wrap{width:46px!important;height:46px!important;}
@@ -101,12 +101,14 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
   .song-title-row span{font-size:.92rem!important;}
   .song-time{font-size:.62rem!important;}
   #song-play-btn{width:26px!important;height:26px!important;}
+  #song-play-btn::after{inset:-10px;}
 }
 @container (max-width:175px){
   .song-head{column-gap:8px!important;}
   .song-head .song-expand-icon{font-size:.8rem!important;}
   .song-title-row span{font-size:.85rem!important;}
   #song-play-btn{width:24px!important;height:24px!important;}
+  #song-play-btn::after{inset:-11px;}
   .song-controls{gap:6px!important;}
 }
 /* story photos sit beside the text on wide columns and stack on phones */
@@ -114,7 +116,8 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
 /* The doorway to the Boundary Lab: a small card whose line bends into a ring around the points */
 .about-content figure.about-photo{display:block;float:right;width:min(300px,44%);margin:8px 0 16px 24px;}
 .about-content figure.about-photo img{display:block;width:100%;height:auto;margin:0;border-radius:12px;border:1px solid rgba(201,162,39,.25);box-shadow:0 10px 25px rgba(0,0,0,.4);}
-.about-content figure.about-photo figcaption{width:100%;margin-top:8px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;line-height:1.4;opacity:.8;}
+.about-content figure.about-photo figcaption{width:100%;margin-top:8px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;line-height:1.4;color:rgba(240,230,208,.78);opacity:1;}
+body.an-day-mode .about-content figure.about-photo figcaption{color:rgba(31,42,51,.78);}
 body.an-day-mode .about-content figure.about-photo img{border-color:rgba(0,102,102,.22);box-shadow:0 10px 25px rgba(19,60,90,.22);}
 .about-content figure.about-photo.about-photo-wide{float:none;width:min(520px,100%);margin:22px auto 18px;}.catchphrases{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0 8px;}
 .catchphrases span{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;font-size:1.15rem;line-height:1.35;padding:10px 18px;border-radius:18px 18px 18px 4px;border:1px solid rgba(201,162,39,.35);background:rgba(201,162,39,.1);}
@@ -130,6 +133,7 @@ body.an-day-mode .catchphrases span{border-color:rgba(0,102,102,.3);background:r
   .spotify-grid .artist-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px);}
   .artist-img{width:76px;height:76px;}
   .artist-name{font-size:.95rem;line-height:1.3;}
+  .btn-spotify{min-height:44px;}
   .song-why-box h4{padding-right:36px;}
 }
 @media(prefers-reduced-motion:reduce){.song-card.playing .vinyl-container,.vinyl-glow,.song-title-row .fa-star{animation:none!important;}}
