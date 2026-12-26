@@ -67,7 +67,7 @@
     font-family: 'EB Garamond', Georgia, serif;
     color: var(--parch);
     /* color has no transition here: every element inherits it, so fading it on body would restyle the whole page each frame */
-    transition: background 1.5s ease;
+    transition: background .6s ease;
   }
 
   body.an-day-mode {
@@ -121,7 +121,7 @@
   .sidebar,
   .tech-group,
   .home-project-card {
-    transition: background 1.5s ease, border-color 1.5s ease, box-shadow 1.5s ease !important;
+    transition: background .6s ease, border-color .6s ease, box-shadow .6s ease !important;
   }
 
   p,
@@ -130,7 +130,7 @@
   .tech-tag,
   strong,
   em {
-    transition: color 1.5s ease, text-shadow 1.5s ease, background 1.5s ease, border-color 1.5s ease !important;
+    transition: color .6s ease, text-shadow .6s ease, background .6s ease, border-color .6s ease !important;
   }
 
   body.an-day-mode .home-intro {
@@ -755,6 +755,13 @@
     font-style: italic !important;
     font-weight: 600 !important;
     margin-bottom: 12px !important;
+  }
+
+  /* the line looks the same at rest as when it is typed */
+  .author__bio p {
+    margin: 0 !important;
+    font: inherit !important;
+    color: inherit !important;
   }
 
   body.an-day-mode .author__bio {
@@ -1497,7 +1504,7 @@
     pointer-events: none;
     z-index: 99996;
     background: radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(0, 0, 0, 0.52) 100%);
-    transition: background 1.5s ease;
+    transition: background .6s ease;
   }
 
   body.an-day-mode #an-vignette {

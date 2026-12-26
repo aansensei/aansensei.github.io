@@ -1,3 +1,18 @@
+<script>
+  // marks the moment one page turns into the next; the distance scrolled lets the old page fade out where it stood
+  addEventListener('pageswap', function (e) {
+    if (!e.viewTransition) return;
+    document.documentElement.classList.add('an-page-turn');
+    try { sessionStorage.setItem('an_left', Math.round(scrollY)); } catch (err) { }
+  });
+  addEventListener('pagereveal', function (e) {
+    var root = document.documentElement, end = function () { root.classList.remove('an-page-turn'); };
+    if (!e.viewTransition) { end(); return; }
+    root.classList.add('an-page-turn');
+    try { root.style.setProperty('--an-left', (scrollY - (+sessionStorage.getItem('an_left') || 0)) + 'px'); } catch (err) { }
+    e.viewTransition.finished.then(end, end);
+  });
+</script>
 <style id="an-refine">
   /* refinement layer for both themes, loaded after every other head style: hairlines, corner marks, quiet shadows and spacing */
 
@@ -24,42 +39,127 @@
     --t-base: .35s;
   }
 
-  /* hover and focus answer within 200ms, and the slow day and night fade applies only while the theme button's class is set */
+  /* hover and focus answer within 200ms, and a pressed element gives way for a moment */
   body p,
   body span,
   body a,
   body .tech-tag,
   body strong,
   body em {
-    transition: color var(--t-fast) ease, text-shadow var(--t-fast) ease, background-color var(--t-fast) ease, border-color var(--t-fast) ease !important;
+    transition: color var(--t-fast) ease, text-shadow var(--t-fast) ease, background-color var(--t-fast) ease, border-color var(--t-fast) ease, transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) ease, scale .14s ease-out !important;
   }
 
-  body.an-theme-fade p,
-  body.an-theme-fade span,
-  body.an-theme-fade a,
-  body.an-theme-fade .tech-tag,
-  body.an-theme-fade strong,
-  body.an-theme-fade em {
-    transition: color 1.5s ease, text-shadow 1.5s ease, background 1.5s ease, border-color 1.5s ease !important;
-  }
-
-  /* pages cross fade in browsers with cross-document view transitions, while the scene and the top bar stay still */
+  /* from one page to the next the sky and the top bar stay where they are, while the old page leaves and the new one fades in between them */
   @view-transition {
     navigation: auto;
-  }
-
-  #an-bg {
-    view-transition-name: an-scene;
   }
 
   body .masthead {
     view-transition-name: an-masthead;
   }
 
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: var(--t-base);
+  /* these names exist only while pages change, because a named element shuts the blur of its panels off from the scene */
+  .an-page-turn #an-bg {
+    view-transition-name: an-scene;
+  }
+
+  .an-page-turn #main {
+    view-transition-name: an-page;
+  }
+
+  .an-page-turn #an-vignette {
+    view-transition-name: an-vignette;
+  }
+
+  ::view-transition-group(an-page) {
+    animation: none;
+  }
+
+  /* plain fades: the built-in ones add the light of both pictures, which burns the sky white */
+  @keyframes an-turn-in {
+    from { opacity: 0; }
+  }
+
+  @keyframes an-turn-out {
+    to { opacity: 0; }
+  }
+
+  ::view-transition-old(an-page) {
+    animation: an-turn-out .24s ease-in both;
+    transform: translateY(var(--an-left, 0));
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(an-page) {
+    animation: an-turn-in .34s var(--ease-out) both;
+    mix-blend-mode: normal;
+  }
+
+  /* the old picture holds under the new one, so neither the sky nor the bar dips in between */
+  ::view-transition-old(an-scene),
+  ::view-transition-old(an-vignette),
+  ::view-transition-old(an-masthead) {
+    animation: none;
+    opacity: 1;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(an-scene),
+  ::view-transition-new(an-vignette),
+  ::view-transition-new(an-masthead) {
+    animation: an-turn-in .34s var(--ease-out) both;
+    mix-blend-mode: normal;
+  }
+
+  /* the line under the current menu item glides to its new place when the next page opens */
+  .an-nav-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--r-nav);
+    pointer-events: none;
+    view-transition-name: an-nav-line;
+  }
+
+  ::view-transition-group(an-nav-line) {
+    animation-duration: .42s;
     animation-timing-function: var(--ease-out);
+  }
+
+  /* day and night: the live page opens as a circle over a picture of the old one, so the sun and the moon keep turning inside it */
+  .an-theme-swap .masthead,
+  .an-theme-swap .an-nav-line {
+    view-transition-name: none !important;
+  }
+
+  .an-theme-swap *,
+  .an-theme-swap *::before,
+  .an-theme-swap *::after {
+    transition: none !important;
+  }
+
+  /* the halo that rides on the edge of the circle, like the rings behind the heads in Mucha's posters */
+  #an-halo {
+    position: fixed;
+    width: 1400px;
+    height: 1400px;
+    margin: -700px 0 0 -700px;
+    z-index: 99998;
+    pointer-events: none;
+    view-transition-name: an-halo;
+  }
+
+  ::view-transition-new(an-halo),
+  ::view-transition-old(an-halo) {
+    animation: none;
+  }
+
+  .an-theme-swap::view-transition-old(root),
+  .an-theme-swap::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -100,20 +200,27 @@
     margin-bottom: var(--space-m);
   }
 
-  /* A short hairline with a diamond under each page title */
+  /* an Art Nouveau flourish under each page title: a lily bud between two whiplash stems that grow outwards once */
   body h1.page__title::after {
-    content: '\25C6';
+    content: '';
     display: block;
-    width: 170px;
-    margin-top: .7rem;
-    text-align: center;
-    font-size: .5rem;
-    line-height: 1;
-    color: var(--r-orn);
-    letter-spacing: 0;
-    background:
-      linear-gradient(90deg, transparent, var(--r-orn)) left center / 68px 1px no-repeat,
-      linear-gradient(270deg, transparent, var(--r-orn)) right center / 68px 1px no-repeat;
+    width: 200px;
+    height: 24px;
+    margin-top: .45rem;
+    margin-left: -2px;
+    background: var(--r-orn);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 220 26%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.15%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M2 14C34 14 52 5 72 7C86 8.4 91 18 82 20C75 21.5 72 14 78 12.5%22/%3E%3Cpath d=%22M60 8.2C76 1 92 14 103 14%22/%3E%3Cpath d=%22M218 14C186 14 168 5 148 7C134 8.4 129 18 138 20C145 21.5 148 14 142 12.5%22/%3E%3Cpath d=%22M160 8.2C144 1 128 14 117 14%22/%3E%3Cpath d=%22M110 23C104 18 103.5 9 110 3C116.5 9 116 18 110 23Z%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Cpath d=%22M107 21C100 20 97 14 98.5 8C102 10 104.5 13 105.5 17M113 21C120 20 123 14 121.5 8C118 10 115.5 13 114.5 17%22/%3E%3C/svg%3E") left center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 220 26%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.15%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M2 14C34 14 52 5 72 7C86 8.4 91 18 82 20C75 21.5 72 14 78 12.5%22/%3E%3Cpath d=%22M60 8.2C76 1 92 14 103 14%22/%3E%3Cpath d=%22M218 14C186 14 168 5 148 7C134 8.4 129 18 138 20C145 21.5 148 14 142 12.5%22/%3E%3Cpath d=%22M160 8.2C144 1 128 14 117 14%22/%3E%3Cpath d=%22M110 23C104 18 103.5 9 110 3C116.5 9 116 18 110 23Z%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Cpath d=%22M107 21C100 20 97 14 98.5 8C102 10 104.5 13 105.5 17M113 21C120 20 123 14 121.5 8C118 10 115.5 13 114.5 17%22/%3E%3C/svg%3E") left center / contain no-repeat;
+    animation: an-flourish .9s var(--ease-out) .12s both;
+  }
+
+  @keyframes an-flourish {
+    from { clip-path: inset(0 50%); opacity: 0; }
+    to { clip-path: inset(0 0); opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body h1.page__title::after { animation: none; }
   }
 
   /* The top bar is dense enough that page text scrolling under it never shows through */
@@ -202,6 +309,36 @@
   body.an-day-mode .masthead .masthead__menu-item a:focus-visible {
     outline: 2px solid var(--r-nav) !important;
     outline-offset: 3px;
+  }
+
+  /* the current item draws its line as an element of its own, so the background line is left to hover */
+  body .masthead .masthead__menu-item a.is-current:has(.an-nav-line),
+  body.an-day-mode .masthead .masthead__menu-item a.is-current:has(.an-nav-line) {
+    position: relative;
+    background-size: 0 2px !important;
+  }
+
+  /* buttons and cards sink a little while they are pressed, large cards less than small buttons */
+  body :is(a, button):is(.btn-cta-project, .btn-view-story, .pm-btn, .exp-tab-btn, .contact-icon-btn, .back-btn, .pisces-back, .home-link):active {
+    scale: .97;
+  }
+
+  body a.lab-door:active,
+  body .bookcase .book-container:not(.is-open):not(.is-selected):active {
+    scale: .985;
+  }
+
+  /* titles break into lines of similar length, and paragraphs do not end on a single short word */
+  body h1.page__title,
+  body .page__content > :is(h2, h3),
+  body .home-project-title,
+  body .archive__item-title {
+    text-wrap: balance;
+  }
+
+  body .page__content p,
+  body .home-project-desc {
+    text-wrap: pretty;
   }
 
   /* Home page rhythm: one reading column and generous gaps */

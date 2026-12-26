@@ -290,6 +290,30 @@
 
     var mtnA = 0, casA = 0, skyA = 1, shipA = 0;
     var themeT = document.body.classList.contains('an-day-mode') ? 1 : 0;
+    // one switch between day and night: the sky colours blend within SKY_MS, while the sun and the moon ride half a turn of their wheel within WHEEL_MS
+    var SKY_MS = 1000, WHEEL_MS = 1500;
+    var themeAim = themeT, themeFrom = themeT, skyWheel = themeT, wheelFrom = themeT, wheelTo = themeT, switchClock = WHEEL_MS, wheelSpin = 0;
+    function easeSwing(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2; }
+    // starts softly, passes the resting place a little and settles back on it
+    function easeSettle(p) {
+      var rise = easeSwing(Math.min(1, p / 0.72));
+      return p < 0.72 ? rise * 1.035 : 1 + 0.035 * Math.pow(Math.cos((p - 0.72) / 0.28 * Math.PI / 2), 2);
+    }
+    function stepDayNight(goal, ms) {
+      if (goal !== themeAim) {
+        // the wheel always turns the same way, and turns back only when the button is pressed again before it has settled
+        var next = Math.floor(skyWheel + 0.001) + 1;
+        if (Math.abs(next % 2) !== goal) next = switchClock < WHEEL_MS ? next - 1 : next + 1;
+        themeAim = goal; themeFrom = themeT; wheelFrom = skyWheel; wheelTo = next; switchClock = 0;
+      }
+      if (switchClock >= WHEEL_MS) return;
+      switchClock = Math.min(WHEEL_MS, switchClock + ms);
+      themeT = themeFrom + (goal - themeFrom) * easeSwing(Math.min(1, switchClock / SKY_MS));
+      skyWheel = wheelFrom + (wheelTo - wheelFrom) * easeSettle(switchClock / WHEEL_MS);
+      // rays, rings and stars around both turn faster while they travel
+      wheelSpin += ms * .001 * 5 * Math.sin(switchClock / WHEEL_MS * Math.PI);
+      if (switchClock === WHEEL_MS) { themeT = goal; skyWheel = goal; }
+    }
 
     // the page height is read only when the page changes size, because reading it on every scroll event forces a layout
     var pageHeight = 0;
@@ -2395,7 +2419,7 @@
       lastRafTick = now;
       var themeGoal = document.body.classList.contains('an-day-mode') ? 1 : 0;
       // a theme switch rebuilds layers for a moment, so Auto judges frames again only after it has settled
-      if (themeT !== themeGoal) { autoGraceUntil = Math.max(autoGraceUntil, now + 1500); slowFrameCount = 0; }
+      if (themeT !== themeGoal || switchClock < WHEEL_MS) { autoGraceUntil = Math.max(autoGraceUntil, now + 1500); slowFrameCount = 0; }
       if (sceneQualityPreference === 'auto') {
         if (sceneQuality === 'balanced') {
           if (activeTime > 2500 && now > autoGraceUntil) slowFrameCount = rafGap > 50 ? slowFrameCount + 1 : Math.max(0, slowFrameCount - 1);
@@ -2433,9 +2457,8 @@
       var nt = activeTime * .001;
       _lerpCCache = {};
 
-      // the sky follows elapsed time, so a switch takes as long as the page fade on every tier
-      themeT += (themeGoal - themeT) * (1 - Math.pow(0.96, frameScale));
-      if (Math.abs(themeGoal - themeT) < 0.004) themeT = themeGoal;
+      // the switch follows elapsed time, so it takes equally long on every tier
+      stepDayNight(themeGoal, frameScale * 16.667);
 
       paintSkyGradient(themeT);
 
@@ -2455,7 +2478,7 @@
         ctx.fillStyle = _cyanGrad; ctx.fillRect(0, 0, W, bandH);
       }
 
-      drawHolyCelestial(themeT, nt);
+      drawHolyCelestial(skyWheel, nt + wheelSpin);
 
       var starAlpha = Math.max(0, 1 - themeT * 1.5);
       if (starAlpha > 0) {
@@ -2481,8 +2504,8 @@
       ctx.globalAlpha = skyA * starAlpha;
       if (W < 768) {
         var mR = 50, mCx = W - mR * 1.4 - 15, mCy = 180;
-        var mPx = mCx + Math.cos(-Math.PI / 2 + themeT * Math.PI) * (mR * 1.5);
-        var mPy = mCy + Math.sin(-Math.PI / 2 + themeT * Math.PI) * (mR * 1.5);
+        var mPx = mCx + Math.cos(-Math.PI / 2 + skyWheel * Math.PI) * (mR * 1.5);
+        var mPy = mCy + Math.sin(-Math.PI / 2 + skyWheel * Math.PI) * (mR * 1.5);
         ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(mPx, mPy, mR, 0, Math.PI * 2); ctx.clip('evenodd');
       }
       var pisc = W < 768 ? 4.0 : 2.5;
@@ -2828,20 +2851,58 @@
         ping();
       });
 
+      var SWAP_MS = 760, SWAP_EASE = 'cubic-bezier(.45, 0, .2, 1)';
+      // an Art Nouveau halo: fine rings, lilies on whiplash stems and a row of scallops, gold for the night and cyan for the day
+      function haloDrawing(day) {
+        var line = day ? '#0a7490' : '#f0c84a', soft = day ? '#8fdcec' : '#fbeaaf', n = 20, out = '';
+        for (var i = 0; i < n; i++) {
+          out += '<g transform="rotate(' + i * 360 / n + ')">' +
+            '<path d="M0 -97C-3.4 -93.5 -3.4 -89 0 -85.500C3.4 -89 3.4 -93.5 0 -97Z" fill="' + soft + '" stroke="' + line + '" stroke-width=".35"/>' +
+            '<path d="M-.8 -86.500C-5 -87.5 -7 -91 -6 -95C-3.9 -93.6 -2.6 -91.6 -2.3 -89.300M.8 -86.500C5 -87.5 7 -91 6 -95C3.9 -93.6 2.6 -91.6 2.3 -89.3" fill="none" stroke="' + line + '" stroke-width=".5"/>' +
+            '<path d="M0 -85.500C3 -82.5 9 -82 12 -86C14 -89.5 10.5 -92 9.2 -89.4" fill="none" stroke="' + line + '" stroke-width=".5" stroke-linecap="round"/>' +
+            '<path d="M-12.5 -78.900A12.8 12.8 0 0 1 12.5 -78.9" transform="translate(0 1)" fill="none" stroke="' + line + '" stroke-width=".3"/>' +
+            '<circle cx="0" cy="-79.5" r=".9" fill="' + soft + '"/></g>';
+        }
+        return '<svg viewBox="-100 -100 200 200" width="100%" height="100%"><g fill="none" stroke="' + line + '"><circle r="99.5" stroke-width=".8"/><circle r="98" stroke-width=".25"/><circle r="77.5" stroke-width=".35"/></g>' + out + '</svg>';
+      }
+
       document.addEventListener('click', function (e) {
         var btn = e.target.closest('#an-theme-toggle-desktop,#an-theme-toggle-mobile');
         if (!btn) return;
         e.preventDefault(); e.stopImmediatePropagation();
         var blocker = document.getElementById('an-theme-blocker');
         if (blocker) blocker.remove();
-        document.body.classList.toggle('an-day-mode');
-        var nd = document.body.classList.contains('an-day-mode');
-        ['an-theme-icon-desktop'].forEach(function (id) {
-          var ic = document.getElementById(id);
-          if (!ic) return;
-          ic.className = ic.className.replace(/fa-sun|fa-moon/g, '').trim();
-          ic.classList.add(nd ? 'fa-moon' : 'fa-sun');
-        });
+        function flip() {
+          document.body.classList.toggle('an-day-mode');
+          var nd = document.body.classList.contains('an-day-mode');
+          ['an-theme-icon-desktop'].forEach(function (id) {
+            var ic = document.getElementById(id);
+            if (!ic) return;
+            ic.className = ic.className.replace(/fa-sun|fa-moon/g, '').trim();
+            ic.classList.add(nd ? 'fa-moon' : 'fa-sun');
+          });
+        }
+        var root = document.documentElement, calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // without view transitions, or on the light scene, the panels simply fade
+        if (!document.startViewTransition || calm || document.body.classList.contains('an-scene-lite') || root.classList.contains('an-theme-swap')) { flip(); return; }
+        // the page in its new colours opens as a circle from the button; what is inside the circle is live, sky included
+        var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        var reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        root.classList.add('an-theme-swap');
+        var swap, halo = document.createElement('div');
+        halo.id = 'an-halo'; halo.setAttribute('aria-hidden', 'true');
+        halo.style.left = x + 'px'; halo.style.top = y + 'px';
+        function done() { root.classList.remove('an-theme-swap'); halo.remove(); }
+        try { swap = document.startViewTransition(function () { flip(); halo.innerHTML = haloDrawing(document.body.classList.contains('an-day-mode')); document.body.appendChild(halo); }); } catch (err) { done(); flip(); return; }
+        swap.ready.then(function () {
+          root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + reach + 'px at ' + x + 'px ' + y + 'px)'] },
+            { duration: SWAP_MS, easing: SWAP_EASE, fill: 'both', pseudoElement: '::view-transition-new(root)' });
+          // the halo grows with the same curve, so its outer line stays on the edge of the circle
+          root.animate({ transform: ['scale(0) rotate(-24deg)', 'scale(' + reach / 700 + ') rotate(0deg)'] },
+            { duration: SWAP_MS, easing: SWAP_EASE, fill: 'both', pseudoElement: '::view-transition-new(an-halo)' });
+          root.animate({ opacity: [1, 1, 0] }, { duration: SWAP_MS, fill: 'both', pseudoElement: '::view-transition-new(an-halo)' });
+        }).catch(function () { });
+        swap.finished.then(done, done);
       }, true);
     })();
   });
@@ -2863,9 +2924,14 @@
     var vig = document.createElement('div'); vig.id = 'an-vignette'; document.body.appendChild(vig);
     var grain = document.createElement('div'); grain.id = 'an-grain'; document.body.appendChild(grain);
 
-    var bio = document.querySelector('.author__bio');
-    if (bio) {
+    // the tagline types itself once per visit, and every later page shows it at rest
+    var bio = document.querySelector('.author__bio'), typed = false;
+    try { typed = sessionStorage.getItem('an_bio') === '1'; sessionStorage.setItem('an_bio', '1'); } catch (e) { }
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) typed = true;
+    if (bio && !typed) {
       var original = bio.textContent.trim();
+      // the line keeps its full height while it is empty, so nothing below it moves
+      bio.style.minHeight = bio.offsetHeight + 'px';
       bio.textContent = '';
       var cursor = document.createElement('span');
       cursor.className = 'author__bio-cursor'; cursor.textContent = '|';

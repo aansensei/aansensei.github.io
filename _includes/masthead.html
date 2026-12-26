@@ -10,7 +10,7 @@
     position: sticky !important;
     top: 0 !important;
     z-index: 1000 !important;
-    transition: background 1.5s ease, border-color 1.5s ease !important;
+    transition: background .6s ease, border-color .6s ease !important;
   }
 
   /* màu ban ngày */
@@ -438,7 +438,7 @@
     text-align: left !important;
     margin: 0 !important;
     padding: 0 !important;
-    transition: text-shadow 1.5s ease, color 1.5s ease, -webkit-text-fill-color 1.5s ease !important;
+    transition: text-shadow .6s ease, color .6s ease, -webkit-text-fill-color .6s ease !important;
   }
 
   /* ban ngày dùng vàng sậm cho dễ đọc */
@@ -466,7 +466,7 @@
     white-space: nowrap !important;
     display: block !important;
     text-align: left !important;
-    transition: color 1.5s ease, -webkit-text-fill-color 1.5s ease !important;
+    transition: color .6s ease, -webkit-text-fill-color .6s ease !important;
   }
 
   /* màu subtitle ban ngày */
@@ -786,6 +786,10 @@
       }
     }
 
+    // the button shows the right icon from the first picture of the page on
+    var icon = document.getElementById('an-theme-icon-desktop');
+    if (icon && document.body.classList.contains('an-day-mode')) { icon.classList.remove('fa-sun'); icon.classList.add('fa-moon'); }
+
     var deskBtn = document.getElementById('an-theme-toggle-desktop');
     var mobBtn = document.getElementById('an-theme-toggle-mobile');
     if (deskBtn) deskBtn.addEventListener('click', toggleTheme);
@@ -798,7 +802,12 @@
       if (!href || href.charAt(0) === '#') return;
       var target = href.replace(/^https?:\/\/[^/]+/, '').replace(/\/+$/, '') || '/';
       var on = target === here || (target !== '/' && here.indexOf(target + '/') === 0);
-      if (on) { a.classList.add('is-current'); a.setAttribute('aria-current', 'page'); }
+      if (!on) return;
+      a.classList.add('is-current'); a.setAttribute('aria-current', 'page');
+      // the line that glides between pages belongs to one menu item only
+      if (a.closest('.masthead__menu-item') && !document.querySelector('.an-nav-line')) {
+        var line = document.createElement('span'); line.className = 'an-nav-line'; line.setAttribute('aria-hidden', 'true'); a.appendChild(line);
+      }
     });
 
   })();

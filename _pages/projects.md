@@ -1531,6 +1531,6 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
 </div>
 </div>
 
-<script src="{{ '/assets/js/bookcase.js' | relative_url }}?v=3" defer></script>
+<script src="{{ '/assets/js/bookcase.js' | relative_url }}?v=3"></script>
 
 {% include write-door.html %}
