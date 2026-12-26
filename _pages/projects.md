@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "My Fairy Tale Collection"
+tab_title: Projects
 permalink: /projects/
 author_profile: true
 description: "Data storytelling projects by Cao Thien An Nguyen, from tech layoff trends to a semiconductor talent gap study and an enterprise AI chatbot."

@@ -1,7 +1,10 @@
 {% assign locale = include.locale | default: site.locale %}
 <meta charset="utf-8">
 
-{% include seo.html locale=locale %}
+{% comment %} the browser tab shows only the name of the page and the owner of the site; tab_title is a shorter name for the tab {% endcomment %}
+{% capture seo %}{% include seo.html locale=locale %}{% endcapture %}
+{% assign seo_head = seo | split: '<title>' %}{% assign seo_tail = seo_head[1] | split: '</title>' %}
+{{ seo_head[0] }}<title>{{ page.tab_title | default: page.title | default: site.title | markdownify | strip_html | strip_newlines | strip }} | An Nguyen</title>{{ seo_tail[1] }}
 
 {% unless site.atom_feed.hide %}
   <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">

@@ -170,7 +170,7 @@
   function speak(to) {
     html.lang = to;
     texts.forEach(el => { write(el, el.dataset[to]); });
-    document.title = plain(document.querySelector('.letters h1').dataset[to]) + ' | An Nguyen';
+    document.title = (document.querySelector('[data-letters-index]') ? 'Blog' : plain(document.querySelector('.letters h1').dataset[to])) + ' | An Nguyen';
     const own = tongues.some(t => t.lang === to) ? to : 'en';
     tongues.forEach(t => { t.hidden = t.lang !== own; });
     write(back.querySelector('[data-back-name]'), say().back(say()[backPath] || say().last));
