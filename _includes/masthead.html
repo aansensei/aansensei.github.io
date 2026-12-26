@@ -580,36 +580,48 @@
     transition: all .3s cubic-bezier(.25, 1, .5, 1) !important;
   }
 
-  /* vầng sáng tròn sau icon: xanh trăng ban ngày, vàng nắng ban đêm */
+  /* hào quang xoay khi hover */
   #an-theme-toggle-desktop::before {
     content: '';
     position: absolute;
-    inset: -7px;
+    inset: -5px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 205, 90, .42) 30%, rgba(255, 190, 60, .14) 55%, rgba(255, 190, 60, 0) 70%);
+    background: conic-gradient(rgba(120, 80, 255, 0) 0deg,
+        rgba(160, 120, 255, .75) 80deg,
+        rgba(220, 180, 255, .95) 180deg,
+        rgba(80, 200, 255, .75) 280deg,
+        rgba(120, 80, 255, 0) 360deg);
     opacity: 0;
-    transform: scale(.8);
-    transition: opacity .3s ease, transform .3s ease;
+    transition: opacity .3s ease;
     z-index: -1;
   }
 
-  body.an-day-mode #an-theme-toggle-desktop::before {
-    background: radial-gradient(circle, rgba(74, 176, 220, .4) 30%, rgba(74, 176, 220, .14) 55%, rgba(74, 176, 220, 0) 70%);
-  }
-
-  /* mặt trăng có viên pha lê treo bên dưới nên hạ xuống một chút để vòng tròn cân với chữ */
-  #an-theme-icon-desktop .svg-moon {
-    position: relative;
-    top: 1px;
+  /* vầng sáng sau nút */
+  #an-theme-toggle-desktop::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: rgba(130, 90, 255, .15);
+    opacity: 0;
+    transition: opacity .3s ease, transform .3s ease;
+    transform: scale(.8);
+    z-index: -2;
   }
 
   #an-theme-toggle-desktop:hover {
-    transform: translateY(-2px) !important;
+    transform: translateY(-3px) scale(1.12) !important;
+    box-shadow: 0 0 18px rgba(140, 100, 255, .6), 0 0 40px rgba(80, 180, 255, .22) !important;
+    border-color: rgba(160, 120, 255, .8) !important;
   }
 
   #an-theme-toggle-desktop:hover::before {
     opacity: 1;
-    transform: none;
+  }
+
+  #an-theme-toggle-desktop:hover::after {
+    opacity: 1;
+    transform: scale(1);
   }
 
   /* mặt trời và mặt trăng vẽ theo hai vật trên nền trời, lớn hơn chữ mà vẫn chiếm chỗ một em */
@@ -627,6 +639,7 @@
   /* khi bấm: nút nhún và loé sáng */
   #an-theme-toggle-desktop:active {
     transform: translateY(0) scale(.92) !important;
+    box-shadow: 0 0 8px rgba(140, 100, 255, .4) !important;
     transition: all .08s ease !important;
   }
 
@@ -703,7 +716,7 @@
           <li class="masthead__menu-item" style="margin-left: 8px;">
             <a href="#" id="an-theme-toggle-desktop" title="Space-Time Alteration" aria-label="Toggle light and dark theme"
               style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; margin: -8px 0; padding: 0 !important; border-radius: 50% !important; vertical-align: middle;">
-              <i class="fas fa-sun" id="an-theme-icon-desktop" style="font-size: 1rem; transition: transform 0.5s;"><svg class="fa-svg fa-line svg-sun" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#ico-sun"></use></svg><svg class="fa-svg fa-line svg-moon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#ico-moon"></use></svg></i>
+              <i class="fas fa-sun" id="an-theme-icon-desktop" style="font-size: 1rem; transition: transform 0.5s;"><svg class="fa-svg fa-line svg-orb" viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg></i>
             </a>
           </li>
         </ul>
@@ -783,6 +796,73 @@
     // the button shows the right icon from the first picture of the page on
     var icon = document.getElementById('an-theme-icon-desktop');
     if (icon && document.body.classList.contains('an-day-mode')) { icon.classList.remove('fa-sun'); icon.classList.add('fa-moon'); }
+
+    // The sun and the moon of the switch are one drawing. k runs from 0 (sun) to 1 (moon) and every part has a place in both:
+    // petals fold into the disc, the disc grows and is cut to a crescent, six beads run out to the ring and two meet as the crystal.
+    var orb = icon && icon.querySelector('.svg-orb');
+    if (orb) (function () {
+      var NS = 'http://www.w3.org/2000/svg', RAD = Math.PI / 180, part = {}, k = icon.classList.contains('fa-moon') ? 1 : 0, goal = k, frame = 0;
+      ['ring', 'rays', 'petals', 'hearts', 'beads', 'disc', 'shine', 'circle', 'star', 'thread', 'crystal'].forEach(function (n) { part[n] = orb.appendChild(document.createElementNS(NS, 'path')); part[n].setAttribute('fill', 'none'); });
+      function mix(a, b, t) { return a + (b - a) * t; }
+      function span(t, a, b) { t = Math.max(0, Math.min(1, (t - a) / (b - a))); return t * t * (3 - 2 * t); }
+      function tint(a, b, t) { return 'rgb(' + a.map(function (v, i) { return Math.round(mix(v, b[i], t)); }) + ')'; }
+      function n(v) { return Math.round(v * 100) / 100; }
+      function round(x, y, r) { return 'M' + n(x - r) + ' ' + n(y) + 'a' + n(r) + ' ' + n(r) + ' 0 1 0 ' + n(2 * r) + ' 0a' + n(r) + ' ' + n(r) + ' 0 1 0 ' + n(-2 * r) + ' 0z'; }
+      function set(name, d, look) { part[name].setAttribute('d', d); for (var a in look) part[name].setAttribute(a, look[a]); }
+      // a four pointed shape, full and round when bend is near 1, a sparkle when it is small
+      function gem(x, y, w, h, low, bend) {
+        return 'M' + n(x) + ' ' + n(y - h) + 'Q' + n(x + w * bend) + ' ' + n(y - h * bend) + ' ' + n(x + w) + ' ' + n(y) + 'Q' + n(x + w * bend) + ' ' + n(y + low * bend) + ' ' + n(x) + ' ' + n(y + low) + 'Q' + n(x - w * bend) + ' ' + n(y + low * bend) + ' ' + n(x - w) + ' ' + n(y) + 'Q' + n(x - w * bend) + ' ' + n(y - h * bend) + ' ' + n(x) + ' ' + n(y - h) + 'z';
+      }
+      function draw(t) {
+        var fold = span(t, 0, .55), grow = span(t, .15, .8), cut = span(t, .25, 1), last = span(t, .6, 1), hue = span(t, .2, .75), cy = mix(20, 18.8, t), turn = 90 * t;
+        function at(r, a) { a = (a - 90) * RAD; return [20 + r * Math.cos(a), cy + r * Math.sin(a)]; }
+        function leaf(from, to, wide, a) {
+          var p = at(from, a), q = at(to, a), m = at(from + (to - from) * .42, a), x = Math.cos(a * RAD) * wide, y = Math.sin(a * RAD) * wide;
+          return 'M' + n(p[0]) + ' ' + n(p[1]) + 'Q' + n(m[0] + x) + ' ' + n(m[1] + y) + ' ' + n(q[0]) + ' ' + n(q[1]) + 'Q' + n(m[0] - x) + ' ' + n(m[1] - y) + ' ' + n(p[0]) + ' ' + n(p[1]) + 'z';
+        }
+        var R = mix(17.9, 17.3, t), gap = 17 * last, a = at(R, 180 + gap), b = at(R, 180 - gap), top = at(R, 0);
+        set('ring', 'M' + n(a[0]) + ' ' + n(a[1]) + 'A' + n(R) + ' ' + n(R) + ' 0 0 1 ' + n(top[0]) + ' ' + n(top[1]) + 'A' + n(R) + ' ' + n(R) + ' 0 0 1 ' + n(b[0]) + ' ' + n(b[1]), { stroke: tint([243, 207, 106], [61, 144, 180], hue), 'stroke-width': .9 });
+        var petals = '', hearts = '', rays = '', beads = '', far = [40, 84, 128, 180, 180, 232, 276, 320];
+        for (var i = 0; i < 8; i++) {
+          petals += leaf(4, mix(17.2, 5, fold), mix(5.4, 2, fold), i * 45 + turn); hearts += leaf(6, mix(14.2, 6, fold), mix(1.9, .5, fold), i * 45 + turn);
+          var h = i * 45 + 22.5, p = at(6, h + turn), q = at(mix(12.4, 6, fold), h + turn), on = at(mix(13.2, 17.3, cut), mix(h, far[i] + 360, span(t, 0, 1)));
+          rays += 'M' + n(p[0]) + ' ' + n(p[1]) + 'L' + n(q[0]) + ' ' + n(q[1]);
+          if (far[i] !== 180 || last < 1) beads += round(on[0], on[1], far[i] === 180 ? 1.15 * (1 - last) + .01 : 1.15);
+        }
+        set('rays', rays, { stroke: '#f6d77c', 'stroke-width': 1.1, opacity: n(1 - fold) });
+        set('petals', petals, { fill: '#ffd451', opacity: n(1 - span(t, .4, .6)) }); set('hearts', hearts, { fill: '#fff2b8', opacity: n(1 - span(t, .3, .5)) });
+        set('beads', beads, { fill: tint([255, 246, 216], [31, 109, 146], hue) });
+        // the disc, and the circle that slides in from the upper left to cut the crescent
+        var D = mix(6.2, 11.9, grow), C = mix(6, 9.5, grow), off = mix(22, 4.455, cut), body;
+        if (off >= D + C) body = round(20, cy, D);
+        else {
+          var along = (D * D - C * C + off * off) / (2 * off), half = Math.sqrt(Math.max(0, D * D - along * along)), s = Math.SQRT1_2, x = 20 - along * s, y = cy - along * s;
+          var p1 = n(x + half * s) + ' ' + n(y - half * s), p2 = n(x - half * s) + ' ' + n(y + half * s);
+          body = 'M' + p1 + 'A' + n(D) + ' ' + n(D) + ' 0 ' + (along > 0 ? 1 : 0) + ' 1 ' + p2 + 'A' + n(C) + ' ' + n(C) + ' 0 ' + (along > off ? 1 : 0) + ' 0 ' + p1 + 'z';
+        }
+        set('disc', body, { fill: tint([255, 240, 194], [165, 220, 242], hue), stroke: tint([233, 160, 32], [15, 76, 102], hue), 'stroke-width': n(mix(.9, 1.3, hue)) });
+        set('shine', 'M28.6 ' + n(cy - 4) + 'A9.7 9.7 0 0 1 17.4 ' + n(cy + 9.3), { stroke: '#f4fcff', 'stroke-width': 1.2, opacity: n(last) });
+        var ix = mix(20, 16.4, cut), iy = mix(20, 15.2, cut), small = mix(1.4, 2.5, cut);
+        set('circle', round(ix, iy, mix(3.5, 5.4, cut)), { stroke: tint([221, 122, 8], [61, 144, 180], hue), 'stroke-width': n(mix(1, .8, cut)) });
+        set('star', gem(ix, iy, small, small, small, mix(.9, .2, cut)), { fill: tint([240, 138, 16], [31, 109, 146], hue) });
+        set('thread', 'M20 ' + n(cy + 12) + 'v' + n(2 * last), { stroke: '#0f4c66', 'stroke-width': .9, opacity: n(last) });
+        set('crystal', gem(20, cy + mix(15, 17, last), 2.3 * last, 2.9 * last, 4.7 * last, .5), { fill: '#5fc6e8', stroke: '#0f4c66', 'stroke-width': 1, opacity: n(last) });
+      }
+      function morph() {
+        var next = icon.classList.contains('fa-moon') ? 1 : 0;
+        if (next === goal) return;
+        goal = next; cancelAnimationFrame(frame);
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { k = goal; draw(k); return; }
+        var from = k, begin = 0, time = 950 * Math.abs(goal - from);
+        // on a layer of its own while it changes, so the menu around it is not painted again with every frame
+        orb.style.willChange = 'transform';
+        frame = requestAnimationFrame(function step(now) {
+          begin = begin || now; var t = Math.min(1, (now - begin) / time); k = mix(from, goal, t < .5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t)); draw(k);
+          if (t < 1) frame = requestAnimationFrame(step); else orb.style.willChange = '';
+        });
+      }
+      draw(k); new MutationObserver(morph).observe(icon, { attributes: true, attributeFilter: ['class'] });
+    })();
 
     var deskBtn = document.getElementById('an-theme-toggle-desktop');
     var mobBtn = document.getElementById('an-theme-toggle-mobile');
