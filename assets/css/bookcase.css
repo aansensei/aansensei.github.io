@@ -90,8 +90,18 @@ body.an-day-mode .bookcase .case-tier:not(.is-reading) .case-inlay{opacity:.8}
 .bookcase.is-ready .book,
 .bookcase.is-ready .front-cover{transform-style:flat;isolation:isolate}
 .bookcase.is-ready .cover-content{backface-visibility:visible}
+/* the reader clones these faces outside the shelf, so their hidden contents need no layout in a closed book */
+.bookcase.is-ready :is(.inside-pages,.cover-back){content-visibility:hidden}
 .bookcase.is-ready .book-container .inside-pages a,.bookcase.is-ready .cover-back a{pointer-events:none!important}
 .bookcase .book-container.is-selected{opacity:.06;transform:translateY(-2px)}
+.bookcase .book-container.is-retiring{opacity:.06}
+.bookcase .book-container.is-feeling:not(.is-selected){z-index:2}
+/* with a mouse every closed book and its light keep layers of their own, so leaning a book never paints its cover again */
+@media(hover:hover) and (pointer:fine){.bookcase.is-ready .book{will-change:transform}.bookcase.is-ready .book-light{display:block;will-change:opacity}}
+.book-light{display:none;position:absolute;inset:0;z-index:25;border-radius:5px 12px 12px 5px;pointer-events:none;background:linear-gradient(115deg,transparent 16%,#fff8 46%,transparent 74%);opacity:0}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.bookcase .book-container:hover:not(.is-feeling):not(.is-selected):not(.is-retiring)>.book{transform:translateY(-2px)}}
+.case-reader.is-retiring-reader{pointer-events:none!important;z-index:89999!important}
+@media(prefers-reduced-motion:reduce){.bookcase .book-container.is-feeling .book{transform:none!important}.book-light{opacity:0!important}}
 .bookcase .book-container.nudge-left{transform:translateX(-7px) rotate(-1.4deg);opacity:.84}
 .bookcase .book-container.nudge-right{transform:translateX(7px) rotate(1.4deg);opacity:.84}
 .bookcase .shelf-ornament{display:none}

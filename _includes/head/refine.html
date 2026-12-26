@@ -2,14 +2,23 @@
   // marks the moment one page turns into the next; the distance scrolled lets the old page fade out where it stood
   addEventListener('pageswap', function (e) {
     if (!e.viewTransition) return;
-    document.documentElement.classList.add('an-page-turn');
+    e.viewTransition.ready.catch(function () {});
+    e.viewTransition.updateCallbackDone.catch(function () {});
+    e.viewTransition.finished.catch(function () {});
+    // Read the old scroll position before invalidating the page styles.
     try { sessionStorage.setItem('an_left', Math.round(scrollY)); } catch (err) { }
+    document.documentElement.classList.add('an-page-turn');
   });
   addEventListener('pagereveal', function (e) {
     var root = document.documentElement, end = function () { root.classList.remove('an-page-turn'); };
     if (!e.viewTransition) { end(); return; }
+    e.viewTransition.ready.catch(function () {});
+    e.viewTransition.updateCallbackDone.catch(function () {});
+    // Read the restored scroll position before changing the root styles.
+    var left;
+    try { left = (scrollY - (+sessionStorage.getItem('an_left') || 0)) + 'px'; } catch (err) { }
     root.classList.add('an-page-turn');
-    try { root.style.setProperty('--an-left', (scrollY - (+sessionStorage.getItem('an_left') || 0)) + 'px'); } catch (err) { }
+    if (left !== undefined) root.style.setProperty('--an-left', left);
     e.viewTransition.finished.then(end, end);
   });
 </script>
