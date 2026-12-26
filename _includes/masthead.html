@@ -326,7 +326,7 @@
     z-index: 1;
     width: 32px;
     height: 32px;
-    padding: 7px;
+    padding: 2px;
     box-sizing: border-box;
     transition: color .3s ease;
   }
@@ -574,65 +574,59 @@
   /* nút đổi theme sáng/tối */
   #an-theme-toggle-desktop {
     position: relative;
+    top: -3.5px; /* tâm icon ngang tâm chữ hoa của menu */
+    background: none !important; /* icon không có gạch chân như các mục chữ */
     overflow: visible !important;
     transition: all .3s cubic-bezier(.25, 1, .5, 1) !important;
   }
 
-  /* hào quang xoay khi hover */
+  /* vầng sáng tròn sau icon: xanh trăng ban ngày, vàng nắng ban đêm */
   #an-theme-toggle-desktop::before {
     content: '';
     position: absolute;
-    inset: -5px;
+    inset: -7px;
     border-radius: 50%;
-    background: conic-gradient(rgba(120, 80, 255, 0) 0deg,
-        rgba(160, 120, 255, .75) 80deg,
-        rgba(220, 180, 255, .95) 180deg,
-        rgba(80, 200, 255, .75) 280deg,
-        rgba(120, 80, 255, 0) 360deg);
+    background: radial-gradient(circle, rgba(255, 205, 90, .42) 30%, rgba(255, 190, 60, .14) 55%, rgba(255, 190, 60, 0) 70%);
     opacity: 0;
-    transition: opacity .3s ease;
+    transform: scale(.8);
+    transition: opacity .3s ease, transform .3s ease;
     z-index: -1;
   }
 
-  /* vầng sáng sau nút */
-  #an-theme-toggle-desktop::after {
-    content: '';
-    position: absolute;
-    inset: -3px;
-    border-radius: 50%;
-    background: rgba(130, 90, 255, .15);
-    opacity: 0;
-    transition: opacity .3s ease, transform .3s ease;
-    transform: scale(.8);
-    z-index: -2;
+  body.an-day-mode #an-theme-toggle-desktop::before {
+    background: radial-gradient(circle, rgba(74, 176, 220, .4) 30%, rgba(74, 176, 220, .14) 55%, rgba(74, 176, 220, 0) 70%);
+  }
+
+  /* mặt trăng có viên pha lê treo bên dưới nên hạ xuống một chút để vòng tròn cân với chữ */
+  #an-theme-icon-desktop .svg-moon {
+    position: relative;
+    top: 1px;
   }
 
   #an-theme-toggle-desktop:hover {
-    transform: translateY(-3px) scale(1.12) !important;
-    box-shadow: 0 0 18px rgba(140, 100, 255, .6), 0 0 40px rgba(80, 180, 255, .22) !important;
-    border-color: rgba(160, 120, 255, .8) !important;
+    transform: translateY(-2px) !important;
   }
 
   #an-theme-toggle-desktop:hover::before {
     opacity: 1;
+    transform: none;
   }
 
-  #an-theme-toggle-desktop:hover::after {
-    opacity: 1;
-    transform: scale(1);
+  /* mặt trời và mặt trăng vẽ theo hai vật trên nền trời, lớn hơn chữ mà vẫn chiếm chỗ một em */
+  #an-theme-icon-desktop .fa-svg {
+    width: 34px;
+    height: 34px;
+    margin: calc((1em - 34px) / 2);
   }
 
   /* icon xoay khi hover */
   #an-theme-toggle-desktop:hover #an-theme-icon-desktop {
-    transform: rotate(30deg) scale(1.15) !important;
-    color: #e0d0ff !important;
-    text-shadow: 0 0 14px rgba(180, 140, 255, .9), 0 0 28px rgba(100, 180, 255, .5);
+    transform: rotate(22.5deg) scale(1.08) !important;
   }
 
   /* khi bấm: nút nhún và loé sáng */
   #an-theme-toggle-desktop:active {
     transform: translateY(0) scale(.92) !important;
-    box-shadow: 0 0 8px rgba(140, 100, 255, .4) !important;
     transition: all .08s ease !important;
   }
 
@@ -708,8 +702,8 @@
           <!-- nút đổi theme -->
           <li class="masthead__menu-item" style="margin-left: 8px;">
             <a href="#" id="an-theme-toggle-desktop" title="Space-Time Alteration" aria-label="Toggle light and dark theme"
-              style="padding: 6px 12px !important; border-radius: 50% !important;">
-              <i class="fas fa-sun" id="an-theme-icon-desktop" style="font-size: 1rem; transition: transform 0.5s;"><svg class="fa-svg fa-line svg-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-sun"></use></svg><svg class="fa-svg fa-line svg-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-moon"></use></svg></i>
+              style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; margin: -8px 0; padding: 0 !important; border-radius: 50% !important; vertical-align: middle;">
+              <i class="fas fa-sun" id="an-theme-icon-desktop" style="font-size: 1rem; transition: transform 0.5s;"><svg class="fa-svg fa-line svg-sun" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#ico-sun"></use></svg><svg class="fa-svg fa-line svg-moon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#ico-moon"></use></svg></i>
             </a>
           </li>
         </ul>
@@ -730,7 +724,7 @@
           <li class="an-wide an-pair"><a href="{{ '/blog/' | relative_url }}"><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C12 3.500 6.500 8 6 16.500 14 16 19.500 11.500 20.500 3.500z" class="tone"/><path d="M20.500 3.500C12 3.500 6.500 8 6 16.500 14 16 19.500 11.500 20.500 3.500z"/><path d="M3.500 21 14 10"/></svg><span>Blog</span><svg class="an-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></a></li>
           <li class="an-wide an-pair"><a id="an-resume-mobile" href="{{ '/resume/' | relative_url }}" target="_blank" rel="noopener"><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 2.5H14L19 7.5V20a1.5 1.5 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 5 20V4a1.500 1.500 0 0 1 1.500-1.500z" class="tone"/><path d="M6.5 2.5H14L19 7.5V20a1.5 1.5 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 5 20V4a1.500 1.500 0 0 1 1.500-1.500z"/><path d="M13.5 2.5V8H19M8.500 12.500h7M8.500 16.500h4.500"/></svg><span>Resume</span><svg class="an-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
           <!-- đổi theme mobile -->
-          <li class="an-wide"><a href="#" id="an-theme-toggle-mobile"><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="tone" d="M7 3v3.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V3z"/><path d="M5 3h14M5 21h14M17 21v-3.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V21M7 3v3.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V3"/></svg><span>Change Time</span><span class="an-switch" aria-hidden="true"><span class="an-knob"></span><svg class="an-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg><svg class="an-moon" viewBox="0 0 24 24"><path d="M20.500 14.500A8.500 8.500 0 0 1 9.500 3.500a8.500 8.500 0 1 0 11 11z"/></svg></span></a></li>
+          <li class="an-wide"><a href="#" id="an-theme-toggle-mobile"><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="tone" d="M7 3v3.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V3z"/><path d="M5 3h14M5 21h14M17 21v-3.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V21M7 3v3.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V3"/></svg><span>Change Time</span><span class="an-switch" aria-hidden="true"><span class="an-knob"></span><svg class="an-sun" viewBox="0 0 40 40"><use href="#ico-sun"></use></svg><svg class="an-moon" viewBox="0 0 40 40"><use href="#ico-moon"></use></svg></span></a></li>
         </ul>
 
       </nav>
