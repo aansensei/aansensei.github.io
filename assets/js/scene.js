@@ -2851,19 +2851,39 @@
         ping();
       });
 
-      var SWAP_MS = 760, SWAP_EASE = 'cubic-bezier(.45, 0, .2, 1)';
-      // an Art Nouveau halo: fine rings, lilies on whiplash stems and a row of scallops, gold for the night and cyan for the day
+      var SWAP_MS = 980, SWAP_EASE = 'cubic-bezier(.4, 0, .16, 1)';
+      // an Art Nouveau halo in two wheels, gold for the night and cyan for the day: the rim of pearls, scallops and whiplash
+      // stems that rides on the edge of the circle, and inside it a rosette of lilies with a moon or a sun between them
       function haloDrawing(day) {
-        var line = day ? '#0a7490' : '#f0c84a', soft = day ? '#8fdcec' : '#fbeaaf', n = 20, out = '';
-        for (var i = 0; i < n; i++) {
-          out += '<g transform="rotate(' + i * 360 / n + ')">' +
-            '<path d="M0 -97C-3.4 -93.5 -3.4 -89 0 -85.500C3.4 -89 3.4 -93.5 0 -97Z" fill="' + soft + '" stroke="' + line + '" stroke-width=".35"/>' +
-            '<path d="M-.8 -86.500C-5 -87.5 -7 -91 -6 -95C-3.9 -93.6 -2.6 -91.6 -2.3 -89.300M.8 -86.500C5 -87.5 7 -91 6 -95C3.9 -93.6 2.6 -91.6 2.3 -89.3" fill="none" stroke="' + line + '" stroke-width=".5"/>' +
-            '<path d="M0 -85.500C3 -82.5 9 -82 12 -86C14 -89.5 10.5 -92 9.2 -89.4" fill="none" stroke="' + line + '" stroke-width=".5" stroke-linecap="round"/>' +
-            '<path d="M-12.5 -78.900A12.8 12.8 0 0 1 12.5 -78.9" transform="translate(0 1)" fill="none" stroke="' + line + '" stroke-width=".3"/>' +
-            '<circle cx="0" cy="-79.5" r=".9" fill="' + soft + '"/></g>';
-        }
-        return '<svg viewBox="-100 -100 200 200" width="100%" height="100%"><g fill="none" stroke="' + line + '"><circle r="99.5" stroke-width=".8"/><circle r="98" stroke-width=".25"/><circle r="77.5" stroke-width=".35"/></g>' + out + '</svg>';
+        var line = day ? '#0a7490' : '#f0c84a', soft = day ? '#a6e6f3' : '#fbeaaf', pale = day ? '#f2fdff' : '#fffaf0', deep = day ? '#1a9dbb' : '#c9922e';
+        function ring(n, draw) { for (var s = '', k = 0; k < n; k++) s += '<g transform="rotate(' + k * 360 / n + ')">' + draw(k) + '</g>'; return s; }
+        function pen(d, w) { return '<path d="' + d + '" fill="none" stroke="' + line + '" stroke-width="' + w + '" stroke-linecap="round"/>'; }
+        function both(d) { return '<path d="' + d + '"/><path d="' + d + '" transform="scale(-1 1)"/>'; }
+        function sheet(inner) { return '<svg viewBox="-100 -100 200 200" width="100%" height="100%" style="display:block">' + inner + '</svg>'; }
+        var glow = '<defs><radialGradient id="an-halo-glow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset=".74" stop-color="' + soft + '" stop-opacity="0"/><stop offset=".93" stop-color="' + soft + '" stop-opacity=".3"/><stop offset="1" stop-color="' + pale + '" stop-opacity=".75"/></radialGradient></defs><circle r="99.6" fill="url(#an-halo-glow)"/>';
+        var rim = glow + '<g fill="none" stroke="' + line + '"><circle r="99.4" stroke-width=".7"/><circle r="98.2" stroke-width=".2"/><circle r="94.6" stroke-width=".2"/></g>' +
+          ring(90, function (k) { return '<circle cy="-96.4" r="' + (k % 5 ? .5 : .95) + '" fill="' + (k % 5 ? soft : pale) + '" stroke="' + line + '" stroke-width=".16"/>'; }) +
+          ring(18, function () {
+            return '<path d="M-14.6 -82.7A15.1 15.1 0 0 1 14.6 -82.7" fill="none" stroke="' + line + '" stroke-width=".32"/>' +
+              '<path d="M-12.3 -83.2A12.7 12.7 0 0 1 12.3 -83.2" fill="none" stroke="' + deep + '" stroke-width=".18"/>' +
+              '<path d="M0 -92.9C-1.7 -90.9 -1.7 -88.6 0 -86.8C1.7 -88.6 1.7 -90.9 0 -92.9Z" fill="' + pale + '" stroke="' + line + '" stroke-width=".28"/>' +
+              '<g fill="' + soft + '" stroke="' + line + '" stroke-width=".2">' + both('M.6 -87C2.6 -88.2 5.4 -88.2 6.9 -90.5C4.2 -91.5 1.7 -90.1 .6 -87Z') + '</g>' +
+              pen('M0 -86.8C1.4 -83.6 6.2 -82.2 10.4 -84.2C14 -86 13.6 -90 10.7 -90C8.9 -90 8.6 -87.7 10.2 -87.3', .42) + pen('M3.6 -84C6.4 -81.3 10 -80.7 13.8 -81.9', .2);
+          });
+        var core = '<g fill="none" stroke="' + line + '"><circle r="78.5" stroke-width=".3"/><circle r="77.3" stroke-width=".14"/><circle r="55" stroke-width=".22"/></g>' +
+          ring(144, function (k) { return '<path d="M0 -55V' + (k % 12 ? k % 3 ? -56.6 : -58 : -60) + '" stroke="' + line + '" stroke-width=".16"/>'; }) +
+          ring(12, function () {
+            return pen('M0 -58.5C0 -61.5 0 -63.5 0 -66', .4) + '<g fill="' + soft + '" stroke="' + line + '" stroke-width=".24">' +
+              both('M.3 -65.6C3.3 -66.2 5.6 -69.4 8.2 -69.2C8.9 -71.7 6.3 -73.3 4.3 -72C2.2 -70.7 .9 -68.3 .3 -65.6Z') + both('M.2 -65.7C1.8 -68.7 3.5 -72.7 2.7 -76C.9 -74.8 .1 -72.5 0 -70Z') +
+              '<path d="M0 -65.5C-2 -68.5 -1.9 -73.3 0 -76.8C1.9 -73.3 2 -68.5 0 -65.5Z" fill="' + pale + '"/></g>' +
+              '<g fill="none" stroke="' + deep + '" stroke-width=".2" stroke-linecap="round">' + both('M0 -66C.5 -69 1 -71 1.3 -72.9') + '<path d="M0 -66V-73.6"/></g>' +
+              '<g fill="none" stroke="' + line + '" stroke-width=".34" stroke-linecap="round">' + both('M0 -60.5C3.6 -62.8 7.9 -61.6 9.3 -64.7C10.3 -67.2 7.9 -68.7 6.8 -67.1C6 -65.9 7.1 -64.9 7.9 -65.4') + '</g>';
+          }) +
+          '<g transform="rotate(15)">' + ring(12, function () {
+            return '<g transform="translate(0 -72.3)">' + (day ? ring(12, function (k) { return '<path d="M-.34 -1.9L0 ' + (k % 2 ? -3 : -3.7) + 'L.34 -1.9Z" fill="' + line + '"/>'; }) + '<circle r="1.55" fill="' + pale + '" stroke="' + line + '" stroke-width=".26"/>' :
+              '<path d="M.9 -2.9A3 3 0 1 0 .9 2.9A2.5 2.5 0 1 1 .9 -2.9Z" transform="rotate(-28)" fill="' + pale + '" stroke="' + line + '" stroke-width=".22"/>') + '</g><circle cy="-66.4" r=".5" fill="' + line + '"/><circle cy="-64.6" r=".3" fill="' + line + '"/>';
+          }) + '</g>';
+        return sheet(rim) + '<div style="position:absolute;inset:0;view-transition-name:an-halo-core">' + sheet(core) + '</div>';
       }
 
       document.addEventListener('click', function (e) {
@@ -2892,15 +2912,20 @@
         var swap, halo = document.createElement('div');
         halo.id = 'an-halo'; halo.setAttribute('aria-hidden', 'true');
         halo.style.left = x + 'px'; halo.style.top = y + 'px';
+        // small screens draw a smaller picture, which costs a phone far less memory
+        var size = Math.min(1400, Math.max(760, innerWidth * 1.4));
+        halo.style.width = halo.style.height = size + 'px'; halo.style.margin = -size / 2 + 'px 0 0 ' + -size / 2 + 'px';
         function done() { root.classList.remove('an-theme-swap'); halo.remove(); }
         try { swap = document.startViewTransition(function () { flip(); halo.innerHTML = haloDrawing(document.body.classList.contains('an-day-mode')); document.body.appendChild(halo); }); } catch (err) { done(); flip(); return; }
         swap.ready.then(function () {
           root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + reach + 'px at ' + x + 'px ' + y + 'px)'] },
             { duration: SWAP_MS, easing: SWAP_EASE, fill: 'both', pseudoElement: '::view-transition-new(root)' });
-          // the halo grows with the same curve, so its outer line stays on the edge of the circle
-          root.animate({ transform: ['scale(0) rotate(-24deg)', 'scale(' + reach / 700 + ') rotate(0deg)'] },
-            { duration: SWAP_MS, easing: SWAP_EASE, fill: 'both', pseudoElement: '::view-transition-new(an-halo)' });
-          root.animate({ opacity: [1, 1, 0] }, { duration: SWAP_MS, fill: 'both', pseudoElement: '::view-transition-new(an-halo)' });
+          // the rim grows with the same curve, so its outer line stays on the edge of the circle; the rosette turns the other way and trails a little behind
+          [['an-halo', -30, 1, 1], ['an-halo-core', 46, .93, .82]].forEach(function (w) {
+            var full = reach * 2 / size * w[2], wheel = '::view-transition-new(' + w[0] + ')';
+            root.animate({ transform: ['scale(0) rotate(' + w[1] + 'deg)', 'scale(' + full + ') rotate(0deg)'] }, { duration: SWAP_MS, easing: SWAP_EASE, fill: 'both', pseudoElement: wheel });
+            root.animate({ opacity: [0, w[3], w[3], 0], offset: [0, .08, .5, 1] }, { duration: SWAP_MS, fill: 'both', pseudoElement: wheel });
+          });
         }).catch(function () { });
         swap.finished.then(done, done);
       }, true);
