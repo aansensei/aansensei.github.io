@@ -32,25 +32,3 @@ body.an-day-mode .lab-door-wrap.write-door a.lab-door{--door-face:rgba(255,255,2
 @media(prefers-reduced-motion:reduce){.lab-door-wrap .lab-door .write-flap{transition:none}.lab-door-wrap.write-door a.lab-door{transition:none!important}}
 
 .lab-door-wrap,.lab-door-wrap *{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
-
-/* The way into the gacha: a banner in the colours of the game, with a rainbow frame. */
-.lucky-wrap{margin-top:20px}
-.lucky-wrap.home-lucky{margin-top:2.5rem}
-.lucky{position:relative;display:grid;place-items:center;height:112px;padding:0 24px;isolation:isolate;text-decoration:none!important;-webkit-tap-highlight-color:transparent;transition:transform .35s cubic-bezier(.2,2.2,.4,1)}
-.lucky-frame,.lucky-face{position:absolute;overflow:hidden;pointer-events:none}
-.lucky-frame{inset:0;z-index:-2;border-radius:18px;box-shadow:0 7px 0 #0b2450,0 26px 40px -14px rgba(20,70,190,.75);container-type:inline-size}
-.lucky-frame i{position:absolute;left:50%;top:50%;width:110cqw;aspect-ratio:1;margin:-55cqw 0 0 -55cqw;background:conic-gradient(#ff3b5c,#ff8a1f,#ffd400,#2fc46a,#1fb2f0,#5a6cff,#c048f5,#ff3b5c);animation:lucky-turn 5s linear infinite}
-.lucky-face{inset:5px;z-index:-1;border-radius:13px;background:linear-gradient(#1257d6,#1d93f2 58%,#7fdcff);container-type:inline-size}
-.lucky-rays{position:absolute;left:50%;top:50%;width:110cqw;aspect-ratio:1;margin:-55cqw 0 0 -55cqw;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 7deg,transparent 7deg 20deg);animation:lucky-turn 40s linear infinite}
-.lucky-sea{position:absolute;left:0;right:-140px;bottom:0;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='40'%3E%3Cpath d='M0 8C23 8 23 0 46.7 0S70 8 70 8 93 16 116 16 140 8 140 8V40H0Z' fill='%2312b2ea'/%3E%3C/svg%3E");animation:lucky-sea 3.2s linear infinite}
-.lucky-shine{position:absolute;top:0;bottom:0;left:-30%;width:22%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:lucky-shine 4.5s ease-in-out infinite}
-.lucky .lucky-title{display:block;width:min(100%,560px);height:auto;margin:0;border:0;border-radius:0;box-shadow:none;pointer-events:none;animation:lucky-call 3.2s ease-in-out infinite}
-@media(max-width:560px){.lucky{height:84px;padding:0 18px}.lucky-sea{height:22px}}
-@media(hover:hover){.lucky:hover{transform:translateY(-4px) scale(1.012)}.lucky:hover .lucky-title{animation-duration:.8s}}
-.lucky:active{transform:scale(.98)}
-.lucky:focus-visible{outline:4px solid #ff5f8f;outline-offset:5px;border-radius:18px}
-@keyframes lucky-turn{to{transform:rotate(1turn)}}
-@keyframes lucky-sea{to{transform:translateX(-140px)}}
-@keyframes lucky-shine{0%,45%{transform:translateX(0) skewX(-18deg)}85%,100%{transform:translateX(720%) skewX(-18deg)}}
-@keyframes lucky-call{0%,64%,100%{transform:none}70%{transform:scale(1.05,.92)}78%{transform:translateY(-6px) scale(.98,1.05) rotate(-1.2deg)}88%{transform:translateY(1px) scale(1.02,.97)}}
-@media(prefers-reduced-motion:reduce){.lucky,.lucky *{animation:none!important;transition:none!important}}
