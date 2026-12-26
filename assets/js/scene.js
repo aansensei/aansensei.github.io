@@ -1048,6 +1048,50 @@
       sw: 0, sh: 0, y0Px: 0
     };
     var _meadowGeoKey = '', _meadowColKey = '', _meadowMinY = 0;
+    var FLOWER_TYPES = ['poppy', 'lavender', 'cosmos', 'daisy', 'buttercup', 'bluebell'];
+    var FLOWER_ALPHA_BUCKETS = 4;
+    var FLOWER_ATLAS = { cv: document.createElement('canvas'), key: '', refS: 1, ox: 0, oy: 0, cw: 0, ch: 0, sw: 0, sh: 0 };
+
+    // packs all flower types and depth-opacity buckets into one shared texture
+    function ensureFlowerAtlas(maxFsc) {
+      var refS = Math.max(0.6, Math.ceil(maxFsc * 10) / 10);
+      var key = refS + '|' + S;
+      if (FLOWER_ATLAS.key === key) return;
+      var ox = Math.ceil(22 * refS) + 2;
+      var oy = Math.ceil(33 * refS) + 2;
+      var cw = ox * 2, ch = oy * 2;
+      FLOWER_ATLAS.key = key;
+      FLOWER_ATLAS.refS = refS;
+      FLOWER_ATLAS.ox = ox;
+      FLOWER_ATLAS.oy = oy;
+      FLOWER_ATLAS.cw = cw;
+      FLOWER_ATLAS.ch = ch;
+      FLOWER_ATLAS.sw = cw * S;
+      FLOWER_ATLAS.sh = ch * S;
+      fitBuffer(FLOWER_ATLAS.cv, cw * FLOWER_TYPES.length, ch * FLOWER_ALPHA_BUCKETS);
+      var ac = FLOWER_ATLAS.cv.getContext('2d');
+      for (var bi = 0; bi < FLOWER_ALPHA_BUCKETS; bi++) {
+        var layer = (bi + 0.5) / FLOWER_ALPHA_BUCKETS;
+        for (var ti = 0; ti < FLOWER_TYPES.length; ti++) {
+          ac.setTransform(S, 0, 0, S, (ti * cw + ox) * S, (bi * ch + oy) * S);
+          paintFlowerHead(ac, { type: FLOWER_TYPES[ti], layer: layer }, refS);
+        }
+      }
+    }
+
+    function assignFlowerSprite(fl, fsc) {
+      var ti = FLOWER_TYPES.indexOf(fl.type);
+      if (ti < 0) ti = FLOWER_TYPES.length - 1;
+      var bi = Math.floor(fl.layer * FLOWER_ALPHA_BUCKETS);
+      if (bi >= FLOWER_ALPHA_BUCKETS) bi = FLOWER_ALPHA_BUCKETS - 1;
+      var k = fsc / FLOWER_ATLAS.refS;
+      fl._fsx = ti * FLOWER_ATLAS.sw;
+      fl._fsy = bi * FLOWER_ATLAS.sh;
+      fl._fox = FLOWER_ATLAS.ox * k;
+      fl._foy = FLOWER_ATLAS.oy * k;
+      fl._fw2 = fl._fox * 2;
+      fl._fh2 = fl._foy * 2;
+    }
 
     // shrinks the three swaying meadow layer buffers when light mode turns off animation
     function clearMeadowLayers() {
@@ -1090,24 +1134,30 @@
         }
       }
 
+      var maxFsc = 0;
+      if (rebuildGeo) {
+        for (var fi0 = 0; fi0 < FLOWERS_BY_DEPTH.length; fi0++) {
+          var fl0 = FLOWERS_BY_DEPTH[fi0];
+          var fsc0 = fl0.s * (0.22 + fl0.layer * 0.82) * sc;
+          fl0._fsc = fsc0;
+          if (fsc0 > maxFsc) maxFsc = fsc0;
+        }
+        ensureFlowerAtlas(maxFsc);
+      }
+
       for (var fi = 0; fi < FLOWERS_BY_DEPTH.length; fi++) {
         var fl = FLOWERS_BY_DEPTH[fi];
         if (rebuildGeo) {
-          var fsc = fl.s * (0.22 + fl.layer * 0.82) * sc;
+          var fsc = fl._fsc;
           fl._px = fl.x * W;
           fl._py = bY + fl.layer * mH * 0.88;
-          fl._fsc = fsc;
           fl._swayBase = 7 * fsc;
           fl._stemW = 1.2 * fsc;
           fl._stemBot = fl._py + 28 * fsc;
           fl._stemMid = fl._py + 13 * fsc;
           fl._baseA = 0.62 + fl.layer * 0.32;
-          var head = riverSprite(fl, '_head', fsc.toFixed(2) + '|' + S,
-            Math.ceil(22 * fsc) + 2, Math.ceil(33 * fsc) + 2, function (hctx) { paintFlowerHead(hctx, fl, fsc); });
-          fl._headSpr = head;
-          fl._hw2 = head.ox * 2;
-          fl._hh2 = head.oy * 2;
-          var fTop = fl._py - head.oy;
+          assignFlowerSprite(fl, fsc);
+          var fTop = fl._py - fl._foy;
           var sTop = fl._py - fl._stemW * 0.5;
           if (sTop < fTop) fTop = sTop;
           if (fTop < _meadowMinY) _meadowMinY = fTop;
@@ -1180,8 +1230,7 @@
         c.lineWidth = fl._stemW;
         c.beginPath(); c.moveTo(fpx, fl._stemBot); c.quadraticCurveTo(fsx, fl._stemMid, fsx, fpy); c.stroke();
         if (diffAlpha) c.globalAlpha = headA;
-        var hSpr = fl._headSpr;
-        c.drawImage(hSpr.cv, fsx - hSpr.ox, fpy - hSpr.oy, fl._hw2, fl._hh2);
+        c.drawImage(FLOWER_ATLAS.cv, fl._fsx, fl._fsy, FLOWER_ATLAS.sw, FLOWER_ATLAS.sh, fsx - fl._fox, fpy - fl._foy, fl._fw2, fl._fh2);
       }
     }
 
@@ -1371,6 +1420,13 @@
         });
         var idx = 0;
         var BATCH = 35;
+        var maxLiteFsc = 0;
+        for (var fiL = 0; fiL < FLOWERS_BY_DEPTH.length; fiL++) {
+          var flL = FLOWERS_BY_DEPTH[fiL];
+          var fscL = flL.s * (0.22 + flL.layer * 0.82) * sc;
+          if (fscL > maxLiteFsc) maxLiteFsc = fscL;
+        }
+        ensureFlowerAtlas(maxLiteFsc);
         function buildBatch() {
           if (c.jobId !== jobId) return;
           var end = Math.min(FLOWERS_BY_DEPTH.length, idx + BATCH);
@@ -1383,9 +1439,8 @@
             mc.strokeStyle = 'rgba(38,108,28,' + ((0.62 + fl.layer * 0.32) * 0.88) + ')';
             mc.lineWidth = 1.2 * fsc; mc.lineCap = 'round';
             mc.beginPath(); mc.moveTo(-sway * 0.4, 28 * fsc); mc.quadraticCurveTo(0, 13 * fsc, 0, 0); mc.stroke();
-            var head = riverSprite(fl, '_head', fsc.toFixed(2) + '|' + S,
-              Math.ceil(22 * fsc) + 2, Math.ceil(33 * fsc) + 2, function (hctx) { paintFlowerHead(hctx, fl, fsc); });
-            mc.drawImage(head.cv, -head.ox, -head.oy, head.ox * 2, head.oy * 2);
+            assignFlowerSprite(fl, fsc);
+            mc.drawImage(FLOWER_ATLAS.cv, fl._fsx, fl._fsy, FLOWER_ATLAS.sw, FLOWER_ATLAS.sh, -fl._fox, -fl._foy, fl._fw2, fl._fh2);
             mc.restore();
           }
           if (idx < FLOWERS_BY_DEPTH.length) whenIdle(buildBatch, 80);
@@ -2686,13 +2741,21 @@
 
       steps.push(function () { drawForest(1, themeT); });
       steps.push(function () { drawCastleCached(1, themeT, false); });
-      steps.push(function () { if (lite) drawMeadowCached(1, themeT); else ensureMeadowGround(); });
+      steps.push(function () {
+        if (lite) drawMeadowCached(1, themeT);
+        else {
+          ensureMeadowGround();
+          var bY0 = H * (H > W ? 0.65 : 0.82), mH0 = H - bY0, sc0 = Math.max(W / 1280, H > W ? 1.2 : 0.4);
+          ensureMeadowData(bY0, mH0, sc0, W + '|' + H + '|' + S, W + '|' + H + '|' + S + '|' + themeT, themeT);
+        }
+      });
       steps.push(function () { if (lite) drawRiverCached(1, themeT); else ensureRiverWater(); });
       if (!lite) {
         steps.push(function () { drawRiver(1, themeT); });
         steps.push(function () { ensureCherryBlossoms(); });
       }
       function next() {
+        if (document.documentElement.classList.contains('an-theme-swap')) { setTimeout(function () { whenIdle(next); }, 350); return; }
         var step = steps.shift();
         if (!step || casA > 0 || document.hidden) { spare.width = spare.height = 0; return; }
         ctx = spareCtx;
@@ -2852,14 +2915,16 @@
       });
 
       var SWAP_MS = 980, SWAP_EASE = 'cubic-bezier(.4, 0, .16, 1)';
+      var haloCache = { key: '', day: null, night: null, pending: false };
+      function haloSize() { return Math.min(1400, Math.max(760, innerWidth * 1.4)); }
       // an Art Nouveau halo in two wheels, gold for the night and cyan for the day: the rim of pearls, scallops and whiplash
       // stems that rides on the edge of the circle, and inside it a rosette of lilies with a moon or a sun between them
-      function haloDrawing(day) {
+      function haloSheets(day) {
         var line = day ? '#0a7490' : '#f0c84a', soft = day ? '#a6e6f3' : '#fbeaaf', pale = day ? '#f2fdff' : '#fffaf0', deep = day ? '#1a9dbb' : '#c9922e';
         function ring(n, draw) { for (var s = '', k = 0; k < n; k++) s += '<g transform="rotate(' + k * 360 / n + ')">' + draw(k) + '</g>'; return s; }
         function pen(d, w) { return '<path d="' + d + '" fill="none" stroke="' + line + '" stroke-width="' + w + '" stroke-linecap="round"/>'; }
         function both(d) { return '<path d="' + d + '"/><path d="' + d + '" transform="scale(-1 1)"/>'; }
-        function sheet(inner) { return '<svg viewBox="-100 -100 200 200" width="100%" height="100%" style="display:block">' + inner + '</svg>'; }
+        function sheet(inner) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" width="100%" height="100%" style="display:block">' + inner + '</svg>'; }
         var glow = '<defs><radialGradient id="an-halo-glow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset=".74" stop-color="' + soft + '" stop-opacity="0"/><stop offset=".93" stop-color="' + soft + '" stop-opacity=".3"/><stop offset="1" stop-color="' + pale + '" stop-opacity=".75"/></radialGradient></defs><circle r="99.6" fill="url(#an-halo-glow)"/>';
         var rim = glow + '<g fill="none" stroke="' + line + '"><circle r="99.4" stroke-width=".7"/><circle r="98.2" stroke-width=".2"/><circle r="94.6" stroke-width=".2"/></g>' +
           ring(90, function (k) { return '<circle cy="-96.4" r="' + (k % 5 ? .5 : .95) + '" fill="' + (k % 5 ? soft : pale) + '" stroke="' + line + '" stroke-width=".16"/>'; }) +
@@ -2883,8 +2948,84 @@
             return '<g transform="translate(0 -72.3)">' + (day ? ring(12, function (k) { return '<path d="M-.34 -1.9L0 ' + (k % 2 ? -3 : -3.7) + 'L.34 -1.9Z" fill="' + line + '"/>'; }) + '<circle r="1.55" fill="' + pale + '" stroke="' + line + '" stroke-width=".26"/>' :
               '<path d="M.9 -2.9A3 3 0 1 0 .9 2.9A2.5 2.5 0 1 1 .9 -2.9Z" transform="rotate(-28)" fill="' + pale + '" stroke="' + line + '" stroke-width=".22"/>') + '</g><circle cy="-66.4" r=".5" fill="' + line + '"/><circle cy="-64.6" r=".3" fill="' + line + '"/>';
           }) + '</g>';
-        return sheet(rim) + '<div style="position:absolute;inset:0;view-transition-name:an-halo-core">' + sheet(core) + '</div>';
+        return { rim: sheet(rim), core: sheet(core) };
       }
+      function haloDrawing(day) {
+        var s = haloSheets(day);
+        return s.rim + '<div style="position:absolute;inset:0;view-transition-name:an-halo-core">' + s.core + '</div>';
+      }
+      // decodes one wheel SVG off the main thread in idle time so the transition inserts two ready images without parsing 58 KB of SVG
+      function bakeWheel(svgText) {
+        return new Promise(function (resolve, reject) {
+          var url = URL.createObjectURL(new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' }));
+          var img = new Image();
+          img.alt = '';
+          img.draggable = false;
+          img.decoding = 'async';
+          img.style.cssText = 'display:block;width:100%;height:100%;pointer-events:none';
+          img.src = url;
+          if (img.decode) {
+            img.decode().then(function () { resolve({ img: img, url: url }); }, function () { URL.revokeObjectURL(url); reject(); });
+          } else {
+            img.onload = function () { resolve({ img: img, url: url }); };
+            img.onerror = function () { URL.revokeObjectURL(url); reject(); };
+          }
+        });
+      }
+      function dropHaloEntry(entry) {
+        if (!entry) return;
+        if (entry.rim && entry.rim.url) URL.revokeObjectURL(entry.rim.url);
+        if (entry.core && entry.core.url) URL.revokeObjectURL(entry.core.url);
+      }
+      function warmHalo(day) {
+        if (!document.startViewTransition || document.body.classList.contains('an-scene-lite')) return;
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (document.documentElement.classList.contains('an-theme-swap')) { setTimeout(function () { warmHalo(day); }, 400); return; }
+        var size = haloSize();
+        var px = Math.min(2048, Math.round(size * Math.min(window.devicePixelRatio || 1, 2)));
+        var key = String(px);
+        if (haloCache.key !== key) {
+          dropHaloEntry(haloCache.day); dropHaloEntry(haloCache.night);
+          haloCache.day = haloCache.night = null; haloCache.key = key;
+        }
+        var slot = day ? 'day' : 'night';
+        if (haloCache[slot] || haloCache.pending) return;
+        haloCache.pending = true;
+        var sheets = haloSheets(day);
+        bakeWheel(sheets.rim).then(function (rim) {
+          return bakeWheel(sheets.core).then(function (core) {
+            if (haloCache.key !== key) { URL.revokeObjectURL(rim.url); URL.revokeObjectURL(core.url); return; }
+            haloCache[slot] = { rim: rim, core: core };
+          }, function () { URL.revokeObjectURL(rim.url); });
+        }).catch(function () { }).then(function () {
+          haloCache.pending = false;
+          var other = day ? 'night' : 'day';
+          if (!haloCache[other] && haloCache.alsoOther) {
+            var idle = window.requestIdleCallback || function (fn) { setTimeout(fn, 250); };
+            idle(function () { warmHalo(!day); }, { timeout: 2500 });
+          }
+        });
+      }
+      function fillHalo(halo, day) {
+        var entry = haloCache[day ? 'day' : 'night'];
+        if (entry && entry.rim && entry.core) {
+          var coreWrap = document.createElement('div');
+          coreWrap.style.cssText = 'position:absolute;inset:0;view-transition-name:an-halo-core';
+          coreWrap.appendChild(entry.core.img);
+          halo.appendChild(entry.rim.img);
+          halo.appendChild(coreWrap);
+          return true;
+        }
+        halo.innerHTML = haloDrawing(day);
+        return false;
+      }
+      window.addEventListener('load', function () {
+        var idle = window.requestIdleCallback || function (fn) { setTimeout(fn, 500); };
+        setTimeout(function () {
+          haloCache.alsoOther = true;
+          idle(function () { warmHalo(!document.body.classList.contains('an-day-mode')); }, { timeout: 2000 });
+        }, 1600);
+      });
 
       document.addEventListener('click', function (e) {
         var btn = e.target.closest('#an-theme-toggle-desktop,#an-theme-toggle-mobile');
@@ -2913,10 +3054,10 @@
         halo.id = 'an-halo'; halo.setAttribute('aria-hidden', 'true');
         halo.style.left = x + 'px'; halo.style.top = y + 'px';
         // small screens draw a smaller picture, which costs a phone far less memory
-        var size = Math.min(1400, Math.max(760, innerWidth * 1.4));
+        var size = haloSize();
         halo.style.width = halo.style.height = size + 'px'; halo.style.margin = -size / 2 + 'px 0 0 ' + -size / 2 + 'px';
         function done() { root.classList.remove('an-theme-swap'); halo.remove(); }
-        try { swap = document.startViewTransition(function () { flip(); halo.innerHTML = haloDrawing(document.body.classList.contains('an-day-mode')); document.body.appendChild(halo); }); } catch (err) { done(); flip(); return; }
+        try { swap = document.startViewTransition(function () { flip(); fillHalo(halo, document.body.classList.contains('an-day-mode')); document.body.appendChild(halo); }); } catch (err) { done(); flip(); return; }
         swap.ready.then(function () {
           root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + reach + 'px at ' + x + 'px ' + y + 'px)'] },
             { duration: SWAP_MS, easing: SWAP_EASE, fill: 'both', pseudoElement: '::view-transition-new(root)' });

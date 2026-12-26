@@ -50,31 +50,16 @@
   function decorateTier(row,index){
     const art=document.createElement('div');art.className='case-tier-art';art.setAttribute('aria-hidden','true');
     art.style.setProperty('--tier-index',index);
+    const rail=document.createElement('div');rail.className='case-tier-rail';
     art.append(ornament('case-inlay left','0 0 106 240','case-river'),ornament('case-inlay right','0 0 106 240','case-river'),
-      ornament('case-tier-rail','0 0 24 14'),ornament('case-joint left','0 0 22 48','case-joint'),ornament('case-joint right','0 0 22 48','case-joint'));
+      rail,ornament('case-joint left','0 0 22 48','case-joint'),ornament('case-joint right','0 0 22 48','case-joint'));
     row.append(art);
-  }
-  function sizeRails(){
-    const rails=[...bays.querySelectorAll('.case-tier-rail')];
-    const widths=rails.map(rail=>rail.getBoundingClientRect().width);
-    rails.forEach((rail,index)=>{
-      const width=widths[index];
-      const n=Math.max(1,Math.floor(width/23));
-      if(rail.childElementCount===n)return;
-      rail.setAttribute('viewBox','0 0 '+(n*24)+' 14');
-      const pieces=document.createDocumentFragment();
-      for(let i=0;i<n;i++){
-        const use=document.createElementNS(svgNS,'use');use.setAttribute('href','#case-lattice');
-        use.setAttribute('x',i*24);use.setAttribute('width','24');use.setAttribute('height','14');pieces.append(use);
-      }
-      rail.replaceChildren(pieces);
-    });
   }
   function arrange(force=false){
     const width=shelf.getBoundingClientRect().width;
     lastWidth=width;
     const cap=width>=690?4:width>=480?3:2;
-    if(!force&&cap===columns){sizeRails();slotsDirty=true;slots.clear();return;}
+    if(!force&&cap===columns){slotsDirty=true;slots.clear();return;}
     columns=cap;shelf.style.setProperty('--columns',columns);
     const showing=books.filter(b=>current==='all'||b.dataset.category===current);
     let start=0;
@@ -84,7 +69,7 @@
       showing.slice(start,start+n).forEach(b=>{b.hidden=false;row.append(b);});start+=n;fragment.append(row);
     });
     books.filter(b=>!showing.includes(b)).forEach(b=>{b.hidden=true;hidden.append(b)});
-    bays.replaceChildren(fragment);sizeRails();slotsDirty=true;slots.clear();
+    bays.replaceChildren(fragment);slotsDirty=true;slots.clear();
   }
   function setFilter(name,animate=true){
     if(!['all','academic','recreational'].includes(name))name='all';
