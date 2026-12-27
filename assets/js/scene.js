@@ -3061,11 +3061,13 @@
         swap.ready.then(function () {
           root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + reach + 'px at ' + x + 'px ' + y + 'px)'] },
             { duration: SWAP_MS, easing: SWAP_EASE, fill: 'both', pseudoElement: '::view-transition-new(root)' });
+          // the rings are gone a little before the circle closes, and the drawing itself is hidden then, because Safari shows the page for a moment before the drawing is taken out
+          var fade = SWAP_MS * .88;
           // the rim grows with the same curve, so its outer line stays on the edge of the circle; the rosette turns the other way and trails a little behind
           [['an-halo', -30, 1, 1], ['an-halo-core', 46, .93, .82]].forEach(function (w) {
             var full = reach * 2 / size * w[2], wheel = '::view-transition-new(' + w[0] + ')';
             root.animate({ transform: ['scale(0) rotate(' + w[1] + 'deg)', 'scale(' + full + ') rotate(0deg)'] }, { duration: SWAP_MS, easing: SWAP_EASE, fill: 'both', pseudoElement: wheel });
-            root.animate({ opacity: [0, w[3], w[3], 0], offset: [0, .08, .5, 1] }, { duration: SWAP_MS, fill: 'both', pseudoElement: wheel });
+            root.animate({ opacity: [0, w[3], w[3], 0], offset: [0, .09, .56, 1] }, { duration: fade, fill: 'both', pseudoElement: wheel }).onfinish = function () { halo.style.visibility = 'hidden'; };
           });
         }).catch(function () { });
         swap.finished.then(done, done);
