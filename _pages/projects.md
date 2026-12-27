@@ -508,10 +508,11 @@ body.an-day-mode .cv-title{color:#f5ece0!important;-webkit-text-fill-color:#f5ec
 /* Try Catch: the whole front is one painted cover, drawn in the same ink as the fish in the game */
 .book-11{--gl-ink:#16325c;}
 .book-11 .front-cover{border-color:#16325c;background:#1b84db;}
-.book-11 .front-cover::before{z-index:2;}
+/* a navy cloth spine with the pink and white bands of a fishing float at both ends */
+.book-11 .front-cover::before{z-index:2;box-shadow:inset -1.5px 0 0 #0b2145,1px 0 3px #0b214566;background:linear-gradient(90deg,#0b214580,#ffffff2e 42%,#fff0 64%,#0b214559),linear-gradient(180deg,#16325c 0 7%,#fff 7% 8%,#ff5f8f 8% 13%,#16325c 13% 13.8%,#fff 13.8% 18.8%,#16325c 18.8% 21%,#ffd23f 21% 21.9%,#16325c 21.9% 23%,#1f5fa8 23% 77%,#16325c 77% 78.1%,#ffd23f 78.1% 79%,#16325c 79% 81.2%,#fff 81.2% 86.2%,#16325c 86.2% 87%,#ff5f8f 87% 92%,#fff 92% 93%,#16325c 93%);}
 .book-11 .cover-content{padding:0;overflow:hidden;border-radius:inherit;}
 .book-11 .gl-cover{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;pointer-events:none;-webkit-user-drag:none;}
-.book-11 .cv-spine{z-index:3;}
+.book-11 .cv-spine{z-index:3;color:#eaf6ff!important;}
 .book-11 .gl-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
 .book-11 .cover-back{position:absolute;inset:0;display:flex;flex-direction:column;background:linear-gradient(170deg,#0f4f86,#0a2f5c);border-radius:6px 14px 14px 6px;overflow:hidden;transform:scaleX(-1);opacity:0;pointer-events:none;}
 .book-11.book-container.is-open .cover-back{opacity:1;}
