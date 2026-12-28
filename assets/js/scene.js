@@ -290,29 +290,98 @@
 
     var mtnA = 0, casA = 0, skyA = 1, shipA = 0;
     var themeT = document.body.classList.contains('an-day-mode') ? 1 : 0;
-    // one switch between day and night: the sky colours blend within SKY_MS, while the sun and the moon ride half a turn of their wheel within WHEEL_MS
-    var SKY_MS = 1000, WHEEL_MS = 1500;
-    var themeAim = themeT, themeFrom = themeT, skyWheel = themeT, wheelFrom = themeT, wheelTo = themeT, switchClock = WHEEL_MS, wheelSpin = 0;
-    function easeSwing(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2; }
-    // starts softly, passes the resting place a little and settles back on it
-    function easeSettle(p) {
-      var rise = easeSwing(Math.min(1, p / 0.72));
-      return p < 0.72 ? rise * 1.035 : 1 + 0.035 * Math.pow(Math.cos((p - 0.72) / 0.28 * Math.PI / 2), 2);
+    // the plain fade blends the sky colours within SKY_MS; the sun and the moon turn into each other in place within ORB_MS
+    var SKY_MS = 1000, ORB_MS = 420;
+    var themeAim = themeT, themeFrom = themeT, skyClock = SKY_MS;
+    // orbT is 1 for the sun and 0 for the moon; orbGoal lets it change before the page does, and orbDone runs once it is nearly there
+    var orbT = themeT, orbFrom = themeT, orbAim = themeT, orbClock = ORB_MS, orbSpin = 0, orbGoal = null, orbDone = null;
+    function snapScene(goal) {
+      themeT = themeAim = themeFrom = goal; skyClock = SKY_MS;
+      orbT = orbAim = orbFrom = goal; orbClock = ORB_MS; orbGoal = orbDone = null; burstAt = burstR = burstP = 0;
     }
-    function stepDayNight(goal, ms) {
-      if (goal !== themeAim) {
-        // the wheel always turns the same way, and turns back only when the button is pressed again before it has settled
-        var next = Math.floor(skyWheel + 0.001) + 1;
-        if (Math.abs(next % 2) !== goal) next = switchClock < WHEEL_MS ? next - 1 : next + 1;
-        themeAim = goal; themeFrom = themeT; wheelFrom = skyWheel; wheelTo = next; switchClock = 0;
+    // the wave of a switch: burstAt is its start, burstR the distance its edge has reached; both rest at 0
+    var BURST_MS = 1150, burstAt = 0, burstGoal = 0, burstReach = 0, burstR = 0, burstP = 0;
+    // the same curve as cubic-bezier(.4, 0, .16, 1), which opens the page
+    function waveEase(p) {
+      var lo = 0, hi = 1, v = p;
+      for (var i = 0; i < 10; i++) {
+        var u = 1 - v;
+        if (1.2 * u * u * v + .48 * u * v * v + v * v * v < p) lo = v; else hi = v;
+        v = (lo + hi) * .5;
       }
-      if (switchClock >= WHEEL_MS) return;
-      switchClock = Math.min(WHEEL_MS, switchClock + ms);
-      themeT = themeFrom + (goal - themeFrom) * easeSwing(Math.min(1, switchClock / SKY_MS));
-      skyWheel = wheelFrom + (wheelTo - wheelFrom) * easeSettle(switchClock / WHEEL_MS);
-      // rays, rings and stars around both turn faster while they travel
-      wheelSpin += ms * .001 * 5 * Math.sin(switchClock / WHEEL_MS * Math.PI);
-      if (switchClock === WHEEL_MS) { themeT = goal; skyWheel = goal; }
+      return v * v * (3 - 2 * v);
+    }
+    function stepBurst(now) {
+      if (!burstAt) return;
+      burstP = Math.max(0, (now - burstAt) / BURST_MS);
+      if (burstP >= 1) { burstAt = burstR = burstP = 0; return; }
+      burstR = waveEase(Math.min(1, burstP * BURST_MS / 980)) * burstReach;
+    }
+    // lights curl into the sun or the moon while it changes; then two thin rings leave it with stars at night, or with sun and cherry petals by day
+    function drawSwitchSparks() {
+      var gather = orbGoal !== null && orbClock < ORB_MS ? orbClock / ORB_MS : 0;
+      if (!gather && !burstAt) return;
+      var o = celestialLayout(), i, a, d, s;
+      ctx.save(); ctx.translate(o.x, o.y);
+      if (gather) {
+        ctx.fillStyle = orbGoal ? '#ffe08a' : '#d6ecff';
+        for (i = 0; i < 18; i++) {
+          s = Math.min(1, Math.max(0, gather * 1.5 - prand(i + .2) * .5));
+          d = o.R * (1 + 3.2 * (1 - s * s)); a = prand(i + .7) * 6.283 + s * 2.4;
+          ctx.globalAlpha = Math.sin(s * Math.PI) * .9;
+          ctx.beginPath(); ctx.arc(Math.cos(a) * d, Math.sin(a) * d, 1.2 + prand(i + .4) * 1.6, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      if (burstAt) {
+        var out = 1 - Math.pow(1 - burstP, 3), fade = 1 - span(burstP, .45, 1);
+        ctx.strokeStyle = burstGoal ? 'rgb(255,236,170)' : 'rgb(196,226,255)';
+        for (i = 0; i < 2; i++) {
+          s = Math.max(0, burstP * 1.25 - i * .16); if (!s || s >= 1) continue;
+          ctx.globalAlpha = .55 * (1 - s) * (1 - s); ctx.lineWidth = 1.6 - i * .7;
+          ctx.beginPath(); ctx.arc(0, 0, o.R * (1.2 + 5.5 * (1 - Math.pow(1 - s, 3))), 0, Math.PI * 2); ctx.stroke();
+        }
+        for (i = 0; i < 26; i++) {
+          a = (i + prand(i + .1) * .8) / 26 * 6.283; d = o.R + (.25 + .75 * prand(i + .5)) * Math.min(620, W * .7) * out;
+          s = (burstGoal ? 6 : 4) + 5 * prand(i + .9);
+          ctx.save(); ctx.translate(Math.cos(a) * d, Math.sin(a) * d + 60 * burstP * burstP); ctx.rotate(burstGoal ? a + burstP * 5 * (prand(i) - .5) : .3 * (prand(i) - .5));
+          ctx.beginPath();
+          if (burstGoal) {
+            ctx.globalAlpha = fade * .9; ctx.fillStyle = i % 3 ? '#ffd968' : '#ffb7cf';
+            ctx.moveTo(-s, 0); ctx.quadraticCurveTo(0, -s * .7, s, 0); ctx.quadraticCurveTo(0, s * .7, -s, 0);
+          } else {
+            ctx.globalAlpha = fade * (.55 + .45 * Math.sin(burstP * 22 + i * 2)); ctx.fillStyle = i % 4 ? '#dcefff' : '#ffe9a8';
+            ctx.moveTo(0, -s); ctx.quadraticCurveTo(0, 0, s, 0); ctx.quadraticCurveTo(0, 0, 0, s); ctx.quadraticCurveTo(0, 0, -s, 0); ctx.quadraticCurveTo(0, 0, 0, -s);
+          }
+          ctx.fill(); ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+    // paints the scene at once and lets its loop go on from there
+    function renderNow() {
+      if (!isTabActive) return;
+      cancelAnimationFrame(mainRafId); clearTimeout(mainWaitId);
+      idleWait = 0; lastRenderTick = 0;
+      render();
+    }
+    function easeSwing(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2; }
+    // a soft step from 0 at a to 1 at b
+    function span(v, a, b) { v = Math.max(0, Math.min(1, (v - a) / (b - a))); return v * v * (3 - 2 * v); }
+    function stepDayNight(goal, ms) {
+      if (goal !== themeAim) { themeAim = goal; themeFrom = themeT; skyClock = 0; }
+      if (skyClock < SKY_MS) {
+        skyClock = Math.min(SKY_MS, skyClock + ms);
+        themeT = skyClock === SKY_MS ? goal : themeFrom + (goal - themeFrom) * easeSwing(skyClock / SKY_MS);
+      }
+      var aim = orbGoal === null ? goal : orbGoal;
+      if (aim !== orbAim) { orbAim = aim; orbFrom = orbT; orbClock = 0; }
+      if (orbClock < ORB_MS) {
+        orbClock = Math.min(ORB_MS, orbClock + ms);
+        orbT = orbClock === ORB_MS ? aim : orbFrom + (aim - orbFrom) * span(orbClock / ORB_MS, 0, 1);
+        // rays, rings and stars around it turn faster while it changes
+        orbSpin += ms * .001 * 5 * Math.sin(orbClock / ORB_MS * Math.PI);
+      }
+      if (orbDone && orbClock >= ORB_MS * .92) { var done = orbDone; orbDone = null; done(); }
     }
 
     // the page height is read only when the page changes size, because reading it on every scroll event forces a layout
@@ -2248,29 +2317,48 @@
 
     var CEL_MOON_COORDS = [[-0.2, -0.3], [0.3, -0.4], [0.1, 0.2], [-0.4, 0.1], [0.4, 0.3], [-0.1, 0.6], [0.5, -0.1], [-0.3, 0.5]];
     var CEL_MG = null, CEL_SG = null, CEL_FG = null, CEL_R = -1;
-    function drawHolyCelestial(t, nt) {
+    // the sun and the moon share one place in the sky
+    function celestialLayout() {
+      var R = Math.max(65, Math.min(110, Math.min(W, H) * 0.11)), cx = W - R * 2.2, cy = 240;
+      if (W < 768) { R = 50; cx = W - Math.max(65, Math.min(110, Math.min(W, H) * 0.11)) * 1.4 - 15; cy = 180; }
+      return { R: R, x: cx, y: cy - R * 1.5 };
+    }
+    // the disc between the two: it grows from the sun's core to the moon while a circle slides in from the upper left and cuts the crescent
+    function drawOrbBody(m, R) {
+      var grow = span(m, .1, .75), slide = span(m, .3, .95), D = R * (.65 + .35 * grow), C = R * .95;
+      var off = (D + C) * (1 - slide) + R * .3536 * slide, dx = -off * Math.SQRT1_2;
+      ctx.fillStyle = 'rgb(' + Math.round(255 - 15 * grow) + ',' + Math.round(245 + 5 * grow) + ',' + Math.round(200 + 55 * grow) + ')';
+      ctx.beginPath();
+      if (off >= D + C - .01) ctx.arc(0, 0, D, 0, Math.PI * 2);
+      else {
+        // both circles meet on a line across the way from one centre to the other
+        var along = (D * D - C * C + off * off) / (2 * off), a = Math.acos(Math.max(-1, Math.min(1, along / D))), b = Math.acos(Math.max(-1, Math.min(1, (off - along) / C)));
+        var dir = -Math.PI * .75, back = Math.PI * .25;
+        ctx.arc(0, 0, D, dir + a, dir - a + Math.PI * 2, false);
+        ctx.arc(dx, dx, C, back + b, back - b, true);
+      }
+      ctx.closePath(); ctx.fill();
+    }
+    // sun is 1 for the sun, 0 for the moon, and anything between while one turns into the other
+    function drawHolyCelestial(sun, nt) {
       ctx.save();
-      var R = Math.min(W, H) * 0.11; R = Math.max(65, Math.min(110, R));
-      var cx = W - R * 2.2, cy = 240;
-      if (W < 768) { cx = W - R * 1.4 - 15; cy = 180; R = 50; }
+      var layout = celestialLayout(), R = layout.R, turn = 1 - sun;
       if (CEL_R !== R) {
         CEL_R = R;
         CEL_MG = ctx.createRadialGradient(0, 0, 0, 0, 0, R * 3.2); CEL_MG.addColorStop(0, 'rgba(160, 210, 255, 0.4)'); CEL_MG.addColorStop(0.3, 'rgba(100, 160, 255, 0.1)'); CEL_MG.addColorStop(1, 'transparent');
         CEL_SG = ctx.createRadialGradient(0, 0, 0, 0, 0, R * 5.5); CEL_SG.addColorStop(0, 'rgba(255, 245, 200, 0.85)'); CEL_SG.addColorStop(0.2, 'rgba(255, 210, 100, 0.4)'); CEL_SG.addColorStop(0.5, 'rgba(255, 150, 50, 0.15)'); CEL_SG.addColorStop(1, 'transparent');
         CEL_FG = ctx.createRadialGradient(0, 0, 0, 0, 0, R * 2.2); CEL_FG.addColorStop(0, 'rgba(255,255,245,0.9)'); CEL_FG.addColorStop(0.3, 'rgba(255,240,180,0.35)'); CEL_FG.addColorStop(1, 'rgba(255,240,180,0)');
       }
-      ctx.translate(cx, cy);
+      ctx.translate(layout.x, layout.y);
+      // a small swell as the wave leaves
+      if (burstAt && burstP < .5) { var swell = 1 + .09 * Math.sin(burstP * 2 * Math.PI) * (1 - burstP); ctx.scale(swell, swell); }
 
-      var orbitR = R * 1.5;
-      var angleMoon = -Math.PI / 2 + t * Math.PI, angleSun = Math.PI / 2 + t * Math.PI;
-      var moonX = Math.cos(angleMoon) * orbitR, moonY = Math.sin(angleMoon) * orbitR, sunX = Math.cos(angleSun) * orbitR, sunY = Math.sin(angleSun) * orbitR;
-
-      function getOpacity(yPos) { var normY = yPos / orbitR; var op = 1.0 - (normY + 0.2) * 1.5; return Math.max(0, Math.min(1, op)); }
-      var moonOp = getOpacity(moonY), sunOp = getOpacity(sunY);
-      var moonScale = 0.6 + 0.4 * moonOp, sunScale = 0.6 + 0.4 * sunOp;
+      // the petals fold into the disc first, then the rings and the crystal of the moon open around it
+      var moonOp = span(turn, .4, .88), sunOp = 1 - span(turn, .3, .78), faceOp = 1 - span(turn, 0, .35);
+      var moonScale = .78 + .22 * span(turn, .4, 1), fold = 1 - .72 * span(turn, 0, .72), sunRing = 1 - .12 * span(turn, 0, .78);
 
       if (moonOp > 0.001) {
-        ctx.save(); ctx.translate(moonX, moonY); ctx.scale(moonScale, moonScale); ctx.globalAlpha = moonOp; ctx.rotate(Math.sin(nt * 1.2) * 0.08);
+        ctx.save(); ctx.scale(moonScale, moonScale); ctx.globalAlpha = moonOp; ctx.rotate(Math.sin(nt * 1.2) * 0.08);
         ctx.fillStyle = CEL_MG; ctx.beginPath(); ctx.arc(0, 0, R * 3.2, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = 'rgba(200, 230, 255, 0.8)'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.arc(0, 0, R * 2.1, 0, Math.PI * 2); ctx.stroke();
         ctx.setLineDash([2, 6]); ctx.beginPath(); ctx.arc(0, 0, R * 2.3, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
@@ -2287,16 +2375,12 @@
         ctx.fillStyle = '#fff';
         CEL_MOON_COORDS.forEach(function (sc, i) { var sAlpha = 0.3 + 0.7 * Math.abs(Math.sin(nt * 2 + i)); ctx.globalAlpha = moonOp * sAlpha; ctx.beginPath(); ctx.arc(sc[0] * R, sc[1] * R, 1.2, 0, Math.PI * 2); ctx.fill(); }); ctx.globalAlpha = moonOp;
         ctx.fillStyle = 'rgba(150, 200, 255, 0.15)'; ctx.beginPath(); ctx.arc(0, 0, R * 0.8, -Math.PI * 0.25, Math.PI * 1.25, false); ctx.arc(-R * 0.15, -R * 0.15, R * 0.75, Math.PI * 1.25, -Math.PI * 0.25, true); ctx.fill();
-        if (moonScale > 0.999) {
-          var mCreSpr = getShadowSprite('mcre|' + R.toFixed(2), R + 48, R + 48, 15, '#bce2ff', function (g, off) {
-            g.fillStyle = 'rgba(0,0,0,0.98)';
-            g.beginPath(); g.arc(-off, 0, R, -Math.PI * 0.35, Math.PI * 1.35, false); g.arc(-off - R * 0.25, -R * 0.25, R * 0.95, Math.PI * 1.35, -Math.PI * 0.35, true); g.fill();
-          });
-          ctx.drawImage(mCreSpr.cv, -mCreSpr.ox, -mCreSpr.oy, mCreSpr.w, mCreSpr.h);
-          ctx.fillStyle = 'rgba(240, 250, 255, 0.98)'; ctx.beginPath(); ctx.arc(0, 0, R, -Math.PI * 0.35, Math.PI * 1.35, false); ctx.arc(-R * 0.25, -R * 0.25, R * 0.95, Math.PI * 1.35, -Math.PI * 0.35, true); ctx.fill();
-        } else {
-          ctx.fillStyle = 'rgba(240, 250, 255, 0.98)'; ctx.shadowBlur = 15 * S; ctx.shadowColor = '#bce2ff'; ctx.beginPath(); ctx.arc(0, 0, R, -Math.PI * 0.35, Math.PI * 1.35, false); ctx.arc(-R * 0.25, -R * 0.25, R * 0.95, Math.PI * 1.35, -Math.PI * 0.35, true); ctx.fill(); ctx.shadowBlur = 0;
-        }
+        var mCreSpr = getShadowSprite('mcre|' + R.toFixed(2), R + 48, R + 48, 15, '#bce2ff', function (g, off) {
+          g.fillStyle = 'rgba(0,0,0,0.98)';
+          g.beginPath(); g.arc(-off, 0, R, -Math.PI * 0.35, Math.PI * 1.35, false); g.arc(-off - R * 0.25, -R * 0.25, R * 0.95, Math.PI * 1.35, -Math.PI * 0.35, true); g.fill();
+        });
+        ctx.drawImage(mCreSpr.cv, -mCreSpr.ox, -mCreSpr.oy, mCreSpr.w, mCreSpr.h);
+        ctx.fillStyle = 'rgba(240, 250, 255, 0.98)'; ctx.beginPath(); ctx.arc(0, 0, R, -Math.PI * 0.35, Math.PI * 1.35, false); ctx.arc(-R * 0.25, -R * 0.25, R * 0.95, Math.PI * 1.35, -Math.PI * 0.35, true); ctx.fill();
         // faint maria sit on the lit crescent, clipped so the rings stay as they are
         ctx.save();
         ctx.beginPath(); ctx.arc(0, 0, R, -Math.PI * 0.35, Math.PI * 1.35, false); ctx.arc(-R * 0.25, -R * 0.25, R * 0.95, Math.PI * 1.35, -Math.PI * 0.35, true); ctx.clip();
@@ -2307,27 +2391,22 @@
         ctx.restore();
         ctx.strokeStyle = 'rgba(180, 220, 255, 0.5)'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.arc(-R * 0.1, -R * 0.1, R * 0.6, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.arc(R * 0.5, R * 0.5, R * 0.1, 0, Math.PI * 2); ctx.stroke();
         ctx.save(); ctx.translate(R * 0.1, R * 0.9); ctx.rotate(Math.sin(nt * 2.5) * 0.12); ctx.strokeStyle = 'rgba(200, 230, 255, 0.7)'; ctx.lineWidth = 0.8; ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, R * 0.65); ctx.stroke(); ctx.setLineDash([]);
-        if (moonScale > 0.999) {
-          var cryY = R * 0.825;
-          var mCrySpr = getShadowSprite('mcry|' + R.toFixed(2), R * 0.12 + 22, R * 0.175 + 22, 10, '#88ccff', function (g, off) {
-            g.fillStyle = 'rgba(0,0,0,0.95)';
-            g.beginPath(); g.moveTo(-off, R * 0.65 - cryY); g.lineTo(-off + R * 0.12, R * 0.78 - cryY); g.lineTo(-off, R * 1.0 - cryY); g.lineTo(-off - R * 0.12, R * 0.78 - cryY); g.closePath(); g.fill();
-            g.strokeStyle = 'rgba(0,0,0,0.8)'; g.lineWidth = 0.5;
-            g.beginPath(); g.moveTo(-off, R * 0.65 - cryY); g.lineTo(-off, R * 1.0 - cryY); g.stroke();
-            g.beginPath(); g.moveTo(-off - R * 0.12, R * 0.78 - cryY); g.lineTo(-off + R * 0.12, R * 0.78 - cryY); g.stroke();
-          });
-          ctx.drawImage(mCrySpr.cv, -mCrySpr.ox, cryY - mCrySpr.oy, mCrySpr.w, mCrySpr.h);
-          ctx.fillStyle = 'rgba(180, 240, 255, 0.95)'; ctx.beginPath(); ctx.moveTo(0, R * 0.65); ctx.lineTo(R * 0.12, R * 0.78); ctx.lineTo(0, R * 1.0); ctx.lineTo(-R * 0.12, R * 0.78); ctx.closePath(); ctx.fill();
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)'; ctx.lineWidth = 0.5; ctx.beginPath(); ctx.moveTo(0, R * 0.65); ctx.lineTo(0, R * 1.0); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-R * 0.12, R * 0.78); ctx.lineTo(R * 0.12, R * 0.78); ctx.stroke();
-        } else {
-          ctx.fillStyle = 'rgba(180, 240, 255, 0.95)'; ctx.shadowBlur = 10 * S; ctx.shadowColor = '#88ccff'; ctx.beginPath(); ctx.moveTo(0, R * 0.65); ctx.lineTo(R * 0.12, R * 0.78); ctx.lineTo(0, R * 1.0); ctx.lineTo(-R * 0.12, R * 0.78); ctx.closePath(); ctx.fill();
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)'; ctx.lineWidth = 0.5; ctx.beginPath(); ctx.moveTo(0, R * 0.65); ctx.lineTo(0, R * 1.0); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-R * 0.12, R * 0.78); ctx.lineTo(R * 0.12, R * 0.78); ctx.stroke(); ctx.shadowBlur = 0;
-        }
+        var cryY = R * 0.825;
+        var mCrySpr = getShadowSprite('mcry|' + R.toFixed(2), R * 0.12 + 22, R * 0.175 + 22, 10, '#88ccff', function (g, off) {
+          g.fillStyle = 'rgba(0,0,0,0.95)';
+          g.beginPath(); g.moveTo(-off, R * 0.65 - cryY); g.lineTo(-off + R * 0.12, R * 0.78 - cryY); g.lineTo(-off, R * 1.0 - cryY); g.lineTo(-off - R * 0.12, R * 0.78 - cryY); g.closePath(); g.fill();
+          g.strokeStyle = 'rgba(0,0,0,0.8)'; g.lineWidth = 0.5;
+          g.beginPath(); g.moveTo(-off, R * 0.65 - cryY); g.lineTo(-off, R * 1.0 - cryY); g.stroke();
+          g.beginPath(); g.moveTo(-off - R * 0.12, R * 0.78 - cryY); g.lineTo(-off + R * 0.12, R * 0.78 - cryY); g.stroke();
+        });
+        ctx.drawImage(mCrySpr.cv, -mCrySpr.ox, cryY - mCrySpr.oy, mCrySpr.w, mCrySpr.h);
+        ctx.fillStyle = 'rgba(180, 240, 255, 0.95)'; ctx.beginPath(); ctx.moveTo(0, R * 0.65); ctx.lineTo(R * 0.12, R * 0.78); ctx.lineTo(0, R * 1.0); ctx.lineTo(-R * 0.12, R * 0.78); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)'; ctx.lineWidth = 0.5; ctx.beginPath(); ctx.moveTo(0, R * 0.65); ctx.lineTo(0, R * 1.0); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-R * 0.12, R * 0.78); ctx.lineTo(R * 0.12, R * 0.78); ctx.stroke();
         ctx.restore(); ctx.restore();
       }
 
       if (sunOp > 0.001) {
-        ctx.save(); ctx.translate(sunX, sunY); ctx.scale(sunScale, sunScale); ctx.globalAlpha = sunOp;
+        ctx.save(); ctx.scale(sunRing, sunRing); ctx.globalAlpha = sunOp;
         ctx.fillStyle = CEL_SG; ctx.beginPath(); ctx.arc(0, 0, R * 5.5, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = 'rgba(255, 230, 120, 0.8)'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.arc(0, 0, R * 2.4, 0, Math.PI * 2); ctx.stroke();
         ctx.save(); ctx.rotate(nt * 0.06); ctx.strokeStyle = 'rgba(255, 210, 100, 0.6)'; ctx.setLineDash([1, 6, 3, 6]); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(0, 0, R * 2.65, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
@@ -2340,26 +2419,24 @@
         ctx.save(); ctx.rotate(nt * 0.02);
         for (var k = 0; k < 6; k++) { ctx.rotate(Math.PI / 3); ctx.fillStyle = 'rgba(255, 220, 100, 0.9)'; ctx.beginPath(); ctx.moveTo(0, -R * 2.4); ctx.lineTo(R * 0.05, -R * 2.4 + R * 0.08); ctx.lineTo(0, -R * 2.4 + R * 0.16); ctx.lineTo(-R * 0.05, -R * 2.4 + R * 0.08); ctx.fill(); ctx.beginPath(); ctx.arc(0, -R * 2.15, 2, 0, Math.PI * 2); ctx.fill(); }
         ctx.restore();
-        ctx.save(); ctx.rotate(-nt * 0.025); ctx.fillStyle = 'rgba(255, 190, 50, 0.5)'; var stretch4 = 1 + 0.15 * Math.sin(nt * 2.5);
+        ctx.save(); ctx.scale(fold, fold); ctx.rotate(-nt * 0.025); ctx.fillStyle = 'rgba(255, 190, 50, 0.5)'; var stretch4 = 1 + 0.15 * Math.sin(nt * 2.5);
         for (var j = 0; j < 16; j++) { ctx.rotate(Math.PI / 8); ctx.beginPath(); ctx.moveTo(0, -R * 0.7); ctx.lineTo(R * 0.06, -R * 1.9 * stretch4); ctx.lineTo(0, -R * 2.3 * stretch4); ctx.lineTo(-R * 0.06, -R * 1.9 * stretch4); ctx.fill(); }
         ctx.restore();
-        ctx.save(); ctx.rotate(nt * 0.035); ctx.fillStyle = 'rgba(255, 210, 80, 0.7)'; var stretch5 = 1 + 0.15 * Math.sin(nt * 2.5 + Math.PI);
+        ctx.save(); ctx.scale(fold, fold); ctx.rotate(nt * 0.035); ctx.fillStyle = 'rgba(255, 210, 80, 0.7)'; var stretch5 = 1 + 0.15 * Math.sin(nt * 2.5 + Math.PI);
         for (var j = 0; j < 16; j++) { ctx.rotate(Math.PI / 8); ctx.beginPath(); ctx.moveTo(0, -R * 0.6); ctx.lineTo(R * 0.1, -R * 1.0 * stretch5); ctx.lineTo(0, -R * 1.4 * stretch5); ctx.lineTo(-R * 0.1, -R * 1.0 * stretch5); ctx.fill(); }
         ctx.restore();
-        ctx.save(); ctx.rotate(-nt * 0.025); var stretch6 = 1 + 0.08 * Math.cos(nt * 2.5);
+        ctx.save(); ctx.scale(fold, fold); ctx.rotate(-nt * 0.025); var stretch6 = 1 + 0.08 * Math.cos(nt * 2.5);
         var petSpr = null, petCy = 0;
-        if (sunScale > 0.999) {
-          // quantizes petal length into 16 steps so all 8 petals share one shadow sprite per step
-          var pq = Math.round(((stretch6 - 0.92) / 0.16) * 15);
-          if (pq < 0) pq = 0; else if (pq > 15) pq = 15;
-          var stq = 0.92 + (pq / 15) * 0.16;
-          petCy = -R * (0.3 + 1.75 * stq) * 0.5;
-          var petHalfY = R * (0.875 * stq - 0.15) + 25;
-          petSpr = getShadowSprite('spet|' + R.toFixed(2) + '|' + pq, R * 0.2 + 25, petHalfY, 10, 'rgba(255, 150, 0, 0.5)', function (g, off) {
-            g.fillStyle = 'rgba(0,0,0,0.95)';
-            g.beginPath(); g.moveTo(-off, -R * 0.3 - petCy); g.quadraticCurveTo(-off + R * 0.35, -R * 0.8 * stq - petCy, -off, -R * 1.75 * stq - petCy); g.quadraticCurveTo(-off - R * 0.35, -R * 0.8 * stq - petCy, -off, -R * 0.3 - petCy); g.fill();
-          });
-        }
+        // quantizes petal length into 16 steps so all 8 petals share one shadow sprite per step
+        var pq = Math.round(((stretch6 - 0.92) / 0.16) * 15);
+        if (pq < 0) pq = 0; else if (pq > 15) pq = 15;
+        var stq = 0.92 + (pq / 15) * 0.16;
+        petCy = -R * (0.3 + 1.75 * stq) * 0.5;
+        var petHalfY = R * (0.875 * stq - 0.15) + 25;
+        petSpr = getShadowSprite('spet|' + R.toFixed(2) + '|' + pq, R * 0.2 + 25, petHalfY, 10, 'rgba(255, 150, 0, 0.5)', function (g, off) {
+          g.fillStyle = 'rgba(0,0,0,0.95)';
+          g.beginPath(); g.moveTo(-off, -R * 0.3 - petCy); g.quadraticCurveTo(-off + R * 0.35, -R * 0.8 * stq - petCy, -off, -R * 1.75 * stq - petCy); g.quadraticCurveTo(-off - R * 0.35, -R * 0.8 * stq - petCy, -off, -R * 0.3 - petCy); g.fill();
+        });
         for (var i = 0; i < 8; i++) {
           ctx.save(); ctx.rotate((Math.PI / 4) * i);
           if (petSpr) {
@@ -2372,19 +2449,23 @@
           ctx.rotate(Math.PI / 8); ctx.strokeStyle = 'rgba(255, 240, 180, 0.9)'; ctx.lineWidth = 1.5; var rayLen = R * 1.5 * stretch6; ctx.beginPath(); ctx.moveTo(0, -R * 0.5); ctx.lineTo(0, -rayLen); ctx.stroke();
           ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, -rayLen, R * 0.05, 0, Math.PI * 2); ctx.fill(); ctx.restore();
         } ctx.restore();
-        if (sunScale > 0.999) {
-          var sCoreSpr = getShadowSprite('scoe|' + R.toFixed(2), R * 0.65 + 60, R * 0.65 + 60, 25, '#ffaa00', function (g, off) {
-            g.fillStyle = '#000';
-            g.beginPath(); g.arc(-off, 0, R * 0.65, 0, Math.PI * 2); g.fill();
-          });
-          ctx.drawImage(sCoreSpr.cv, -sCoreSpr.ox, -sCoreSpr.oy, sCoreSpr.w, sCoreSpr.h);
-          ctx.fillStyle = 'rgba(255, 245, 200, 1)'; ctx.beginPath(); ctx.arc(0, 0, R * 0.65, 0, Math.PI * 2); ctx.fill();
-        } else {
-          ctx.fillStyle = 'rgba(255, 245, 200, 1)'; ctx.shadowBlur = 25 * S; ctx.shadowColor = '#ffaa00'; ctx.beginPath(); ctx.arc(0, 0, R * 0.65, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
-        }
+        var sCoreSpr = getShadowSprite('scoe|' + R.toFixed(2), R * 0.65 + 60, R * 0.65 + 60, 25, '#ffaa00', function (g, off) {
+          g.fillStyle = '#000';
+          g.beginPath(); g.arc(-off, 0, R * 0.65, 0, Math.PI * 2); g.fill();
+        });
+        ctx.drawImage(sCoreSpr.cv, -sCoreSpr.ox, -sCoreSpr.oy, sCoreSpr.w, sCoreSpr.h);
+        ctx.restore();
+      }
+
+      // the body fades only once the crescent under it is complete
+      if (turn < .999) { ctx.globalAlpha = 1 - span(turn, .88, 1); drawOrbBody(turn, R); ctx.globalAlpha = 1; }
+
+      if (sunOp > 0.001) {
+        ctx.save(); ctx.scale(sunRing, sunRing); ctx.globalAlpha = faceOp;
         ctx.save(); ctx.rotate(nt * 0.015); ctx.strokeStyle = 'rgba(220, 120, 10, 0.8)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, R * 0.45, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([3, 5]); ctx.beginPath(); ctx.arc(0, 0, R * 0.35, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
         ctx.fillStyle = 'rgba(255, 140, 0, 0.9)';
         for (var i = 0; i < 8; i++) { ctx.rotate(Math.PI / 4); ctx.beginPath(); ctx.moveTo(0, -R * 0.08); ctx.lineTo(R * 0.06, -R * 0.08); ctx.lineTo(0, -R * 0.28); ctx.lineTo(-R * 0.06, -R * 0.08); ctx.closePath(); ctx.fill(); } ctx.restore();
+        ctx.globalAlpha = sunOp;
         ctx.fillStyle = '#fff';
         for (var m = 0; m < 12; m++) { var am = nt * 0.5 + m * (Math.PI * 2 / 12), dist = R * 1.3 + Math.sin(nt * 2.5 + m) * R * 0.4; ctx.globalAlpha = sunOp * (0.3 + 0.7 * Math.abs(Math.sin(nt * 3 + m))); ctx.beginPath(); ctx.arc(Math.cos(am) * dist, Math.sin(am) * dist, 1.5 + Math.random(), 0, Math.PI * 2); ctx.fill(); }
         ctx.globalAlpha = sunOp;
@@ -2474,7 +2555,7 @@
       lastRafTick = now;
       var themeGoal = document.body.classList.contains('an-day-mode') ? 1 : 0;
       // a theme switch rebuilds layers for a moment, so Auto judges frames again only after it has settled
-      if (themeT !== themeGoal || switchClock < WHEEL_MS) { autoGraceUntil = Math.max(autoGraceUntil, now + 1500); slowFrameCount = 0; }
+      if (themeT !== themeGoal || orbClock < ORB_MS) { autoGraceUntil = Math.max(autoGraceUntil, now + 1500); slowFrameCount = 0; }
       if (sceneQualityPreference === 'auto') {
         if (sceneQuality === 'balanced') {
           if (activeTime > 2500 && now > autoGraceUntil) slowFrameCount = rafGap > 50 ? slowFrameCount + 1 : Math.max(0, slowFrameCount - 1);
@@ -2486,6 +2567,8 @@
         }
       }
       var frameInterval = sceneQuality === 'full' ? 1000 / 60 : sceneQuality === 'balanced' ? 1000 / 30 : 1000 / 20;
+      // the switch between day and night is drawn at every refresh where the scene is light enough
+      if ((orbClock < ORB_MS || burstAt) && sceneQuality !== 'lite' && drawCostAvg < 8) frameInterval = 1000 / 60;
       var elapsed = now - lastRenderTick;
       // a small tolerance keeps a 30fps target on a 60Hz display from slipping to every third refresh, which reads as judder
       if (elapsed < frameInterval - 3) { mainRafId = requestAnimationFrame(render); return; }
@@ -2533,14 +2616,25 @@
         ctx.fillStyle = _cyanGrad; ctx.fillRect(0, 0, W, bandH);
       }
 
-      drawHolyCelestial(skyWheel, nt + wheelSpin);
+      stepBurst(now);
+      drawHolyCelestial(orbT, nt + orbSpin);
 
       var starAlpha = Math.max(0, 1 - themeT * 1.5);
       if (starAlpha > 0) {
+        var front = burstAt && !burstGoal ? celestialLayout() : null;
         for (var si = 0; si < STARS.length; si++) {
           var s = STARS[si];
           s.a = Math.max(.03, Math.min(1, s.a + s.da * frameScale)); if (s.a >= 1 || s.a <= .03) s.da *= -1;
           var sx = s.x * W, sy = s.y * H;
+          if (front) {
+            // each star flares once when the edge of the wave passes it
+            var behind = (burstR - Math.hypot(sx - front.x, sy - front.y)) / 260;
+            if (behind > 0 && behind < 1) {
+              var flare = Math.sin(Math.sqrt(behind) * Math.PI), fl = 2 + 5 * s.r * flare;
+              ctx.strokeStyle = 'rgba(214,236,255,' + .8 * flare + ')'; ctx.lineWidth = .8;
+              ctx.beginPath(); ctx.moveTo(sx - fl, sy); ctx.lineTo(sx + fl, sy); ctx.moveTo(sx, sy - fl); ctx.lineTo(sx, sy + fl); ctx.stroke();
+            }
+          }
           if (s.sp) {
             var br = s.a * .9, sz = s.r + 1.4 + Math.sin(nt * 3 + s.ph) * .6;
             ctx.strokeStyle = 'rgba(255,255,230,' + (br * starAlpha) + ')'; ctx.lineWidth = .6;
@@ -2558,10 +2652,8 @@
       ctx.save();
       ctx.globalAlpha = skyA * starAlpha;
       if (W < 768) {
-        var mR = 50, mCx = W - mR * 1.4 - 15, mCy = 180;
-        var mPx = mCx + Math.cos(-Math.PI / 2 + skyWheel * Math.PI) * (mR * 1.5);
-        var mPy = mCy + Math.sin(-Math.PI / 2 + skyWheel * Math.PI) * (mR * 1.5);
-        ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(mPx, mPy, mR, 0, Math.PI * 2); ctx.clip('evenodd');
+        var orb = celestialLayout();
+        ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(orb.x, orb.y, orb.R, 0, Math.PI * 2); ctx.clip('evenodd');
       }
       var pisc = W < 768 ? 4.0 : 2.5;
       var pisr = W < 768 ? 1.5 : 1.0;
@@ -2652,6 +2744,7 @@
 
       // one pass over the finished picture, so sky, ridges and water share the same grain
       drawGrain();
+      drawSwitchSparks();
 
       if (BLEED) {
         ctx.save();
@@ -2690,6 +2783,9 @@
       paintOn(spareCtx);
       var lite = sceneQuality === 'lite';
       var steps = [];
+      // the sun, the moon and the shape between them, so the first switch does not wait for their glow
+      [1, 0, .3].forEach(function (sun) { steps.push(function () { drawHolyCelestial(sun, 0); }); });
+      steps.push(function () { if (!lite) drawSkyBands(1); });
 
       // prepare mountain ridge bitmaps one layer per idle slot without painting animated mist onto the spare canvas
       var isMobilePortrait = W < 768 && H > W;
@@ -3027,50 +3123,122 @@
         }, 1600);
       });
 
+      var activeSwap = null;
+      // the drawing on the button turns as soon as its class changes
+      function setIcon(goal) {
+        var ic = document.getElementById('an-theme-icon-desktop');
+        if (ic) {
+          ic.className = ic.className.replace(/fa-sun|fa-moon/g, '').trim();
+          ic.classList.add(goal ? 'fa-moon' : 'fa-sun');
+        }
+      }
+      function applyTheme(goal) {
+        document.body.classList.toggle('an-day-mode', !!goal);
+        setIcon(goal);
+      }
+      function closeThemeMenu() {
+        var menu = document.getElementById('an-ham-menu'), trigger = document.getElementById('an-ham-btn');
+        if (menu && trigger && menu.classList.contains('show')) trigger.click();
+        if (trigger) trigger.focus({ preventScroll: true });
+      }
+      function finishSwap(state, interrupted) {
+        if (activeSwap !== state) return;
+        activeSwap = null;
+        clearTimeout(state.timer);
+        if (state.knob) state.knob.cancel();
+        if (state.swap && (interrupted || !state.applied)) state.swap.skipTransition();
+        if (state.halo) state.halo.remove();
+        document.documentElement.classList.remove('an-theme-swap');
+        if (interrupted) { applyTheme(state.goal); snapScene(state.goal); }
+      }
+      function interruptSwap() { if (activeSwap) finishSwap(activeSwap, true); }
+      // a phone also reports a resize when its address bar slides, which leaves the wave alone
+      var swapWidth = innerWidth;
+      window.addEventListener('resize', function () {
+        if (isTouch && innerWidth === swapWidth) return;
+        swapWidth = innerWidth; interruptSwap();
+      });
+      window.addEventListener('pagehide', interruptSwap);
+      window.addEventListener('pageshow', interruptSwap);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) interruptSwap(); });
+      if (reduceMotionQuery && reduceMotionQuery.addEventListener) reduceMotionQuery.addEventListener('change', interruptSwap);
+
       document.addEventListener('click', function (e) {
         var btn = e.target.closest('#an-theme-toggle-desktop,#an-theme-toggle-mobile');
         if (!btn) return;
         e.preventDefault(); e.stopImmediatePropagation();
         var blocker = document.getElementById('an-theme-blocker');
         if (blocker) blocker.remove();
-        function flip() {
-          document.body.classList.toggle('an-day-mode');
-          var nd = document.body.classList.contains('an-day-mode');
-          ['an-theme-icon-desktop'].forEach(function (id) {
-            var ic = document.getElementById(id);
-            if (!ic) return;
-            ic.className = ic.className.replace(/fa-sun|fa-moon/g, '').trim();
-            ic.classList.add(nd ? 'fa-moon' : 'fa-sun');
-          });
+        var root = document.documentElement, mobile = btn.id === 'an-theme-toggle-mobile';
+        var goal = activeSwap ? 1 - activeSwap.goal : Number(!document.body.classList.contains('an-day-mode'));
+        var calm = reduceMotionQuery && reduceMotionQuery.matches;
+        // before the colours have changed a second press only turns the sun or the moon back; after that the page settles and fades to the other theme
+        if (activeSwap) {
+          if (activeSwap.applied) { interruptSwap(); applyTheme(goal); }
+          else { orbGoal = orbDone = null; setIcon(goal); finishSwap(activeSwap, false); }
+          if (mobile) closeThemeMenu();
+          return;
         }
-        var root = document.documentElement, calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-        // without view transitions, or on the light scene, the panels simply fade
-        if (!document.startViewTransition || calm || document.body.classList.contains('an-scene-lite') || root.classList.contains('an-theme-swap')) { flip(); return; }
-        // the page in its new colours opens as a circle from the button; what is inside the circle is live, sky included
-        var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        if (!document.startViewTransition || calm || document.body.classList.contains('an-scene-lite') ||
+            root.classList.contains('an-page-turn')) {
+          applyTheme(goal);
+          if (mobile) closeThemeMenu();
+          return;
+        }
+
+        // the sun and the moon turn into each other first, and the new colours then open as a circle from that place
+        var state = { goal: goal }, orb = celestialLayout(), x = orb.x, y = orb.y;
+        activeSwap = state;
         var reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-        root.classList.add('an-theme-swap');
-        var swap, halo = document.createElement('div');
+        var size = haloSize();
+        var halo = state.halo = document.createElement('div');
         halo.id = 'an-halo'; halo.setAttribute('aria-hidden', 'true');
         halo.style.left = x + 'px'; halo.style.top = y + 'px';
-        // small screens draw a smaller picture, which costs a phone far less memory
-        var size = haloSize();
         halo.style.width = halo.style.height = size + 'px'; halo.style.margin = -size / 2 + 'px 0 0 ' + -size / 2 + 'px';
-        function done() { root.classList.remove('an-theme-swap'); halo.remove(); }
-        try { swap = document.startViewTransition(function () { flip(); fillHalo(halo, document.body.classList.contains('an-day-mode')); document.body.appendChild(halo); }); } catch (err) { done(); flip(); return; }
-        swap.ready.then(function () {
-          root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + reach + 'px at ' + x + 'px ' + y + 'px)'] },
-            { duration: SWAP_MS, easing: SWAP_EASE, fill: 'both', pseudoElement: '::view-transition-new(root)' });
-          // the rings are gone a little before the circle closes, and the drawing itself is hidden then, because Safari shows the page for a moment before the drawing is taken out
-          var fade = SWAP_MS * .88;
-          // the rim grows with the same curve, so its outer line stays on the edge of the circle; the rosette turns the other way and trails a little behind
-          [['an-halo', -30, 1, 1], ['an-halo-core', 46, .93, .82]].forEach(function (w) {
-            var full = reach * 2 / size * w[2], wheel = '::view-transition-new(' + w[0] + ')';
-            root.animate({ transform: ['scale(0) rotate(' + w[1] + 'deg)', 'scale(' + full + ') rotate(0deg)'] }, { duration: SWAP_MS, easing: SWAP_EASE, fill: 'both', pseudoElement: wheel });
-            root.animate({ opacity: [0, w[3], w[3], 0], offset: [0, .09, .56, 1] }, { duration: fade, fill: 'both', pseudoElement: wheel }).onfinish = function () { halo.style.visibility = 'hidden'; };
-          });
-        }).catch(function () { });
-        swap.finished.then(done, done);
+
+        function begin() {
+          if (activeSwap !== state || state.swap) return;
+          clearTimeout(state.timer);
+          root.classList.add('an-theme-swap');
+          try {
+            state.swap = document.startViewTransition(function () {
+              if (activeSwap !== state) return;
+              state.applied = true; applyTheme(goal); snapScene(goal);
+              fillHalo(halo, !!goal); document.body.appendChild(halo);
+              // the first picture in the new colours is painted while the old page holds on screen
+              renderNow();
+            });
+          } catch (err) { finishSwap(state, true); return; }
+          state.swap.ready.then(function () {
+            if (activeSwap !== state) return;
+            burstGoal = goal; burstReach = reach; burstAt = performance.now();
+            root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + reach + 'px at ' + x + 'px ' + y + 'px)'] },
+              { duration: SWAP_MS, easing: SWAP_EASE, fill: 'both', pseudoElement: '::view-transition-new(root)' });
+            // Hide both wheels before their last frame, including when Safari briefly returns to the live tree.
+            var fade = SWAP_MS * .88;
+            [['an-halo', -30, 1, 1], ['an-halo-core', 46, .93, .82]].forEach(function (w) {
+              var full = reach * 2 / size * w[2], wheel = '::view-transition-new(' + w[0] + ')';
+              root.animate({ transform: ['scale(0) rotate(' + w[1] + 'deg)', 'scale(' + full + ') rotate(0deg)'] }, { duration: SWAP_MS, easing: SWAP_EASE, fill: 'both', pseudoElement: wheel });
+              root.animate({ opacity: [0, w[3], w[3], 0], offset: [0, .09, .56, 1] }, { duration: fade, fill: 'both', pseudoElement: wheel }).onfinish = function () { halo.style.visibility = 'hidden'; };
+            });
+          }).catch(function () { finishSwap(state, true); });
+          state.swap.finished.then(function () { finishSwap(state, false); }, function () { finishSwap(state, true); });
+        }
+        function change() {
+          if (activeSwap !== state) return;
+          orbGoal = goal; orbDone = begin; setIcon(goal);
+          // a page that paints no frames still changes its colours
+          state.timer = setTimeout(begin, 1200);
+          renderNow();
+        }
+        if (mobile) {
+          var knob = btn.querySelector('.an-knob');
+          if (knob) state.knob = knob.animate({ transform: [getComputedStyle(knob).transform, goal ? 'translateX(0)' : 'translateX(100%)'] },
+            { duration: 170, easing: 'ease-out', fill: 'both' });
+          closeThemeMenu();
+          // the sun or the moon stands under the menu, so it changes as the menu leaves
+          state.timer = setTimeout(change, 150);
+        } else change();
       }, true);
     })();
   });
