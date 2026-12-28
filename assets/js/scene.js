@@ -291,40 +291,41 @@
     var mtnA = 0, casA = 0, skyA = 1, shipA = 0;
     var themeT = document.body.classList.contains('an-day-mode') ? 1 : 0;
     // the plain fade blends the sky colours within SKY_MS; the sun and the moon turn into each other in place within ORB_MS
-    var SKY_MS = 1000, ORB_MS = 420;
+    var SKY_MS = 1000, ORB_MS = 800, ORB_LEAD = 110;
     var themeAim = themeT, themeFrom = themeT, skyClock = SKY_MS;
-    // orbT is 1 for the sun and 0 for the moon; orbGoal lets it change before the page does, and orbDone runs once it is nearly there
+    // orbT is 1 for the sun and 0 for the moon; orbGoal lets it change before the page does, and orbDone runs ORB_LEAD into the change
     var orbT = themeT, orbFrom = themeT, orbAim = themeT, orbClock = ORB_MS, orbSpin = 0, orbGoal = null, orbDone = null;
-    function snapScene(goal) {
+    // the sky takes the colours of goal at once, while the sun or the moon goes on changing from the shape it has
+    function snapSky(goal) {
       themeT = themeAim = themeFrom = goal; skyClock = SKY_MS;
-      orbT = orbAim = orbFrom = goal; orbClock = ORB_MS; orbGoal = orbDone = null; burstAt = burstR = burstP = 0;
+      orbGoal = orbDone = null; burstAt = burstR = burstP = 0;
     }
     // the wave of a switch: burstAt is its start, burstR the distance its edge has reached; both rest at 0
-    var BURST_MS = 1150, burstAt = 0, burstGoal = 0, burstReach = 0, burstR = 0, burstP = 0;
-    // the same curve as cubic-bezier(.4, 0, .16, 1), which opens the page
+    var BURST_MS = 1300, WAVE_MS = 1150, burstAt = 0, burstGoal = 0, burstReach = 0, burstR = 0, burstP = 0;
+    // how far the wave is, from 0 to 1: the curve cubic-bezier(.33, .08, .42, 1), a soft start and a long calm end
     function waveEase(p) {
       var lo = 0, hi = 1, v = p;
       for (var i = 0; i < 10; i++) {
         var u = 1 - v;
-        if (1.2 * u * u * v + .48 * u * v * v + v * v * v < p) lo = v; else hi = v;
+        if (.99 * u * u * v + 1.26 * u * v * v + v * v * v < p) lo = v; else hi = v;
         v = (lo + hi) * .5;
       }
-      return v * v * (3 - 2 * v);
+      return .24 * (1 - v) * (1 - v) * v + 3 * (1 - v) * v * v + v * v * v;
     }
     function stepBurst(now) {
       if (!burstAt) return;
       burstP = Math.max(0, (now - burstAt) / BURST_MS);
       if (burstP >= 1) { burstAt = burstR = burstP = 0; return; }
-      burstR = waveEase(Math.min(1, burstP * BURST_MS / 980)) * burstReach;
+      burstR = waveEase(Math.min(1, burstP * BURST_MS / WAVE_MS)) * burstReach;
     }
-    // lights curl into the sun or the moon while it changes; then two thin rings leave it with stars at night, or with sun and cherry petals by day
+    // lights curl into the sun or the moon while it changes; meanwhile two thin rings leave it with stars at night, or with sun and cherry petals by day
     function drawSwitchSparks() {
-      var gather = orbGoal !== null && orbClock < ORB_MS ? orbClock / ORB_MS : 0;
+      var gather = orbClock < ORB_MS ? orbClock / ORB_MS : 0;
       if (!gather && !burstAt) return;
       var o = celestialLayout(), i, a, d, s;
       ctx.save(); ctx.translate(o.x, o.y);
       if (gather) {
-        ctx.fillStyle = orbGoal ? '#ffe08a' : '#d6ecff';
+        ctx.fillStyle = orbAim ? '#ffe08a' : '#d6ecff';
         for (i = 0; i < 18; i++) {
           s = Math.min(1, Math.max(0, gather * 1.5 - prand(i + .2) * .5));
           d = o.R * (1 + 3.2 * (1 - s * s)); a = prand(i + .7) * 6.283 + s * 2.4;
@@ -381,7 +382,7 @@
         // rays, rings and stars around it turn faster while it changes
         orbSpin += ms * .001 * 5 * Math.sin(orbClock / ORB_MS * Math.PI);
       }
-      if (orbDone && orbClock >= ORB_MS * .92) { var done = orbDone; orbDone = null; done(); }
+      if (orbDone && orbClock >= ORB_LEAD) { var done = orbDone; orbDone = null; done(); }
     }
 
     // the page height is read only when the page changes size, because reading it on every scroll event forces a layout
@@ -3010,17 +3011,18 @@
         ping();
       });
 
-      var SWAP_MS = 980, SWAP_EASE = 'cubic-bezier(.4, 0, .16, 1)';
+      var SWAP_MS = WAVE_MS;
       var haloCache = { key: '', day: null, night: null, pending: false };
       function haloSize() { return Math.min(1400, Math.max(760, innerWidth * 1.4)); }
       // an Art Nouveau halo in two wheels, gold for the night and cyan for the day: the rim of pearls, scallops and whiplash
       // stems that rides on the edge of the circle, and inside it a rosette of lilies with a moon or a sun between them
       function haloSheets(day) {
-        var line = day ? '#0a7490' : '#f0c84a', soft = day ? '#a6e6f3' : '#fbeaaf', pale = day ? '#f2fdff' : '#fffaf0', deep = day ? '#1a9dbb' : '#c9922e';
+        var line = day ? '#065a75' : '#f0c84a', soft = day ? '#86d6ea' : '#fbeaaf', pale = day ? '#f2fdff' : '#fffaf0', deep = day ? '#0c7b99' : '#c9922e';
         function ring(n, draw) { for (var s = '', k = 0; k < n; k++) s += '<g transform="rotate(' + k * 360 / n + ')">' + draw(k) + '</g>'; return s; }
         function pen(d, w) { return '<path d="' + d + '" fill="none" stroke="' + line + '" stroke-width="' + w + '" stroke-linecap="round"/>'; }
         function both(d) { return '<path d="' + d + '"/><path d="' + d + '" transform="scale(-1 1)"/>'; }
-        function sheet(inner) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" width="100%" height="100%" style="display:block">' + inner + '</svg>'; }
+        // dark lines on a bright page look thinner than gold on the night, so the day draws them wider
+        function sheet(inner) { if (day) inner = inner.replace(/stroke-width="([.\d]+)"/g, function (_, w) { return 'stroke-width="' + (w * 1.45).toFixed(2) + '"'; }); return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" width="100%" height="100%" style="display:block">' + inner + '</svg>'; }
         var glow = '<defs><radialGradient id="an-halo-glow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset=".74" stop-color="' + soft + '" stop-opacity="0"/><stop offset=".93" stop-color="' + soft + '" stop-opacity=".3"/><stop offset="1" stop-color="' + pale + '" stop-opacity=".75"/></radialGradient></defs><circle r="99.6" fill="url(#an-halo-glow)"/>';
         var rim = glow + '<g fill="none" stroke="' + line + '"><circle r="99.4" stroke-width=".7"/><circle r="98.2" stroke-width=".2"/><circle r="94.6" stroke-width=".2"/></g>' +
           ring(90, function (k) { return '<circle cy="-96.4" r="' + (k % 5 ? .5 : .95) + '" fill="' + (k % 5 ? soft : pale) + '" stroke="' + line + '" stroke-width=".16"/>'; }) +
@@ -3148,8 +3150,10 @@
         if (state.knob) state.knob.cancel();
         if (state.swap && (interrupted || !state.applied)) state.swap.skipTransition();
         if (state.halo) state.halo.remove();
+        // a finished animation would otherwise hold on to the pictures of the next switch
+        state.rides.forEach(function (a) { a.cancel(); });
         document.documentElement.classList.remove('an-theme-swap');
-        if (interrupted) { applyTheme(state.goal); snapScene(state.goal); }
+        if (interrupted) { applyTheme(state.goal); snapSky(state.goal); }
       }
       function interruptSwap() { if (activeSwap) finishSwap(activeSwap, true); }
       // a phone also reports a resize when its address bar slides, which leaves the wave alone
@@ -3186,8 +3190,8 @@
           return;
         }
 
-        // the sun and the moon turn into each other first, and the new colours then open as a circle from that place
-        var state = { goal: goal }, orb = celestialLayout(), x = orb.x, y = orb.y;
+        // the sun and the moon begin to turn into each other, and the new colours open as a circle from that place while they do
+        var state = { goal: goal, rides: [] }, orb = celestialLayout(), x = orb.x, y = orb.y;
         activeSwap = state;
         var reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
         var size = haloSize();
@@ -3203,7 +3207,8 @@
           try {
             state.swap = document.startViewTransition(function () {
               if (activeSwap !== state) return;
-              state.applied = true; applyTheme(goal); snapScene(goal);
+              state.applied = true;
+              applyTheme(goal); snapSky(goal);
               fillHalo(halo, !!goal); document.body.appendChild(halo);
               // the first picture in the new colours is painted while the old page holds on screen
               renderNow();
@@ -3212,14 +3217,23 @@
           state.swap.ready.then(function () {
             if (activeSwap !== state) return;
             burstGoal = goal; burstReach = reach; burstAt = performance.now();
-            root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + reach + 'px at ' + x + 'px ' + y + 'px)'] },
-              { duration: SWAP_MS, easing: SWAP_EASE, fill: 'both', pseudoElement: '::view-transition-new(root)' });
+            // the wave first fills the disc of the sun or the moon, quickly, and then rolls out over the page
+            var steps = [], core = orb.R * .62 / reach;
+            for (var i = 0; i <= 90; i++) {
+              var out = waveEase(i / 90), left = Math.max(0, 1 - i / 10);
+              steps.push(out + (1 - out) * core * (1 - left * left));
+            }
+            function ride(name, frames, ms) {
+              var a = root.animate(frames, { duration: ms || SWAP_MS, fill: 'both', pseudoElement: '::view-transition-new(' + name + ')' });
+              state.rides.push(a); return a;
+            }
+            ride('root', { clipPath: steps.map(function (s) { return 'circle(' + s * reach + 'px at ' + x + 'px ' + y + 'px)'; }) });
             // Hide both wheels before their last frame, including when Safari briefly returns to the live tree.
             var fade = SWAP_MS * .88;
-            [['an-halo', -30, 1, 1], ['an-halo-core', 46, .93, .82]].forEach(function (w) {
-              var full = reach * 2 / size * w[2], wheel = '::view-transition-new(' + w[0] + ')';
-              root.animate({ transform: ['scale(0) rotate(' + w[1] + 'deg)', 'scale(' + full + ') rotate(0deg)'] }, { duration: SWAP_MS, easing: SWAP_EASE, fill: 'both', pseudoElement: wheel });
-              root.animate({ opacity: [0, w[3], w[3], 0], offset: [0, .09, .56, 1] }, { duration: fade, fill: 'both', pseudoElement: wheel }).onfinish = function () { halo.style.visibility = 'hidden'; };
+            [['an-halo', -30, 1, 1], ['an-halo-core', 46, .93, goal ? .95 : .82]].forEach(function (w) {
+              var full = reach * 2 / size * w[2];
+              ride(w[0], { transform: steps.map(function (s) { return 'scale(' + s * full + ') rotate(' + w[1] * (1 - s) + 'deg)'; }) });
+              ride(w[0], { opacity: [0, w[3], w[3], 0], offset: [0, .09, goal ? .66 : .56, 1] }, fade).onfinish = function () { halo.style.visibility = 'hidden'; };
             });
           }).catch(function () { finishSwap(state, true); });
           state.swap.finished.then(function () { finishSwap(state, false); }, function () { finishSwap(state, true); });
@@ -3237,7 +3251,7 @@
             { duration: 170, easing: 'ease-out', fill: 'both' });
           closeThemeMenu();
           // the sun or the moon stands under the menu, so it changes as the menu leaves
-          state.timer = setTimeout(change, 150);
+          state.timer = setTimeout(change, 110);
         } else change();
       }, true);
     })();
