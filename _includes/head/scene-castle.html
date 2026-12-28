@@ -45,6 +45,8 @@
       var cWoodBase = lerpCCached('#26130b', '#613620', t);
       var cWoodDark = lerpCCached('#120704', '#3d1b0c', t);
       var cRidge = lerpCCached('#98a0b8', '#fffcf5', t);
+      // the stone cap along the wall stays close to the wall's own tone at night
+      var cWallCap = lerpCCached('#566381', '#fffcf5', t);
 
       function mixRGB(c, target, k) {
         var q = c.split(',');
@@ -657,7 +659,7 @@
       }
 
       if (doStill) {
-      ctx.fillStyle = 'rgb(' + cRidge + ')'; ctx.fillRect(gcx - baseW / 2 - 5 * s, bY - baseH - 12 * s, baseW + 10 * s, 12 * s);
+      ctx.fillStyle = 'rgb(' + cWallCap + ')'; ctx.fillRect(gcx - baseW / 2 - 5 * s, bY - baseH - 12 * s, baseW + 10 * s, 12 * s);
       ctx.fillStyle = 'rgba(0,0,0,0.4)';
       for (var lx = gcx - baseW / 2; lx < gcx + baseW / 2; lx += 15 * s) { ctx.fillRect(lx + 2 * s, bY - baseH - 10 * s, 11 * s, 10 * s); }
       var capSh = ctx.createLinearGradient(0, bY - baseH, 0, bY - baseH + 12 * s);
@@ -789,7 +791,7 @@
       plinthG.addColorStop(1, 'rgb(' + cStoneDark + ')');
       ctx.fillStyle = plinthG;
       ctx.fillRect(gcx - plinthW / 2, cenY, plinthW, plinthH);
-      ctx.fillStyle = 'rgb(' + cRidge + ')';
+      ctx.fillStyle = 'rgb(' + cWallCap + ')';
       ctx.fillRect(gcx - plinthW / 2 - 3 * s, cenY, plinthW + 6 * s, 3 * s);
       ctx.fillStyle = 'rgba(0,0,0,' + (isNight ? 0.4 : 0.25) + ')';
       ctx.fillRect(gcx - plinthW / 2, pav1Y - 3 * s, plinthW, 3 * s);
