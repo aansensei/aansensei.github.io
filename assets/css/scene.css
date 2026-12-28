@@ -8,7 +8,7 @@
     --teal-l: #e6bd4a;
     --rose: #c94f7c;
     --parch: #f8f4ec;
-    --glass: rgba(6, 4, 25, 0.45);
+    --glass: rgba(13, 22, 54, 0.5);
     --gbord: rgba(201, 162, 39, .22);
     --gblur: blur(14px);
   }
@@ -37,7 +37,7 @@
 
   /* the page backdrop carries the sky's own colours, so no pale or black band can show where the sky canvas has not covered yet */
   body {
-    background-image: linear-gradient(180deg, #010107, #061528 30%, #091135 60%, #18083e) !important;
+    background-image: linear-gradient(180deg, #0a1026, #0f1a3a 35%, #152650 65%, #221f58) !important;
     background-attachment: fixed !important;
   }
 
@@ -498,7 +498,7 @@
     border-radius: 999px;
     padding: 7px 15px 6px;
     color: rgba(240, 200, 74, .9);
-    background: rgba(10, 8, 25, .72);
+    background: rgba(13, 22, 54, .72);
     box-shadow: 0 0 12px rgba(0, 0, 0, .45), inset 0 0 8px rgba(201, 162, 39, .08);
     font-family: 'Cormorant Garamond', serif;
     font-size: .78rem;
@@ -565,7 +565,7 @@
   body.an-scene-lite .page__inner-wrap {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
-    background: rgba(8, 7, 26, .82) !important;
+    background: rgba(13, 22, 54, .86) !important;
   }
 
   /* lite drops the backdrop blur on frosted surfaces only, avoiding a full-page style recalc */
@@ -871,7 +871,7 @@
   /* the quiet way into the gacha, right under the Write to me card */
   .write-door .door-lucky { margin: 6px 0 0; text-align: center; }
   .door-lucky a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; z-index: 0; font: italic 600 1rem 'Cormorant Garamond', serif; color: #fbe9b7; text-decoration: underline dotted 1px; text-underline-offset: 4px; }
-  .door-lucky a::before { content: ""; position: absolute; inset: 7px 0; z-index: -1; border-radius: 999px; background: rgba(6, 4, 25, .6); }
+  .door-lucky a::before { content: ""; position: absolute; inset: 7px 0; z-index: -1; border-radius: 999px; background: rgba(13, 22, 54, .6); }
   body.an-day-mode .door-lucky a { color: #0d4a3c; }
   body.an-day-mode .door-lucky a::before { background: rgba(255, 255, 255, .78); }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -891,7 +891,7 @@
     text-align: center;
     border-radius: 999px;
     border: 1px solid rgba(201, 162, 39, .4);
-    background: rgba(6, 4, 25, .6);
+    background: rgba(13, 22, 54, .6);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     box-shadow: 0 3px 12px rgba(0, 0, 0, .35);
@@ -1217,7 +1217,7 @@
     letter-spacing: .05em;
     line-height: 1;
     color: #f6d765;
-    background: rgba(10, 8, 25, .86);
+    background: rgba(13, 22, 54, .88);
     border: 1px solid rgba(240, 200, 74, .6);
     border-radius: 999px;
     padding: 4px 9px 3px;
@@ -1552,7 +1552,7 @@
   /* the sidebar and the content card share one glass surface, and every colour comes from the tokens in these two rules */
   :root {
     --panel-r: 20px;
-    --panel-bg: linear-gradient(180deg, rgba(14, 11, 40, .62), rgba(6, 4, 24, .46));
+    --panel-bg: linear-gradient(180deg, rgba(22, 34, 76, .62), rgba(12, 20, 50, .5));
     --panel-edge: rgba(201, 162, 39, .30);
     --panel-lit: inset 0 1px 0 rgba(255, 228, 150, .10), inset 0 0 0 1px rgba(255, 255, 255, .025);
     --panel-shadow: 0 24px 54px -22px rgba(0, 0, 0, .75), 0 2px 10px rgba(0, 0, 0, .35);

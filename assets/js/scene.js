@@ -697,12 +697,12 @@
     // mountains: four ridge layers of sine waves plus noise, with lit crests, mist, and a pagoda on the second layer
     // points are [xFrac, yFrac] fractions, so every ridge goes through the same mobile scaling
     var MTN_COLORS = [
-      { nTop: '#2e3a64', nBot: '#243050', dTop: '#8cbcd1', dBot: '#c6e8f5' },
-      { nTop: '#222c50', nBot: '#1a2444', dTop: '#68a1b5', dBot: '#8cbcd1' },
-      { nTop: '#161e3a', nBot: '#10182c', dTop: '#3c8574', dBot: '#5b9c8d' },
-      { nTop: '#0c1224', nBot: '#060710', dTop: '#1c5e4a', dBot: '#2b7861' }
+      { nTop: '#3a5a8c', nBot: '#4c709e', dTop: '#8cbcd1', dBot: '#c6e8f5' },
+      { nTop: '#274372', nBot: '#38598a', dTop: '#68a1b5', dBot: '#8cbcd1' },
+      { nTop: '#1a3059', nBot: '#264270', dTop: '#419084', dBot: '#8cc4b6' },
+      { nTop: '#11213f', nBot: '#182c50', dTop: '#267059', dBot: '#5aa388' }
     ];
-    var MTN_MIST_NIGHT = '#8b97b8', MTN_MIST_DAY = '#dff2f7';
+    var MTN_MIST_NIGHT = '#33557f', MTN_MIST_DAY = '#dff2f7';
     var MTN_LAYERS = null, MTN_MVW = 0;
     var MTN_PAGODA = { xFrac: 0, yFrac: 0, exists: false };
 
@@ -713,7 +713,7 @@
         { baseY: 0.62, amp: 0.14, f1: 1.8, f2: 3.1, p: 4.2, detail: 0.10, lift: 0.06 },
         { baseY: 0.78, amp: 0.16, f1: 1.2, f2: 2.5, p: 1.1, detail: 0.08, lift: 0.05 }
       ];
-      var layers = [];
+      var layers = [], lightAt = (skyLightX() + (MVW - W) / 2) / MVW;
       MTN_PAGODA.exists = false;
       configs.forEach(function (cfg, index) {
         var points = [];
@@ -727,6 +727,8 @@
           var yFrac = cfg.baseY - wave1 * cfg.amp - wave2 * (cfg.amp * 0.5) - noise1 * cfg.amp - microNoise * cfg.amp;
           // the two sides climb toward the screen edges and the middle stays low, so the ranges frame the gate
           yFrac -= cfg.lift * Math.pow(Math.abs(nx * 2 - 1), 1.6);
+          // the two far ridges dip under the sun and the moon, so both hang free in the sky
+          if (index < 2) yFrac += (index ? 0.07 : 0.17) * Math.exp(-Math.pow((nx - lightAt) / 0.11, 2));
           points.push([x / MVW, yFrac]);
         }
         layers.push(points);
@@ -806,6 +808,19 @@
       ctx.globalCompositeOperation = 'source-over';
     }
 
+    // at the foot of the page the night sky turns from indigo to a moonlit blue behind the ridges
+    var NIGHT_SKY = { grad: null, h: 0 };
+    function drawNightHorizon(a) {
+      var h = H * (H > W ? 0.62 : 0.6);
+      if (NIGHT_SKY.h !== h) {
+        NIGHT_SKY.h = h;
+        var g = NIGHT_SKY.grad = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, 'rgba(16,30,78,0.55)'); g.addColorStop(0.35, 'rgba(28,58,122,0.75)'); g.addColorStop(0.68, 'rgba(62,112,172,0.9)'); g.addColorStop(0.86, 'rgba(120,164,206,0.85)'); g.addColorStop(1, 'rgba(120,164,206,0)');
+      }
+      ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = NIGHT_SKY.grad; ctx.fillRect(0, 0, W, h);
+      ctx.restore();
+    }
+
     // where the sun and the moon rest across the page, so ridges, grass, blossoms and water are lit from the same side
     function skyLightX() {
       return W < 768 ? W - 85 : W - Math.max(65, Math.min(110, Math.min(W, H) * 0.11)) * 2.2;
@@ -842,10 +857,18 @@
       // pale mist settles in the valley, so each ridge stays apart from the one behind it
       ctx.save();
       ctx.clip();
-      var valley = ctx.createLinearGradient(0, minY + (H - minY) * 0.35, 0, H);
-      valley.addColorStop(0, 'rgba(186,198,220,0)');
-      valley.addColorStop(0.55, 'rgba(186,198,220,' + (0.10 * (1 - t) + 0.03 * t) + ')');
-      valley.addColorStop(1, 'rgba(186,198,220,' + (0.04 * (1 - t)) + ')');
+      var valley;
+      if (t > 0.5) {
+        // by day the mist lies just under each crest, where the darker ridge in front can stand out against it
+        valley = ctx.createLinearGradient(0, minY + H * 0.03, 0, minY + H * 0.34);
+        valley.addColorStop(0, 'rgba(220,239,246,0)');
+        valley.addColorStop(1, 'rgba(220,239,246,' + (i < 3 ? 0.5 - i * 0.08 : 0.18) + ')');
+      } else {
+        valley = ctx.createLinearGradient(0, minY + (H - minY) * 0.35, 0, H);
+        valley.addColorStop(0, 'rgba(186,198,220,0)');
+        valley.addColorStop(0.55, 'rgba(186,198,220,0.1)');
+        valley.addColorStop(1, 'rgba(186,198,220,0.04)');
+      }
       ctx.fillStyle = valley;
       ctx.fillRect(0, minY, MVW, H - minY);
       ctx.restore();
@@ -897,8 +920,8 @@
 
       // the pagoda stands on the second ridge, in front of the far range
       if (i === 1 && MTN_PAGODA.exists) {
-        // darker than the pale far ridge by day, a little lighter than the dark one at night
-        var pc = cTop.split(','), pk = t > 0.5 ? 0.72 : 2.3;
+        // darker than the ridge it stands on, by day and by night
+        var pc = cTop.split(','), pk = t > 0.5 ? 0.72 : 0.5;
         var pagodaColor = 'rgb(' + Math.min(255, Math.round(pc[0] * pk)) + ',' + Math.min(255, Math.round(pc[1] * pk)) + ',' + Math.min(255, Math.round(pc[2] * pk)) + ')';
         drawMtnPagoda(MTN_PAGODA.xFrac * MVW, peakY([0, MTN_PAGODA.yFrac]), pagodaColor, t, MVW);
       }
@@ -1052,6 +1075,19 @@
       c.restore();
     }
 
+    // petals that have come to rest under the two cherry trees, thickest near the trunk
+    function paintFallenPetals(c, bY, mH) {
+      var narrow = W < 768 && H > W, reach = Math.min(W, H) * (narrow ? 0.4 : 0.5), size = cherryScale();
+      for (var i = 0; i < 170; i++) {
+        var side = i % 2 ? 1 : -1, far = Math.pow(prand(i * 3.1 + 1), 1.4), turn = prand(i * 5.7 + 2) * 6.283;
+        var px = (side > 0 ? 0.05 : 0.95) * W + side * reach * 0.35 + Math.cos(turn) * far * reach;
+        var py = bY + mH * (narrow ? 0.7 : 0.62) + Math.sin(turn) * far * mH * 0.34, near = (py - bY) / mH;
+        if (near < 0.12) continue;
+        c.fillStyle = prand(i + 0.4) > 0.5 ? 'rgba(255,214,224,0.8)' : 'rgba(244,170,192,0.75)';
+        c.beginPath(); c.ellipse(px, py, (1.6 + 2.6 * near) * size, (0.8 + 1.2 * near) * size, prand(i + 0.9) * 0.8 - 0.4, 0, 6.283); c.fill();
+      }
+    }
+
     function ensureMeadowGround() {
       var bY = H * (H > W ? 0.65 : 0.82), mH = H - bY;
       var y0 = Math.max(0, Math.floor(bY - mH * 0.4));
@@ -1066,9 +1102,9 @@
       c.clearRect(0, 0, W, Math.max(1, Math.ceil(H - y0)));
       c.translate(0, -y0);
       var hills = [
-        { yOff: 0.04, amp: 0.07, wv: 3.2, c0: '#8fc46e', c1: '#6aaa4e', op: 0.70 },
-        { yOff: 0.20, amp: 0.06, wv: 2.6, c0: '#5ea842', c1: '#3c7e2a', op: 0.83 },
-        { yOff: 0.37, amp: 0.045, wv: 4.1, c0: '#4a9035', c1: '#28621e', op: 0.94 }
+        { yOff: 0.04, amp: 0.07, wv: 3.2, c0: '#9ccb78', c1: '#69a852', op: 0.70 },
+        { yOff: 0.20, amp: 0.06, wv: 2.6, c0: '#6cad4e', c1: '#3f8036', op: 0.83 },
+        { yOff: 0.37, amp: 0.045, wv: 4.1, c0: '#52963e', c1: '#296427', op: 0.94 }
       ];
       hills.forEach(function (hd) {
         var baseY = bY + mH * hd.yOff;
@@ -1101,7 +1137,13 @@
         c.beginPath(); c.moveTo(W / 2 - pwid / 2, py2); c.lineTo(W / 2 + pwid / 2, py2); c.stroke();
       }
       c.globalAlpha = 1;
+      // low sunlight crosses the grass from the side of the sun
+      var sunX = skyLightX(), sunR = W * 0.85, sweep = c.createRadialGradient(0, 0, 0, 0, 0, sunR);
+      sweep.addColorStop(0, 'rgba(238,240,160,0.3)'); sweep.addColorStop(0.5, 'rgba(226,236,150,0.1)'); sweep.addColorStop(1, 'rgba(226,236,150,0)');
+      c.save(); c.globalCompositeOperation = 'source-atop'; c.translate(sunX, bY + mH * 0.2); c.scale(1, mH * 0.9 / sunR);
+      c.fillStyle = sweep; c.fillRect(-sunR, -sunR, sunR * 2, sunR * 2); c.restore();
       paintMeadowShade(c, bY, mH, trees);
+      if (trees) paintFallenPetals(c, bY, mH);
     }
 
     var GRASS_MID = GRASS.length >> 1;
@@ -1399,7 +1441,7 @@
       if (fl.type === 'poppy') {
         for (var i = 0; i < 5; i++) {
           c.save(); c.rotate(i * Math.PI * 2 / 5);
-          c.fillStyle = 'rgba(225,68,28,' + alp + ')';
+          c.fillStyle = 'rgba(222,88,66,' + alp + ')';
           c.beginPath(); c.ellipse(0, -7 * fsc, 4 * fsc, 10 * fsc, 0, 0, Math.PI * 2); c.fill();
           c.strokeStyle = 'rgba(255,210,180,' + (alp * 0.45) + ')'; c.lineWidth = 0.6 * fsc; c.stroke();
           c.restore();
@@ -1438,7 +1480,7 @@
       } else if (fl.type === 'buttercup') {
         for (var i = 0; i < 5; i++) {
           c.save(); c.rotate(i * Math.PI * 2 / 5);
-          c.fillStyle = 'rgba(236,190,28,' + alp + ')';
+          c.fillStyle = 'rgba(238,196,72,' + alp + ')';
           c.beginPath(); c.ellipse(0, -5 * fsc, 4 * fsc, 6 * fsc, 0, 0, Math.PI * 2); c.fill();
           c.strokeStyle = 'rgba(255,236,150,' + (alp * 0.4) + ')'; c.lineWidth = 0.5 * fsc; c.stroke();
           c.restore();
@@ -1528,24 +1570,32 @@
     var CHERRY = { cv: document.createElement('canvas'), key: '' };
     var CHERRY_COLS = 14;
 
+    // round tufts with a soft rim and light from the upper right, in three deep pinks and three pale ones
+    var TUFTS = null;
+    function buildTufts() {
+      TUFTS = document.createElement('canvas'); TUFTS.width = 6 * 64; TUFTS.height = 64;
+      // kept in ordinary memory: painted on the graphics card these gradients would hold up the page for a moment
+      var c = TUFTS.getContext('2d', { willReadFrequently: true });
+      [['#f3a9bd', '#ea94ae'], ['#f6b5c6', '#eea1b8'], ['#f9c3d0', '#f3afc2'], ['#fccbd6', '#f7b8c8'], ['#fdd8e0', '#fac6d2'], ['#ffecef', '#fdd9e1']].forEach(function (tone, i) {
+        var g = c.createRadialGradient(i * 64 + 40, 23, 2, i * 64 + 32, 32, 30);
+        g.addColorStop(0, tone[0]); g.addColorStop(0.35, tone[0]); g.addColorStop(0.84, tone[1] + 'f2'); g.addColorStop(1, tone[1] + '00');
+        c.fillStyle = g; c.fillRect(i * 64, 0, 64, 64);
+      });
+    }
+
     function paintBlossoms(c, s, depth, seed) {
-      var blossoms = Math.floor(prand(seed) * 32) + 27;
-      // the lower blossoms come first in a deeper pink, so the lit ones rest on top of them
+      if (!TUFTS) buildTufts();
+      function stamp(i, x, y, r) { c.drawImage(TUFTS, i * 64, 0, 64, 64, x - r, y - r, r * 2, r * 2); }
+      var blossoms = Math.floor(prand(seed) * 32) + 27, k, bSeed;
+      // the lower tufts come first in a deeper pink, so the lit ones rest on top of them
       for (var pass = 0; pass < 2; pass++) {
-        for (var k = 0; k < blossoms; k++) {
-          var bSeed = seed + k * 0.1;
+        for (k = 0; k < blossoms; k++) {
+          bSeed = seed + k * 0.1;
           var oy = (prand(bSeed + 2) * 0.9 - 0.2) * 55 * s, low = oy > 10 * s;
           if (low !== (pass === 0)) continue;
           var ox = (prand(bSeed + 1) - 0.5) * 51 * s, size = prand(bSeed + 8), tone = prand(bSeed + 3);
           var r = (prand(bSeed) * (4 - depth) * 4 + 3) * 1.12 * s * (size < 0.33 ? 0.7 : size < 0.75 ? 1 : 1.25);
-          c.fillStyle = low
-            ? (tone > 0.6 ? 'rgba(250,164,184,0.92)' : tone > 0.3 ? 'rgba(252,176,193,0.9)' : 'rgba(255,208,213,0.95)')
-            : (tone > 0.6 ? 'rgba(255,183,197,0.9)' : tone > 0.3 ? 'rgba(255,192,203,0.85)' : 'rgba(255,228,225,0.95)');
-          c.beginPath(); c.arc(ox, oy, r, 0, Math.PI * 2); c.fill();
-          if (!low && r > 6 * s) {
-            c.fillStyle = 'rgba(255,244,244,0.35)';
-            c.beginPath(); c.arc(ox + r * 0.25, oy - r * 0.3, r * 0.5, 0, Math.PI * 2); c.fill();
-          }
+          stamp((low ? 0 : 3) + (tone > 0.6 ? 0 : tone > 0.3 ? 1 : 2), ox, oy, r * 1.22);
         }
       }
     }
@@ -1556,7 +1606,7 @@
       return Math.max(W / 1280, W < 768 ? 0.7 : 0.4);
     }
 
-    var CHERRY_STROKE = [0, 1, 2, 3, 4, 5, 6].map(function (d) { return 'rgba(60, 35, 25, ' + (0.5 + d * 0.1) + ')'; });
+    var CHERRY_STROKE = [0, 1, 2, 3, 4, 5, 6].map(function (d) { return 'rgba(70, 45, 42, ' + (0.5 + d * 0.1) + ')'; });
     var CHERRY_SW = 0, CHERRY_SH = 0, CHERRY_CELLS = [];
     function ensureCherryBlossoms() {
       var s = cherryScale(), key = s + '|' + S;
@@ -1631,7 +1681,8 @@
         for (var i = 0; i < ts.count; i++) {
           var nd = ts.nodes[i];
           if (nd.depth > 3) continue;
-          var r = nd.cr + slack;
+          // blossoms that lean away from the pointer still count as touched
+          var r = nd.cr + slack + 20 * ts.s * bend;
           var dx = px - nd.csx, dy = py - nd.csy, d2 = dx * dx + dy * dy;
           if (d2 <= r * r && d2 < bestD2) {
             bestD2 = d2;
@@ -1812,7 +1863,7 @@
       }
 
       // the branches follow the pointer with a short delay, so they lean away and swing back without a jolt
-      var nearTrees = cY > H * 0.4, follow = 1 - Math.pow(0.86, frameScale);
+      var nearTrees = cY > H * 0.12, follow = 1 - Math.pow(0.86, frameScale);
       if (nearTrees) {
         if (bend < 0.02) { bendX = cX; bendY = cY; }
         bendX += (cX - bendX) * follow; bendY += (cY - bendY) * follow;
@@ -1941,6 +1992,12 @@
         ctx.strokeStyle = CHERRY_STROKE[depth];
         ctx.lineWidth = depth * 2.5 * s;
         ctx.beginPath(); ctx.moveTo(startX, startY); ctx.lineTo(endX, endY); ctx.stroke();
+        // the thick limbs catch a line of light along one side
+        if (depth > 3) {
+          var rim = depth * 0.7 * s;
+          ctx.strokeStyle = 'rgba(186,142,128,0.4)'; ctx.lineWidth = depth * 0.55 * s;
+          ctx.beginPath(); ctx.moveTo(startX + rim, startY); ctx.lineTo(endX + rim, endY); ctx.stroke();
+        }
 
         if (depth <= 3) {
           var cell = CHERRY_CELLS[cluster++];
@@ -2533,11 +2590,11 @@
       if (_skyKey !== key) {
         _skyKey = key;
         var sky = ctx.createLinearGradient(0, 0, 0, H);
-        sky.addColorStop(0, 'rgb(' + lerpC('#060710', '#135c9e', t) + ')');
-        sky.addColorStop(.35, 'rgb(' + lerpC('#0a0c1c', '#358ece', t) + ')');
-        sky.addColorStop(.65, 'rgb(' + lerpC('#10122e', '#62d2d6', t) + ')');
-        sky.addColorStop(.85, 'rgb(' + lerpC('#18143a', '#f0d4a4', t) + ')');
-        sky.addColorStop(1, 'rgb(' + lerpC('#1e1644', '#e8b46a', t) + ')');
+        sky.addColorStop(0, 'rgb(' + lerpC('#0a1026', '#135c9e', t) + ')');
+        sky.addColorStop(.35, 'rgb(' + lerpC('#0f1a3a', '#358ece', t) + ')');
+        sky.addColorStop(.65, 'rgb(' + lerpC('#152650', '#62d2d6', t) + ')');
+        sky.addColorStop(.85, 'rgb(' + lerpC('#1c2658', '#f0d4a4', t) + ')');
+        sky.addColorStop(1, 'rgb(' + lerpC('#26225c', '#e8b46a', t) + ')');
         _skyGrad = sky;
       }
       ctx.fillStyle = _skyGrad; ctx.fillRect(0, 0, W, H);
@@ -2603,19 +2660,22 @@
 
       var horizonCyan = mtnA * themeT;
       if (horizonCyan > 0.01) {
-        var bandH = H * 0.32;
+        var bandH = H * 0.54;
         var cKey = H + '|' + horizonCyan;
         if (_cyanKey !== cKey) {
           _cyanKey = cKey;
           var cb = ctx.createLinearGradient(0, 0, 0, bandH);
           cb.addColorStop(0, 'rgba(75,163,227,0)');
-          cb.addColorStop(0.4, 'rgba(94,207,224,' + (0.5 * horizonCyan) + ')');
-          cb.addColorStop(0.75, 'rgba(143,224,230,' + (0.55 * horizonCyan) + ')');
-          cb.addColorStop(1, 'rgba(180,235,235,0)');
+          cb.addColorStop(0.3, 'rgba(66,190,222,' + (0.55 * horizonCyan) + ')');
+          cb.addColorStop(0.56, 'rgba(160,228,238,' + (0.88 * horizonCyan) + ')');
+          cb.addColorStop(0.78, 'rgba(255,214,226,' + (0.85 * horizonCyan) + ')');
+          cb.addColorStop(1, 'rgba(255,214,226,0)');
           _cyanGrad = cb;
         }
         ctx.fillStyle = _cyanGrad; ctx.fillRect(0, 0, W, bandH);
       }
+      var horizonNight = mtnA * (1 - themeT);
+      if (horizonNight > 0.01) drawNightHorizon(horizonNight);
 
       stepBurst(now);
       drawHolyCelestial(orbT, nt + orbSpin);

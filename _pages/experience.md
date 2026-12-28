@@ -12,7 +12,7 @@ description: "Education and work experience of Cao Thien An Nguyen, from an AI e
 /* The modal layer lives on body so a transformed or blurred ancestor cannot trap it, and it reads the same tokens. */
 .exp-content,
 .exp-modal-layer{
-  --exp-bg:rgba(6,4,22,.6);
+  --exp-bg:rgba(16,27,64,.6);
   --exp-border:rgba(201,162,39,.2);
   --exp-border-strong:rgba(201,162,39,.3);
   --exp-divider:#c9a227;
@@ -25,9 +25,9 @@ description: "Education and work experience of Cao Thien An Nguyen, from an AI e
   --exp-text-body:rgba(240,230,208,.88);
   --exp-star-bg:rgba(248,244,236,.96);
   --exp-star-icon:#8a6a10;
-  --exp-tag-bg:rgba(9,7,26,.75);
+  --exp-tag-bg:rgba(12,21,52,.78);
   --exp-modal-overlay:rgba(5,4,16,.72);
-  --exp-modal-bg:rgba(16,13,38,.92);
+  --exp-modal-bg:rgba(16,27,64,.95);
   --exp-star-core:#fff8e0;
   --exp-gold-glow-soft:rgba(240,200,74,.25);
   --exp-ring-color:rgba(90,170,255,.85);

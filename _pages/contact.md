@@ -11,7 +11,7 @@ description: "Get in touch with Cao Thien An Nguyen via email, LinkedIn, or GitH
 #contact-wrap{padding:6px 0 48px;text-align:center;}
 .contact-chapter{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.8rem;color:#c9a227;letter-spacing:.3em;opacity:.75;margin:0 0 18px;}
 .contact-chapter::before{content:'— ';}.contact-chapter::after{content:' —';}
-.contact-card{background:rgba(6,4,22,.6);backdrop-filter:blur(22px);border:1px solid rgba(201,162,39,.22);border-radius:20px;padding:34px 44px 40px;max-width:620px;margin:0 auto;box-shadow:0 12px 48px rgba(0,0,0,.5),inset 0 1px 0 rgba(201,162,39,.1);position:relative;overflow:hidden;}
+.contact-card{background:rgba(16,27,64,.6);backdrop-filter:blur(22px);border:1px solid rgba(201,162,39,.22);border-radius:20px;padding:34px 44px 40px;max-width:620px;margin:0 auto;box-shadow:0 12px 48px rgba(0,0,0,.5),inset 0 1px 0 rgba(201,162,39,.1);position:relative;overflow:hidden;}
 .contact-card::before{content:'';position:absolute;top:0;left:10%;right:10%;height:2px;background:linear-gradient(to right,transparent,#c9a227,transparent);}
 .contact-card::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(to right,transparent,rgba(201,162,39,.35),transparent);}
 .contact-logo{width:280px;max-width:100%;height:auto;margin:0 auto 20px;display:block;filter:drop-shadow(0 0 16px rgba(0,191,255,.45));transition:transform .5s,filter .4s;}

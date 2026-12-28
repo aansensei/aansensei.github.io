@@ -23,9 +23,9 @@
       paintOn(c);
       c.clearRect(0, 0, W, Math.max(1, Math.ceil(H - y0)));
       var rGrad = c.createLinearGradient(0, bY - y0, 0, H - y0);
-      rGrad.addColorStop(0, 'rgba(6, 14, 30, 1)');
-      rGrad.addColorStop(0.5, 'rgba(8, 22, 46, 1)');
-      rGrad.addColorStop(1, 'rgba(12, 32, 62, 1)');
+      rGrad.addColorStop(0, 'rgba(40, 74, 118, 1)');
+      rGrad.addColorStop(0.5, 'rgba(20, 44, 84, 1)');
+      rGrad.addColorStop(1, 'rgba(11, 26, 56, 1)');
       c.fillStyle = rGrad;
       c.fillRect(0, bY - y0, W, H - bY);
     }
@@ -149,9 +149,9 @@
         // water base
         if (riverStill) {
           var rGrad = ctx.createLinearGradient(0, bY, 0, H);
-          rGrad.addColorStop(0, 'rgba(6, 14, 30, 1)'); // water surface
-          rGrad.addColorStop(0.5, 'rgba(8, 22, 46, 1)'); // blue teal midpoint
-          rGrad.addColorStop(1, 'rgba(12, 32, 62, 1)'); // deep blue at the bottom
+          rGrad.addColorStop(0, 'rgba(40, 74, 118, 1)'); // water surface
+          rGrad.addColorStop(0.5, 'rgba(20, 44, 84, 1)'); // blue teal midpoint
+          rGrad.addColorStop(1, 'rgba(11, 26, 56, 1)'); // deep blue at the bottom
           ctx.fillStyle = rGrad;
           ctx.fillRect(0, bY, W, H - bY);
         } else {
@@ -173,7 +173,7 @@
 
           // the reflection is the real castle drawn with isReflection, which skips heavy details
           // it is drawn twice with a small offset to look blurred, which avoids ctx.filter
-          var refA = riverA * 0.1;
+          var refA = riverA * 0.24;
           ctx.save(); ctx.translate(swayX * 0.8, 1 * sc); drawCastleCached(refA, t, true); ctx.restore();
           ctx.save(); ctx.translate(-swayX * 1.5, -0.5 * sc); drawCastleCached(refA * 0.7, t, true); ctx.restore();
           ctx.restore();

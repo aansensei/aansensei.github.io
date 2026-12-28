@@ -234,13 +234,32 @@
 
   /* The top bar is dense enough that page text scrolling under it never shows through */
   html body .masthead {
-    background: rgba(5, 4, 18, .97) !important;
-    border-bottom: 1px solid var(--gbord);
+    background: rgba(13, 22, 54, .97) !important;
+    border-bottom: 1px solid rgba(228, 190, 96, .34);
+  }
+
+  /* the dark corners shade the scene and the page but stay under the top bar, so its colour is even from end to end */
+  body #an-vignette {
+    z-index: 999;
+  }
+
+  body:not(.an-day-mode) #an-vignette {
+    background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(2, 6, 24, .4) 100%);
+  }
+
+  /* night panels are navy glass with a clear gold hairline, in the tone of the sky behind them */
+  body:not(.an-day-mode) {
+    --gbord: rgba(228, 190, 96, .3);
+  }
+
+  html body:not(.an-day-mode) .sidebar,
+  html body:not(.an-day-mode) .page__inner-wrap {
+    background: rgba(10, 18, 46, .8) !important;
   }
 
   /* skill groups sit over the castle, so they get a dense surface that hides the scene behind the chips */
   body .tech-group {
-    background: rgba(8, 6, 28, .84) !important;
+    background: rgba(13, 22, 54, .84) !important;
     border: 1px solid var(--gbord) !important;
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);

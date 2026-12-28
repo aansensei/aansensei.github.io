@@ -7,7 +7,7 @@ description: "About Cao Thien An Nguyen, a Data Science & Economics student at U
 ---
 
 <style>
-.about-content{background:rgba(6,4,22,.6);backdrop-filter:blur(20px);border:1px solid rgba(201,162,39,.2);border-radius:16px;padding:35px;box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(201,162,39,.08);color:#f8f4ec;line-height:1.8;font-size:1.05rem;position:relative;}
+.about-content{background:rgba(16,27,64,.6);backdrop-filter:blur(20px);border:1px solid rgba(201,162,39,.2);border-radius:16px;padding:35px;box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(201,162,39,.08);color:#f8f4ec;line-height:1.8;font-size:1.05rem;position:relative;}
 .about-content::before{content:'';position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(to right,transparent,#c9a227,transparent);}
 .about-cover-img{display:block;width:100%;height:auto;max-height:500px;object-fit:cover;object-position:center 22%;background:rgba(0,0,0,.25);border-radius:12px;margin-bottom:28px;box-shadow:0 10px 25px rgba(0,0,0,.5);border:1px solid rgba(201,162,39,.15);}
 body.an-day-mode .about-content{background:rgba(255,255,255,.72);border-color:rgba(0,102,102,.26);box-shadow:0 10px 30px rgba(19,60,90,.18),inset 0 1px 0 rgba(255,255,255,.7);color:#1f2a33;}
@@ -146,7 +146,7 @@ body.an-day-mode .catchphrases span{border-color:rgba(0,102,102,.3);background:r
   .about-toc>ul.toc-list{display:none;}
 }
 .about-toc-rail{position:absolute;bottom:20px;}
-.about-toc-rail .about-toc{position:sticky;top:104px;margin:0;padding:20px 18px;max-height:calc(100vh - 124px);overflow-y:auto;border-radius:14px;background:rgba(6,4,22,.6);border:1px solid rgba(201,162,39,.2);backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(0,0,0,.35);}
+.about-toc-rail .about-toc{position:sticky;top:104px;margin:0;padding:20px 18px;max-height:calc(100vh - 124px);overflow-y:auto;border-radius:14px;background:rgba(16,27,64,.6);border:1px solid rgba(201,162,39,.2);backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(0,0,0,.35);}
 body.an-day-mode .about-toc-rail .about-toc{background:rgba(255,255,255,.72);border-color:rgba(0,102,102,.26);box-shadow:0 10px 30px rgba(19,60,90,.18);}
 </style>
 

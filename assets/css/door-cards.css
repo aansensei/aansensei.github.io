@@ -1,5 +1,5 @@
 .lab-door-wrap{display:flex;margin:6px 0 22px;}
-body .lab-door-wrap a.lab-door{--door-a:#f0c84a;--door-b:#a9c1ea;--door-face:rgba(8,6,28,.72);--door-ink:rgba(255,248,235,.94);position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;width:100%;box-sizing:border-box;padding:14px 18px 14px 14px;border:1px solid var(--gbord)!important;border-radius:12px;background:var(--door-face);color:var(--door-ink)!important;text-decoration:none!important;box-shadow:0 18px 36px -28px rgba(0,0,20,.7);transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .25s ease,box-shadow .35s ease!important;}
+body .lab-door-wrap a.lab-door{--door-a:#f0c84a;--door-b:#a9c1ea;--door-face:rgba(13,22,54,.72);--door-ink:rgba(255,248,235,.94);position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;width:100%;box-sizing:border-box;padding:14px 18px 14px 14px;border:1px solid var(--gbord)!important;border-radius:12px;background:var(--door-face);color:var(--door-ink)!important;text-decoration:none!important;box-shadow:0 18px 36px -28px rgba(0,0,20,.7);transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .25s ease,box-shadow .35s ease!important;}
 body.an-day-mode .lab-door-wrap a.lab-door{--door-a:#0a7490;--door-b:#b8860b;--door-face:rgba(255,255,255,.8);--door-ink:#1f2a33;box-shadow:0 18px 36px -30px rgba(10,48,66,.45);}
 body .lab-door-wrap a.lab-door:hover,body .lab-door-wrap a.lab-door:focus-visible{transform:translateY(-3px);border-color:var(--door-a)!important;box-shadow:0 22px 40px -24px var(--door-a);}
 .lab-door::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:30%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,var(--door-a),transparent);opacity:.16;animation:lab-door-sweep 6s ease-in-out infinite;pointer-events:none;}
@@ -25,7 +25,7 @@ body .lab-door-wrap .lab-door-title{font-family:'Cormorant Garamond',serif;font-
 .lab-door-wrap.write-door{flex-direction:column;clear:both;margin:40px 0 0}
 .lab-door-wrap.write-door.in-grid{margin:0;grid-column:2;order:99}
 @media(max-width:1024px){.lab-door-wrap.write-door.in-grid{grid-column:1/-1}}
-body .lab-door-wrap.write-door a.lab-door{--door-face:rgba(8,6,28,.88)}
+body .lab-door-wrap.write-door a.lab-door{--door-face:rgba(13,22,54,.88)}
 body.an-day-mode .lab-door-wrap.write-door a.lab-door{--door-face:rgba(255,255,255,.93)}
 .lab-door-wrap .lab-door .write-flap{transform-box:fill-box;transform-origin:50% 0;transition:transform .45s cubic-bezier(.22,1,.36,1)}
 .lab-door:hover .write-flap,.lab-door:focus-visible .write-flap{transform:scaleY(-.7)}

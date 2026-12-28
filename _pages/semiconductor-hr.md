@@ -10,7 +10,7 @@ description: "Analyzing Vietnam's semiconductor talent shortage against Taiwan's
 <style>
 .page__inner-wrap{max-width:1400px!important;background:transparent!important;border:none!important;box-shadow:none!important;padding:0 20px!important;}
 .project-grid{display:grid;grid-template-columns:240px 1fr 270px;gap:24px;margin-top:28px;margin-bottom:50px;align-items:start;}
-.glass-box{background:rgba(6,4,22,.6);backdrop-filter:blur(20px);border:1px solid rgba(201,162,39,.2);border-radius:16px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(201,162,39,.08);position:relative;}
+.glass-box{background:rgba(16,27,64,.6);backdrop-filter:blur(20px);border:1px solid rgba(201,162,39,.2);border-radius:16px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(201,162,39,.08);position:relative;}
 .glass-box::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(to right,transparent,rgba(201,162,39,.35),transparent);}
 .col-left{position:sticky;top:100px;max-height:85vh;overflow-y:auto;}
 .col-left::-webkit-scrollbar{width:4px;}.col-left::-webkit-scrollbar-thumb{background:rgba(201,162,39,.3);border-radius:10px;}
