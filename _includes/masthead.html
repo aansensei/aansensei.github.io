@@ -452,13 +452,51 @@
     text-shadow: 0 0 16px rgba(184, 134, 11, 0.4) !important;
   }
 
+  /* the logo picture is a stencil, so it takes the same colour as the name: gold by night, teal by day */
+  #an-nav-logo {
+    display: block;
+    height: 68px;
+    aspect-ratio: 600 / 302;
+    background-color: #ecc34c;
+    -webkit-mask: var(--logo) center / contain no-repeat;
+    mask: var(--logo) center / contain no-repeat;
+    transition: transform .3s, background-color .6s ease;
+  }
+
+  #an-nav-logo:hover {
+    transform: scale(1.08);
+  }
+
+  body.an-day-mode #an-nav-logo {
+    background-color: #0b7a7c;
+  }
+
+  /* a four pointed star with a round heart and four small leaves */
+  #an-nav-star {
+    width: 1.3em;
+    height: 1.3em;
+    margin: -.3em 0 -.3em -.08em;
+    vertical-align: .03em;
+    fill: #f0c84a;
+    transition: fill .6s ease;
+  }
+
+  body.an-day-mode #an-nav-star {
+    fill: #0f8a8a;
+  }
+
+  .an-nowrap {
+    white-space: nowrap;
+  }
+
   #an-nav-subtitle {
     font-family: 'Cormorant Garamond', serif !important;
     font-size: .7rem !important;
-    color: rgba(255, 248, 235, .7) !important;
-    -webkit-text-fill-color: rgba(255, 248, 235, .7) !important;
+    color: rgba(255, 248, 235, .76) !important;
+    -webkit-text-fill-color: rgba(255, 248, 235, .76) !important;
     font-style: italic !important;
-    letter-spacing: .09em !important;
+    text-shadow: none !important;
+    letter-spacing: .05em !important;
     margin: 0 !important;
     margin-top: 5px !important;
     padding: 0 !important;
@@ -471,8 +509,9 @@
 
   /* màu subtitle ban ngày */
   body.an-day-mode #an-nav-subtitle {
-    color: #0b4f6c !important;
-    -webkit-text-fill-color: #0b4f6c !important;
+    color: #2b5a68 !important;
+    -webkit-text-fill-color: #2b5a68 !important;
+    text-shadow: none !important;
   }
 
   /* điện thoại hẹp thì subtitle xuống dòng, không chui dưới nút menu */
@@ -517,8 +556,6 @@
 
     #an-nav-logo {
       height: 52px !important;
-      /* không đổ bóng để chữ sắc nét */
-      filter: none !important;
     }
 
     #an-nav-title-wrap {
@@ -683,18 +720,17 @@
         <!-- logo -->
         <a id="an-nav-logo-link" href="{{ '/' | relative_url }}" aria-label="AanSekai Home"
           style="display:inline-flex;align-items:center;flex-shrink:0;margin-right:2px;">
-          <img id="an-nav-logo" src="{{ '/assets/images/ncta-logo.webp' | relative_url }}" alt="NCTA" width="600" height="302"
-            style="height:68px;width:auto;filter:drop-shadow(0 0 6px rgba(0,191,255,.5));transition:transform .3s;"
-            onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+          <span id="an-nav-logo" aria-hidden="true"
+            style="--logo:url('{{ '/assets/images/ncta-logo.webp' | relative_url }}')"></span>
         </a>
 
         <!-- tên web -->
         <div id="an-nav-title-wrap"
           style="text-decoration:none!important;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;flex-shrink:0;min-width:0;flex:1;cursor:default;margin-left:0;padding-left:0;">
           <span id="an-nav-title" class="site-title masthead__title"
-            style="margin: 0; padding: 0; align-self: flex-start;">An Nguyen ✨</span>
+            style="margin: 0; padding: 0; align-self: flex-start;">An Nguyen <svg id="an-nav-star" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M20 1C20.6 10.5 22.3 15.2 25 17.3 27.2 19 31 19.7 37 20 31 20.3 27.2 21 25 22.7 22.3 24.8 20.6 29.5 20 39 19.4 29.5 17.7 24.8 15 22.7 12.8 21 9 20.3 3 20 9 19.7 12.8 19 15 17.3 17.7 15.2 19.4 10.5 20 1ZM20 17.3a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4Z"/><path d="M31.3 8.7C30.6 12 28.9 14 26 14 26 11.1 28 9.4 31.3 8.7ZM31.3 31.3C28 30.6 26 28.9 26 26 28.9 26 30.6 28 31.3 31.3ZM8.7 31.3C9.4 28 11.1 26 14 26 14 28.9 12 30.6 8.7 31.3ZM8.7 8.7C12 9.4 14 11.1 14 14 11.1 14 9.4 12 8.7 8.7Z"/></svg></span>
           <span id="an-nav-subtitle" style="margin: 0; padding: 0; margin-top: 5px; align-self: flex-start;">Data
-            Science &amp; Economics @ UW&#8209;Madison</span>
+            Science &amp; Economics @ <span class="an-nowrap">UW-Madison</span></span>
         </div>
 
         <!-- nav desktop -->

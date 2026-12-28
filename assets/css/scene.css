@@ -1595,11 +1595,10 @@
     padding: 32px 22px 16px !important;
   }
 
-  /* one hairline between the profile and the links, fading out at both ends */
   body .sidebar .author__urls-wrapper {
     border-top: 0 !important;
-    margin-top: 14px !important;
-    padding-top: 16px !important;
+    margin-top: 0 !important;
+    padding-top: 12px !important;
     width: 100% !important;
     position: relative !important;
     /* the list is centred as a block, because the phone wrapper lays it out in a row */
@@ -1607,21 +1606,10 @@
     align-items: center !important;
   }
 
-  body .sidebar .author__urls-wrapper::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 6%;
-    right: 6%;
-    height: 1px;
-    background: linear-gradient(to right, transparent, var(--panel-edge), transparent);
-  }
-
   body .sidebar .author__urls-wrapper .author__urls {
     border-top: 0 !important;
     margin-top: 0 !important;
     padding-top: 0 !important;
-    min-width: 200px;
     align-items: stretch !important;
     gap: 6px !important;
     /* the list has its own 1px inline top border, so the top pixel is clipped to avoid a double hairline */
@@ -1634,29 +1622,6 @@
     padding: 0;
     line-height: 1.2;
     font-family: 'Cormorant Garamond', serif;
-  }
-
-  /* the location is plain text laid out like the link rows, so its icon sits in the same column */
-  body .sidebar .author__urls li[itemprop="homeLocation"] {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-height: 40px;
-    padding: 4px 18px;
-    border: 1px solid transparent;
-    box-sizing: border-box;
-    font-style: italic;
-    font-size: 1.04rem;
-    letter-spacing: .04em;
-    color: var(--ink-soft);
-  }
-
-  body .sidebar .author__urls li[itemprop="homeLocation"] i {
-    width: 22px;
-    margin: 0;
-    text-align: center;
-    font-size: 1.1rem;
-    color: var(--gold);
   }
 
   /* the links are full width rows with a comfortable touch height and one icon column */

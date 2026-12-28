@@ -21,17 +21,14 @@
         {{ author.bio | markdownify }}
       </div>
     {% endif %}
+    {% if author.location %}
+      <p class="an-place" itemprop="homeLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="name" class="p-locality">{{ author.location }}</span></p>
+    {% endif %}
   </div>
 
   <div class="author__urls-wrapper">
     <button class="btn btn--inverse">{{ site.data.ui-text[locale].follow_label | remove: ":" | default: "Follow" }}</button>
     <ul class="author__urls social-icons">
-      {% if author.location %}
-        <li itemprop="homeLocation" itemscope itemtype="https://schema.org/Place">
-          <i class="fas fa-fw fa-location-dot" aria-hidden="true"><svg class="fa-svg fa-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-location-dot"></use></svg></i> <span itemprop="name" class="p-locality">{{ author.location }}</span>
-        </li>
-      {% endif %}
-
       {% if author.links %}
         {% for link in author.links %}
           {% if link.label and link.url %}
