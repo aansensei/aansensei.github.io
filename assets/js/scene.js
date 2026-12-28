@@ -218,7 +218,8 @@
       var pw = oxPx * 2, ph = oyPx * 2;
       var cv = document.createElement('canvas');
       cv.width = pw; cv.height = ph;
-      var g = cv.getContext('2d');
+      // Castle lantern glow sprites use software raster at their original pixel size.
+      var g = cv.getContext('2d', key.indexOf('lan|') === 0 ? { willReadFrequently: true } : undefined);
       g.setTransform(S, 0, 0, S, oxPx, oyPx);
       paint(g);
       entry = { cv: cv, ox: oxPx / S, oy: oyPx / S, w: pw / S, h: ph / S };
@@ -441,6 +442,8 @@
     }
     remeasure();
 
+    // stars are white, with some a very pale blue and a few a very pale amber
+    var STAR_TINTS = ['255,255,255', '255,255,255', '212,230,255', '212,230,255', '255,238,210'];
     var STARS = Array.from({ length: 320 }, function () { return { x: Math.random(), y: Math.random() * .92, r: Math.random() * 1.5 + .2, a: Math.random(), da: (Math.random() * .009 + .003) * (Math.random() > .5 ? 1 : -1), sp: Math.random() > .82, ph: Math.random() * Math.PI * 2 }; });
     var PIS = [{ x: .60, y: .07 }, { x: .57, y: .11 }, { x: .53, y: .145 }, { x: .50, y: .115 }, { x: .545, y: .07 }, { x: .565, y: .175 }, { x: .538, y: .218 }, { x: .510, y: .258 }, { x: .470, y: .238 }, { x: .430, y: .208 }, { x: .398, y: .238 }, { x: .430, y: .272 }, { x: .468, y: .295 }];
     var PIL = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [1, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12], [12, 8]];
@@ -2696,14 +2699,16 @@
               ctx.beginPath(); ctx.moveTo(sx - fl, sy); ctx.lineTo(sx + fl, sy); ctx.moveTo(sx, sy - fl); ctx.lineTo(sx, sy + fl); ctx.stroke();
             }
           }
+          // a quick soft shimmer rides on the slow glow, each star in its own time, and never lifts it past its full light
+          var shimmer = (.4 + .6 * s.a) * (.74 + .26 * Math.sin(nt * (2 + s.r) + s.ph * 5)), tint = STAR_TINTS[Math.floor(s.ph * 7) % 5];
           if (s.sp) {
-            var br = s.a * .9, sz = s.r + 1.4 + Math.sin(nt * 3 + s.ph) * .6;
-            ctx.strokeStyle = 'rgba(255,255,230,' + (br * starAlpha) + ')'; ctx.lineWidth = .6;
+            var br = .9 * shimmer, sz = s.r + 1.4 + Math.sin(nt * 3 + s.ph) * .6;
+            ctx.strokeStyle = 'rgba(' + tint + ',' + (br * starAlpha) + ')'; ctx.lineWidth = .6;
             ctx.beginPath(); ctx.moveTo(sx - sz, sy); ctx.lineTo(sx + sz, sy); ctx.stroke();
             ctx.beginPath(); ctx.moveTo(sx, sy - sz); ctx.lineTo(sx, sy + sz); ctx.stroke();
           } else {
             ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, s.a * 0.75) * starAlpha + ')';
+            ctx.fillStyle = 'rgba(' + tint + ',' + 0.75 * shimmer * starAlpha + ')';
             ctx.fill();
           }
         }
