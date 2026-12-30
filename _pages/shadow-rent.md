@@ -77,7 +77,7 @@ description: "Asking rent moves first and official CPI rent follows about 13 mon
 
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="/assets/images/shadow-rent/lined-up.webp">
-      <img src="/assets/images/shadow-rent/drag.webp" alt="The official CPI rent line slides back 13 months until it sits on the asking rent line" width="960" height="524">
+      <img src="/assets/images/shadow-rent/drag.webp" alt="The official CPI rent line slides back 13 months until it sits on the asking rent line" width="960" height="525">
     </picture>
     <p><em>Figure 1: The official line, dragged back 13 months until it fits the market. The shaded part is where the official number is not out yet.</em></p>
 
@@ -109,29 +109,29 @@ description: "Asking rent moves first and official CPI rent follows about 13 mon
       <li><strong>3 months ahead:</strong> it loses again, 1.63 against 0.74.</li>
     </ul>
     <p>So the model is only worth using about a year out, and the page says so. Each forecast at that distance is recorded once and never rewritten, so it can be scored when the official number comes out.</p>
-    <img src="/assets/images/shadow-rent/forecast.webp" alt="A forecast of CPI rent for November 2027, above a comparison of past errors at 3, 6 and 12 months" width="1200" height="1017" loading="lazy">
+    <img src="/assets/images/shadow-rent/forecast.webp" alt="A forecast of CPI rent for November 2027, above a comparison of past errors at 3, 6 and 12 months" width="1200" height="1038" loading="lazy">
     <p><em>Figure 2: The forecast, and how the same method would have done in the past.</em></p>
 
     <h2 id="4-dashboard">4. The Madison Dashboard</h2>
     <p>Pick bedrooms, an area, a price band or a move in month, and every number and chart follows. It shows the median rent with a 95% interval, the lowest and highest rent, a box plot of the selection against all homes, the total asking rent by area, and the income a rent would need at 30% of pay. The listing table can be downloaded as a CSV file.</p>
-    <img src="/assets/images/shadow-rent/dashboard.webp" alt="Dashboard filters, eight headline figures and a box plot of 264 listed homes" width="1200" height="998" loading="lazy">
-    <p><em>Figure 3: The homes one landlord listed on December 24, 2026, before any filter.</em></p>
-    <p>Those homes come from a single landlord, so a second source gives the wider picture around campus and downtown: <strong>1,328 floor plans in 493 buildings</strong> from many landlords on December 24, 2026, with 30% already marked rented. Some buildings appear in both lists, so the two are shown apart and never added together. Prices that are plainly per person are left out.</p>
-    <img src="/assets/images/shadow-rent/market.webp" alt="A table of floor plans by number of bedrooms, with the lowest, median and highest advertised rent" width="1200" height="579" loading="lazy">
+    <img src="/assets/images/shadow-rent/dashboard.webp" alt="Dashboard filters, eight headline figures and a box plot of 274 listed homes" width="1200" height="994" loading="lazy">
+    <p><em>Figure 3: The homes one landlord listed on December 30, 2026, before any filter.</em></p>
+    <p>Those homes come from a single landlord, so a second source gives the wider picture around campus and downtown: <strong>1,327 floor plans in 493 buildings</strong> from many landlords on December 30, 2026, with 30% already marked rented. Some buildings appear in both lists, so the two are shown apart and never added together. Prices that are plainly per person are left out.</p>
+    <img src="/assets/images/shadow-rent/market.webp" alt="A table of floor plans by number of bedrooms, with the lowest, median and highest advertised rent" width="1200" height="602" loading="lazy">
     <p><em>Figure 4: The second source, from studios to homes with five or more bedrooms.</em></p>
 
     <h2 id="5-price">5. A Fair Price</h2>
-    <p>What should a home like this ask? A regression on the log of rent looks at floor area, bedrooms, bathrooms, area, building type and whether the home is open now. Fitted on 263 listings, it explains 86% of the differences in rent (R² 0.86), and its typical miss on a home it has not seen is 11.8%.</p>
+    <p>What should a home like this ask? A regression on the log of rent looks at floor area, bedrooms, bathrooms, area, building type and whether the home is open now. Fitted on 273 listings, it explains 85% of the differences in rent (R² 0.85), and its typical miss on a home it has not seen is 10.7%.</p>
     <p>The estimate sits next to comparable listings, and the page says when the two disagree.</p>
-    <img src="/assets/images/shadow-rent/estimate.webp" alt="Sliders for a 700 square foot one bedroom home, with an estimate of 1,662 dollars and a range" width="1200" height="705" loading="lazy">
+    <img src="/assets/images/shadow-rent/estimate.webp" alt="Sliders for a 700 square foot one bedroom home, with an estimate of 1,655 dollars and a range" width="1200" height="703" loading="lazy">
     <p><em>Figure 5: An estimate with its range. Here the model and the comparable homes disagree, so the page tells you to trust it less.</em></p>
     <p>For a simpler question, is my rent normal, you can type in a rent and see where it falls among today's listings, one dot for each home.</p>
-    <img src="/assets/images/shadow-rent/rent-check.webp" alt="A row of dots, one for each listed home, with a line marking a rent of 1,400 dollars" width="1200" height="660" loading="lazy">
-    <p><em>Figure 6: A rent of $1,400 against the one bedroom homes listed on December 24, 2026.</em></p>
+    <img src="/assets/images/shadow-rent/rent-check.webp" alt="A row of dots, one for each listed home, with a line marking a rent of 1,400 dollars" width="1200" height="610" loading="lazy">
+    <p><em>Figure 6: A rent of $1,400 against the one bedroom homes listed on December 30, 2026.</em></p>
 
     <h2 id="6-madison">6. Madison in 3D</h2>
     <p>Each ZIP code gets a pillar as tall as its typical asking rent, standing on ground colored by the change over a year. You can turn the map, play the years to watch the pillars grow, or zoom in on the UW campus. In November 2026 the metro was up 1.2% from a year earlier, and the downtown ZIP code (53703) had a typical asking rent of $2,083.</p>
-    <img src="/assets/images/shadow-rent/madison.webp" alt="A 3D map of Madison ZIP codes with a rent pillar on each and the UW campus in red" width="1200" height="951" loading="lazy">
+    <img src="/assets/images/shadow-rent/madison.webp" alt="A 3D map of Madison ZIP codes with a rent pillar on each and the UW campus in deep indigo" width="1200" height="951" loading="lazy">
     <p><em>Figure 7: The Madison map. Campus outline © OpenStreetMap contributors.</em></p>
 
     <h2 id="7-pipeline">7. How It Runs</h2>
