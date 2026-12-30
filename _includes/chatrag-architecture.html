@@ -1,70 +1,137 @@
 <div class="arch-frame">
   <svg class="arch arch-wide" viewBox="0 0 644 608" role="img" aria-labelledby="arch-wide-title"><title id="arch-wide-title">How ChatRAG stores a file and answers a question</title><defs><marker id="wide-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0 0 8 4 0 8Z"/></marker></defs>
     <text class="l" x="2" y="16" text-anchor="start">When a file is uploaded</text>
-    <g class="store"><rect x="2" y="28" width="112" height="72" rx="7"/><text class="t" x="58.0" y="54">Upload</text><text class="s" x="58.0" y="71">PDF, Word, Excel,</text><text class="s" x="58.0" y="86">CSV, images</text></g>
-    <g class="store"><rect x="134" y="28" width="112" height="72" rx="7"/><text class="t" x="190.0" y="54">Redis queue</text><text class="s" x="190.0" y="71">one job</text><text class="s" x="190.0" y="86">per file</text></g>
-    <path class="w " d="M114 64H132" marker-end="url(#wide-tip)"/>
-    <g class="store"><rect x="266" y="28" width="112" height="72" rx="7"/><text class="t" x="322.0" y="54">Text extraction</text><text class="s" x="322.0" y="71">EasyOCR for</text><text class="s" x="322.0" y="86">scans</text></g>
-    <path class="w " d="M246 64H264" marker-end="url(#wide-tip)"/>
-    <g class="store"><rect x="398" y="28" width="112" height="72" rx="7"/><text class="t" x="454.0" y="54">Chunker</text><text class="s" x="454.0" y="71">tables keep</text><text class="s" x="454.0" y="86">their rows</text></g>
-    <path class="w " d="M378 64H396" marker-end="url(#wide-tip)"/>
-    <g class="store"><rect x="530" y="28" width="112" height="72" rx="7"/><text class="t" x="586.0" y="62">Embedding</text><text class="s" x="586.0" y="78">BGE-M3</text></g>
-    <path class="w " d="M510 64H528" marker-end="url(#wide-tip)"/>
-    <g class="db"><rect x="2" y="124" width="640" height="52" rx="7"/><text class="t" x="322" y="146">Supabase, Postgres with pgvector</text><text class="s" x="322" y="164">text chunks, vectors, source pages, department and sensitivity</text></g>
-    <path class="w " d="M586 100V122" marker-end="url(#wide-tip)"/>
+    <g data-s="1" class="store"><rect x="2" y="28" width="112" height="72" rx="7"/><text class="t" x="58.0" y="54">Upload</text><text class="s" x="58.0" y="71">PDF, Word, Excel,</text><text class="s" x="58.0" y="86">CSV, images</text></g>
+    <g data-s="2" class="store"><rect x="134" y="28" width="112" height="72" rx="7"/><text class="t" x="190.0" y="54">Redis queue</text><text class="s" x="190.0" y="71">one job</text><text class="s" x="190.0" y="86">per file</text></g>
+    <path data-s="2" class="w " d="M114 64H132" marker-end="url(#wide-tip)"/>
+    <g data-s="3" class="store"><rect x="266" y="28" width="112" height="72" rx="7"/><text class="t" x="322.0" y="54">Text extraction</text><text class="s" x="322.0" y="71">EasyOCR for</text><text class="s" x="322.0" y="86">scans</text></g>
+    <path data-s="3" class="w " d="M246 64H264" marker-end="url(#wide-tip)"/>
+    <g data-s="4" class="store"><rect x="398" y="28" width="112" height="72" rx="7"/><text class="t" x="454.0" y="54">Chunker</text><text class="s" x="454.0" y="71">tables keep</text><text class="s" x="454.0" y="86">their rows</text></g>
+    <path data-s="4" class="w " d="M378 64H396" marker-end="url(#wide-tip)"/>
+    <g data-s="5" class="store"><rect x="530" y="28" width="112" height="72" rx="7"/><text class="t" x="586.0" y="62">Embedding</text><text class="s" x="586.0" y="78">BGE-M3</text></g>
+    <path data-s="5" class="w " d="M510 64H528" marker-end="url(#wide-tip)"/>
+    <g data-s="6" class="db"><rect x="2" y="124" width="640" height="52" rx="7"/><text class="t" x="322" y="146">Supabase, Postgres with pgvector</text><text class="s" x="322" y="164">text chunks, vectors, source pages, department and sensitivity</text></g>
+    <path data-s="6" class="w " d="M586 100V122" marker-end="url(#wide-tip)"/>
     <text class="l" x="2" y="212" text-anchor="start">When a question is asked</text>
-    <g class="ask"><rect x="2" y="224" width="186" height="72" rx="7"/><text class="t" x="95.0" y="258">React UI</text><text class="s" x="95.0" y="274">question typed in</text></g>
-    <g class="ask"><rect x="216" y="224" width="186" height="72" rx="7"/><text class="t" x="309.0" y="250">FastAPI</text><text class="s" x="309.0" y="267">login check,</text><text class="s" x="309.0" y="282">department filter</text></g>
-    <path class="w " d="M188 260H214" marker-end="url(#wide-tip)"/>
-    <g class="ask"><rect x="430" y="224" width="186" height="72" rx="7"/><text class="t" x="523.0" y="250">Query rewriting</text><text class="s" x="523.0" y="267">chat history, HyDE,</text><text class="s" x="523.0" y="282">several phrasings</text></g>
-    <path class="w " d="M402 260H428" marker-end="url(#wide-tip)"/>
-    <g class="ask"><rect x="2" y="332" width="186" height="72" rx="7"/><text class="t" x="95.0" y="358">Relevance filter</text><text class="s" x="95.0" y="375">drops passages</text><text class="s" x="95.0" y="390">that miss the point</text></g>
-    <g class="ask"><rect x="216" y="332" width="186" height="72" rx="7"/><text class="t" x="309.0" y="358">Reranking</text><text class="s" x="309.0" y="375">FlashRank on CPU,</text><text class="s" x="309.0" y="390">wider context</text></g>
-    <path class="w " d="M216 368H190" marker-end="url(#wide-tip)"/>
-    <g class="ask"><rect x="430" y="332" width="186" height="72" rx="7"/><text class="t" x="523.0" y="358">Hybrid search</text><text class="s" x="523.0" y="375">filename, BM25 + vector,</text><text class="s" x="523.0" y="390">keyword fallback</text></g>
-    <path class="w " d="M430 368H404" marker-end="url(#wide-tip)"/>
-    <g class="ask"><rect x="2" y="454" width="186" height="72" rx="7"/><text class="t" x="95.0" y="480">LLM</text><text class="s" x="95.0" y="497">Ollama on the machine</text><text class="s" x="95.0" y="512">or a cloud model</text></g>
-    <g class="ask later"><rect x="216" y="454" width="186" height="72" rx="7"/><text class="t" x="309.0" y="480">Source check</text><text class="s" x="309.0" y="497">marks and badge</text><text class="s" x="309.0" y="512">worked out per line</text></g>
-    <path class="w " d="M188 490H214" marker-end="url(#wide-tip)"/>
-    <g class="ask"><rect x="430" y="454" width="186" height="72" rx="7"/><text class="t" x="523.0" y="480">React UI</text><text class="s" x="523.0" y="497">answer with [N]</text><text class="s" x="523.0" y="512">and match badge</text></g>
-    <path class="w " d="M402 490H428" marker-end="url(#wide-tip)"/>
-    <path class="w " d="M523 296V330" marker-end="url(#wide-tip)"/>
-    <path class="w " d="M68 404V452" marker-end="url(#wide-tip)"/>
-    <path class="w dash" d="M523 404V428H132V452" marker-end="url(#wide-tip)"/>
-    <text class="s" x="309" y="421" text-anchor="start">table rows skip these two steps</text>
-    <path class="w " d="M632 176V368H618" marker-end="url(#wide-tip)"/>
-    <g class="half"><rect x="2" y="556" width="186" height="50" rx="7"/><text class="t" x="95.0" y="578">GraphRAG</text><text class="s" x="95.0" y="596">extra context, partial</text></g>
-    <path class="w dash" d="M95 556V528" marker-end="url(#wide-tip)"/>
+    <g data-s="7" class="ask"><rect x="2" y="224" width="186" height="72" rx="7"/><text class="t" x="95.0" y="258">React UI</text><text class="s" x="95.0" y="274">question typed in</text></g>
+    <g data-s="8" class="ask"><rect x="216" y="224" width="186" height="72" rx="7"/><text class="t" x="309.0" y="250">FastAPI</text><text class="s" x="309.0" y="267">login check,</text><text class="s" x="309.0" y="282">department filter</text></g>
+    <path data-s="8" class="w " d="M188 260H214" marker-end="url(#wide-tip)"/>
+    <g data-s="9" class="ask"><rect x="430" y="224" width="186" height="72" rx="7"/><text class="t" x="523.0" y="250">Query rewriting</text><text class="s" x="523.0" y="267">chat history, HyDE,</text><text class="s" x="523.0" y="282">several phrasings</text></g>
+    <path data-s="9" class="w " d="M402 260H428" marker-end="url(#wide-tip)"/>
+    <g data-s="12" class="ask"><rect x="2" y="332" width="186" height="72" rx="7"/><text class="t" x="95.0" y="358">Relevance filter</text><text class="s" x="95.0" y="375">drops passages</text><text class="s" x="95.0" y="390">that miss the point</text></g>
+    <g data-s="11" class="ask"><rect x="216" y="332" width="186" height="72" rx="7"/><text class="t" x="309.0" y="358">Reranking</text><text class="s" x="309.0" y="375">FlashRank on CPU,</text><text class="s" x="309.0" y="390">wider context</text></g>
+    <path data-s="12" class="w " d="M216 368H190" marker-end="url(#wide-tip)"/>
+    <g data-s="10" class="ask"><rect x="430" y="332" width="186" height="72" rx="7"/><text class="t" x="523.0" y="358">Hybrid search</text><text class="s" x="523.0" y="375">filename, BM25 + vector,</text><text class="s" x="523.0" y="390">keyword fallback</text></g>
+    <path data-s="11" class="w " d="M430 368H404" marker-end="url(#wide-tip)"/>
+    <g data-s="13" class="ask"><rect x="2" y="454" width="186" height="72" rx="7"/><text class="t" x="95.0" y="480">LLM</text><text class="s" x="95.0" y="497">Ollama on the machine</text><text class="s" x="95.0" y="512">or a cloud model</text></g>
+    <g data-s="14" class="ask later"><rect x="216" y="454" width="186" height="72" rx="7"/><text class="t" x="309.0" y="480">Source check</text><text class="s" x="309.0" y="497">marks and badge</text><text class="s" x="309.0" y="512">worked out per line</text></g>
+    <path data-s="14" class="w " d="M188 490H214" marker-end="url(#wide-tip)"/>
+    <g data-s="15" class="ask"><rect x="430" y="454" width="186" height="72" rx="7"/><text class="t" x="523.0" y="480">React UI</text><text class="s" x="523.0" y="497">answer with [N]</text><text class="s" x="523.0" y="512">and match badge</text></g>
+    <path data-s="15" class="w " d="M402 490H428" marker-end="url(#wide-tip)"/>
+    <path data-s="10" class="w " d="M523 296V330" marker-end="url(#wide-tip)"/>
+    <path data-s="13" class="w " d="M68 404V452" marker-end="url(#wide-tip)"/>
+    <path data-s="13" class="w dash" d="M523 404V428H132V452" marker-end="url(#wide-tip)"/>
+    <text data-s="13" class="s" x="309" y="421" text-anchor="start">table rows skip these two steps</text>
+    <path data-s="10" class="w " d="M632 176V368H618" marker-end="url(#wide-tip)"/>
+    <g data-s="16" class="half"><rect x="2" y="556" width="186" height="50" rx="7"/><text class="t" x="95.0" y="578">GraphRAG</text><text class="s" x="95.0" y="596">extra context, partial</text></g>
+    <path data-s="16" class="w dash" d="M95 556V528" marker-end="url(#wide-tip)"/>
   </svg>
   <svg class="arch arch-narrow" viewBox="0 0 340 1126" role="img" aria-labelledby="arch-narrow-title"><title id="arch-narrow-title">How ChatRAG stores a file and answers a question</title><defs><marker id="narrow-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0 0 8 4 0 8Z"/></marker></defs>
     <text class="l" x="2" y="16" text-anchor="start">When a file is uploaded</text>
-    <g class="store"><rect x="2" y="28" width="336" height="54" rx="7"/><text class="t" x="170.0" y="52">Upload</text><text class="s" x="170.0" y="70">PDF, Word, Excel, CSV, images</text></g>
-    <path class="w " d="M170 82V98" marker-end="url(#narrow-tip)"/>
-    <g class="store"><rect x="2" y="100" width="336" height="54" rx="7"/><text class="t" x="170.0" y="124">Redis queue</text><text class="s" x="170.0" y="142">one job per file</text></g>
-    <path class="w " d="M170 154V170" marker-end="url(#narrow-tip)"/>
-    <g class="store"><rect x="2" y="172" width="336" height="54" rx="7"/><text class="t" x="170.0" y="196">Text extraction</text><text class="s" x="170.0" y="214">EasyOCR for scans</text></g>
-    <path class="w " d="M170 226V242" marker-end="url(#narrow-tip)"/>
-    <g class="store"><rect x="2" y="244" width="336" height="54" rx="7"/><text class="t" x="170.0" y="268">Chunker</text><text class="s" x="170.0" y="286">tables keep their rows</text></g>
-    <path class="w " d="M170 298V314" marker-end="url(#narrow-tip)"/>
-    <g class="store"><rect x="2" y="316" width="336" height="54" rx="7"/><text class="t" x="170.0" y="340">Embedding</text><text class="s" x="170.0" y="358">BGE-M3</text></g>
-    <path class="w " d="M170 370V386" marker-end="url(#narrow-tip)"/>
-    <g class="db"><rect x="2" y="388" width="336" height="62" rx="7"/><text class="t" x="170" y="415">Supabase with pgvector</text><text class="s" x="170" y="434">chunks, vectors, pages, department</text></g>
+    <g data-s="1" class="store"><rect x="2" y="28" width="336" height="54" rx="7"/><text class="t" x="170.0" y="52">Upload</text><text class="s" x="170.0" y="70">PDF, Word, Excel, CSV, images</text></g>
+    <path data-s="2" class="w " d="M170 82V98" marker-end="url(#narrow-tip)"/>
+    <g data-s="2" class="store"><rect x="2" y="100" width="336" height="54" rx="7"/><text class="t" x="170.0" y="124">Redis queue</text><text class="s" x="170.0" y="142">one job per file</text></g>
+    <path data-s="3" class="w " d="M170 154V170" marker-end="url(#narrow-tip)"/>
+    <g data-s="3" class="store"><rect x="2" y="172" width="336" height="54" rx="7"/><text class="t" x="170.0" y="196">Text extraction</text><text class="s" x="170.0" y="214">EasyOCR for scans</text></g>
+    <path data-s="4" class="w " d="M170 226V242" marker-end="url(#narrow-tip)"/>
+    <g data-s="4" class="store"><rect x="2" y="244" width="336" height="54" rx="7"/><text class="t" x="170.0" y="268">Chunker</text><text class="s" x="170.0" y="286">tables keep their rows</text></g>
+    <path data-s="5" class="w " d="M170 298V314" marker-end="url(#narrow-tip)"/>
+    <g data-s="5" class="store"><rect x="2" y="316" width="336" height="54" rx="7"/><text class="t" x="170.0" y="340">Embedding</text><text class="s" x="170.0" y="358">BGE-M3</text></g>
+    <path data-s="6" class="w " d="M170 370V386" marker-end="url(#narrow-tip)"/>
+    <g data-s="6" class="db"><rect x="2" y="388" width="336" height="62" rx="7"/><text class="t" x="170" y="415">Supabase with pgvector</text><text class="s" x="170" y="434">chunks, vectors, pages, department</text></g>
     <text class="l" x="2" y="488" text-anchor="start">When a question is asked</text>
-    <g class="ask"><rect x="2" y="500" width="336" height="54" rx="7"/><text class="t" x="170.0" y="524">React UI</text><text class="s" x="170.0" y="542">question in, streamed answer out</text></g>
-    <path class="w " d="M170 554V570" marker-end="url(#narrow-tip)"/>
-    <g class="ask"><rect x="2" y="572" width="336" height="54" rx="7"/><text class="t" x="170.0" y="596">FastAPI</text><text class="s" x="170.0" y="614">login check, department filter</text></g>
-    <path class="w " d="M170 626V642" marker-end="url(#narrow-tip)"/>
-    <g class="ask"><rect x="2" y="644" width="336" height="54" rx="7"/><text class="t" x="170.0" y="668">Query rewriting</text><text class="s" x="170.0" y="686">chat history, HyDE, several phrasings</text></g>
-    <path class="w " d="M170 698V714" marker-end="url(#narrow-tip)"/>
-    <g class="ask"><rect x="2" y="716" width="336" height="54" rx="7"/><text class="t" x="170.0" y="740">Hybrid search</text><text class="s" x="170.0" y="758">reads the store above: BM25, vector, keyword</text></g>
-    <path class="w " d="M170 770V786" marker-end="url(#narrow-tip)"/>
-    <g class="ask"><rect x="2" y="788" width="336" height="54" rx="7"/><text class="t" x="170.0" y="812">Reranking</text><text class="s" x="170.0" y="830">FlashRank on CPU, wider context</text></g>
-    <path class="w " d="M170 842V858" marker-end="url(#narrow-tip)"/>
-    <g class="ask"><rect x="2" y="860" width="336" height="54" rx="7"/><text class="t" x="170.0" y="884">Relevance filter</text><text class="s" x="170.0" y="902">drops passages that miss the point</text></g>
-    <path class="w " d="M170 914V930" marker-end="url(#narrow-tip)"/>
-    <g class="ask"><rect x="2" y="932" width="336" height="54" rx="7"/><text class="t" x="170.0" y="956">LLM</text><text class="s" x="170.0" y="974">Ollama on the machine or a cloud model</text></g>
-    <path class="w " d="M170 986V1002" marker-end="url(#narrow-tip)"/>
-    <g class="ask later"><rect x="2" y="1004" width="336" height="54" rx="7"/><text class="t" x="170.0" y="1028">Source check</text><text class="s" x="170.0" y="1046">marks and badge worked out per line</text></g>
-    <g class="half"><rect x="2" y="1070" width="336" height="54" rx="7"/><text class="t" x="170.0" y="1094">GraphRAG</text><text class="s" x="170.0" y="1112">extra context for the LLM, partial</text></g>
+    <g data-s="7" class="ask"><rect x="2" y="500" width="336" height="54" rx="7"/><text class="t" x="170.0" y="524">React UI</text><text class="s" x="170.0" y="542">question in, streamed answer out</text></g>
+    <path data-s="8" class="w " d="M170 554V570" marker-end="url(#narrow-tip)"/>
+    <g data-s="8" class="ask"><rect x="2" y="572" width="336" height="54" rx="7"/><text class="t" x="170.0" y="596">FastAPI</text><text class="s" x="170.0" y="614">login check, department filter</text></g>
+    <path data-s="9" class="w " d="M170 626V642" marker-end="url(#narrow-tip)"/>
+    <g data-s="9" class="ask"><rect x="2" y="644" width="336" height="54" rx="7"/><text class="t" x="170.0" y="668">Query rewriting</text><text class="s" x="170.0" y="686">chat history, HyDE, several phrasings</text></g>
+    <path data-s="10" class="w " d="M170 698V714" marker-end="url(#narrow-tip)"/>
+    <g data-s="10" class="ask"><rect x="2" y="716" width="336" height="54" rx="7"/><text class="t" x="170.0" y="740">Hybrid search</text><text class="s" x="170.0" y="758">reads the store above: BM25, vector, keyword</text></g>
+    <path data-s="11" class="w " d="M170 770V786" marker-end="url(#narrow-tip)"/>
+    <g data-s="11" class="ask"><rect x="2" y="788" width="336" height="54" rx="7"/><text class="t" x="170.0" y="812">Reranking</text><text class="s" x="170.0" y="830">FlashRank on CPU, wider context</text></g>
+    <path data-s="12" class="w " d="M170 842V858" marker-end="url(#narrow-tip)"/>
+    <g data-s="12" class="ask"><rect x="2" y="860" width="336" height="54" rx="7"/><text class="t" x="170.0" y="884">Relevance filter</text><text class="s" x="170.0" y="902">drops passages that miss the point</text></g>
+    <path data-s="13" class="w " d="M170 914V930" marker-end="url(#narrow-tip)"/>
+    <g data-s="13" class="ask"><rect x="2" y="932" width="336" height="54" rx="7"/><text class="t" x="170.0" y="956">LLM</text><text class="s" x="170.0" y="974">Ollama on the machine or a cloud model</text></g>
+    <path data-s="14" class="w " d="M170 986V1002" marker-end="url(#narrow-tip)"/>
+    <g data-s="14" class="ask later"><rect x="2" y="1004" width="336" height="54" rx="7"/><text class="t" x="170.0" y="1028">Source check</text><text class="s" x="170.0" y="1046">marks and badge worked out per line</text></g>
+    <g data-s="15" class="half"><rect x="2" y="1070" width="336" height="54" rx="7"/><text class="t" x="170.0" y="1094">GraphRAG</text><text class="s" x="170.0" y="1112">extra context for the LLM, partial</text></g>
   </svg>
 </div>
+<style>
+/* Once the script arms a diagram, each stage waits faint until the scroll reaches it. The rules apply on screen only, and an unarmed diagram (no script, reduced motion, print) everything shows. */
+@media screen{
+.arch.armed g[data-s],.arch.armed text[data-s]{opacity:.16;transition:opacity .45s}
+.arch.armed g[data-s].on,.arch.armed text[data-s].on{opacity:1}
+.arch.armed g[data-s].on rect{animation:arch-lit .9s ease-out}
+.arch.armed path.w:not(.on){marker-end:none}
+.arch.armed path.w:not(.dash){stroke-dasharray:1 1;stroke-dashoffset:1}
+.arch.armed path.w.dash{opacity:0;transition:opacity .45s}
+.arch.armed path.w.dash.on{opacity:1}
+.arch .spark{fill:#dffbff;stroke:#35c6e8;stroke-width:1.5;filter:drop-shadow(0 0 4px #35c6e8)}
+@keyframes arch-lit{0%{stroke:#7fe9ff;stroke-width:3;filter:drop-shadow(0 0 7px #35c6e8)}}
+}
+</style>
+<script>
+/* The diagram inks itself in the order data moves through ChatRAG, with a spark riding the arrow being drawn. */
+(function () {
+  if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var NS = 'http://www.w3.org/2000/svg', PACE = 7;
+  Array.prototype.forEach.call(document.querySelectorAll('.arch-frame .arch'), function (svg) {
+    var parts = Array.prototype.slice.call(svg.querySelectorAll('[data-s]'));
+    var last = Math.max.apply(null, parts.map(function (e) { return +e.getAttribute('data-s'); }));
+    var spark = document.createElementNS(NS, 'path'), shown = 0, goal = 0, then = 0, frame = 0;
+    spark.setAttribute('class', 'spark');
+    spark.setAttribute('d', 'M0 -5 5 0 0 5 -5 0Z');
+    spark.style.display = 'none';
+    svg.appendChild(spark);
+    parts.forEach(function (e) { if (e.tagName === 'path') e.setAttribute('pathLength', '1'); });
+    svg.classList.add('armed');
+
+    function paint() {
+      var riding = null;
+      parts.forEach(function (e) {
+        var k = Math.min(1, Math.max(0, (shown - (+e.getAttribute('data-s') - 1)) / 0.6));
+        if (e.tagName !== 'path') { e.classList.toggle('on', k >= 1); return; }
+        e.classList.toggle('on', k >= 1);
+        if (e.classList.contains('dash')) return;
+        e.style.strokeDashoffset = 1 - k;
+        if (k > 0 && k < 1 && !riding) riding = [e, k];
+      });
+      spark.style.display = riding ? '' : 'none';
+      if (riding) {
+        var at = riding[0].getPointAtLength(riding[0].getTotalLength() * riding[1]);
+        spark.setAttribute('transform', 'translate(' + at.x + ' ' + at.y + ')');
+      }
+    }
+    function step(now) {
+      var passed = then ? Math.min(0.05, (now - then) / 1000) : 0;
+      then = now;
+      shown = Math.min(goal, shown + passed * Math.max(PACE, (goal - shown) * 2.5));
+      paint();
+      frame = shown < goal ? requestAnimationFrame(step) : (then = 0);
+    }
+    function look() {
+      var box = svg.getBoundingClientRect();
+      if (!box.height) return;
+      var reach = Math.min(1, Math.max(0, (innerHeight * 0.86 - box.top) / (box.height * 0.92)));
+      goal = Math.max(goal, reach * last);
+      if (shown < goal && !frame) frame = requestAnimationFrame(step);
+    }
+    new IntersectionObserver(function (seen) {
+      if (seen[0].isIntersecting) { addEventListener('scroll', look, { passive: true }); addEventListener('resize', look); look(); }
+      else { removeEventListener('scroll', look); removeEventListener('resize', look); }
+    }).observe(svg);
+  });
+})();
+</script>

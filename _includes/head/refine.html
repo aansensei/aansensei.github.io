@@ -223,6 +223,40 @@
     animation: an-flourish .9s var(--ease-out) .12s both;
   }
 
+  /* project pages open with the same flourish as every other page title */
+  html body .col-main h1::after,
+  html body .pisces-main > h1::after {
+    width: 200px;
+    height: 24px;
+    margin-top: .6rem;
+    background: var(--r-orn);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 220 26%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.15%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M2 14C34 14 52 5 72 7C86 8.4 91 18 82 20C75 21.5 72 14 78 12.5%22/%3E%3Cpath d=%22M60 8.2C76 1 92 14 103 14%22/%3E%3Cpath d=%22M218 14C186 14 168 5 148 7C134 8.4 129 18 138 20C145 21.5 148 14 142 12.5%22/%3E%3Cpath d=%22M160 8.2C144 1 128 14 117 14%22/%3E%3Cpath d=%22M110 23C104 18 103.5 9 110 3C116.5 9 116 18 110 23Z%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Cpath d=%22M107 21C100 20 97 14 98.5 8C102 10 104.5 13 105.5 17M113 21C120 20 123 14 121.5 8C118 10 115.5 13 114.5 17%22/%3E%3C/svg%3E") left center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 220 26%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.15%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M2 14C34 14 52 5 72 7C86 8.4 91 18 82 20C75 21.5 72 14 78 12.5%22/%3E%3Cpath d=%22M60 8.2C76 1 92 14 103 14%22/%3E%3Cpath d=%22M218 14C186 14 168 5 148 7C134 8.4 129 18 138 20C145 21.5 148 14 142 12.5%22/%3E%3Cpath d=%22M160 8.2C144 1 128 14 117 14%22/%3E%3Cpath d=%22M110 23C104 18 103.5 9 110 3C116.5 9 116 18 110 23Z%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Cpath d=%22M107 21C100 20 97 14 98.5 8C102 10 104.5 13 105.5 17M113 21C120 20 123 14 121.5 8C118 10 115.5 13 114.5 17%22/%3E%3C/svg%3E") left center / contain no-repeat;
+  }
+
+  /* section headings carry one stem of that flourish: a lily bud, a curl and a line that thins away */
+  html body .about-content h2,
+  html body .col-main h2:not(.proj-title) {
+    border-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  html body .about-content h2::after,
+  html body .col-main h2:not(.proj-title)::after {
+    content: '';
+    display: block;
+    width: min(260px, 72%);
+    height: 14px;
+    margin-top: .45rem;
+    background: var(--r-orn);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 260 14%22 fill=%22%23000%22%3E%3Cpath d=%22M8 13.5C2.5 10.5 2 5 8 .5C14 5 13.5 10.5 8 13.5Z%22/%3E%3Cpath d=%22M15 8C28 8 36 2.5 49 3.2C59 4 61 11.2 54 11.8C49 12.2 48 7.4 52.5 6.6%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.2%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M50 8.6C58 7.6 64 6.6 76 6.5L258 7.4L76 8.1C66 8.3 58 9 50 8.6Z%22/%3E%3C/svg%3E") left center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 260 14%22 fill=%22%23000%22%3E%3Cpath d=%22M8 13.5C2.5 10.5 2 5 8 .5C14 5 13.5 10.5 8 13.5Z%22/%3E%3Cpath d=%22M15 8C28 8 36 2.5 49 3.2C59 4 61 11.2 54 11.8C49 12.2 48 7.4 52.5 6.6%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.2%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M50 8.6C58 7.6 64 6.6 76 6.5L258 7.4L76 8.1C66 8.3 58 9 50 8.6Z%22/%3E%3C/svg%3E") left center / contain no-repeat;
+  }
+
+  /* headings break into even lines and paragraphs avoid a lone last word */
+  h1.page__title, .about-content h2, .col-main h1, .col-main h2 { text-wrap: balance; }
+  .about-content p, .col-main p, .page__content > p { text-wrap: pretty; }
+
   @keyframes an-flourish {
     from { clip-path: inset(0 50%); opacity: 0; }
     to { clip-path: inset(0 0); opacity: 1; }
