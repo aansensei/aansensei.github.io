@@ -1,0 +1,48 @@
+{% case include.lang %}{% when 'vi' %}{% capture g_label %}Giá xăng trung bình tháng 11{% endcapture %}{% capture g_nov %}25 tháng 11: 3,90 đô{% endcapture %}{% capture g_full %}Cả tháng 11: 3,82 đô{% endcapture %}{% capture g_oct %}Bằng tháng 10: 4,31 đô{% endcapture %}{% capture g_change %}thay đổi so với tháng 10{% endcapture %}{% capture g_mine %}dự báo của mình, bạn kéo gì thì kéo{% endcapture %}{% capture g_fire %}Quy tắc kích hoạt: con số sẽ là 0,2 hoặc thấp hơn. Dự báo vẫn đứng ở 0,3.{% endcapture %}{% capture g_quiet %}Quy tắc im lặng. Nó chỉ nói về trường hợp giá giảm hơn 3 phần trăm.{% endcapture %}{% capture g_reveal %}Xem con số thật{% endcapture %}{% capture g_print %}Con số công bố lần đầu: -0,1 phần trăm. Thấp hơn cả khoảng 0,0 đến 0,6 của mình.{% endcapture %}{% capture g_loc %}de-DE{% endcapture %}{% capture g_pre %}{% endcapture %}{% capture g_post %} đô{% endcapture %}{% when 'ja' %}{% capture g_label %}11<ruby>月<rt>がつ</rt></ruby>のガソリン<ruby>平均価格<rt>へいきんかかく</rt></ruby>{% endcapture %}{% capture g_nov %}11<ruby>月<rt>がつ</rt></ruby>25<ruby>日<rt>にち</rt></ruby>：3.90ドル{% endcapture %}{% capture g_full %}11<ruby>月全体<rt>がつぜんたい</rt></ruby>：3.82ドル{% endcapture %}{% capture g_oct %}10<ruby>月<rt>がつ</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ：4.31ドル{% endcapture %}{% capture g_change %}10<ruby>月<rt>がつ</rt></ruby>からの<ruby>変化<rt>へんか</rt></ruby>{% endcapture %}{% capture g_mine %}<ruby>私<rt>わたし</rt></ruby>の<ruby>予測<rt>よそく</rt></ruby>。どれだけ<ruby>動<rt>うご</rt></ruby>かしても{% endcapture %}{% capture g_fire %}ルールが<ruby>発動<rt>はつどう</rt></ruby>：<ruby>発表値<rt>はっぴょうち</rt></ruby>は0.2<ruby>以下<rt>いか</rt></ruby>。<ruby>予測<rt>よそく</rt></ruby>は0.3のままです。{% endcapture %}{% capture g_quiet %}ルールは<ruby>黙<rt>だま</rt></ruby>っています。3パーセント<ruby>以上<rt>いじょう</rt></ruby>の<ruby>下落<rt>げらく</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>だけを<ruby>定<rt>さだ</rt></ruby>めたルールです。{% endcapture %}{% capture g_reveal %}<ruby>本当<rt>ほんとう</rt></ruby>の<ruby>数字<rt>すうじ</rt></ruby>を<ruby>見<rt>み</rt></ruby>る{% endcapture %}{% capture g_print %}<ruby>最初<rt>さいしょ</rt></ruby>の<ruby>発表値<rt>はっぴょうち</rt></ruby>は-0.1パーセント。<ruby>私<rt>わたし</rt></ruby>の0.0から0.6の<ruby>範囲<rt>はんい</rt></ruby>より<ruby>下<rt>した</rt></ruby>でした。{% endcapture %}{% capture g_loc %}en-US{% endcapture %}{% capture g_pre %}{% endcapture %}{% capture g_post %}ドル{% endcapture %}{% else %}{% capture g_label %}Average November pump price{% endcapture %}{% capture g_nov %}25 November: $3.90{% endcapture %}{% capture g_full %}Full month: $3.82{% endcapture %}{% capture g_oct %}Same as October: $4.31{% endcapture %}{% capture g_change %}change from October{% endcapture %}{% capture g_mine %}my forecast, whatever you do{% endcapture %}{% capture g_fire %}The rule fires: the print is at 0.2 or below. The forecast still says 0.3.{% endcapture %}{% capture g_quiet %}The rule is quiet. It only speaks about a fall of more than 3 percent.{% endcapture %}{% capture g_reveal %}Show the first print{% endcapture %}{% capture g_print %}The first print: -0.1 percent. Below my whole range of 0.0 to 0.6.{% endcapture %}{% capture g_loc %}en-US{% endcapture %}{% capture g_pre %}${% endcapture %}{% capture g_post %}{% endcapture %}{% endcase %}<div class="play gas-play" data-gas>
+  <label for="gas-price-{{ include.lang | default: 'en' }}"><span>{{ g_label }}</span><output data-price></output></label>
+  <input id="gas-price-{{ include.lang | default: 'en' }}" type="range" min="3.3" max="4.6" step="0.01" value="4.31">
+  <div class="marks"><button type="button" data-set="3.90">{{ g_nov }}</button><button type="button" data-set="3.82">{{ g_full }}</button><button type="button" data-set="4.31">{{ g_oct }}</button></div>
+  <div class="nums"><div><strong data-change></strong>{{ g_change }}</div><div class="t"><strong>{% if include.lang == 'vi' %}0,3%{% else %}0.3%{% endif %}</strong>{{ g_mine }}</div></div>
+  <p class="say" data-say aria-live="polite"></p>
+  <button type="button" class="reveal" data-reveal aria-expanded="false">{{ g_reveal }}</button>
+  <p class="print" data-print hidden>{{ g_print }}</p>
+</div>
+{% unless include.lang %}<style>
+.letters .gas-play input[type=range]{display:block;width:100%;min-height:44px;accent-color:var(--link);margin:6px 0}
+.letters .gas-play .marks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.letters .gas-play button{font:600 .95rem "Source Serif 4",Georgia,serif;padding:8px 14px;border-radius:999px;border:1.5px solid var(--link);background:transparent;color:var(--link);cursor:inherit;min-height:44px}
+.letters .gas-play button:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.letters .gas-play .reveal{background:var(--link);color:var(--card)}
+.letters .gas-play .print{margin-top:12px;font-weight:700;color:var(--wax-t)}
+.letters .gas-play.fired [data-change]{color:var(--wax-t)}
+@media(prefers-reduced-motion:no-preference){.letters .gas-play .print{animation:gas-print .5s ease-out}}
+@keyframes gas-print{from{opacity:0;transform:translateY(-8px)}}
+</style>
+{% endunless %}<script>
+(function () {
+  // October average is the base; the rule fires on a fall of more than 3 percent
+  const october = 4.31;
+  const box = document.currentScript.parentNode.querySelector('[data-gas]');
+  const get = q => box.querySelector(q);
+  const slider = get('input'), price = get('[data-price]'), change = get('[data-change]'), say = get('[data-say]');
+  const local = (v, n) => v.toLocaleString('{{ g_loc }}', { minimumFractionDigits: n, maximumFractionDigits: n });
+  function show() {
+    const value = Number(slider.value), pct = (value / october - 1) * 100, text = '{{ g_pre }}' + local(value, 2) + '{{ g_post }}';
+    const fired = pct < -3;
+    price.textContent = text;
+    slider.setAttribute('aria-valuetext', text);
+    change.textContent = (pct > 0.05 ? '+' : '') + local(Math.abs(pct) < 0.05 ? 0 : pct, 1) + '%';
+    box.classList.toggle('fired', fired);
+    const verdict = fired ? '{{ g_fire }}' : '{{ g_quiet }}';
+    if (say.innerHTML !== verdict) say.innerHTML = verdict;
+  }
+  slider.addEventListener('input', show);
+  box.querySelectorAll('[data-set]').forEach(button => button.addEventListener('click', () => { slider.value = button.dataset.set; show(); }));
+  get('[data-reveal]').addEventListener('click', event => {
+    const out = get('[data-print]');
+    out.hidden = !out.hidden;
+    event.currentTarget.setAttribute('aria-expanded', String(!out.hidden));
+  });
+  show();
+})();
+</script>
