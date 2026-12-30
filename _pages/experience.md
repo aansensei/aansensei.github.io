@@ -67,7 +67,7 @@ body.an-day-mode .exp-content{
 .exp-content::before{content:'';position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(to right,transparent,var(--exp-divider),transparent);}
 
 .exp-tabs{display:flex;justify-content:center;gap:10px;margin-bottom:8px;}
-.exp-tab-btn{font-family:'Cinzel',serif!important;font-weight:600!important;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--exp-text-dimmer);background:transparent;border:1px solid var(--exp-border);border-radius:999px;padding:8px 22px;min-height:44px;cursor:pointer;transition:all .25s ease;}
+.exp-tab-btn{font-family:'Cinzel',serif!important;font-weight:600!important;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--exp-text-dimmer);background:transparent;border:1px solid var(--exp-border);border-radius:999px;padding:8px 22px;min-height:44px;cursor:pointer;transition:color .25s ease,-webkit-text-fill-color .25s ease,background-color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .25s ease,filter .25s ease;}
 .exp-tab-btn:hover{color:var(--exp-text-dim);border-color:var(--exp-border-strong);}
 .exp-tab-btn:focus-visible{outline:2px solid var(--exp-gold);outline-offset:3px;}
 .exp-tab-btn.active{color:var(--exp-gold);background:rgba(201,162,39,.12);border-color:var(--exp-border-strong);box-shadow:0 0 14px var(--exp-gold-glow);}

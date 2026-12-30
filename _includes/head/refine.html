@@ -201,7 +201,7 @@
   body.an-day-mode h1.page__title {
     font-weight: 600 !important;
     text-shadow: none !important;
-    letter-spacing: .05em;
+    letter-spacing: -.02em;
   }
 
   body h1.page__title {
@@ -255,6 +255,11 @@
 
   /* headings break into even lines and paragraphs avoid a lone last word */
   h1.page__title, .about-content h2, .col-main h1, .col-main h2 { text-wrap: balance; }
+  /* section and project headings sit as close as the page titles */
+  html body .about-content h2,
+  html body .col-main h1,
+  html body .col-main h2,
+  html body .contact-title { letter-spacing: -.02em !important; }
   .about-content p, .col-main p, .page__content > p { text-wrap: pretty; }
 
   @keyframes an-flourish {
@@ -891,10 +896,6 @@
     body .sidebar::before,
     body .page__inner-wrap::before {
       inset: 6px;
-    }
-
-    body h1.page__title {
-      letter-spacing: .035em;
     }
 
     body .home-intro {

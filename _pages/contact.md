@@ -29,7 +29,7 @@ description: "Get in touch with Cao Thien An Nguyen via email, LinkedIn, or GitH
 .contact-email i{color:#c9a227;}
 .contact-email:hover{color:#f0c84a!important;border-bottom-color:rgba(201,162,39,.5);}
 .contact-icons{display:flex;justify-content:center;gap:20px;}
-.contact-icon-btn{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:1.35rem;color:rgba(240,230,208,.8)!important;text-decoration:none!important;background:rgba(201,162,39,.08);border:1px solid rgba(201,162,39,.25);transition:all .3s cubic-bezier(.25,1,.5,1);}
+.contact-icon-btn{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:1.35rem;color:rgba(240,230,208,.8)!important;text-decoration:none!important;background:rgba(201,162,39,.08);border:1px solid rgba(201,162,39,.25);transition:color .3s cubic-bezier(.25,1,.5,1),-webkit-text-fill-color .3s cubic-bezier(.25,1,.5,1),background-color .3s cubic-bezier(.25,1,.5,1),border-color .3s cubic-bezier(.25,1,.5,1),box-shadow .3s cubic-bezier(.25,1,.5,1),transform .3s cubic-bezier(.25,1,.5,1),opacity .3s cubic-bezier(.25,1,.5,1),filter .3s cubic-bezier(.25,1,.5,1);}
 .contact-icon-btn:hover{background:rgba(201,162,39,.2);border-color:#c9a227;color:#f0c84a!important;transform:translateY(-5px);box-shadow:0 8px 24px rgba(201,162,39,.3);}
 .contact-poem{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.9rem;color:rgba(240,230,208,.75);letter-spacing:.05em;margin-top:26px;overflow-wrap:anywhere;text-wrap:balance;}
 .contact-poem span{color:rgba(201,162,39,.85);}
@@ -131,7 +131,7 @@ body.an-day-mode .cf-status.err{color:#b3261e;}
   <p class="contact-chapter">The Final Chapter</p>
   <div class="contact-card reveal-item">
     <img src="/assets/images/ncta-logo.webp" alt="NCTA Logo" class="contact-logo" width="600" height="302">
-    <h2 class="contact-title">Let's Connect</h2>
+    <h1 class="contact-title">Let's Connect</h1>
     <div class="contact-div"><span>✦</span></div>
     <div class="contact-info">
       <p class="contact-name">Cao Thien An Nguyen</p>

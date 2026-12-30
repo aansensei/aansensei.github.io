@@ -39,7 +39,7 @@ description: "A data analysis of tech industry layoff trends, built with Python 
 .col-right{position:sticky;top:100px;text-align:center;}
 .cover-img{width:100%;border-radius:12px;margin-bottom:8px;box-shadow:0 0 22px rgba(0,0,0,.6),0 0 0 1px rgba(201,162,39,.12);}
 .proj-title{font-family:'Cinzel Decorative',serif!important;font-size:1.05rem!important;color:#f0c84a!important;text-shadow:0 0 14px rgba(201,162,39,.4)!important;margin-bottom:18px;line-height:1.4;}
-.btn-action{display:block;width:100%;padding:11px;border-radius:28px;margin-bottom:11px;text-decoration:none!important;font-weight:700;font-family:'Cormorant Garamond',serif;font-size:.97rem;letter-spacing:.05em;transition:all .3s;color:#fff!important;}
+.btn-action{display:block;width:100%;padding:11px;border-radius:28px;margin-bottom:11px;text-decoration:none!important;font-weight:700;font-family:'Cormorant Garamond',serif;font-size:.97rem;letter-spacing:.05em;transition:color .3s,-webkit-text-fill-color .3s,background-color .3s,border-color .3s,box-shadow .3s,transform .3s,opacity .3s,filter .3s;color:#fff!important;}
 .btn-live{background:linear-gradient(135deg,var(--teal),color-mix(in srgb,var(--teal) 55%,#000));box-shadow:0 4px 14px color-mix(in srgb,var(--teal) 40%,transparent);}
 .btn-live:hover{transform:translateY(-3px);box-shadow:0 0 20px color-mix(in srgb,var(--teal) 70%,transparent);}
 .btn-git{background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.3);}

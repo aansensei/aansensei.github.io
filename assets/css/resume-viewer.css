@@ -141,6 +141,9 @@
 .rv-mark.is-lit { animation: rv-mark 1.8s ease-out; }
 .rv-hot { position: absolute; border-radius: 2px; transition: background-color .16s ease; }
 .rv-hot:hover { background: rgba(80, 182, 185, .3); }
+/* on a phone the printed links are a few pixels tall, so the area that takes the tap reaches past them */
+@media (pointer: coarse), (max-width: 700px) { .rv-hot::after { content: ''; position: absolute; inset: -9px -1px; } }
+.rv-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .rv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* The sheet feeds out from the top once it has loaded. */

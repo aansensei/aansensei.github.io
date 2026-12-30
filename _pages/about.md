@@ -23,7 +23,7 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
 .about-content strong{color:#f0c84a!important;}
 .highlight-quote{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#c94f7c;text-align:center;margin:28px 0;font-style:italic;}
 .spotify-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:22px;}
-.artist-card{display:flex;flex-direction:column;align-items:center;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.05);border-radius:14px;padding:18px;text-align:center;transition:all .3s ease;}
+.artist-card{display:flex;flex-direction:column;align-items:center;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.05);border-radius:14px;padding:18px;text-align:center;transition:color .3s ease,-webkit-text-fill-color .3s ease,background-color .3s ease,border-color .3s ease,box-shadow .3s ease,transform .3s ease,opacity .3s ease,filter .3s ease;}
 .artist-card .btn-spotify{margin-top:auto!important;}
 .artist-card:hover{transform:translateY(-5px);background:rgba(29,185,84,.1);border-color:#1DB954;box-shadow:0 10px 20px rgba(29,185,84,.2);}
 .artist-img{width:100px;height:100px;border-radius:50%;object-fit:cover;margin-bottom:12px;border:3px solid #282828;transition:border-color .3s;}
@@ -59,7 +59,7 @@ body.an-day-mode .artist-img{border-color:rgba(0,102,102,.35);}
 .song-divider{height:1px;background:linear-gradient(to right,transparent,rgba(0,212,255,.4),transparent);margin:16px 0;}
 .song-why-box{background:rgba(0,0,0,.25);border-radius:14px;padding:16px;border:1px solid rgba(255,255,255,.06);position:relative;}
 .song-btn-row{display:flex;gap:10px;flex-wrap:wrap;}
-.song-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:12px;font-weight:700;font-size:.85rem;text-decoration:none!important;transition:all .3s;position:relative;overflow:hidden;flex:1;min-width:130px;}
+.song-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:12px;font-weight:700;font-size:.85rem;text-decoration:none!important;transition:color .3s,-webkit-text-fill-color .3s,background-color .3s,border-color .3s,box-shadow .3s,transform .3s,opacity .3s,filter .3s;position:relative;overflow:hidden;flex:1;min-width:130px;}
 .song-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(45deg,transparent,rgba(255,255,255,.18),transparent);transform:translateX(-100%);transition:.5s;}
 .song-btn:hover::before{transform:translateX(100%);}
 .song-btn-spotify{background:rgba(29,185,84,.15);border:1px solid rgba(29,185,84,.45);color:#fff!important;box-shadow:0 0 14px rgba(29,185,84,.25);}
