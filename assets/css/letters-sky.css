@@ -417,3 +417,60 @@ body.an-day-mode .lift{background-image:url(../images/letters-sky/balloon-day.pn
 .gust{opacity:.94;background:0 0/100% 100% no-repeat}.gust.a{width:232px;height:96px;background-image:url(../images/letters-sky/cloud-a-night.png)}body.an-day-mode .gust.a{background-image:url(../images/letters-sky/cloud-a-day.png)}.gust.b{width:152px;height:68px;background-image:url(../images/letters-sky/cloud-b-night.png)}body.an-day-mode .gust.b{background-image:url(../images/letters-sky/cloud-b-day.png)}.gust.c{width:104px;height:48px;background-image:url(../images/letters-sky/cloud-c-night.png)}body.an-day-mode .gust.c{background-image:url(../images/letters-sky/cloud-c-day.png)}
 .crumb{width:6px;height:6px;background:#ffe9a8}.crumb.k1{background:#8fe6f1}.crumb.k2{background:#f3cf62}body.an-day-mode .crumb{background:#ffb7cb}body.an-day-mode .crumb.k1{background:#fff}body.an-day-mode .crumb.k2{background:#f48fb0}
 @media(max-width:979px){.lift{right:10px;bottom:18px}}@media(max-width:700px){.gust{transform-origin:0 0;zoom:.6}}@media(prefers-reduced-motion:reduce){.lift,.lift.is-here{transition:none;animation:none}}@media print{.lift{display:none}}
+/* Older letters hang in one column under the route, which keeps them clear of the airship moored on the right. */
+@media(min-width:701px){.letters .rest{grid-template-columns:minmax(0,480px);justify-content:center;gap:30px}}
+@media(min-width:1241px){.letters .rest{grid-template-columns:minmax(0,min(420px,calc(50vw - 250px)));justify-content:start;max-width:none;margin-left:0}}
+/* The citadel keeps its place in the sky and rises out of sight more slowly than the page, as something large and far away does. */
+@supports(animation-timeline:scroll()){@media(min-width:1241px){.many .scene .babylon{animation:citadel-rise linear both;animation-timeline:scroll(root);animation-range:0 100vh;animation-play-state:running!important}}}
+@keyframes citadel-rise{to{transform:translateY(40vh)}}
+/* Below it lies another part of the world: a town between a windmill and a broken aqueduct.
+   Each island is a still picture under strips that move in steps: sails, swaying growth, falling water, smoke and lit windows. */
+html.art-day{--art-deep-mill-day:url("../images/letters-sky/deep-mill-day.png?v=1");--art-deep-mill-sway-day:url("../images/letters-sky/deep-mill-sway-day.png?v=1");--art-deep-mill-spill-day:url("../images/letters-sky/deep-mill-spill-day.png?v=1");--art-deep-mill-sails-day:url("../images/letters-sky/deep-mill-sails-day.png?v=1");--art-deep-town-day:url("../images/letters-sky/deep-town-day.png?v=1");--art-deep-town-sway-day:url("../images/letters-sky/deep-town-sway-day.png?v=1");--art-deep-town-spill-day:url("../images/letters-sky/deep-town-spill-day.png?v=1");--art-deep-arch-day:url("../images/letters-sky/deep-arch-day.png?v=1");--art-deep-arch-sway-day:url("../images/letters-sky/deep-arch-sway-day.png?v=1");--art-deep-arch-spill-day:url("../images/letters-sky/deep-arch-spill-day.png?v=1");--art-deep-smoke-day:url("../images/letters-sky/deep-smoke-day.png?v=1");--art-deep-birds-day:url("../images/letters-sky/deep-birds-day.png?v=1");}
+html.art-night{--art-deep-mill-night:url("../images/letters-sky/deep-mill-night.png?v=1");--art-deep-mill-sway-night:url("../images/letters-sky/deep-mill-sway-night.png?v=1");--art-deep-mill-spill-night:url("../images/letters-sky/deep-mill-spill-night.png?v=1");--art-deep-mill-sails-night:url("../images/letters-sky/deep-mill-sails-night.png?v=1");--art-deep-town-night:url("../images/letters-sky/deep-town-night.png?v=1");--art-deep-town-sway-night:url("../images/letters-sky/deep-town-sway-night.png?v=1");--art-deep-town-spill-night:url("../images/letters-sky/deep-town-spill-night.png?v=1");--art-deep-arch-night:url("../images/letters-sky/deep-arch-night.png?v=1");--art-deep-arch-sway-night:url("../images/letters-sky/deep-arch-sway-night.png?v=1");--art-deep-arch-spill-night:url("../images/letters-sky/deep-arch-spill-night.png?v=1");--art-deep-smoke-night:url("../images/letters-sky/deep-smoke-night.png?v=1");--art-deep-birds-night:url("../images/letters-sky/deep-birds-night.png?v=1");--art-deep-mill-lit-night:url("../images/letters-sky/deep-mill-lit-night.png?v=1");--art-deep-town-lit-night:url("../images/letters-sky/deep-town-lit-night.png?v=1");}
+[data-art="deep-mill-day.png"]{background-image:var(--art-deep-mill-day,none)}
+[data-art="deep-mill-sway-day.png"]{background-image:var(--art-deep-mill-sway-day,none)}
+[data-art="deep-mill-spill-day.png"]{background-image:var(--art-deep-mill-spill-day,none)}
+[data-art="deep-mill-sails-day.png"]{background-image:var(--art-deep-mill-sails-day,none)}
+[data-art="deep-town-day.png"]{background-image:var(--art-deep-town-day,none)}
+[data-art="deep-town-sway-day.png"]{background-image:var(--art-deep-town-sway-day,none)}
+[data-art="deep-town-spill-day.png"]{background-image:var(--art-deep-town-spill-day,none)}
+[data-art="deep-arch-day.png"]{background-image:var(--art-deep-arch-day,none)}
+[data-art="deep-arch-sway-day.png"]{background-image:var(--art-deep-arch-sway-day,none)}
+[data-art="deep-arch-spill-day.png"]{background-image:var(--art-deep-arch-spill-day,none)}
+[data-art="deep-smoke-day.png"]{background-image:var(--art-deep-smoke-day,none)}
+[data-art="deep-birds-day.png"]{background-image:var(--art-deep-birds-day,none)}
+[data-art="deep-mill-night.png"]{background-image:var(--art-deep-mill-night,none)}
+[data-art="deep-mill-sway-night.png"]{background-image:var(--art-deep-mill-sway-night,none)}
+[data-art="deep-mill-spill-night.png"]{background-image:var(--art-deep-mill-spill-night,none)}
+[data-art="deep-mill-sails-night.png"]{background-image:var(--art-deep-mill-sails-night,none)}
+[data-art="deep-town-night.png"]{background-image:var(--art-deep-town-night,none)}
+[data-art="deep-town-sway-night.png"]{background-image:var(--art-deep-town-sway-night,none)}
+[data-art="deep-town-spill-night.png"]{background-image:var(--art-deep-town-spill-night,none)}
+[data-art="deep-arch-night.png"]{background-image:var(--art-deep-arch-night,none)}
+[data-art="deep-arch-sway-night.png"]{background-image:var(--art-deep-arch-sway-night,none)}
+[data-art="deep-arch-spill-night.png"]{background-image:var(--art-deep-arch-spill-night,none)}
+[data-art="deep-smoke-night.png"]{background-image:var(--art-deep-smoke-night,none)}
+[data-art="deep-birds-night.png"]{background-image:var(--art-deep-birds-night,none)}
+[data-art="deep-mill-lit-night.png"]{background-image:var(--art-deep-mill-lit-night,none)}
+[data-art="deep-town-lit-night.png"]{background-image:var(--art-deep-town-lit-night,none)}
+.deep,.deep-far,.deep-cloud,.deep-birds{display:none}.many .deep,.many .deep-far,.many .deep-cloud,.many .deep-birds{display:block}
+.deep{--c:2px;width:calc(var(--w)*var(--c));height:calc(var(--h)*var(--c));animation:bob 9s steps(12) infinite alternate}
+.scene .deep>.px{position:absolute;left:0;top:0}
+.deep-mill{--w:156;--h:176;--fall:48}.deep-town{--w:172;--h:170;--fall:78;animation-duration:11s;animation-delay:-4s}.deep-arch{--w:140;--h:130;--fall:89;animation-duration:10s;animation-delay:-7s}
+.deep .sway i{background-size:1200% 100%;animation:deep-sway 3.6s steps(12) infinite}
+.scene .deep>.spill{--w:17;left:calc(var(--fall)*var(--c))}.deep .spill i{background-size:1300% 100%;animation:deep-spill 1.04s steps(13) infinite}
+.scene .deep>.sails{--w:72;--h:72;left:calc(38*var(--c));top:calc(14*var(--c))}.deep .sails i{background-size:1800% 100%;animation:deep-sails 2.7s steps(18) infinite}
+.scene .deep>.smoke{--w:18;--h:30;left:calc(109*var(--c));top:calc(32*var(--c))}.deep .smoke i{background-size:600% 100%;animation:deep-smoke 1.8s steps(6) infinite}
+.deep .lit{animation:deep-lit 5s steps(5) infinite alternate}
+@keyframes deep-sway{to{background-position-x:109.0909%}}@keyframes deep-spill{to{background-position-x:108.3333%}}@keyframes deep-sails{to{background-position-x:105.88235%}}@keyframes deep-smoke{to{background-position-x:120%}}@keyframes deep-lit{from{opacity:0}to{opacity:1}}
+.deep-far{--c:2px;opacity:.75;animation:bob 8s steps(8) infinite alternate}.deep-far.a .px{--w:34;--h:24}.deep-far.b{animation-delay:-3s}.deep-far.b .px{--w:37;--h:54}
+.deep-cloud{--c:3px;animation:drift 34s linear infinite alternate}.deep-cloud.a .px{--w:58;--h:24}.deep-cloud.b{animation-duration:26s;animation-delay:-9s}.deep-cloud.b .px{--w:38;--h:17}
+.deep-birds{--c:2px;left:0;animation:deep-flight 46s linear -14s infinite}.deep-birds .px{--w:56;--h:30}.deep-birds i{background-size:800% 100%;animation:deep-wings .96s steps(8) infinite}
+@keyframes deep-wings{to{background-position-x:114.2857%}}@keyframes deep-flight{from{transform:translate(-130px,30px)}to{transform:translate(calc(100vw + 20px),-60px)}}
+@media(min-width:1241px){.deep-cloud.a{left:24%;bottom:190px}.deep-cloud.b{right:17%;bottom:560px}.deep-birds{bottom:610px}.many main{padding-bottom:850px}.many .airship{bottom:660px}.deep-town{--c:3px;left:calc(50% - 258px);bottom:84px}
+.deep-mill{left:4vw;bottom:250px}.deep-arch{right:5vw;bottom:150px}.deep-far.a{left:33%;bottom:660px}.deep-far.b{right:7%;bottom:500px}}
+@media(min-width:1700px){.deep{--c:3px}.deep-mill{left:calc(50vw - 830px);bottom:200px}.deep-arch{right:calc(50vw - 800px);bottom:120px}.deep-far.b{right:12%;bottom:580px}}
+@media(min-width:701px) and (max-width:1240px){.deep-cloud{--c:2px}.deep-cloud.a{left:42%;bottom:600px}.deep-cloud.b{left:8%;bottom:570px}.deep-birds{bottom:900px}.many main{padding-bottom:1300px}.many .airship{bottom:1010px}
+.deep-mill{left:16px;bottom:650px}.deep-town{right:10px;bottom:480px}.deep-arch{left:26px;bottom:330px}.deep-far.a{left:46%;bottom:830px}.deep-far.b{right:24%;bottom:850px}}
+@media(max-width:700px){.deep-cloud{--c:2px}.deep-cloud.a{right:4%;bottom:372px}.deep-cloud.b{right:12%;bottom:800px}.deep-birds{--c:1.3333px;bottom:700px;animation-duration:30s}.deep{--c:1.3333px}.many main{padding-bottom:1290px}.many .airship{bottom:994px}
+.deep-mill{left:2px;bottom:744px}.deep-town{--c:2px;left:calc(50% - 172px);bottom:396px}.deep-arch{left:-14px;bottom:232px}.deep-far.a{right:12%;bottom:890px}.deep-far.b{--c:1.3333px;right:9%;bottom:290px}}
