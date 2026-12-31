@@ -16,6 +16,11 @@ layout: null
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://aansensei.dev/mendota/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://aansensei.dev/projects/</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>weekly</changefreq>
