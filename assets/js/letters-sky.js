@@ -427,7 +427,7 @@
       const seen = { opacity: 1, visibility: 'visible' };
       release(animate(lift, [{ transform: 'none', ...seen }, { transform: 'translateY(9px) scale(1.06,.93)', ...seen, offset: .16 }, { transform: 'translate(-7px,-24vh) scale(.97,1.04)', ...seen, offset: .52 }, { transform: 'translate(4px,-110vh)', ...seen }], 1150, 0, 'cubic-bezier(.45,.05,.75,.6)'));
       setTimeout(() => { air.remove(); lift.classList.remove('is-lit'); }, 1700);
-      const seal = post.querySelector('.head .seal');
+      const seal = post && post.querySelector('.head .seal');
       if (seal) release(animate(seal, [{ transform: 'none' }, { transform: 'translateY(-14px) rotate(-7deg)', offset: .4 }, { transform: 'translateY(0) scale(1.07,.92)', offset: .72 }, { transform: 'none' }], 560, 860));
     };
     lift.hidden = false;
@@ -437,7 +437,7 @@
       lift.classList.remove('is-here');
       rise();
       scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
-      if (!e.detail) post.querySelector('.back').focus({ preventScroll: true });
+      if (!e.detail) (post ? post.querySelector('.back') : document.querySelector('.sky-bar .home')).focus({ preventScroll: true });
     });
     look();
   }

@@ -417,6 +417,8 @@ body.an-day-mode .lift{background-image:url(../images/letters-sky/balloon-day.pn
 .ascent{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none;image-rendering:pixelated}.ascent i{position:absolute;display:block}
 .gust{opacity:.94;background:0 0/100% 100% no-repeat}.gust.a{width:232px;height:96px;background-image:url(../images/letters-sky/cloud-a-night.png)}body.an-day-mode .gust.a{background-image:url(../images/letters-sky/cloud-a-day.png)}.gust.b{width:152px;height:68px;background-image:url(../images/letters-sky/cloud-b-night.png)}body.an-day-mode .gust.b{background-image:url(../images/letters-sky/cloud-b-day.png)}.gust.c{width:104px;height:48px;background-image:url(../images/letters-sky/cloud-c-night.png)}body.an-day-mode .gust.c{background-image:url(../images/letters-sky/cloud-c-day.png)}
 .crumb{width:6px;height:6px;background:#ffe9a8}.crumb.k1{background:#8fe6f1}.crumb.k2{background:#f3cf62}body.an-day-mode .crumb{background:#ffb7cb}body.an-day-mode .crumb.k1{background:#fff}body.an-day-mode .crumb.k2{background:#f48fb0}
+/* The list of letters has no reading column, so the balloon rests in the corner. */
+@media(min-width:980px){[data-sky-world=index] .lift{right:26px}}
 @media(max-width:979px){.lift{right:10px;bottom:18px}}@media(max-width:700px){.gust{transform-origin:0 0;zoom:.6}}@media(prefers-reduced-motion:reduce){.lift,.lift.is-here{transition:none;animation:none}}@media print{.lift{display:none}}
 /* Older letters hang in one column under the route, which keeps them clear of the airship moored on the right. */
 @media(min-width:701px){.letters .rest{grid-template-columns:minmax(0,480px);justify-content:center;gap:30px}}
