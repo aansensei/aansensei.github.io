@@ -15,6 +15,15 @@ tab_title: Home
     margin-bottom: 1.6rem;
   }
 
+  /* P.S. line with the otter peeking out of an ice hole */
+  .home-ps { display: flex; align-items: center; gap: .7rem; }
+  .ps-otter { flex: none; overflow: visible; }
+  .ps-otter .ps-head { animation: ps-bob 3.2s ease-in-out infinite; }
+  .ps-otter .ps-eyes { transform-box: fill-box; transform-origin: center; animation: ps-blink 4.6s infinite; }
+  @keyframes ps-bob { 50% { transform: translateY(-2.5px); } }
+  @keyframes ps-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+  @media (prefers-reduced-motion: reduce) { .ps-otter * { animation: none !important; } }
+
   .home-intro strong {
     color: var(--gold-l) !important;
     font-weight: 600;
@@ -496,6 +505,30 @@ tab_title: Home
     <strong>Data Science &amp; Economics</strong>.
   </p>
   <p class="home-intro">I enjoy exploring a wide range of topics through data, with a particular interest in economic trends and human behavior. Through projects in data analysis, machine learning, and visualization, I turn curiosity into practical insights and tools.
+  </p>
+  <p class="home-intro home-ps">
+    <svg class="ps-otter" viewBox="0 0 64 48" width="52" height="39" aria-hidden="true" focusable="false">
+      <ellipse cx="32" cy="38" rx="27" ry="8" fill="#e6f6fa" stroke="#9fcfdd" stroke-width="1.2"/>
+      <ellipse cx="32" cy="38" rx="19" ry="5" fill="#2f7f98"/>
+      <g class="ps-head">
+        <circle cx="19.5" cy="16" r="4.6" fill="#6b4630"/><circle cx="44.5" cy="16" r="4.6" fill="#6b4630"/>
+        <circle cx="19.5" cy="16" r="2" fill="#c99a78"/><circle cx="44.5" cy="16" r="2" fill="#c99a78"/>
+        <path d="M17 38V25c0-9 6-14 15-14s15 5 15 14v13Z" fill="#7d5338"/>
+        <ellipse cx="32" cy="29" rx="10.5" ry="7.2" fill="#f3e1c3"/>
+        <g class="ps-eyes">
+          <circle cx="25" cy="21.5" r="2.5" fill="#1d1612"/><circle cx="39" cy="21.5" r="2.5" fill="#1d1612"/>
+          <circle cx="25.8" cy="20.7" r=".8" fill="#fff"/><circle cx="39.8" cy="20.7" r=".8" fill="#fff"/>
+        </g>
+        <ellipse cx="32" cy="25.8" rx="3.4" ry="2.4" fill="#2a1d17"/>
+        <path d="M32 28v2.4m-3.4 0q1.7 2 3.4 0q1.7 2 3.4 0" fill="none" stroke="#2a1d17" stroke-width="1" stroke-linecap="round"/>
+        <path d="M23 28l-9-2m9 4.5-9 1.5m27-4 9-2m-9 4.5 9 1.5" stroke="#6b4630" stroke-width=".8" stroke-linecap="round" opacity=".7"/>
+        <path d="M18 34q14 6 28 0v4q-14 6-28 0Z" fill="#e8663d"/>
+      </g>
+      <path d="M13 38q19 12 38 0q-19 5-38 0Z" fill="#2f7f98"/>
+      <ellipse cx="20" cy="39.5" rx="4" ry="2.8" fill="#6b4630"/><ellipse cx="44" cy="39.5" rx="4" ry="2.8" fill="#6b4630"/>
+      <path d="M8 41q24 11 48 0" fill="none" stroke="#9fcfdd" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <span>P.S. <strong><a class="wisc-link" href="/mendota/">Is Lake Mendota frozen yet?</a></strong> My otter keeps watch.</span>
   </p>
 </div>
 
