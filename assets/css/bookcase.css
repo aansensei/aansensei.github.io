@@ -145,7 +145,7 @@ body .case-reader .cover-back .book-letter-link{color:#cfeef0!important;-webkit-
 .case-reader .inside-pages{width:100%;height:100%;padding:16px 13px 18px;overflow:auto;scrollbar-width:thin}
 .case-reader .has-more{overscroll-behavior:contain}
 .case-reader .inside-pages i{flex-shrink:0;font-size:1.6rem!important;margin-bottom:6px!important}
-body .case-reader .inside-pages h4{font-size:19px!important;line-height:1.15!important;overflow-wrap:anywhere;flex-shrink:0;margin:6px 0!important}
+body .case-reader .inside-pages h4{font-size:19px!important;line-height:1.15!important;overflow-wrap:anywhere;flex-shrink:0;margin:6px 0!important;text-wrap:balance}
 body .case-reader .inside-pages p,body .case-reader .inside-pages small{font-size:16px!important;font-style:normal!important;line-height:1.30!important;flex-shrink:0;overflow-wrap:anywhere}
 .case-reader .inside-pages .ps-page-label{font-size:11px!important}
 .case-reader .ps-atlas-caption{font-size:12px!important;line-height:1.25}
@@ -154,7 +154,7 @@ body .case-reader .inside-pages p,body .case-reader .inside-pages small{font-siz
 .case-reader .cover-back-tags{padding:2px 0 4px;gap:3px;flex:0 0 auto;overflow:visible;min-height:auto}
 body .case-reader .cover-back-tag{font-size:16px!important;line-height:1.12!important;white-space:normal;overflow-wrap:anywhere;padding:2px 4px!important}
 .case-reader .cover-back a{pointer-events:auto!important;min-height:44px;display:inline-flex;align-items:center;font-size:16px!important;overflow-wrap:anywhere}
-.case-reader .btn-view-story{box-sizing:border-box;min-height:44px;max-width:100%;display:inline-flex;align-items:center;justify-content:center;white-space:normal;text-align:center;font-size:16px!important;line-height:1.1;padding:7px 8px!important;margin:12px 0 0;box-shadow:none;letter-spacing:0;flex-shrink:0;transform:none}
+.case-reader .btn-view-story{box-sizing:border-box;min-height:44px;max-width:100%;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-align:center;font-size:clamp(12.5px,3.8vw,16px)!important;line-height:1.1;padding:7px 8px!important;margin:12px 0 0;box-shadow:none;letter-spacing:0;flex-shrink:0;transform:none}
 .case-reader .btn-view-story:focus-visible,.case-reader .cover-back a:focus-visible{outline:2px solid #0e8da0;outline-offset:3px}
 .case-reader .btn-view-story::after{display:none}
 .case-reader .btn-view-story:hover{transform:translateY(-2px)}

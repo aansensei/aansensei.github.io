@@ -8,9 +8,12 @@
   <p class="print" data-print hidden>{{ g_print }}</p>
 </div>
 {% unless include.lang %}<style>
+.letters .gas-play label{gap:10px}
+.letters .gas-play label output{white-space:nowrap;flex:none}
 .letters .gas-play input[type=range]{display:block;width:100%;min-height:44px;accent-color:var(--link);margin:6px 0}
 .letters .gas-play .marks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.letters .gas-play button{font:600 .95rem "Source Serif 4",Georgia,serif;padding:8px 14px;border-radius:999px;border:1.5px solid var(--link);background:transparent;color:var(--link);cursor:inherit;min-height:44px}
+.letters .gas-play button{font:600 .95rem "Source Serif 4",Georgia,serif;padding:8px 14px;border-radius:999px;border:1.5px solid var(--link);background:transparent;color:var(--link);cursor:inherit;min-height:44px;white-space:nowrap}
+@media(max-width:480px){.letters .gas-play .marks{flex-direction:column;align-items:flex-start}}
 .letters .gas-play button:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 .letters .gas-play .reveal{background:var(--link);color:var(--card)}
 .letters .gas-play .print{margin-top:12px;font-weight:700;color:var(--wax-t)}

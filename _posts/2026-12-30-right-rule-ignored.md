@@ -61,7 +61,7 @@ Did I change the forecast? No. It was already in the ledger, where every row is 
 
 ## Then the real number came
 
-The first published figure was -0.1 percent. A miss of 0.4 points, below my whole range.
+The first published figure was -0.1 percent. A miss of 0.4&nbsp;points, below my whole range.
 
 The rule held. In the BLS report, gasoline fell 8.6 percent after seasonal adjustment and 11.3 percent before it, and it was the largest contributor to the drop. My rule never said which of the two it meant. Here both are far past 3 percent, so the question did not matter. That is luck, not design.
 

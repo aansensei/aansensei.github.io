@@ -325,6 +325,15 @@ tab_title: Home
     padding-left: .4rem;
   }
 
+  /* stack 3+ links on narrow phones so no single link falls onto a second row */
+  @media (max-width: 480px) {
+    .home-project-links:has(> :nth-child(3)) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .3rem;
+    }
+  }
+
   .home-link {
     font-family: 'Cormorant Garamond', serif;
     font-size: .9rem;
@@ -335,6 +344,7 @@ tab_title: Home
     display: inline-flex;
     align-items: center;
     gap: .3rem;
+    white-space: nowrap;
   }
 
   .home-link::before {

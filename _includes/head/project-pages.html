@@ -101,6 +101,7 @@
     color: var(--pj-head) !important;
     -webkit-text-fill-color: var(--pj-head) !important;
     text-shadow: none !important;
+    text-wrap: balance;
   }
 
   body .col-main h1::before,
@@ -136,6 +137,7 @@
     color: var(--rail-acc) !important;
     -webkit-text-fill-color: var(--rail-acc) !important;
     text-shadow: none !important;
+    text-wrap: balance;
   }
 
   body .col-main h1 + h3,
@@ -243,6 +245,7 @@
     color: var(--pj-head) !important;
     -webkit-text-fill-color: var(--pj-head) !important;
     text-shadow: none !important;
+    text-wrap: balance;
   }
 
   body .col-right .proj-skills {
@@ -493,6 +496,7 @@
       min-width: 0;
       padding: 0 10px !important;
       font-size: 14px !important;
+      white-space: nowrap;
     }
   }
 
@@ -568,6 +572,23 @@
       margin: 0 !important;
       padding: 0 10px !important;
       font-size: 14px !important;
+      white-space: nowrap;
+    }
+  }
+
+  /* stack project action buttons on narrow phones so labels stay on one line */
+  @media (max-width: 420px) {
+    body .col-right .btn-action {
+      grid-column: 1 / -1;
+    }
+
+    body .pisces-meta .pisces-actions {
+      flex-direction: column;
+    }
+
+    body .pisces-meta .pisces-actions .btn-action {
+      flex: none;
+      width: 100%;
     }
   }
 

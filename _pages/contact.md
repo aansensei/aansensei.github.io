@@ -16,7 +16,7 @@ description: "Get in touch with Cao Thien An Nguyen via email, LinkedIn, or GitH
 .contact-card::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(to right,transparent,rgba(201,162,39,.35),transparent);}
 .contact-logo{width:280px;max-width:100%;height:auto;margin:0 auto 20px;display:block;filter:drop-shadow(0 0 16px rgba(0,191,255,.45));transition:transform .5s,filter .4s;}
 .contact-logo:hover{transform:scale(1.06) rotate(2deg);filter:drop-shadow(0 0 28px rgba(0,191,255,.75));}
-.contact-title{font-family:'Cinzel Decorative',serif!important;font-size:1.55rem;color:#f0c84a!important;text-shadow:0 0 24px rgba(201,162,39,.5);margin-top:0;margin-bottom:4px;border-bottom:0!important;padding-bottom:0;pointer-events:none!important;cursor:default!important;}
+.contact-title{font-family:'Cinzel Decorative',serif!important;font-size:1.55rem;color:#f0c84a!important;text-shadow:0 0 24px rgba(201,162,39,.5);margin-top:0;margin-bottom:4px;border-bottom:0!important;padding-bottom:0;pointer-events:none!important;cursor:default!important;text-wrap:balance;}
 .contact-div{display:flex;align-items:center;gap:.8rem;margin:14px auto 22px;max-width:300px;}
 .contact-div::before,.contact-div::after{content:'';flex:1;height:1px;background:rgba(201,162,39,.35);}
 .contact-div span{color:#c9a227;font-size:.75rem;}
@@ -43,7 +43,7 @@ description: "Get in touch with Cao Thien An Nguyen via email, LinkedIn, or GitH
 .contact-form{margin:0 auto;max-width:470px;text-align:left;position:relative;}
 .contact-form .contact-div{margin:10px auto 20px;}
 .contact-card form.contact-form{background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important;}
-.cf-title{font-family:'Cinzel Decorative',serif!important;font-size:1.3rem;color:#f0c84a!important;text-align:center;margin:0 0 4px;pointer-events:none!important;cursor:default!important;}
+.cf-title{font-family:'Cinzel Decorative',serif!important;font-size:1.3rem;color:#f0c84a!important;text-align:center;margin:0 0 4px;pointer-events:none!important;cursor:default!important;text-wrap:balance;}
 .cf-row{margin-bottom:13px;}
 .cf-row label{display:block;margin:0 0 5px;font-family:'Cormorant Garamond',serif;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(240,200,74,.9);}
 .contact-card .cf-row input,.contact-card .cf-row textarea{display:block;width:100%;box-sizing:border-box;margin:0!important;padding:11px 14px!important;border-radius:12px!important;border:1px solid rgba(201,162,39,.3)!important;background:rgba(255,255,255,.06)!important;box-shadow:none!important;color:#f8f4ec!important;font-family:'Cormorant Garamond',serif!important;font-size:1.05rem!important;line-height:1.45;height:auto;transition:border-color .2s,box-shadow .2s,background .2s;}

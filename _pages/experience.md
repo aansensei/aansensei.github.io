@@ -245,6 +245,15 @@ body.an-day-mode .exp-course-spark{clip-path:ellipse(30% 50% at 50% 50%);}
   .exp-course-btn{padding:9px 12px;gap:10px;}
   .exp-term-col{display:contents;}
 }
+
+@media(max-width:420px){
+  .exp-content{padding:18px 12px;}
+  .exp-tab-btn{padding:7px clamp(10px,3.2vw,14px);letter-spacing:.04em;white-space:nowrap;}
+  #expNodes{padding-left:14px;}
+  .exp-node-btn{gap:8px;}
+  .exp-star{width:34px;height:34px;}
+  .exp-star-frame{width:26px;height:26px;}
+}
 </style>
 
 <div class="exp-content">

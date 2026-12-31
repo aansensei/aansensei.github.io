@@ -514,16 +514,10 @@
     text-shadow: none !important;
   }
 
-  /* điện thoại hẹp thì subtitle xuống dòng, không chui dưới nút menu */
+  /* phone widths keep the subtitle on one line without crowding the menu button */
   @media(max-width:430px) {
     #an-nav-subtitle {
-      white-space: normal !important;
-    }
-  }
-
-  /* điện thoại hẹp thì subtitle thu nhỏ để vừa một dòng */
-  @media(max-width:400px) {
-    #an-nav-subtitle {
+      white-space: nowrap !important;
       font-size: min(.7rem, 2.95vw) !important;
       letter-spacing: .01em !important;
     }
@@ -569,8 +563,7 @@
     }
 
     #an-nav-subtitle {
-      white-space: normal !important;
-      overflow-wrap: anywhere;
+      white-space: nowrap !important;
     }
 
     #an-nav-logo {

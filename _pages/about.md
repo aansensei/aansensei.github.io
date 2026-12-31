@@ -124,6 +124,8 @@ body.an-day-mode .about-content figure.about-photo img{border-color:rgba(0,102,1
 .catchphrases span:nth-child(2){border-radius:18px 18px 4px 18px;}
 body.an-day-mode .catchphrases span{border-color:rgba(0,102,102,.3);background:rgba(0,128,128,.08);}
 /* phones keep the same outer margins as the other pages and drop the inner card so the text stays wide */
+.about-content h2{text-wrap:balance;}
+.song-why-box h4{text-wrap:balance;}
 @media(max-width:640px){
   #main .about-content{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
   .about-content ul{padding-left:20px;}

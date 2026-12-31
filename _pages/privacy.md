@@ -11,7 +11,7 @@ description: "How this site uses Google Analytics to understand visits, and what
 .page__title{font-family:'Cinzel',serif!important;font-weight:700!important;}
 .pp-content{background:rgba(16,27,64,.6);backdrop-filter:blur(20px);border:1px solid rgba(201,162,39,.2);border-radius:16px;padding:40px;box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(201,162,39,.08);color:#f8f4ec;position:relative;font-family:'Cormorant Garamond',serif;font-size:1.05rem;line-height:1.75;}
 .pp-content::before{content:'';position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(to right,transparent,#c9a227,transparent);}
-.pp-content h2{font-family:'Cinzel',serif!important;font-weight:700!important;color:#f0c84a!important;font-size:1.2rem;letter-spacing:.08em;margin:32px 0 12px;}
+.pp-content h2{font-family:'Cinzel',serif!important;font-weight:700!important;color:#f0c84a!important;font-size:1.2rem;letter-spacing:.08em;margin:32px 0 12px;text-wrap:balance;}
 .pp-content h2:first-child{margin-top:0;}
 .pp-content p{color:rgba(240,230,208,.85);margin:0 0 14px;}
 .pp-content ul{margin:0 0 14px;padding-left:24px;color:rgba(240,230,208,.85);}
@@ -24,6 +24,7 @@ body.an-day-mode .pp-content h2{color:#006666!important;-webkit-text-fill-color:
 body.an-day-mode .pp-content p,body.an-day-mode .pp-content ul{color:rgba(31,42,51,.88);}
 body.an-day-mode .pp-content a{color:#135c9e;text-decoration-color:rgba(19,92,158,.4);}
 body.an-day-mode .pp-updated{color:rgba(31,42,51,.58);}
+@media(max-width:480px){.pp-content{padding:24px 18px;}}
 </style>
 
 <div class="pp-content">
