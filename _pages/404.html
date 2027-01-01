@@ -6,443 +6,955 @@ permalink: /404.html
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#06161c">
   <title>404 | An Nguyen</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body {
-      width: 100%; height: 100%;
+    :root {
+      --bg-night: #06161c;
+      --bg-mid: #0c2934;
+      --bg-water: #144350;
+      --mist-cyan: #7fd4ce;
+      --moon-pale: #eef6f0;
+      --amber-lantern: #f4b860;
+      --gold-leaf: #e4bd6d;
+      --gold-bright: #f7d98c;
+      --vermilion: #9b3026;
+      --vermilion-hover: #b1392e;
+      --petal-pink: #f4b6c2;
+      --ink-primary: #f3f7f6;
+      --ink-secondary: #d7ebeb;
+      --ink-muted: #b8d8d8;
+      --btn-surface: rgba(8, 34, 43, 0.9);
+      --focus-ring: #f7d98c;
+      --top-space: clamp(1rem, 4.5vh, 3.25rem);
+      --code-size: clamp(3.3rem, min(20vw, 15vh), 7.4rem);
     }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      color-scheme: dark;
+      background-color: var(--bg-night);
+      overflow-x: hidden;
+    }
+
     body {
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      font-family: 'Cormorant Garamond', serif;
-      background: #07051a;
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background-color: var(--bg-night);
+      color: var(--ink-primary);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-tap-highlight-color: rgba(228, 189, 109, 0.2);
     }
 
-    /* background photo */
-    .bg {
+    /* Fixed scenic backdrop with fallback artwork and atmospheric layers */
+    .scene-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
-    }
-    .bg img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .bg-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(4, 2, 18, 0.55) 0%,
-        rgba(4, 2, 18, 0.35) 40%,
-        rgba(4, 2, 18, 0.65) 100%
-      );
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 24%, #154552 0%, var(--bg-mid) 44%, var(--bg-night) 100%);
     }
 
-    /* canvas for stars and aurora */
-    #fx-canvas {
+    .fallback-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .bg-picture {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .bg-picture img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+      display: block;
+      -webkit-user-drag: none;
+      user-drag: none;
+    }
+
+    @media (orientation: portrait) {
+      .bg-picture img {
+        object-position: center 42%;
+      }
+    }
+
+    /* Soft pulsing moon aura in upper sky */
+    .moon-glow {
+      position: absolute;
+      top: calc((100% - max(100%, 56.25vw)) * 0.46 + max(100%, 56.25vw) * 0.178);
+      left: calc(50% + max(100%, 177.78vh) * 0.17);
+      width: clamp(14rem, 30vw, 30rem);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(238, 246, 240, 0.2) 0%, rgba(127, 212, 206, 0.1) 38%, rgba(6, 22, 28, 0) 72%);
+      animation: moon-breathe 7.5s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes moon-breathe {
+      0%, 100% {
+        opacity: 0.72;
+        transform: translate(-50%, -50%) scale(0.96);
+      }
+      50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.06);
+      }
+    }
+
+    @media (orientation: portrait) {
+      .moon-glow {
+        top: calc((100% - max(100%, 177.78vw)) * 0.42 + max(100%, 177.78vw) * 0.234);
+        left: 50%;
+        width: clamp(14rem, 62vw, 30rem);
+      }
+    }
+
+    /* Slow drifting river mist layers */
+    .mist-band {
+      position: absolute;
+      left: -25%;
+      width: 150%;
+      border-radius: 50%;
+      will-change: transform, opacity;
+    }
+
+    .mist-band-upper {
+      top: 38%;
+      height: 26%;
+      background: radial-gradient(ellipse at 50% 50%, rgba(127, 212, 206, 0.16) 0%, rgba(127, 212, 206, 0.05) 48%, rgba(6, 22, 28, 0) 74%);
+      animation: mist-drift-right 28s ease-in-out infinite;
+    }
+
+    .mist-band-lower {
+      bottom: 10%;
+      height: 28%;
+      background: radial-gradient(ellipse at 55% 50%, rgba(190, 236, 232, 0.15) 0%, rgba(127, 212, 206, 0.06) 45%, rgba(6, 22, 28, 0) 72%);
+      animation: mist-drift-left 34s ease-in-out infinite;
+    }
+
+    @keyframes mist-drift-right {
+      0%, 100% {
+        transform: translateX(-4%);
+        opacity: 0.65;
+      }
+      50% {
+        transform: translateX(4%);
+        opacity: 0.95;
+      }
+    }
+
+    @keyframes mist-drift-left {
+      0%, 100% {
+        transform: translateX(4%);
+        opacity: 0.55;
+      }
+      50% {
+        transform: translateX(-4%);
+        opacity: 0.9;
+      }
+    }
+
+    /* Contrast scrims for sky copy and lower controls */
+    .bg-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 40% 34% at 50% 28%, rgba(4, 16, 22, 0.42) 0%, rgba(4, 16, 22, 0.18) 58%, rgba(4, 16, 22, 0) 100%),
+        linear-gradient(to bottom, rgba(4, 16, 22, 0.16) 0%, rgba(4, 16, 22, 0) 50%, rgba(4, 16, 22, 0.62) 100%);
+    }
+
+    /* Canvas for rising sky lanterns and falling peach petals */
+    #lantern-canvas {
       position: fixed;
       inset: 0;
       z-index: 1;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
     }
 
-    /* glow orbs */
-    .orb {
-      position: fixed;
-      border-radius: 50%;
-      pointer-events: none;
+    /* Scrollable full-viewport foreground stage */
+    .stage {
+      position: relative;
       z-index: 2;
-    }
-    .orb-tl {
-      top: -8rem; left: -8rem;
-      width: 28rem; height: 28rem;
-      background: radial-gradient(circle, rgba(59,130,246,.18) 0%, transparent 70%);
-    }
-    .orb-br {
-      bottom: -10rem; right: -10rem;
-      width: 34rem; height: 34rem;
-      background: radial-gradient(circle, rgba(236,72,153,.14) 0%, transparent 70%);
-    }
-    .orb-mid {
-      top: 30%; left: 60%;
-      width: 18rem; height: 18rem;
-      background: radial-gradient(circle, rgba(139,92,246,.10) 0%, transparent 70%);
-    }
-
-    /* content */
-    .content {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 10;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       text-align: center;
-      padding: 2rem 1.5rem;
-      width: 90%;
-      max-width: 38rem;
-      gap: 0;
+      gap: clamp(0.65rem, 2.4vh, 1.75rem);
+      padding-top: max(var(--top-space), env(safe-area-inset-top));
+      padding-right: max(1rem, env(safe-area-inset-right));
+      padding-bottom: max(clamp(0.75rem, 2.8vh, 1.75rem), env(safe-area-inset-bottom));
+      padding-left: max(1rem, env(safe-area-inset-left));
     }
 
-    /* image scene with float and rings */
-    .scene {
-      position: relative;
-      width: 17rem;
-      height: 17rem;
-      margin: 0 auto 2.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .image-float {
-      animation: float 3.6s ease-in-out infinite;
-      position: relative;
-      z-index: 3;
-    }
-
-    .image-frame-outer {
-      position: relative;
-      width: 10rem;
-      height: 10rem;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, #60a5fa, #c084fc, #f472b6);
-      box-shadow:
-        0 0 28px rgba(192, 132, 252, .65),
-        0 0 60px rgba(96, 165, 250, .25),
-        inset 0 0 12px rgba(244, 114, 182, .15);
-      animation: glow-pulse 2.8s ease-in-out infinite;
-    }
-    @keyframes glow-pulse {
-      0%,100% { box-shadow: 0 0 28px rgba(192,132,252,.65), 0 0 60px rgba(96,165,250,.25); }
-      50%      { box-shadow: 0 0 44px rgba(244,114,182,.85), 0 0 90px rgba(192,132,252,.40); }
-    }
-
-    .image-frame-inner {
+    .hero-copy {
       width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      overflow: hidden;
-      background: #f5f5f8;
+      max-width: 34rem;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-    }
-    .image-frame-inner img {
-      width: 95%;
-      height: 95%;
-      object-fit: contain;
-      -webkit-user-drag: none;
-      user-drag: none;
-      pointer-events: none;
+      padding: clamp(0.5rem, 1.8vh, 1.25rem) clamp(0.5rem, 2vw, 1.25rem);
+      background: radial-gradient(closest-side, rgba(4, 16, 22, 0.4) 0%, rgba(4, 16, 22, 0.2) 60%, rgba(4, 16, 22, 0) 100%);
     }
 
-    /* orbit rings, positioned relative to .scene */
-    .ring {
-      position: absolute;
-      top: 50%; left: 50%;
-      border-radius: 50%;
-      border-style: solid;
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-    }
-    .ring-1 {
-      width: 13.5rem; height: 13.5rem;
-      border-width: 1.5px;
-      border-color: rgba(96, 165, 250, .38);
-      animation: spin-cw 22s linear infinite;
-    }
-    .ring-1::after {
-      content: '';
-      position: absolute;
-      top: -3px; left: 40%;
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: #60a5fa;
-      box-shadow: 0 0 8px #60a5fa, 0 0 16px #60a5fa;
-    }
-    .ring-2 {
-      width: 16.5rem; height: 16.5rem;
-      border-width: 1px;
-      border-color: rgba(192, 132, 252, .22);
-      animation: spin-ccw 34s linear infinite;
-    }
-    .ring-2::after {
-      content: '';
-      position: absolute;
-      bottom: -3px; right: 35%;
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      background: #c084fc;
-      box-shadow: 0 0 6px #c084fc, 0 0 14px #c084fc;
-    }
-
-    /* typography */
     .error-code {
-      font-family: 'Cinzel Decorative', serif;
-      font-weight: 900;
-      font-size: clamp(5.5rem, 18vw, 8rem);
+      font-family: 'Cinzel Decorative', 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: var(--code-size);
       line-height: 1;
-      letter-spacing: .05em;
-      background: linear-gradient(135deg, #93c5fd 0%, #c084fc 45%, #f9a8d4 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 28px rgba(192,132,252,.55));
-      margin-bottom: .6rem;
-      animation: code-glow 3s ease-in-out infinite;
-    }
-    @keyframes code-glow {
-      0%,100% { filter: drop-shadow(0 0 24px rgba(192,132,252,.5)); }
-      50%      { filter: drop-shadow(0 0 42px rgba(249,168,212,.85)) drop-shadow(0 0 80px rgba(192,132,252,.35)); }
+      letter-spacing: 0.04em;
+      font-variant-numeric: lining-nums;
+      color: var(--moon-pale);
+      text-shadow:
+        0 2px 14px rgba(4, 16, 22, 0.92),
+        0 0 28px rgba(244, 184, 96, 0.5),
+        0 0 58px rgba(127, 212, 206, 0.32);
     }
 
-    .divider {
-      width: 200px; height: 1px;
-      background: linear-gradient(to right, transparent, rgba(192,132,252,.6), transparent);
-      margin: .4rem auto .9rem;
+    .hairline {
+      width: clamp(5.5rem, 22vw, 9.5rem);
+      height: 1px;
+      margin: clamp(0.45rem, 1.4vh, 0.95rem) auto;
+      background: linear-gradient(90deg, rgba(228, 189, 109, 0) 0%, var(--gold-leaf) 50%, rgba(228, 189, 109, 0) 100%);
+      opacity: 0.85;
     }
 
     .page-title {
-      font-family: 'Cinzel Decorative', serif;
-      font-weight: 400;
-      font-size: clamp(1.2rem, 3.5vw, 1.7rem);
-      letter-spacing: .08em;
-      color: #f0eaff;
-      text-shadow: 0 0 22px rgba(192,132,252,.45), 0 2px 8px rgba(0,0,0,.8);
-      margin-bottom: .9rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(1.6rem, min(7.4vw, 5.6vh), 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+      color: var(--gold-bright);
+      text-shadow:
+        0 2px 12px rgba(4, 16, 22, 0.95),
+        0 0 22px rgba(244, 184, 96, 0.38);
+      margin-bottom: clamp(0.4rem, 1.3vh, 0.85rem);
     }
 
     .description {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(1rem, 2.2vw, 1.2rem);
-      color: rgba(214, 205, 235, .85);
-      line-height: 1.85;
-      letter-spacing: .03em;
-      max-width: 30rem;
-      text-shadow: 0 1px 6px rgba(0,0,0,.7);
-      margin-bottom: 2rem;
+      font-size: clamp(1.02rem, min(4.4vw, 3.1vh), 1.3rem);
+      font-weight: 600;
+      line-height: 1.38;
+      max-width: 32rem;
+      color: var(--ink-primary);
+      text-shadow: 0 1px 10px rgba(4, 16, 22, 0.96), 0 0 3px rgba(4, 16, 22, 0.8);
     }
 
-    .ornament {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: .7rem;
-      color: rgba(192, 132, 252, .45);
-      letter-spacing: .5em;
-      margin-top: 1.4rem;
+    .description span {
+      display: block;
+      text-wrap: balance;
     }
 
-    /* button */
+    /* Action controls anchored in the lower uncluttered area */
+    .stage-bottom {
+      width: 100%;
+      max-width: 32rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.45rem, 1.6vh, 1rem);
+    }
+
+    /* One brush stroke of pale ink, signed with a red seal, leads home */
     .btn-home {
-      display: inline-block;
-      font-family: 'Cinzel Decorative', serif;
-      font-size: .82rem;
-      font-weight: 400;
-      letter-spacing: clamp(.08em, .4vw, .16em);
-      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(0.5rem, 2vw, 0.85rem);
+      min-height: 72px;
+      padding: 1.25rem clamp(1.6rem, 7vw, 3rem) 1.45rem;
+      background: url("/assets/images/404-brush.webp") center / 100% 100% no-repeat;
+      color: #102a33;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.04rem, min(4.5vw, 3vh), 1.38rem);
+      font-weight: 700;
+      line-height: 1.1;
       white-space: nowrap;
-      color: #fff;
       text-decoration: none;
-      padding: .72rem clamp(1.1rem, 6vw, 2.2rem);
-      border-radius: 9999px;
-      background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
-      background-size: 200% 200%;
-      box-shadow: 0 4px 24px rgba(139,92,246,.5), 0 2px 8px rgba(0,0,0,.4);
-      transition: transform .28s ease, box-shadow .28s ease, background-position .4s ease;
-      animation: btn-shift 5s ease infinite;
+      touch-action: manipulation;
+      filter: drop-shadow(0 8px 16px rgba(3, 12, 16, 0.5));
+      transition: transform 0.35s ease, filter 0.35s ease;
     }
+
+    /* A thin ink line draws itself under the words */
+    .btn-text {
+      padding-bottom: 2px;
+      background: linear-gradient(#102a33, #102a33) left bottom / 0 1.5px no-repeat;
+      transition: background-size 0.45s ease;
+    }
+
+    .btn-seal {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 1.75em;
+      height: 1.75em;
+      border-radius: 3px 5px 4px 6px;
+      background: #a83428;
+      color: #f7ece6;
+      box-shadow: inset 0 0 0 1.5px rgba(247, 236, 230, 0.55), inset 0 0 0 3px #a83428;
+      rotate: -5deg;
+      transition: rotate 0.35s ease, scale 0.35s cubic-bezier(0.34, 1.8, 0.64, 1);
+    }
+
+    .btn-seal svg {
+      width: 78%;
+      height: 78%;
+      fill: currentColor;
+    }
+
     .btn-home:hover {
-      transform: scale(1.06) translateY(-2px);
-      box-shadow: 0 8px 36px rgba(139,92,246,.7), 0 4px 14px rgba(0,0,0,.4);
-      background-position: right center;
-    }
-    @keyframes btn-shift {
-      0%,100% { background-position: left center; }
-      50%      { background-position: right center; }
+      transform: translateY(-2px);
+      filter: drop-shadow(0 12px 20px rgba(3, 12, 16, 0.55)) brightness(1.06);
     }
 
-
-    /* animations */
-    @keyframes float {
-      0%,100% { transform: translateY(0); }
-      50%      { transform: translateY(-16px); }
+    .btn-home:hover .btn-text {
+      background-size: 100% 1.5px;
     }
-    @keyframes spin-cw  { to { transform: translate(-50%,-50%) rotate(360deg); } }
-    @keyframes spin-ccw { to { transform: translate(-50%,-50%) rotate(-360deg); } }
+
+    .btn-home:hover .btn-seal {
+      rotate: 4deg;
+      scale: 1.14;
+    }
+
+    .btn-home:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-home:focus-visible {
+      outline: 2.5px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .site-footer {
+      font-size: clamp(0.88rem, 2.3vh, 1rem);
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      text-shadow: 0 1px 8px rgba(4, 16, 22, 0.98);
+    }
+
+    /* Upright screens: 404 sits above the painted moon and the words sit below it */
+    @media (orientation: portrait) {
+      .bg-scrim {
+        background: linear-gradient(to bottom, rgba(4, 16, 22, 0.14) 0%, rgba(4, 16, 22, 0) 45%, rgba(4, 16, 22, 0.62) 100%);
+      }
+
+      .hero-copy {
+        background: none;
+      }
+
+      .hairline {
+        display: none;
+      }
+
+      .page-title {
+        margin-top: max(0.9rem, calc(
+          (100vh - max(100vh, 177.78vw)) * 0.42 + max(100vh, 177.78vw) * 0.234 + max(100vw, 56.25vh) * 0.086 + 12px
+          - var(--top-space) - clamp(0.5rem, 1.8vh, 1.25rem) - var(--code-size)
+        ));
+      }
+    }
+
+    /* Wide upright screens such as tablets keep 404 small enough to clear the moon */
+    @media (min-aspect-ratio: 5/8) and (max-aspect-ratio: 1/1) {
+      :root {
+        --top-space: clamp(1rem, 2.5vh, 2rem);
+        --code-size: clamp(3.3rem, min(20vw, 8vh), 6rem);
+      }
+    }
+
+    /* Compact layout for short landscape screens such as phones held sideways */
+    @media (max-height: 480px) {
+      .stage {
+        justify-content: center;
+        gap: 0.5rem;
+        padding-top: max(0.6rem, env(safe-area-inset-top));
+        padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+      }
+
+      .hero-copy {
+        padding: 0.35rem 0.9rem;
+      }
+
+      .error-code {
+        font-size: clamp(2.75rem, 13.5vh, 3.8rem);
+      }
+
+      .hairline {
+        margin: 0.3rem auto;
+      }
+
+      .page-title {
+        font-size: clamp(1.18rem, 5.2vh, 1.55rem);
+        margin-bottom: 0.25rem;
+      }
+
+      .description {
+        font-size: clamp(0.94rem, 3.8vh, 1.05rem);
+        line-height: 1.28;
+      }
+
+      .stage-bottom {
+        gap: 0.3rem;
+      }
+
+      .btn-home {
+        min-height: 52px;
+        padding-top: 0.75rem;
+        padding-bottom: 0.9rem;
+      }
+    }
+
+    /* The painting and its lights drift a little with the mouse */
+    .bg-picture,
+    #lantern-canvas {
+      scale: 1.025;
+    }
+
+    /* Words and signboard rise into place */
+    .hero-copy {
+      animation: rise 1s ease-out both;
+    }
+
+    .stage-bottom {
+      animation: rise 1s ease-out 0.35s both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; translate: 0 14px; }
+      to { opacity: 1; translate: 0 0; }
+    }
   </style>
 </head>
 <body>
 {% include cursor.html %}
 
-  <!-- Background -->
-  <div class="bg">
-    <img
-      src="https://images.unsplash.com/photo-1546827326-910decf5d0f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920"
-      alt="Galaxy background"
-      draggable="false"
-    >
-    <div class="bg-overlay"></div>
+  <div class="scene-bg" aria-hidden="true">
+    <!-- Vector fallback scene rendered before or without background images -->
+    <svg class="fallback-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#06161c"/>
+          <stop offset="48%" stop-color="#0e313d"/>
+          <stop offset="72%" stop-color="#194d5a"/>
+          <stop offset="100%" stop-color="#0a252e"/>
+        </linearGradient>
+        <radialGradient id="moonGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f7fbf7"/>
+          <stop offset="75%" stop-color="#dcece4"/>
+          <stop offset="100%" stop-color="#b8d6d0"/>
+        </radialGradient>
+        <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#b5e5df" stop-opacity="0.34"/>
+          <stop offset="55%" stop-color="#7fd4ce" stop-opacity="0.1"/>
+          <stop offset="100%" stop-color="#06161c" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff0c2" stop-opacity="0.95"/>
+          <stop offset="35%" stop-color="#f4b860" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#f4b860" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#18515e"/>
+          <stop offset="50%" stop-color="#0e3642"/>
+          <stop offset="100%" stop-color="#06181f"/>
+        </linearGradient>
+        <linearGradient id="bridgeFade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#2c4952" stop-opacity="1"/>
+          <stop offset="68%" stop-color="#3c666e" stop-opacity="0.92"/>
+          <stop offset="100%" stop-color="#7fd4ce" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="1600" height="900" fill="url(#skyGrad)"/>
+
+      <!-- Distant ink wash hills -->
+      <path d="M0 520 Q240 430 480 485 T960 470 T1420 440 L1600 475 L1600 600 L0 600 Z" fill="#0b2832" opacity="0.72"/>
+      <path d="M0 555 Q310 495 620 535 T1180 515 T1600 540 L1600 620 L0 620 Z" fill="#082029" opacity="0.85"/>
+
+      <!-- Pale full moon -->
+      <circle cx="800" cy="215" r="210" fill="url(#moonHalo)"/>
+      <circle cx="800" cy="215" r="66" fill="url(#moonGrad)" opacity="0.92"/>
+
+      <!-- River water -->
+      <rect x="0" y="565" width="1600" height="335" fill="url(#waterGrad)"/>
+      <ellipse cx="800" cy="645" rx="150" ry="22" fill="#9de2da" opacity="0.14"/>
+      <ellipse cx="800" cy="715" rx="95" ry="12" fill="#9de2da" opacity="0.1"/>
+
+      <!-- Left bank Vietnamese communal house and pavilion silhouettes -->
+      <g fill="#081d25">
+        <rect x="0" y="530" width="520" height="58"/>
+        <path d="M-20 455 Q120 435 280 422 L385 456 Q415 448 430 430 L422 472 L-20 476 Z"/>
+        <path d="M30 404 Q155 384 265 380 L345 408 Q368 400 378 386 L372 418 L30 420 Z"/>
+        <rect x="38" y="472" width="320" height="68" fill="#172d34"/>
+        <rect x="405" y="468" width="94" height="72" fill="#142930"/>
+        <path d="M384 468 Q452 436 520 468 Q502 454 452 426 Q402 454 384 468 Z" fill="#2c1d22"/>
+        <circle cx="452" cy="492" r="14" fill="#f4b860" opacity="0.55"/>
+      </g>
+
+      <!-- Right bank Chinese Jiangnan wall, moon gate, and distant pagoda -->
+      <g>
+        <path d="M1370 435 L1395 270 L1420 435 Z" fill="#0c2a34" opacity="0.82"/>
+        <path d="M1364 388 L1426 388 M1369 354 L1421 354 M1375 322 L1415 322 M1382 294 L1408 294" stroke="#0c2a34" stroke-width="6" stroke-linecap="round"/>
+        <rect x="1080" y="490" width="520" height="86" fill="#173842"/>
+        <path d="M1076 490 Q1190 470 1280 490 L1600 490 L1600 498 L1076 498 Z" fill="#071920"/>
+        <circle cx="1192" cy="542" r="38" fill="#09212a" stroke="#e4bd6d" stroke-opacity="0.35" stroke-width="2"/>
+        <circle cx="1192" cy="542" r="28" fill="#f4b860" opacity="0.18"/>
+      </g>
+
+      <!-- Curved stone bridge dissolving into mist -->
+      <path d="M360 885 Q720 620 1125 690 L1110 732 Q745 678 465 900 Z" fill="url(#bridgeFade)"/>
+      <ellipse cx="1095" cy="705" rx="175" ry="42" fill="#8adcd5" opacity="0.22"/>
+
+      <!-- Warm amber lanterns and reflections -->
+      <g>
+        <circle cx="165" cy="495" r="42" fill="url(#lanternGlow)"/>
+        <circle cx="165" cy="495" r="7" fill="#fff0c2"/>
+        <circle cx="290" cy="495" r="46" fill="url(#lanternGlow)"/>
+        <circle cx="290" cy="495" r="7" fill="#fff0c2"/>
+        <circle cx="452" cy="492" r="54" fill="url(#lanternGlow)"/>
+        <circle cx="1248" cy="522" r="42" fill="url(#lanternGlow)"/>
+        <circle cx="1248" cy="522" r="6" fill="#fff0c2"/>
+        <ellipse cx="165" cy="620" rx="18" ry="5" fill="#f4b860" opacity="0.28"/>
+        <ellipse cx="290" cy="632" rx="22" ry="6" fill="#f4b860" opacity="0.28"/>
+        <ellipse cx="452" cy="642" rx="24" ry="6" fill="#f4b860" opacity="0.25"/>
+        <ellipse cx="1248" cy="626" rx="18" ry="5" fill="#f4b860" opacity="0.26"/>
+      </g>
+    </svg>
+
+    <picture class="bg-picture">
+      <source media="(orientation: portrait)" srcset="/assets/images/404-bg-mobile.webp" type="image/webp">
+      <img
+        src="/assets/images/404-bg.webp"
+        alt=""
+        width="1600"
+        height="900"
+        fetchpriority="high"
+        decoding="async"
+        draggable="false"
+        onerror="this.hidden=true"
+      >
+    </picture>
+
+    <div class="moon-glow"></div>
+    <div class="mist-band mist-band-upper"></div>
+    <div class="mist-band mist-band-lower"></div>
+    <div class="bg-scrim"></div>
   </div>
 
-  <!-- Canvas: aurora + twinkling stars -->
-  <canvas id="fx-canvas"></canvas>
+  <canvas id="lantern-canvas" aria-hidden="true"></canvas>
 
-  <!-- Glow orbs -->
-  <div class="orb orb-tl"></div>
-  <div class="orb orb-br"></div>
-  <div class="orb orb-mid"></div>
+  <main class="stage">
+    <section class="hero-copy" aria-labelledby="error-heading">
+      <p class="error-code">404</p>
+      <div class="hairline" aria-hidden="true"></div>
+      <h1 class="page-title" id="error-heading">Lost in the Lantern Town</h1>
+      <p class="description">
+        <span>The stone bridge fades into river mist halfway across.</span>
+        <span>This corner of the town was never written.</span>
+      </p>
+    </section>
 
-  <!-- Main content -->
-  <main class="content">
-
-    <!-- Image with orbit rings -->
-    <div class="scene">
-      <div class="image-float">
-        <div class="image-frame-outer">
-          <div class="image-frame-inner">
-            <img src="/assets/images/kanade-404.png" alt="Kanade" draggable="false">
-          </div>
-        </div>
-      </div>
-      <div class="ring ring-1"></div>
-      <div class="ring ring-2"></div>
+    <div class="stage-bottom">
+      <nav aria-label="Recovery navigation">
+        <a class="btn-home" href="/" draggable="false"><span class="btn-text">Return to Imperial Citadel</span><span class="btn-seal" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><circle cx="16" cy="3.6" r="1.5"/><path d="M5.5 7.2C8.6 8 10.4 6.6 11.4 4.8H20.6C21.6 6.6 23.4 8 26.5 7.2C25.6 9.6 23.6 10.6 21 10.6H11C8.4 10.6 6.4 9.6 5.5 7.2Z"/><path d="M11.2 11.4H13V14H11.2ZM15.1 11.4H16.9V14H15.1ZM19 11.4H20.8V14H19Z"/><path d="M1.8 15.6C5.6 16.6 7.8 15.2 9.2 13.8H22.8C24.2 15.2 26.4 16.6 30.2 15.6C29 18.4 26.6 19.4 23.6 19.4H8.4C5.4 19.4 3 18.4 1.8 15.6Z"/><path d="M5 20.4H27V27.6H19.6V25C19.6 20.9 12.4 20.9 12.4 25V27.6H5Z"/><path d="M3 28.6H29V30.6H3Z"/></svg></span></a>
+      </nav>
+      <footer class="site-footer">&copy; Cao Thien An Nguyen 2027</footer>
     </div>
-
-    <!-- Text -->
-    <h1 class="error-code">404</h1>
-    <div class="divider"></div>
-    <h2 class="page-title">Lost in Space</h2>
-    <p class="description">
-      Oops! Looks like you've drifted into the void.<br>
-      The page you're looking for doesn't exist in this galaxy.
-    </p>
-
-    <a class="btn-home" href="/">Return to Cockpit</a>
-    <p class="ornament">✦ &nbsp; ✦ &nbsp; ✦</p>
   </main>
 
-<script>
-(function () {
-  const cv = document.getElementById('fx-canvas');
-  const ctx = cv.getContext('2d');
-  let W, H, stars = [], t = 0;
+  <script>
+  (function () {
+    const canvas = document.getElementById('lantern-canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-  // stars
-  function buildStars() {
-    stars = Array.from({ length: 240 }, () => {
-      const big = Math.random() < 0.07;
-      return {
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: big ? Math.random() * 1.5 + 1.3 : Math.random() * 0.85 + 0.18,
-        phase: Math.random() * Math.PI * 2,
-        speed: Math.random() * 0.016 + 0.005,
-        baseA: Math.random() * 0.3 + 0.5,
-        ampA:  Math.random() * 0.28 + 0.14,
-        cross: big && Math.random() < 0.55,
-        color: Math.random() < 0.18 ? '#b8d0ff' : Math.random() < 0.15 ? '#fff5cc' : '#fff9ee',
-      };
+    // Pixel positions inside each painting: lamps [x, y, size], water [x, y, width, height]
+    const ART = {
+      wide: {
+        w: 1600, h: 900, focusY: 0.46, pages: [1190, 646],
+        lamps: [[188, 414, 1], [188, 447, 0.9], [126, 460, 1], [150, 458, 1], [274, 423, 1], [345, 422, 1.1], [429, 421, 1],
+          [536, 417, 0.9], [536, 440, 0.8], [573, 360, 0.8], [640, 372, 1.6], [677, 356, 0.8], [739, 364, 0.8], [1016, 447, 0.6],
+          [1031, 448, 0.6], [1192, 470, 2], [1228, 464, 0.9], [1249, 470, 0.9], [650, 711, 2.6]],
+        water: [[110, 640, 330, 60], [430, 590, 220, 60], [830, 470, 260, 70], [900, 790, 520, 90], [1380, 650, 200, 160], [640, 505, 200, 40]]
+      },
+      tall: {
+        w: 900, h: 1600, focusY: 0.42, pages: [738, 1240],
+        lamps: [[74, 989, 0.9], [99, 951, 1], [146, 956, 0.9], [185, 956, 0.9], [230, 956, 0.9], [289, 952, 0.8], [303, 902, 0.7],
+          [345, 910, 1.4], [408, 905, 0.7], [368, 899, 1.1], [676, 899, 0.8], [657, 995, 1.7], [689, 994, 0.8], [273, 1356, 2.6]],
+        water: [[60, 1140, 300, 55], [380, 1060, 170, 90], [430, 1110, 260, 40], [760, 1150, 120, 40], [620, 1420, 260, 150], [250, 1180, 160, 50]]
+      }
+    };
+
+    const portrait = window.matchMedia('(orientation: portrait)');
+    const layers = [document.querySelector('.bg-picture'), canvas, document.querySelector('.moon-glow')];
+    const words = document.querySelector('.hero-copy');
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    let width = 0;
+    let height = 0;
+    let art = ART.wide;
+    let fit = { s: 1, x: 0, y: 0 };
+    let quiet = null;
+    let rafId = 0;
+    let lastTime = 0;
+    let lanterns = [];
+    let petals = [];
+    let pages = [];
+    let glints = [];
+    const aim = { x: 0, y: 0 };
+    const drift = { x: 0, y: 0 };
+
+    const rand = (min, max) => min + Math.random() * (max - min);
+
+    function sprite(w, h, paint) {
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      paint(c.getContext('2d'), w, h);
+      return c;
+    }
+
+    const halo = sprite(128, 128, (g) => {
+      const fill = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+      fill.addColorStop(0, 'rgba(255, 226, 160, 0.9)');
+      fill.addColorStop(0.28, 'rgba(248, 172, 84, 0.34)');
+      fill.addColorStop(1, 'rgba(248, 172, 84, 0)');
+      g.fillStyle = fill;
+      g.fillRect(0, 0, 128, 128);
     });
-  }
 
-  function drawStars() {
-    for (const s of stars) {
-      const alpha = Math.max(0.05, s.baseA + Math.sin(t * s.speed + s.phase) * s.ampA);
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle   = s.color;
-      ctx.strokeStyle = s.color;
+    // A paper sky lantern: rounded crown, narrow mouth, flame low inside
+    function paperLantern(top, bottom) {
+      return sprite(48, 64, (g) => {
+        g.beginPath();
+        g.moveTo(7, 22);
+        g.bezierCurveTo(7, 0, 41, 0, 41, 22);
+        g.bezierCurveTo(41, 36, 35, 48, 33, 58);
+        g.lineTo(15, 58);
+        g.bezierCurveTo(13, 48, 7, 36, 7, 22);
+        const skin = g.createLinearGradient(0, 4, 0, 58);
+        skin.addColorStop(0, top);
+        skin.addColorStop(0.62, bottom);
+        skin.addColorStop(1, '#fff4cf');
+        g.fillStyle = skin;
+        g.fill();
+        g.strokeStyle = 'rgba(120, 52, 24, 0.35)';
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(24, 6);
+        g.lineTo(24, 58);
+        g.moveTo(15, 9);
+        g.quadraticCurveTo(12, 34, 19, 58);
+        g.moveTo(33, 9);
+        g.quadraticCurveTo(36, 34, 29, 58);
+        g.stroke();
+        g.fillStyle = '#c9963f';
+        g.fillRect(14, 57, 20, 3);
+      });
+    }
 
-      if (s.cross) {
-        // four pointed sparkle for bright stars
-        const len = s.r * 3.8;
-        ctx.lineWidth = s.r * 0.7;
-        ctx.beginPath(); ctx.moveTo(s.x - len, s.y); ctx.lineTo(s.x + len, s.y); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(s.x, s.y - len); ctx.lineTo(s.x, s.y + len); ctx.stroke();
-        const dl = len * 0.55;
-        ctx.lineWidth = s.r * 0.35;
-        ctx.beginPath(); ctx.moveTo(s.x - dl, s.y - dl); ctx.lineTo(s.x + dl, s.y + dl); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(s.x + dl, s.y - dl); ctx.lineTo(s.x - dl, s.y + dl); ctx.stroke();
+    const skins = [paperLantern('#d9823f', '#ffd489'), paperLantern('#c65a3c', '#ffbd7a')];
+
+    function createLantern(x, y) {
+      const depth = rand(0.4, 1.15);
+      return {
+        x: x === undefined ? rand(width * 0.04, width * 0.96) : x,
+        y: y === undefined ? height + rand(20, 120) : y,
+        depth,
+        vy: rand(11, 20) * depth,
+        sway: rand(6, 20),
+        freq: rand(0.35, 0.8),
+        phase: rand(0, Math.PI * 2),
+        skin: skins[Math.random() < 0.3 ? 1 : 0],
+        age: 0
+      };
+    }
+
+    function createPetal(anywhere) {
+      return {
+        x: anywhere ? rand(-20, width * 0.7) : rand(-30, width * 0.34),
+        y: anywhere ? rand(-20, height * 0.9) : rand(-30, height * 0.16),
+        vx: rand(10, 24),
+        vy: rand(15, 30),
+        size: rand(4, 7),
+        rot: rand(0, Math.PI * 2),
+        spin: rand(-1.1, 1.1),
+        phase: rand(0, Math.PI * 2),
+        alpha: rand(0.5, 0.85)
+      };
+    }
+
+    // Blank pages lift off the broken end of the bridge into the mist
+    function createPage(started) {
+      const life = rand(6, 10);
+      return {
+        x: art.pages[0] + rand(-40, 90),
+        y: art.pages[1] + rand(-55, 45),
+        vx: rand(14, 30),
+        vy: rand(-18, -4),
+        size: rand(5, 9),
+        rot: rand(-0.6, 0.6),
+        spin: rand(-0.5, 0.5),
+        flip: rand(0, Math.PI * 2),
+        life,
+        age: started ? rand(0, life) : 0
+      };
+    }
+
+    function createGlint(started) {
+      const area = art.water[Math.floor(Math.random() * art.water.length)];
+      const life = rand(1.6, 3.8);
+      return {
+        x: area[0] + rand(0, area[2]),
+        y: area[1] + rand(0, area[3]),
+        len: rand(7, 24),
+        life,
+        age: started ? rand(0, life) : 0,
+        warm: Math.random() < 0.3
+      };
+    }
+
+    function layout() {
+      const newWidth = canvas.clientWidth;
+      const newHeight = canvas.clientHeight;
+      const newArt = portrait.matches ? ART.tall : ART.wide;
+      const reseed = newWidth !== width || newArt !== art || !lanterns.length;
+      width = newWidth;
+      height = newHeight;
+      art = newArt;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const s = Math.max(width / art.w, height / art.h);
+      fit = { s, x: (width - art.w * s) * 0.5, y: (height - art.h * s) * art.focusY };
+      quiet = { left: words.offsetLeft, right: words.offsetLeft + words.offsetWidth, top: words.offsetTop, bottom: words.offsetTop + words.offsetHeight };
+      if (!reseed) return;
+      const small = width < 640;
+      lanterns = Array.from({ length: small ? 9 : 16 }, () => createLantern(undefined, rand(height * 0.08, height * 1.05)));
+      petals = Array.from({ length: small ? 9 : 16 }, () => createPetal(true));
+      pages = Array.from({ length: small ? 6 : 9 }, () => createPage(true));
+      glints = Array.from({ length: small ? 22 : 38 }, () => createGlint(true));
+    }
+
+    function drawLamps(t) {
+      ctx.globalCompositeOperation = 'lighter';
+      art.lamps.forEach(([x, y, size], i) => {
+        const flicker = 0.5 + 0.22 * Math.sin(t * 2.1 + i * 1.7) + 0.12 * Math.sin(t * 5.3 + i * 3.1);
+        const r = (24 + 5 * flicker) * size * fit.s;
+        ctx.globalAlpha = Math.max(0, Math.min(1, flicker)) * 0.75;
+        ctx.drawImage(halo, fit.x + x * fit.s - r, fit.y + y * fit.s - r, r * 2, r * 2);
+      });
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    function drawGlints(dt) {
+      ctx.lineCap = 'round';
+      ctx.lineWidth = Math.max(1, 2 * fit.s);
+      glints.forEach((g, i) => {
+        g.age += dt;
+        if (g.age > g.life) {
+          glints[i] = createGlint(false);
+          return;
+        }
+        const grow = Math.sin((g.age / g.life) * Math.PI);
+        const x = fit.x + (g.x + g.age * 4) * fit.s;
+        const y = fit.y + g.y * fit.s;
+        const half = (g.len * grow * fit.s) / 2;
+        ctx.globalAlpha = grow * 0.55;
+        ctx.strokeStyle = g.warm ? '#ffd796' : '#cdf3ee';
+        ctx.beginPath();
+        ctx.moveTo(x - half, y);
+        ctx.lineTo(x + half, y);
+        ctx.stroke();
+      });
+    }
+
+    function drawPages(dt) {
+      pages.forEach((p, i) => {
+        p.age += dt;
+        if (p.age > p.life) {
+          pages[i] = createPage(false);
+          return;
+        }
+        p.x += p.vx * dt;
+        p.y += (p.vy + Math.sin(p.age * 2 + p.flip) * 9) * dt;
+        p.rot += p.spin * dt;
+        const fade = Math.sin((p.age / p.life) * Math.PI);
+        const w = p.size * fit.s * 1.25;
+        ctx.save();
+        ctx.translate(fit.x + p.x * fit.s, fit.y + p.y * fit.s);
+        ctx.rotate(p.rot);
+        ctx.scale(1, 0.25 + 0.75 * Math.abs(Math.cos(p.age * 1.6 + p.flip)));
+        ctx.globalAlpha = fade * 0.9;
+        ctx.fillStyle = '#f2eedf';
+        ctx.beginPath();
+        ctx.moveTo(-w * 0.5, -w * 0.6);
+        ctx.quadraticCurveTo(0, -w * 0.38, w * 0.55, -w * 0.52);
+        ctx.lineTo(w * 0.45, w * 0.62);
+        ctx.quadraticCurveTo(0, w * 0.44, -w * 0.58, w * 0.56);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    function drawLanterns(t, dt) {
+      for (let i = lanterns.length - 1; i >= 0; i--) {
+        const l = lanterns[i];
+        l.y -= l.vy * dt;
+        l.age += dt;
+        if (l.y < -60) {
+          if (lanterns.length > (width < 640 ? 9 : 16)) lanterns.splice(i, 1);
+          else lanterns[i] = createLantern();
+          continue;
+        }
+        const x = l.x + Math.sin(t * l.freq + l.phase) * l.sway;
+        const behindWords = x > quiet.left && x < quiet.right && l.y > quiet.top && l.y < quiet.bottom;
+        const strength = (0.45 + 0.45 * Math.min(1, l.depth)) * (behindWords ? 0.3 : 1);
+        const w = 20 * l.depth;
+        const h = w * 4 / 3;
+        const glow = w * (2.5 + 0.18 * Math.sin(t * 3 + l.phase));
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = strength * 0.6;
+        ctx.drawImage(halo, x - glow, l.y - glow, glow * 2, glow * 2);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = strength;
+        ctx.save();
+        ctx.translate(x, l.y);
+        ctx.rotate(Math.cos(t * l.freq + l.phase) * 0.1);
+        ctx.drawImage(l.skin, -w / 2, -h / 2, w, h);
+        ctx.restore();
+      }
+    }
+
+    function drawPetals(t, dt) {
+      ctx.fillStyle = '#f4b6c2';
+      petals.forEach((p, i) => {
+        p.x += (p.vx + Math.sin(t * 1.1 + p.phase) * 12) * dt;
+        p.y += p.vy * dt;
+        p.rot += p.spin * dt;
+        if (p.y > height + 30 || p.x > width + 30) {
+          petals[i] = createPetal(false);
+          return;
+        }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.scale(1, 0.4 + 0.6 * Math.abs(Math.sin(t * 1.3 + p.phase)));
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.moveTo(-p.size, 0);
+        ctx.bezierCurveTo(-p.size * 0.5, -p.size * 0.8, p.size * 0.7, -p.size * 0.65, p.size, -p.size * 0.12);
+        ctx.lineTo(p.size * 0.62, 0);
+        ctx.lineTo(p.size, p.size * 0.12);
+        ctx.bezierCurveTo(p.size * 0.7, p.size * 0.65, -p.size * 0.5, p.size * 0.8, -p.size, 0);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    function tick(now) {
+      if (document.hidden) {
+        rafId = 0;
+        return;
+      }
+      if (!lastTime) lastTime = now;
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      const t = now / 1000;
+
+      if (finePointer) {
+        drift.x += (aim.x - drift.x) * Math.min(1, dt * 3);
+        drift.y += (aim.y - drift.y) * Math.min(1, dt * 3);
+        const shift = drift.x.toFixed(2) + 'px ' + drift.y.toFixed(2) + 'px';
+        layers.forEach((el) => { el.style.translate = shift; });
       }
 
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.clearRect(0, 0, width, height);
+      drawLamps(t);
+      drawGlints(dt);
+      drawPages(dt);
+      drawPetals(t, dt);
+      drawLanterns(t, dt);
+      ctx.globalAlpha = 1;
+      rafId = requestAnimationFrame(tick);
     }
-    ctx.globalAlpha = 1;
-  }
 
-  // aurora
-  const AURORA = [
-    { yF: .28, amp: .055, freq: .0038, spd: .006, ph: 0.0, r:   0, g: 255, b: 160, a: .065 },
-    { yF: .18, amp: .045, freq: .0030, spd: .008, ph: 1.8, r:   0, g: 210, b: 255, a: .055 },
-    { yF: .35, amp: .065, freq: .0050, spd: .005, ph: 3.3, r: 180, g:   0, b: 255, a: .045 },
-    { yF: .12, amp: .040, freq: .0060, spd: .010, ph: 5.0, r:   0, g: 255, b: 220, a: .050 },
-  ];
-
-  function drawAurora() {
-    for (const b of AURORA) {
-      const yMid = H * b.yF;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(W, 0);
-      ctx.lineTo(W, yMid);
-
-      for (let x = W; x >= 0; x -= 7) {
-        const w1 = Math.sin(x * b.freq + t * b.spd + b.ph) * H * b.amp;
-        const w2 = Math.sin(x * b.freq * 2.3 + t * b.spd * 0.65 + b.ph + 2) * H * b.amp * 0.35;
-        ctx.lineTo(x, yMid + w1 + w2);
+    function startLoop() {
+      if (!rafId && !document.hidden) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(tick);
       }
-      ctx.closePath();
-
-      const grad = ctx.createLinearGradient(0, 0, 0, yMid + H * b.amp);
-      grad.addColorStop(0.00, `rgba(${b.r},${b.g},${b.b},0)`);
-      grad.addColorStop(0.25, `rgba(${b.r},${b.g},${b.b},${b.a * 0.55})`);
-      grad.addColorStop(0.70, `rgba(${b.r},${b.g},${b.b},${b.a})`);
-      grad.addColorStop(1.00, `rgba(${b.r},${b.g},${b.b},0)`);
-      ctx.fillStyle = grad;
-      ctx.fill();
-      ctx.restore();
     }
-  }
 
-  // resize
-  function resize() {
-    W = cv.width  = innerWidth;
-    H = cv.height = innerHeight;
-    buildStars();
-  }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else {
+        startLoop();
+      }
+    });
 
-  // main loop
-  function loop() {
-    ctx.clearRect(0, 0, W, H);
-    drawAurora();
-    drawStars();
-    t++;
-    requestAnimationFrame(loop);
-  }
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      aim.x = (0.5 - e.clientX / width) * 14;
+      aim.y = (0.5 - e.clientY / height) * 10;
+    }, { passive: true });
 
-  resize();
-  loop();
-  window.addEventListener('resize', resize);
-})();
-</script>
+    // A click or tap on the scene releases one more lantern from that spot
+    window.addEventListener('click', (e) => {
+      if (e.target.closest('a') || lanterns.length > 40) return;
+      const l = createLantern(e.clientX, e.clientY);
+      l.depth = 1.25;
+      l.vy = 26;
+      l.sway = 5;
+      lanterns.push(l);
+    });
+
+    window.addEventListener('resize', layout, { passive: true });
+    layout();
+    document.fonts.ready.then(layout);
+    startLoop();
+  })();
+  </script>
 </body>
 </html>
