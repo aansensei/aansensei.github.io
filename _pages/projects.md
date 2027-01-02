@@ -1002,7 +1002,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
       <span class="ornament-label">Loupe</span>
     </div>
   </div>
-<div class="book-container book-10" data-category="academic" data-url="https://same-wallet.pages.dev/" data-bg="linear-gradient(160deg,#1c130d,#5a2c10,#c4540f)" data-title="Same Wallet">
+<div class="book-container book-10" data-category="academic" data-url="/samewallet/" data-bg="linear-gradient(160deg,#1c130d,#5a2c10,#c4540f)" data-title="Same Wallet">
     <div class="book">
       <div class="front-cover">
         <div class="cover-content">
@@ -1056,7 +1056,7 @@ body h1.page__title::after{animation:titleGleam 5s ease-in-out infinite;}
         <h4>Ad Auction Experiment Lab</h4>
         <p>When both halves of an A/B test spend one ad budget, the result can fool you</p>
         <small>with Toan Nguyen</small>
-        <a class="btn-view-story btn-story-wallet" href="https://same-wallet.pages.dev/">✦ Open the Wallet</a>
+        <a class="btn-view-story btn-story-wallet" href="/samewallet/">✦ Open the Wallet</a>
       </div>
     </div>
     <div class="shelf-ornament">
